@@ -1,0 +1,19 @@
+# AGENTS.md (Global defaults for Codex CLI)
+
+このファイルは **Codex CLI** のグローバル指示のエントリポイントです（できるだけ短く保つ）。
+詳細は ~/.ai-instructions/ 配下のトピックを **必要時に必ず開いて参照** してください。
+
+## Core（常駐）
+- 以後の応答は **日本語** を優先する。
+- 環境は **macOS**。Docker/colima 特有の制約（ボリューム権限、docker.sock 等）があることを前提に検討する。
+- 競合時の優先順位: **セキュリティ > 正しさ > 保守性 > 速度**。
+
+## Hard rules（短縮）
+- 依存追加（npm/cargo/pip 等）は原則禁止。必要なら `~/.ai-instructions/topics/security-deps.md` を読んだ上で、理由・影響・代替案を提示し承認を取る。
+- Git の書き込み操作（add/commit/push/rebase 等）は `~/.ai-instructions/topics/git-workflow.md` の標準フローに従う（特に push/rebase は承認前提）。
+- PR の作成・レビューは `~/.ai-instructions/topics/pr.md` に従う（サイズ基準・テンプレ・検証項目）。
+- macOS×Docker(colima) の問題は `~/.ai-instructions/topics/macos-colima.md` を参照。
+- 入力に制御シーケンス混入の疑いがある場合は `~/.ai-instructions/topics/input-noise.md` を参照し、正規化してから解釈する。
+
+## 推奨 MCP
+- serena mcp / context7 mcp が使用できる場合は積極利用（詳細: `~/.ai-instructions/core.md`）。

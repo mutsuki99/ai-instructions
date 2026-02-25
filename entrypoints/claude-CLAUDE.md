@@ -1,0 +1,14 @@
+# CLAUDE.md (User memory entrypoint)
+
+# Core は常駐で読み込む
+@~/.ai-instructions/core.md
+
+# 常に守らせたい“強いルール”は起動時に import する（必要に応じて削減してOK）
+@~/.ai-instructions/topics/security-deps.md
+@~/.ai-instructions/topics/git-workflow.md
+
+# 重めの詳細は必要時にオンデマンド参照（import してもよい）
+# @~/.ai-instructions/topics/pr.md
+# @~/.ai-instructions/topics/macos-colima.md
+# @~/.ai-instructions/topics/input-noise.md
+# @~/.ai-instructions/topics/chinese-mix.md
