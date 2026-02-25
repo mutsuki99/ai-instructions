@@ -85,6 +85,17 @@ Tests: pass (ci)
 
 ---
 
+### ブランチ運用（main / master 直作業禁止）
+- **`main` / `master` ブランチ上で直接作業しない**。
+- タスク開始時に `git branch --show-current` で現在ブランチを確認する。
+- 現在ブランチが `main` / `master` の場合、ファイル編集や `git add` の前に
+  作業ブランチを作成して切り替える。
+  - 例: `git switch -c feat/<topic>` / `git switch -c fix/<topic>` / `git switch -c chore/<topic>`
+- 既存の作業ブランチがある場合は `git switch <branch>` で切り替えてから作業する。
+- 例外は、ユーザーが明示的に `main` / `master` 直作業を指示した場合のみ。
+
+---
+
 ### Git コマンドの実行ルール（git add / commit / push / rebase / etc..）
 - 変更を伴う git 操作は「高リスクな書き込み操作」。
 - 読み取りのみ（Permission 不要）: `git status`, `git diff`, `git log`, `git show`, `git branch`, `git tag`, `git remote -v` など。
