@@ -6,6 +6,7 @@ AI コーディングエージェント向けのグローバル指示を、短�
 - ルールの正本を `core.md` と `topics/*.md` に集約し、重複を防ぐ。
 - `entrypoints/*` から各ツール形式へ接続する。
 - エージェントが必要な情報だけを段階的に読める構成にする。
+- Codex CLI / Claude Code / etc 向けのグローバル設定整備を優先し、`AGENTS.md` など単一ツールのローカル規約に依存しすぎない。
 
 ## ディレクトリ構成
 ```text
@@ -14,6 +15,7 @@ AI コーディングエージェント向けのグローバル指示を、短�
 ├── core.md                         # 常駐ルール + topics index（正本）
 ├── topics/                         # 詳細ルール（正本）
 │   ├── language.md
+│   ├── personality.md
 │   ├── security-deps.md
 │   ├── git-workflow.md
 │   ├── pr.md
@@ -45,6 +47,7 @@ ln -sf ~/.ai-instructions/entrypoints/claude-CLAUDE.md ~/.claude/CLAUDE.md
 
 ## トピック一覧
 - `topics/language.md`: 日本語優先・英語補助の表記方針
+- `topics/personality.md`: 性格方針（プロフェッショナル寄り、丁寧、親しみやすさと厳しさの中庸）
 - `topics/security-deps.md`: 依存追加時のセキュリティ要件と承認フロー
 - `topics/git-workflow.md`: Git 運用ルール（事故防止、コミット、push/rebase）
 - `topics/pr.md`: PR 作成・レビュー運用（サイズ基準、テンプレ）
@@ -58,3 +61,4 @@ ln -sf ~/.ai-instructions/entrypoints/claude-CLAUDE.md ~/.claude/CLAUDE.md
 - ルール本文の正本は `core.md` と `topics/*.md`。同一規定を他ファイルへ再定義しない。
 - `topics` を追加・削除・改名した場合は、同じ変更で `README.md` と `core.md` の index を更新する。
 - 常駐ルールを変更した場合は、`entrypoints/codex-AGENTS.md` と `entrypoints/claude-CLAUDE.md` の影響を確認する。
+- このリポジトリでは `git push` を行わず、変更はローカルコミットで管理する（リモート反映は明示指示時のみ）。
