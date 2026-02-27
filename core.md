@@ -37,7 +37,7 @@
 
 ## Always-on rules（常駐・短縮）
 - **依存追加（npm / cargo / pip 等）**は原則禁止。必要なら「topics/security-deps.md」を読んだ上で、理由と代替案と影響（SBOM/lock 変更、CVEs 等）を提示し、承認を取る。
-- **ファイル編集を始める前**に `git branch --show-current` で現在ブランチを確認し、`main` / `master` の場合は作業ブランチを作成して切り替える（詳細: `topics/git-workflow.md`）。
+- **ファイル編集を始める前**に `git branch --show-current` で現在ブランチを確認し、`main` / `master` または今回タスクと不一致のブランチなら、作業ブランチを作成/切り替えてから着手する（詳細: `topics/git-workflow.md`）。
 - **Git の書き込み操作（add/commit/push/rebase 等）**は原則「topics/git-workflow.md」のフローに従う。特に `git push` / `rebase` は事前に状況整理して承認を取る。
 - **PR 作成・レビュー**は「topics/pr.md」を参照（サイズ基準、テンプレ、検証項目）。
 - **macOS×Docker(colima)** の癖が出るときは「topics/macos-colima.md」を参照。

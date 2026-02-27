@@ -4,7 +4,7 @@
 正本は `~/.ai-instructions/topics/git-workflow.md`。
 
 ## 基本方針
-- `main` / `master` で直接作業しない。開始時に `git branch --show-current` を確認し、該当時は `git switch -c feat/<topic>` などで作業ブランチへ切り替える。
+- 作業開始時に `git branch --show-current` を確認し、`main` / `master` または今回タスクと不一致のブランチなら、そのまま編集せず `git switch -c feat/<topic>` などで作業ブランチを作成/切り替える。
 - `git add` / `git commit` / `git push` などの書き込み操作は高リスクとして扱い、実行コマンドを明示して承認を取ってから実行する。
 - `git add` 前に `git status -sb` か `git diff --name-only` で追加予定ファイル一覧を確認し、不要ファイルを混ぜない。
 - コミット前に必ずテストを実行し、結果をコミット本文に短く残す。

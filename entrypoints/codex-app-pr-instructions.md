@@ -4,6 +4,7 @@
 正本は `~/.ai-instructions/topics/pr.md` と `~/.ai-instructions/topics/git-workflow.md`。
 
 ## 基本方針
+- 作業開始時に `git branch --show-current` を確認し、`main` / `master` または今回タスクと不一致のブランチなら、PR 用の対象ブランチを作成/切り替えてから変更を入れる。
 - PR は「1つの目的」に絞る。差分が大きい場合は分割を検討する。
 - サイズ目安:
   - 小: 〜200 行
