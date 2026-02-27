@@ -66,6 +66,8 @@ ln -sf ~/.ai-instructions/entrypoints/claude-CLAUDE.md ~/.claude/CLAUDE.md
 ## このリポジトリを編集する場合
 - プロジェクトルールは `AGENTS.md` を参照する。
 - ファイル編集前に `git branch --show-current` で現在ブランチを確認し、`main` / `master` または今回タスクと不一致のブランチなら作業ブランチを作成/切り替える（例外指示がある場合を除く）。
+- `core.md` / `topics/*.md` / `entrypoints/*` は配布用グローバル設定として扱い、このリポジトリ専用ルールは `AGENTS.md` / `README.md` に分離して記載する。
+- グローバル設定側（`core.md` / `topics/*.md` / `entrypoints/*`）から、`README.md` / `AGENTS.md` / `CLAUDE.md` のようなプロジェクト専用ドキュメントを参照・importしない。
 - ルール本文の正本は `core.md` と `topics/*.md`。同一規定を他ファイルへ再定義しない。
 - `topics` を追加・削除・改名した場合は、同じ変更で `README.md` と `core.md` の index を更新する。
 - 常駐ルールを変更した場合は、`entrypoints/codex-AGENTS.md` と `entrypoints/claude-CLAUDE.md` の影響を確認する。

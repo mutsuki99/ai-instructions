@@ -15,8 +15,17 @@
 
 ## 正本の考え方
 - ルールの正本は `core.md` と `topics/*.md`。同じ規定を複数ファイルに重複記載しない。
-- `README.md` は導入と構成説明に限定し、詳細運用ルールは書かない。
+- `README.md` は導入・構成説明と、このリポジトリ運用時の要点整理に使う。グローバル設定の正本にはしない。
 - `entrypoints/*` は各ツール形式への薄いアダプタとして保つ。
+
+## スコープ分離（重要）
+- `core.md` / `topics/*.md` / `entrypoints/*` は **配布用グローバル設定** として扱い、
+  このリポジトリ専用の運用規約を直接書かない。
+- このリポジトリ専用の運用規約（例: リポジトリ保守手順、同期手順）は
+  `AGENTS.md` と `README.md` に記載する。
+- グローバル設定側（`core.md` / `topics/*.md` / `entrypoints/*`）から、
+  `README.md` / `AGENTS.md` / `CLAUDE.md` のようなプロジェクト専用ドキュメントを
+  参照・import しない。
 
 ## 変更ルール
 - `topics` の追加・削除・改名時は、同一変更内で `README.md` の一覧を更新する。
@@ -37,3 +46,5 @@
 - 参照パスが実在すること（`topics/*`, `entrypoints/*`）。
 - 追加したトピックが `README.md` と `core.md` の両方から辿れること。
 - エントリポイントに不要な詳細を埋め込んでいないこと。
+- `core.md` / `topics/*.md` / `entrypoints/*` に `README.md` / `AGENTS.md` / `CLAUDE.md`
+  への参照や import が紛れ込んでいないこと。
