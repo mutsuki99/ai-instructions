@@ -7,6 +7,10 @@
 @~/.ai-instructions/topics/security-deps.md
 @~/.ai-instructions/topics/git-workflow.md
 
+# 作業開始前の preflight（明示）
+# - ファイル編集前に `git branch --show-current` で現在ブランチを確認する
+# - `main` / `master` の場合は作業ブランチを作成して切り替える
+
 # 重めの詳細は必要時にオンデマンド参照（import してもよい）
 # @~/.ai-instructions/topics/pr.md
 # @~/.ai-instructions/topics/macos-colima.md

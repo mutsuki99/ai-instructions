@@ -1,24 +1,35 @@
-# ~/.ai-instructions セットアップ
+# ~/.ai-instructions
 
-この zip は、アップロードされた AGENTS.md を「短い常駐(core) + トピック別詳細(topics) + ツール別エントリポイント(entrypoints)」へ分割したものです。
+AI コーディングエージェント向けのグローバル指示を、短い常駐ルールと詳細トピックに分離して管理するリポジトリです。
 
-## ファイル一覧
-- core.md
-- topics/
-  - language.md
-  - security-deps.md
-  - git-workflow.md
-  - pr.md
-  - macos-colima.md
-  - chinese-mix.md
-  - input-noise.md
-- entrypoints/
-  - codex-AGENTS.md
-  - claude-CLAUDE.md
+## 目的
+- ルールの正本を `core.md` と `topics/*.md` に集約し、重複を防ぐ。
+- `entrypoints/*` から各ツール形式へ接続する。
+- エージェントが必要な情報だけを段階的に読める構成にする。
 
-## 配置（推奨）
-1) 展開して `~/.ai-instructions/` に置く
-2) エントリポイントを各ツールの既定パスへ symlink
+## ディレクトリ構成
+```text
+~/.ai-instructions/
+├── AGENTS.md                       # このリポジトリ編集時のプロジェクトルール
+├── core.md                         # 常駐ルール + topics index（正本）
+├── topics/                         # 詳細ルール（正本）
+│   ├── language.md
+│   ├── security-deps.md
+│   ├── git-workflow.md
+│   ├── pr.md
+│   ├── macos-colima.md
+│   ├── chinese-mix.md
+│   └── input-noise.md
+├── entrypoints/
+│   ├── codex-AGENTS.md             # Codex CLI 用グローバル入口
+│   └── claude-CLAUDE.md            # Claude Code 用グローバル入口
+└── CLAUDE.md                       # このリポジトリ専用の Claude 入口
+```
+
+## エージェント利用フロー
+1. 通常利用では、各ツールの既定ファイルを `entrypoints/*` へ symlink する。
+2. 実際のルール本文は `core.md` と `topics/*.md` を参照する。
+3. ルールを更新する場合は、このリポジトリを編集し、エントリポイントには詳細を書き込まない。
 
 ### Codex CLI
 ```sh
@@ -32,8 +43,18 @@ mkdir -p ~/.claude
 ln -sf ~/.ai-instructions/entrypoints/claude-CLAUDE.md ~/.claude/CLAUDE.md
 ```
 
-## 運用のコツ（最小）
-- core.md は肥大化させない（憲法 + index 程度）
-- 詳細は topics に追い出す（必要時に読む）
-- Codex は import がない前提なので、AGENTS.md は短く保つ
-- Claude は import / オンデマンド読み込みができるので、重い章はコメントアウト運用も可能
+## トピック一覧
+- `topics/language.md`: 日本語優先・英語補助の表記方針
+- `topics/security-deps.md`: 依存追加時のセキュリティ要件と承認フロー
+- `topics/git-workflow.md`: Git 運用ルール（事故防止、コミット、push/rebase）
+- `topics/pr.md`: PR 作成・レビュー運用（サイズ基準、テンプレ）
+- `topics/macos-colima.md`: macOS × Docker（colima）運用指針
+- `topics/chinese-mix.md`: 中国語（簡体字/繁体字）混入防止ルール
+- `topics/input-noise.md`: 入力ノイズ（制御シーケンス）正規化ルール
+
+## このリポジトリを編集する場合
+- プロジェクトルールは `AGENTS.md` を参照する。
+- ファイル編集前に `git branch --show-current` で現在ブランチを確認し、`main` / `master` の場合は作業ブランチを作成して切り替える（例外指示がある場合を除く）。
+- ルール本文の正本は `core.md` と `topics/*.md`。同一規定を他ファイルへ再定義しない。
+- `topics` を追加・削除・改名した場合は、同じ変更で `README.md` と `core.md` の index を更新する。
+- 常駐ルールを変更した場合は、`entrypoints/codex-AGENTS.md` と `entrypoints/claude-CLAUDE.md` の影響を確認する。
