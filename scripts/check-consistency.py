@@ -1,0 +1,156 @@
+#!/usr/bin/env python3
+"""ルールドキュメントの整合性チェック。"""
+
+from __future__ import annotations
+
+import json
+import re
+import sys
+from pathlib import Path
+from typing import Iterable
+
+ROOT = Path(__file__).resolve().parent.parent
+CONFIG_PATH = ROOT / "policy" / "checks.json"
+
+
+class CheckResult:
+    def __init__(self) -> None:
+        self.errors: list[str] = []
+        self.warnings: list[str] = []
+
+    def error(self, msg: str) -> None:
+        self.errors.append(msg)
+
+    def warn(self, msg: str) -> None:
+        self.warnings.append(msg)
+
+
+def load_config() -> dict:
+    try:
+        return json.loads(CONFIG_PATH.read_text(encoding="utf-8"))
+    except FileNotFoundError:
+        print(f"[ERROR] 設定ファイルが見つかりません: {CONFIG_PATH}")
+        sys.exit(2)
+
+
+def read_text(path: Path) -> str:
+    return path.read_text(encoding="utf-8")
+
+
+def iter_globbed_files(globs: Iterable[str]) -> list[Path]:
+    files: set[Path] = set()
+    for pattern in globs:
+        files.update(ROOT.glob(pattern))
+    return sorted(p for p in files if p.is_file())
+
+
+def check_required_files(config: dict, result: CheckResult) -> None:
+    for rel in config.get("required_files", []):
+        path = ROOT / rel
+        if not path.exists():
+            result.error(f"必須ファイルが存在しません: {rel}")
+
+
+def check_must_include(config: dict, result: CheckResult) -> None:
+    for rule in config.get("must_include", []):
+        rule_name = rule.get("name", "must_include")
+        rel = rule["file"]
+        path = ROOT / rel
+        if not path.exists():
+            result.error(f"[{rule_name}] 対象ファイルが存在しません: {rel}")
+            continue
+
+        text = read_text(path)
+        for pat in rule.get("patterns", []):
+            if pat not in text:
+                result.error(f"[{rule_name}] 必須パターンが不足: {rel} -> {pat}")
+
+
+def check_forbidden_patterns(config: dict, result: CheckResult) -> None:
+    for rule in config.get("forbidden_patterns", []):
+        rule_name = rule.get("name", "forbidden_patterns")
+        allow_regexes = [re.compile(p) for p in rule.get("allow_if_line_matches", [])]
+        targets = iter_globbed_files(rule.get("globs", []))
+
+        for path in targets:
+            rel = path.relative_to(ROOT).as_posix()
+            for i, line in enumerate(read_text(path).splitlines(), start=1):
+                for pat in rule.get("patterns", []):
+                    if pat in line:
+                        if any(rx.search(line) for rx in allow_regexes):
+                            continue
+                        result.error(
+                            f"[{rule_name}] 禁止パターンを検出: {rel}:{i} -> {pat}"
+                        )
+
+
+def _extract_readme_topics(readme_text: str) -> set[str]:
+    return set(re.findall(r"^- `topics/([^`]+\.md)`:", readme_text, flags=re.MULTILINE))
+
+
+def _extract_core_topics(core_text: str) -> set[str]:
+    return set(re.findall(r"^- topics/([^\s]+\.md)\s+…", core_text, flags=re.MULTILINE))
+
+
+def check_topic_indexes(config: dict, result: CheckResult) -> None:
+    idx_cfg = config.get("index_checks", {})
+    topics_dir = ROOT / idx_cfg.get("topics_dir", "topics")
+    readme_file = ROOT / idx_cfg.get("readme_file", "README.md")
+    core_file = ROOT / idx_cfg.get("core_file", "core.md")
+
+    if not topics_dir.exists():
+        result.error(f"topics ディレクトリが見つかりません: {topics_dir.relative_to(ROOT)}")
+        return
+
+    actual_topics = {p.name for p in topics_dir.glob("*.md") if p.is_file()}
+
+    if not readme_file.exists() or not core_file.exists():
+        result.error("README.md または core.md が見つからないため index チェックを実行できません")
+        return
+
+    readme_topics = _extract_readme_topics(read_text(readme_file))
+    core_topics = _extract_core_topics(read_text(core_file))
+
+    for label, listed in (("README", readme_topics), ("core", core_topics)):
+        missing = sorted(actual_topics - listed)
+        extra = sorted(listed - actual_topics)
+        if missing:
+            result.error(f"{label} に未記載の topics があります: {', '.join(missing)}")
+        if extra:
+            result.error(f"{label} に実在しない topics 記載があります: {', '.join(extra)}")
+
+
+def print_result(result: CheckResult) -> int:
+    print("=== 整合性チェック ===")
+
+    if not result.errors and not result.warnings:
+        print("[OK] すべての整合性チェックを通過しました。")
+        return 0
+
+    for msg in result.errors:
+        print(f"[ERROR] {msg}")
+    for msg in result.warnings:
+        print(f"[WARN] {msg}")
+
+    if result.errors:
+        print(f"\n結果: 失敗（ERROR {len(result.errors)}件, WARN {len(result.warnings)}件）")
+        return 1
+
+    print(f"\n結果: 成功（WARN {len(result.warnings)}件）")
+    return 0
+
+
+def main() -> int:
+    config = load_config()
+    result = CheckResult()
+
+    check_required_files(config, result)
+    check_must_include(config, result)
+    check_forbidden_patterns(config, result)
+    check_topic_indexes(config, result)
+
+    return print_result(result)
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

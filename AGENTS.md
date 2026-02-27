@@ -48,3 +48,6 @@
 - エントリポイントに不要な詳細を埋め込んでいないこと。
 - `core.md` / `topics/*.md` / `entrypoints/*` に `README.md` / `AGENTS.md` / `CLAUDE.md`
   への参照や import が紛れ込んでいないこと。
+- `scripts/check-all.sh` は「変更の区切りごと」と「コミット直前」の両方で実行し、
+  整合性エラーがないことを確認する（soft 閾値超過の warning が出た場合は、
+  整理または分割案を検討する）。

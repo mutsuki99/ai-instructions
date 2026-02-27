@@ -27,6 +27,12 @@ AI コーディングエージェント向けのグローバル指示を、短�
 │   ├── codex-app-commit-instructions.md # Codex App の Commit Instructions 用
 │   ├── codex-app-pr-instructions.md     # Codex App の PR Instructions 用
 │   └── claude-CLAUDE.md            # Claude Code 用グローバル入口
+├── policy/
+│   └── checks.json                 # ローカル検証ルール定義
+├── scripts/
+│   ├── check-consistency.py        # 整合性チェック
+│   ├── check-size.py               # サイズ/肥大化チェック
+│   └── check-all.sh                # ローカル検証一括実行
 └── CLAUDE.md                       # このリポジトリ専用の Claude 入口
 ```
 
@@ -52,6 +58,19 @@ ln -sf ~/.ai-instructions/entrypoints/claude-CLAUDE.md ~/.claude/CLAUDE.md
   - `entrypoints/codex-app-commit-instructions.md`
   - `entrypoints/codex-app-pr-instructions.md`
 - `topics/git-workflow.md` または `topics/pr.md` を更新した場合は、同じ変更内で上記 2 ファイルも必ず同期更新する。
+
+## ローカル検証
+- このリポジトリでは、GitHub への push を前提にしないため、検証はローカル実行を正とする。
+- 検証コマンド:
+```sh
+./scripts/check-all.sh
+```
+- 検証内容:
+  - ルール記述の整合性チェック（参照/同期/index）
+  - ファイル肥大化チェック（行数・単語数・バイト数）
+- 推奨タイミングは「変更の区切りごと」と「コミット直前」の 2 回。
+- 結果表示は日本語で行い、`soft` 閾値超過は warning として整理/分割提案を表示する。
+- `hard` 閾値超過または整合性エラーは失敗として扱う。
 
 ## トピック一覧
 - `topics/language.md`: 日本語優先・英語補助の表記方針

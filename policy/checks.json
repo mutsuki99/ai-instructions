@@ -1,0 +1,168 @@
+{
+  "required_files": [
+    "README.md",
+    "AGENTS.md",
+    "CLAUDE.md",
+    "core.md",
+    "topics/language.md",
+    "topics/personality.md",
+    "topics/security-deps.md",
+    "topics/git-workflow.md",
+    "topics/pr.md",
+    "topics/macos-colima.md",
+    "topics/chinese-mix.md",
+    "topics/input-noise.md",
+    "entrypoints/codex-AGENTS.md",
+    "entrypoints/claude-CLAUDE.md",
+    "entrypoints/codex-app-commit-instructions.md",
+    "entrypoints/codex-app-pr-instructions.md",
+    "policy/checks.json",
+    "scripts/check-consistency.py",
+    "scripts/check-size.py",
+    "scripts/check-all.sh"
+  ],
+  "must_include": [
+    {
+      "name": "グローバル: ブランチ事前確認ルール",
+      "file": "core.md",
+      "patterns": [
+        "git branch --show-current",
+        "main` / `master` または今回タスクと不一致"
+      ]
+    },
+    {
+      "name": "トピック: ブランチ事前確認ルール",
+      "file": "topics/git-workflow.md",
+      "patterns": [
+        "今回タスクと無関係なトピックブランチ",
+        "作業ブランチを作成または切り替えてから着手"
+      ]
+    },
+    {
+      "name": "Codex CLI 入口: ブランチ事前確認ルール",
+      "file": "entrypoints/codex-AGENTS.md",
+      "patterns": [
+        "git branch --show-current",
+        "main` / `master` または今回タスクと不一致"
+      ]
+    },
+    {
+      "name": "Claude 入口: ブランチ事前確認ルール",
+      "file": "entrypoints/claude-CLAUDE.md",
+      "patterns": [
+        "git branch --show-current",
+        "main` / `master` または今回タスクと不一致"
+      ]
+    },
+    {
+      "name": "Codex App Commit 指示: ブランチ事前確認ルール",
+      "file": "entrypoints/codex-app-commit-instructions.md",
+      "patterns": [
+        "git branch --show-current",
+        "main` / `master` または今回タスクと不一致"
+      ]
+    },
+    {
+      "name": "Codex App PR 指示: ブランチ事前確認ルール",
+      "file": "entrypoints/codex-app-pr-instructions.md",
+      "patterns": [
+        "git branch --show-current",
+        "main` / `master` または今回タスクと不一致"
+      ]
+    },
+    {
+      "name": "README: Codex App 同期運用",
+      "file": "README.md",
+      "patterns": [
+        "entrypoints/codex-app-commit-instructions.md",
+        "entrypoints/codex-app-pr-instructions.md",
+        "同じ変更内で上記 2 ファイルも必ず同期更新"
+      ]
+    },
+    {
+      "name": "AGENTS: スコープ分離ルール",
+      "file": "AGENTS.md",
+      "patterns": [
+        "core.md` / `topics/*.md` / `entrypoints/*` は **配布用グローバル設定**",
+        "参照・import しない"
+      ]
+    },
+    {
+      "name": "README: スコープ分離ルール",
+      "file": "README.md",
+      "patterns": [
+        "配布用グローバル設定として扱い",
+        "参照・importしない"
+      ]
+    },
+    {
+      "name": "README: ローカル検証導線",
+      "file": "README.md",
+      "patterns": [
+        "## ローカル検証",
+        "./scripts/check-all.sh",
+        "整合性チェック",
+        "サイズ/肥大化チェック"
+      ]
+    }
+  ],
+  "forbidden_patterns": [
+    {
+      "name": "グローバル設定からプロジェクト専用ドキュメントを参照しない",
+      "globs": [
+        "core.md",
+        "topics/*.md",
+        "entrypoints/*.md"
+      ],
+      "patterns": [
+        "@~/.ai-instructions/README.md",
+        "@~/.ai-instructions/AGENTS.md",
+        "@~/.ai-instructions/CLAUDE.md",
+        "`README.md`",
+        "`AGENTS.md`",
+        "`CLAUDE.md`"
+      ],
+      "allow_if_line_matches": [
+        "^# AGENTS\\.md",
+        "^# CLAUDE\\.md"
+      ]
+    }
+  ],
+  "index_checks": {
+    "topics_dir": "topics",
+    "readme_file": "README.md",
+    "core_file": "core.md"
+  },
+  "size_limits": [
+    {
+      "name": "README",
+      "glob": "README.md",
+      "soft": { "lines": 110, "words": 900, "bytes": 9000 },
+      "hard": { "lines": 180, "words": 1500, "bytes": 14000 }
+    },
+    {
+      "name": "AGENTS",
+      "glob": "AGENTS.md",
+      "soft": { "lines": 90, "words": 700, "bytes": 8000 },
+      "hard": { "lines": 160, "words": 1200, "bytes": 13000 }
+    },
+    {
+      "name": "Core",
+      "glob": "core.md",
+      "soft": { "lines": 90, "words": 700, "bytes": 8000 },
+      "hard": { "lines": 150, "words": 1100, "bytes": 12000 }
+    },
+    {
+      "name": "Entrypoints",
+      "glob": "entrypoints/*.md",
+      "soft": { "lines": 80, "words": 700, "bytes": 7000 },
+      "hard": { "lines": 140, "words": 1200, "bytes": 11000 }
+    },
+    {
+      "name": "Topics",
+      "glob": "topics/*.md",
+      "soft": { "lines": 120, "words": 900, "bytes": 10000 },
+      "hard": { "lines": 220, "words": 1500, "bytes": 15000 }
+    }
+  ]
+}
