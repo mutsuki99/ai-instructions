@@ -16,6 +16,8 @@
     "entrypoints/claude-CLAUDE.md",
     "entrypoints/codex-app-commit-instructions.md",
     "entrypoints/codex-app-pr-instructions.md",
+    "pyproject.toml",
+    "uv.lock",
     "policy/checks.json",
     "scripts/check-consistency.py",
     "scripts/check-size.py",
@@ -137,32 +139,32 @@
     {
       "name": "README",
       "glob": "README.md",
-      "soft": { "lines": 110, "words": 900, "bytes": 9000 },
-      "hard": { "lines": 180, "words": 1500, "bytes": 14000 }
+      "soft": { "lines": 110, "token_count": 1800 },
+      "hard": { "lines": 180, "token_count": 2600 }
     },
     {
       "name": "AGENTS",
       "glob": "AGENTS.md",
-      "soft": { "lines": 90, "words": 700, "bytes": 8000 },
-      "hard": { "lines": 160, "words": 1200, "bytes": 13000 }
+      "soft": { "lines": 90, "token_count": 1200 },
+      "hard": { "lines": 160, "token_count": 1800 }
     },
     {
       "name": "Core",
       "glob": "core.md",
-      "soft": { "lines": 90, "words": 700, "bytes": 8000 },
-      "hard": { "lines": 150, "words": 1100, "bytes": 12000 }
+      "soft": { "lines": 90, "token_count": 1300 },
+      "hard": { "lines": 150, "token_count": 2000 }
     },
     {
       "name": "Entrypoints",
       "glob": "entrypoints/*.md",
-      "soft": { "lines": 80, "words": 700, "bytes": 7000 },
-      "hard": { "lines": 140, "words": 1200, "bytes": 11000 }
+      "soft": { "lines": 80, "token_count": 900 },
+      "hard": { "lines": 140, "token_count": 1300 }
     },
     {
       "name": "Topics",
       "glob": "topics/*.md",
-      "soft": { "lines": 120, "words": 900, "bytes": 10000 },
-      "hard": { "lines": 220, "words": 1500, "bytes": 15000 }
+      "soft": { "lines": 120, "token_count": 2000 },
+      "hard": { "lines": 220, "token_count": 3200 }
     }
   ]
 }

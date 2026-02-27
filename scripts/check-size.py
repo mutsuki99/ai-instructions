@@ -4,12 +4,14 @@
 from __future__ import annotations
 
 import json
-import re
 import sys
 from pathlib import Path
 
+import tiktoken
+
 ROOT = Path(__file__).resolve().parent.parent
 CONFIG_PATH = ROOT / "policy" / "checks.json"
+MODEL_NAME = "gpt-5"
 
 
 def load_config() -> dict:
@@ -20,11 +22,17 @@ def load_config() -> dict:
         sys.exit(2)
 
 
-def count_metrics(text: str) -> dict[str, int]:
+def resolve_encoder():
+    try:
+        return tiktoken.encoding_for_model(MODEL_NAME)
+    except KeyError:
+        return tiktoken.get_encoding("o200k_base")
+
+
+def count_metrics(text: str, encoder) -> dict[str, int]:
     return {
         "lines": len(text.splitlines()),
-        "words": len(re.findall(r"\S+", text)),
-        "bytes": len(text.encode("utf-8")),
+        "token_count": len(encoder.encode(text)),
     }
 
 
@@ -66,6 +74,7 @@ def section_suggestions(path: Path, text: str) -> list[str]:
 def main() -> int:
     config = load_config()
     rules = config.get("size_limits", [])
+    encoder = resolve_encoder()
 
     # ルール順に適用し、同一ファイルは最初にマッチしたルールを使う
     matched: dict[Path, dict] = {}
@@ -75,6 +84,7 @@ def main() -> int:
                 matched[path] = rule
 
     print("=== サイズチェック ===")
+    print(f"[INFO] token_count は `{MODEL_NAME}`（encoding: {encoder.name}）で算出します。")
 
     errors: list[str] = []
     warnings: list[str] = []
@@ -83,13 +93,20 @@ def main() -> int:
     for path in sorted(matched):
         rel = path.relative_to(ROOT).as_posix()
         text = path.read_text(encoding="utf-8")
-        metrics = count_metrics(text)
+        metrics = count_metrics(text, encoder)
         rule = matched[path]
         soft = rule.get("soft", {})
         hard = rule.get("hard", {})
 
         triggered = False
-        for key in ("lines", "words", "bytes"):
+        keys = set(soft.keys()) | set(hard.keys())
+        ordered_keys = sorted(keys, key=lambda k: ({"lines": 0, "token_count": 1}.get(k, 99), k))
+        for key in ordered_keys:
+            if key not in metrics:
+                warnings.append(
+                    f"{rel}: 未対応の指標 `{key}` が設定されています（rule={rule.get('name', rule['glob'])}）"
+                )
+                continue
             value = metrics[key]
             h = hard.get(key)
             s = soft.get(key)

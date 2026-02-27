@@ -1,0 +1,10 @@
+[project]
+name = "ai-instructions-local-checks"
+version = "0.1.0"
+requires-python = ">=3.11"
+dependencies = []
+
+[dependency-groups]
+dev = [
+    "tiktoken==0.12.0",
+]
