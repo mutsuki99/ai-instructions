@@ -24,6 +24,8 @@ AI コーディングエージェント向けのグローバル指示を、短�
 │   └── input-noise.md
 ├── entrypoints/
 │   ├── codex-AGENTS.md             # Codex CLI 用グローバル入口
+│   ├── codex-app-commit-instructions.md # Codex App の Commit Instructions 用
+│   ├── codex-app-pr-instructions.md     # Codex App の PR Instructions 用
 │   └── claude-CLAUDE.md            # Claude Code 用グローバル入口
 └── CLAUDE.md                       # このリポジトリ専用の Claude 入口
 ```
@@ -44,6 +46,12 @@ ln -sf ~/.ai-instructions/entrypoints/codex-AGENTS.md ~/.codex/AGENTS.md
 mkdir -p ~/.claude
 ln -sf ~/.ai-instructions/entrypoints/claude-CLAUDE.md ~/.claude/CLAUDE.md
 ```
+
+### Codex App
+- Codex App ではローカルファイルを直接参照できないため、以下を手動で貼り付けて使う:
+  - `entrypoints/codex-app-commit-instructions.md`
+  - `entrypoints/codex-app-pr-instructions.md`
+- `topics/git-workflow.md` または `topics/pr.md` を更新した場合は、同じ変更内で上記 2 ファイルも必ず同期更新する。
 
 ## トピック一覧
 - `topics/language.md`: 日本語優先・英語補助の表記方針

@@ -1,0 +1,36 @@
+# Codex App: Git Commit Instructions
+
+このテキストは、Codex App の Commit 指示欄に貼り付ける想定の短縮ルールです。
+正本は `~/.ai-instructions/topics/git-workflow.md`。
+
+## 基本方針
+- `main` / `master` で直接作業しない。開始時に `git branch --show-current` を確認し、該当時は `git switch -c feat/<topic>` などで作業ブランチへ切り替える。
+- `git add` / `git commit` / `git push` などの書き込み操作は高リスクとして扱い、実行コマンドを明示して承認を取ってから実行する。
+- `git add` 前に `git status -sb` か `git diff --name-only` で追加予定ファイル一覧を確認し、不要ファイルを混ぜない。
+- コミット前に必ずテストを実行し、結果をコミット本文に短く残す。
+- `git push` は明示指示がある場合のみ実行する。
+
+## メッセージ規約
+- 形式: `type(scope): 件名`（Conventional Commits、`type` は英小文字）。
+- 本文は日本語。1行目は要約、2行目以降に背景・目的・影響を書く。
+- 本文末尾に以下2行を必須で入れる:
+  - `Breaking: yes/no`
+  - `Tests: pass/fail/skip`（必要なら最小限の補足を括弧で追記）
+- `Breaking: yes` の場合は本文中に `BREAKING CHANGE:` を明記し、影響と移行手順を書く。
+- AI エージェントのコミットであることを示す `Co-authored-by:` を残す。
+
+## バッククォート事故防止
+- バッククォートを含む本文を `git commit -m` で直接渡さない。
+- `git commit -F - <<'EOF' ... EOF` のように file/stdin 経由で渡す。
+
+## ひな形
+```text
+type(scope): 件名
+
+背景・目的を簡潔に記載。
+変更内容と影響範囲を記載。
+
+Breaking: no
+Tests: pass (実行コマンド)
+Co-authored-by: Codex <codex@openai.com>
+```
