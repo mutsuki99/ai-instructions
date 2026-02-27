@@ -59,6 +59,20 @@ ln -sf ~/.ai-instructions/entrypoints/claude-CLAUDE.md ~/.claude/CLAUDE.md
   - `entrypoints/codex-app-pr-instructions.md`
 - `topics/git-workflow.md` または `topics/pr.md` を更新した場合は、同じ変更内で上記 2 ファイルも必ず同期更新する。
 
+## 想定環境
+- OS: macOS
+- シェル: zsh（bash でも可）
+- 必須ツール: `git`, `uv`（依存管理と実行に使用）
+- Python は `uv` が管理する `.venv` を使用する（手動インストール前提にしない）。
+
+## 開発環境セットアップ（`check-all.sh` 実行まで）
+```sh
+git clone <repo-url> ~/.ai-instructions
+cd ~/.ai-instructions
+uv sync --dev
+./scripts/check-all.sh
+```
+
 ## ローカル検証
 - このリポジトリでは、GitHub への push を前提にしないため、検証はローカル実行を正とする。
 - 検証コマンド:
