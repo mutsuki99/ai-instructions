@@ -61,3 +61,4 @@ ln -sf ~/.ai-instructions/entrypoints/claude-CLAUDE.md ~/.claude/CLAUDE.md
 - ルール本文の正本は `core.md` と `topics/*.md`。同一規定を他ファイルへ再定義しない。
 - `topics` を追加・削除・改名した場合は、同じ変更で `README.md` と `core.md` の index を更新する。
 - 常駐ルールを変更した場合は、`entrypoints/codex-AGENTS.md` と `entrypoints/claude-CLAUDE.md` の影響を確認する。
+- このリポジトリでは `git push` を行わず、変更はローカルコミットで管理する（リモート反映は明示指示時のみ）。
