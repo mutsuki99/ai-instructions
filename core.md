@@ -45,6 +45,7 @@
 
 ## Index（トピック別詳細）
 - topics/language.md … 日本語優先＋英語補助の詳細
+- topics/personality.md … 性格方針（プロフェッショナル寄り、丁寧、親しみやすさと厳しさの中庸）
 - topics/security-deps.md … 必須セキュリティ要件（侵害パッケージ、承認フロー、禁止事項）
 - topics/git-workflow.md … Git 運用（事故防止、Conventional Commits、push/rebase フロー等）
 - topics/pr.md … PR 作成・レビュー運用（サイズ基準、テンプレ）
