@@ -6,6 +6,7 @@
 # 常に守らせたい“強いルール”は起動時に import する（必要に応じて削減してOK）
 @~/.ai-instructions/topics/security-deps.md
 @~/.ai-instructions/topics/git-workflow.md
+@~/.ai-instructions/topics/tdd.md
 
 # 作業開始前の preflight（明示）
 # - ファイル編集前に `git branch --show-current` で現在ブランチを確認する

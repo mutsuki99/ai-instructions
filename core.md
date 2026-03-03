@@ -39,6 +39,7 @@
 - **依存追加（npm / cargo / pip 等）**は原則禁止。必要なら「topics/security-deps.md」を読んだ上で、理由と代替案と影響（SBOM/lock 変更、CVEs 等）を提示し、承認を取る。
 - **ファイル編集を始める前**に `git branch --show-current` で現在ブランチを確認し、`main` / `master` または今回タスクと不一致のブランチなら、作業ブランチを作成/切り替えてから着手する（詳細: `topics/git-workflow.md`）。
 - **Git の書き込み操作（add/commit/push/rebase 等）**は原則「topics/git-workflow.md」のフローに従う。特に `git push` / `rebase` は事前に状況整理して承認を取る。
+- **実装変更（機能追加・バグ修正）**は「topics/tdd.md」の TDD（Red → Green → Refactor）を原則適用し、少なくともバグ修正は再現テストから開始する。
 - **PR 作成・レビュー**は「topics/pr.md」を参照（サイズ基準、テンプレ、検証項目）。
 - **macOS×Docker(colima)** の癖が出るときは「topics/macos-colima.md」を参照。
 - **入力に制御シーケンスが混入している疑い**があるときは「topics/input-noise.md」を参照（正規化してから解釈する）。
@@ -49,6 +50,7 @@
 - topics/security-deps.md … 必須セキュリティ要件（侵害パッケージ、承認フロー、禁止事項）
 - topics/git-workflow.md … Git 運用（事故防止、Conventional Commits、push/rebase フロー等）
 - topics/pr.md … PR 作成・レビュー運用（サイズ基準、テンプレ）
+- topics/tdd.md … TDD 運用（Red-Green-Refactor、DoD、例外）
 - topics/macos-colima.md … macOS×Docker(colima) 運用指針
 - topics/chinese-mix.md … 中国語（簡体字／繁体字）混入の防止
 - topics/input-noise.md … Input Normalization / Control Sequence Workaround

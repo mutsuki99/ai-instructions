@@ -19,6 +19,7 @@ AI コーディングエージェント向けのグローバル指示を、短�
 │   ├── security-deps.md
 │   ├── git-workflow.md
 │   ├── pr.md
+│   ├── tdd.md
 │   ├── macos-colima.md
 │   ├── chinese-mix.md
 │   └── input-noise.md
@@ -95,6 +96,7 @@ uv sync --dev
 - `topics/security-deps.md`: 依存追加時のセキュリティ要件と承認フロー
 - `topics/git-workflow.md`: Git 運用ルール（事故防止、コミット、push/rebase）
 - `topics/pr.md`: PR 作成・レビュー運用（サイズ基準、テンプレ）
+- `topics/tdd.md`: TDD 運用ルール（Red-Green-Refactor、完了条件、例外）
 - `topics/macos-colima.md`: macOS × Docker（colima）運用指針
 - `topics/chinese-mix.md`: 中国語（簡体字/繁体字）混入防止ルール
 - `topics/input-noise.md`: 入力ノイズ（制御シーケンス）正規化ルール
