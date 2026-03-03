@@ -97,6 +97,20 @@ Tests: pass (ci)
   - 例: `git switch -c feat/<topic>` / `git switch -c fix/<topic>` / `git switch -c chore/<topic>`
 - `main` / `master` 直作業を含め、「このブランチで続ける」指示がユーザーから明示されている場合のみ、例外として継続する。
 
+#### 作業ブランチ作成時の起点ルール（必須）
+- 新規の作業ブランチは、**`main` / `master` / ユーザーが指定したリリースブランチ**のいずれかから作成する。
+- 指定がない限り、`main`（または既存運用が `master` の場合は `master`）を起点にする。
+- 過去タスクの作業ブランチや、今回タスクと無関係なブランチを起点にしない。
+
+#### 作業ブランチ作成前のリモート最新化（必須）
+- 作業ブランチ作成前に、起点ブランチのリモート更新状況を確認し、**最新コミットを取り込んでから**分岐する。
+- 推奨手順（`upstream` があれば `upstream`、なければ `origin` を利用）:
+  1. `git remote -v`
+  2. `git fetch <upstream-remote> --prune`
+  3. `git switch <base-branch>`
+  4. `git pull --ff-only <upstream-remote> <base-branch>`
+  5. `git switch -c <work-branch>`
+
 ---
 
 ### Git コマンドの実行ルール（git add / commit / push / rebase / etc..）
@@ -111,6 +125,15 @@ Tests: pass (ci)
   - コマンドは **実行しない**。
   - 代わりに、ユーザーが手動実行できるよう **コマンドを正確に再掲**して終了する。
 - Permission が利用できない状況では、**提案とコマンド提示のみ**行い、実行はしない。
+
+#### `git push` 前の上流更新チェック（必須）
+- `git push` の直前に、リモート `main` / `master`（起点がリリースブランチならそのリリースブランチも）との差分を確認する。
+- リモート側に更新がある場合は、**push 前に必ず rebase** し、コンフリクト解消とテスト再実行を完了させる。
+- 推奨手順（`upstream` があれば `upstream`、なければ `origin`）:
+  1. `git fetch <upstream-remote> --prune`
+  2. `git rebase <upstream-remote>/<base-branch>`
+  3. コンフリクト解消後にテストを再実行
+  4. 必要に応じて `git push --force-with-lease origin <work-branch>`
 
 ---
 

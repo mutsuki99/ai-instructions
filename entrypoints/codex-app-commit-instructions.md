@@ -5,9 +5,11 @@
 
 ## 基本方針
 - 作業開始時に `git branch --show-current` を確認し、`main` / `master` または今回タスクと不一致のブランチなら、そのまま編集せず `git switch -c feat/<topic>` などで作業ブランチを作成/切り替える。
+- 作業ブランチは `main` / `master` / 指定リリースブランチを起点にする。作成前に `git fetch <upstream> --prune` と `git pull --ff-only <upstream> <base>` で起点を最新化してから分岐する。
 - `git add` / `git commit` / `git push` などの書き込み操作は高リスクとして扱い、実行コマンドを明示して承認を取ってから実行する。
 - `git add` 前に `git status -sb` か `git diff --name-only` で追加予定ファイル一覧を確認し、不要ファイルを混ぜない。
 - コミット前に必ずテストを実行し、結果をコミット本文に短く残す。
+- `git push` 直前に `git fetch <upstream> --prune` でリモート `main` / `master` の更新を確認し、更新があれば `git rebase <upstream>/<base>` とコンフリクト解消・再テストを完了してから push する。
 - `git push` は明示指示がある場合のみ実行する。
 
 ## メッセージ規約
