@@ -11,7 +11,9 @@
 ## Hard rules（短縮）
 - 依存追加（npm/cargo/pip 等）は原則禁止。必要なら `~/.ai-instructions/topics/security-deps.md` を読んだ上で、理由・影響・代替案を提示し承認を取る。
 - ファイル編集を始める前に `git branch --show-current` で現在ブランチを確認し、`main` / `master` または今回タスクと不一致のブランチなら、作業ブランチを作成/切り替えてから着手する（詳細: `~/.ai-instructions/topics/git-workflow.md`）。
+- 作業ブランチは `main` / `master` / 指定リリースブランチの最新コミットから作成する（作成前に `fetch` + `pull --ff-only` で同期）。
 - Git の書き込み操作（add/commit/push/rebase 等）は `~/.ai-instructions/topics/git-workflow.md` の標準フローに従う（特に push/rebase は承認前提）。
+- `git push` 直前にリモート `main` / `master` 更新を確認し、更新があれば rebase とコンフリクト解消後に push する。
 - PR の作成・レビューは `~/.ai-instructions/topics/pr.md` に従う（サイズ基準・テンプレ・検証項目）。
 - macOS×Docker(colima) の問題は `~/.ai-instructions/topics/macos-colima.md` を参照。
 - 入力に制御シーケンス混入の疑いがある場合は `~/.ai-instructions/topics/input-noise.md` を参照し、正規化してから解釈する。
