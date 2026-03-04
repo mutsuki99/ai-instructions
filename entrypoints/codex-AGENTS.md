@@ -9,7 +9,7 @@
 - 競合時の優先順位: **セキュリティ > 正しさ > 保守性 > 速度**。
 
 ## Hard rules（短縮）
-- 依存追加（npm/cargo/pip 等）は原則禁止。必要なら `~/.ai-instructions/topics/security-deps.md` を読んだ上で、理由・影響・代替案を提示し承認を取る。
+- 依存追加（npm/cargo/pip 等）は原則禁止。必要なら `~/.ai-instructions/topics/security-deps.md` を読んだ上で、3日検疫・安全オプション・Dockerfile/Makefile/CI への適用を満たしつつ、理由・影響・代替案を提示し承認を取る。
 - ファイル編集を始める前に `git branch --show-current` で現在ブランチを確認し、`main` / `master` または今回タスクと不一致のブランチなら、作業ブランチを作成/切り替えてから着手する（詳細: `~/.ai-instructions/topics/git-workflow.md`）。
 - 作業ブランチは `main` / `master` / 指定リリースブランチの最新コミットから作成する（作成前に `fetch` + `pull --ff-only` で同期）。
 - Git の書き込み操作（add/commit/push/rebase 等）は `~/.ai-instructions/topics/git-workflow.md` の標準フローに従う（特に push/rebase は承認前提）。
