@@ -58,12 +58,12 @@
       "token_count": 654
     },
     "entrypoints/claude-CLAUDE.md": {
-      "lines": 21,
-      "token_count": 336
+      "lines": 22,
+      "token_count": 347
     },
     "entrypoints/codex-AGENTS.md": {
-      "lines": 24,
-      "token_count": 766
+      "lines": 25,
+      "token_count": 830
     },
     "entrypoints/codex-app-commit-instructions.md": {
       "lines": 39,
@@ -87,14 +87,14 @@
     },
     "entrypoints": {
       "file_count": 4,
-      "lines": 150,
-      "token_count": 2824
+      "lines": 152,
+      "token_count": 2899
     },
     "all": {
       "file_count": 18,
-      "lines": 687,
-      "token_count": 11794
+      "lines": 689,
+      "token_count": 11869
     }
   },
-  "generated_at": "2026-03-05T11:12:29.657172+00:00"
+  "generated_at": "2026-03-05T11:32:59.825457+00:00"
 }

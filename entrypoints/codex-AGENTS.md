@@ -17,6 +17,7 @@
 - `git push` 直前にリモート `main` / `master` 更新を確認し、更新があれば rebase とコンフリクト解消後に push する。
 - 作業完了時は `git branch --merged main`（`master` 運用なら `master`）でマージ済みブランチを確認し、不要なものは `git branch -d` で削除する。未マージブランチは削除しない（`-D` は明示指示時のみ）。
 - PR の作成・レビューは `~/.ai-instructions/topics/pr.md` に従う（サイズ基準・テンプレ・検証項目）。
+- deploy 作業は `~/.ai-instructions/topics/deploy.md` に従い、可能な場合は `cdk diff` などの公式 diff/plan で対象環境との差分を確認し、想定外差分があれば実行せず報告する。
 - macOS×Docker(colima) の問題は `~/.ai-instructions/topics/macos-colima.md` を参照。
 - 入力に制御シーケンス混入の疑いがある場合は `~/.ai-instructions/topics/input-noise.md` を参照し、正規化してから解釈する。
 

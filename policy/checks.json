@@ -69,6 +69,23 @@
       ]
     },
     {
+      "name": "グローバル: デプロイ差分確認ルール",
+      "file": "core.md",
+      "patterns": [
+        "topics/deploy.md",
+        "想定外差分があればデプロイせず報告"
+      ]
+    },
+    {
+      "name": "トピック: デプロイ差分確認ルール",
+      "file": "topics/deploy.md",
+      "patterns": [
+        "公式の diff/plan",
+        "想定外差分がある場合、**デプロイは実行しない**",
+        "cdk diff"
+      ]
+    },
+    {
       "name": "Codex CLI 入口: ブランチ事前確認ルール",
       "file": "entrypoints/codex-AGENTS.md",
       "patterns": [
@@ -86,11 +103,27 @@
       ]
     },
     {
+      "name": "Codex CLI 入口: デプロイ差分確認ルール",
+      "file": "entrypoints/codex-AGENTS.md",
+      "patterns": [
+        "topics/deploy.md",
+        "公式 diff/plan",
+        "想定外差分があれば実行せず報告"
+      ]
+    },
+    {
       "name": "Claude 入口: ブランチ事前確認ルール",
       "file": "entrypoints/claude-CLAUDE.md",
       "patterns": [
         "git branch --show-current",
         "main` / `master` または今回タスクと不一致"
+      ]
+    },
+    {
+      "name": "Claude 入口: デプロイルール import",
+      "file": "entrypoints/claude-CLAUDE.md",
+      "patterns": [
+        "@~/.ai-instructions/topics/deploy.md"
       ]
     },
     {

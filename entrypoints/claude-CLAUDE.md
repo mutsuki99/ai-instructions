@@ -7,6 +7,7 @@
 @~/.ai-instructions/topics/security-deps.md
 @~/.ai-instructions/topics/git-workflow.md
 @~/.ai-instructions/topics/tdd.md
+@~/.ai-instructions/topics/deploy.md
 
 # 作業開始前の preflight（明示）
 # - ファイル編集前に `git branch --show-current` で現在ブランチを確認する
