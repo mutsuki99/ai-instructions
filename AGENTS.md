@@ -4,50 +4,45 @@
 プロジェクト専用ルールです。
 
 ## 読み取り順序（起点）
-- このリポジトリの編集を開始したら、まず `README.md` を確認して
-  現在の構成・正本・導線を把握する。
-- その後に `AGENTS.md` を基準として、必要な正本（`core.md`, `topics/*.md`）を参照する。
+- まず `AGENTS.md` を起点として確認する。
+- 次に `README.md` で現在の構成・導線を把握する。
+- 詳細運用は `local/repo-maintenance.md` と `local/global-rule-monitoring.md` を参照する。
+- ルール本文を編集する場合は正本（`core.md`, `topics/*.md`, `entrypoints/*`）を直接確認する。
 
 ## 目的
-- グローバル指示セットを、短い常駐ルールと詳細トピックに分離して保守する。
-- ルールの重複と参照漏れを防ぎ、各エージェント向け入口ファイルを同期させる。
-- Codex CLI / Claude Code / etc 向けのグローバル設定を整備することを最優先とし、特定ツールのローカル規約（例: `AGENTS.md`）へ依存しすぎない。
+- グローバル指示セットを短い常駐ルールと詳細トピックに分離して保守する。
+- ルール重複と参照漏れを防ぎ、各エージェント向け入口ファイルを同期する。
+- ローカル運用ルールは `local/*.md` へ分離し、入口ファイルを短く保つ。
 
 ## 正本の考え方
 - ルールの正本は `core.md` と `topics/*.md`。同じ規定を複数ファイルに重複記載しない。
-- `README.md` は導入・構成説明と、このリポジトリ運用時の要点整理に使う。グローバル設定の正本にはしない。
 - `entrypoints/*` は各ツール形式への薄いアダプタとして保つ。
+- `README.md` は導入・構成・最短導線の説明に限定する。
 
 ## スコープ分離（重要）
 - `core.md` / `topics/*.md` / `entrypoints/*` は **配布用グローバル設定** として扱い、
   このリポジトリ専用の運用規約を直接書かない。
-- このリポジトリ専用の運用規約（例: リポジトリ保守手順、同期手順）は
-  `AGENTS.md` と `README.md` に記載する。
+- このリポジトリ専用の運用規約は `AGENTS.md` / `README.md` / `local/*.md` に記載する。
 - グローバル設定側（`core.md` / `topics/*.md` / `entrypoints/*`）から、
-  `README.md` / `AGENTS.md` / `CLAUDE.md` のようなプロジェクト専用ドキュメントを
+  `README.md` / `AGENTS.md` / `CLAUDE.md` / `local/*.md` のようなプロジェクト専用ドキュメントを
   参照・import しない。
 
 ## 変更ルール
-- `topics` の追加・削除・改名時は、同一変更内で `README.md` の一覧を更新する。
-- `topics` の追加・削除・改名時は、同一変更内で `core.md` の Index も更新する。
-- 常駐ルールを変えた場合は、`entrypoints/codex-AGENTS.md` と
-  `entrypoints/claude-CLAUDE.md` への影響有無を確認し、必要なら同時更新する。
-- 既存トピックに記載済みの規定（依存追加、Git運用、PR運用など）は、
-  他ファイルへ再定義せず参照でつなぐ。
+- `topics` の追加・削除・改名時は、同一変更内で `README.md` の一覧と `core.md` の Index を更新する。
+- 常駐ルールを変えた場合は、`entrypoints/codex-AGENTS.md` と `entrypoints/claude-CLAUDE.md` の影響有無を確認する。
+- Git/PR 運用トピックを変えた場合は、`entrypoints/codex-app-commit-instructions.md` と
+  `entrypoints/codex-app-pr-instructions.md` を同一変更で同期する。
 - このリポジトリでは `git push` を行わず、変更はローカルコミットで管理する。
-  リモート反映はユーザーの明示指示がある場合のみ実施する。
 
-## 記述スタイル
-- 説明文は日本語を基本にする。
-- コマンド、パス、識別子、規格名は英語表記のまま記載する。
-- 1ファイル1責務を徹底し、巨大化した説明は `topics` に分離する。
+## グローバルルール増減の継続監視
+- 監視対象は `core.md` / `topics/*.md` / `entrypoints/*.md`。
+- `scripts/check-all.sh` で増減モニタを毎回実行する。
+- 増減が意図通りなら、同一変更で `uv run python scripts/update_global_footprint_baseline.py` を実行し
+  `policy/global-footprint-baseline.json` を更新する。
 
 ## 変更前チェック（最低限）
-- 参照パスが実在すること（`topics/*`, `entrypoints/*`）。
+- 参照パスが実在すること（`topics/*`, `entrypoints/*`, `local/*`）。
 - 追加したトピックが `README.md` と `core.md` の両方から辿れること。
 - エントリポイントに不要な詳細を埋め込んでいないこと。
-- `core.md` / `topics/*.md` / `entrypoints/*` に `README.md` / `AGENTS.md` / `CLAUDE.md`
-  への参照や import が紛れ込んでいないこと。
-- `scripts/check-all.sh` は「変更の区切りごと」と「コミット直前」の両方で実行し、
-  整合性エラーがないことを確認する（soft 閾値超過の warning が出た場合は、
-  整理または分割案を検討する）。
+- `core.md` / `topics/*.md` / `entrypoints/*` にプロジェクト専用ドキュメント参照が紛れ込んでいないこと。
+- `scripts/check-all.sh` を「変更の区切りごと」と「コミット直前」の両方で実行する。

@@ -1,0 +1,34 @@
+# Git ブランチ運用
+
+## Git ブランチ運用
+
+### Git リモート（upstream / origin）の取り扱い
+- fork 運用を想定し、**upstream（上流）= origin と決め打ちしない**。
+- 上流判定が必要な場合は、まず **`git remote -v`** で確認する（読み取りのみ）。
+- 判定ルール（原則）:
+  - `upstream` という名前の remote が存在すれば、それを上流として扱う。
+  - `upstream` が無く `origin` のみの場合は、origin を上流として扱う。
+  - push は **原則 `origin`**。`upstream` への push は明示指示がある場合のみ。
+
+### 作業ブランチ作成時の起点ルール（必須）
+- 新規作業ブランチは、**`main` / `master` / ユーザーが指定したリリースブランチ**のいずれかから作成する。
+- 指定がない限り、`main`（既存運用が `master` の場合は `master`）を起点にする。
+- 過去タスクの作業ブランチや、今回タスクと無関係なブランチを起点にしない。
+
+### 分岐前のリモート最新化（必須）
+- 作業ブランチ作成前に、起点ブランチのリモート更新を取り込んでから分岐する。
+- 推奨手順（`upstream` があれば `upstream`、なければ `origin`）:
+  1. `git remote -v`
+  2. `git fetch <upstream-remote> --prune`
+  3. `git switch <base-branch>`
+  4. `git pull --ff-only <upstream-remote> <base-branch>`
+  5. `git switch -c <work-branch>`
+
+### `git push` 前の上流更新チェック（必須）
+- `git push` 直前に、リモート `main` / `master`（起点がリリースブランチならそのブランチも）の更新有無を確認する。
+- リモート更新がある場合は、**push 前に必ず rebase** し、コンフリクト解消とテスト再実行を完了させる。
+- 推奨手順（`upstream` があれば `upstream`、なければ `origin`）:
+  1. `git fetch <upstream-remote> --prune`
+  2. `git rebase <upstream-remote>/<base-branch>`
+  3. コンフリクト解消後にテストを再実行
+  4. 必要に応じて `git push --force-with-lease origin <work-branch>`

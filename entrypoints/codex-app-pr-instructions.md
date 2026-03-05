@@ -1,7 +1,7 @@
 # Codex App: PR Creation Instructions
 
 このテキストは、Codex App の PR 作成指示欄に貼り付ける想定の短縮ルールです。
-正本は `~/.ai-instructions/topics/pr.md` と `~/.ai-instructions/topics/git-workflow.md`。
+正本は `~/.ai-instructions/topics/pr.md` と `~/.ai-instructions/topics/git-workflow.md` / `~/.ai-instructions/topics/git-branching.md` / `~/.ai-instructions/topics/git-write-operations.md` / `~/.ai-instructions/topics/git-commit-messages.md`。
 
 ## 基本方針
 - 作業開始時に `git branch --show-current` を確認し、`main` / `master` または今回タスクと不一致のブランチなら、PR 用の対象ブランチを作成/切り替えてから変更を入れる。

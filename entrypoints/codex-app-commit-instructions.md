@@ -1,7 +1,7 @@
 # Codex App: Git Commit Instructions
 
 このテキストは、Codex App の Commit 指示欄に貼り付ける想定の短縮ルールです。
-正本は `~/.ai-instructions/topics/git-workflow.md`。
+正本は `~/.ai-instructions/topics/git-workflow.md` / `~/.ai-instructions/topics/git-branching.md` / `~/.ai-instructions/topics/git-write-operations.md` / `~/.ai-instructions/topics/git-commit-messages.md`。
 
 ## 基本方針
 - 作業開始時に `git branch --show-current` を確認し、`main` / `master` または今回タスクと不一致のブランチなら、そのまま編集せず `git switch -c feat/<topic>` などで作業ブランチを作成/切り替える。
