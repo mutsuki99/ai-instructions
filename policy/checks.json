@@ -43,6 +43,15 @@
       ]
     },
     {
+      "name": "グローバル: マージ済みブランチ整理ルール",
+      "file": "core.md",
+      "patterns": [
+        "git branch --merged main",
+        "git branch -d",
+        "-D` は明示指示時のみ"
+      ]
+    },
+    {
       "name": "トピック: ブランチ事前確認ルール",
       "file": "topics/git-workflow.md",
       "patterns": [
@@ -51,11 +60,29 @@
       ]
     },
     {
+      "name": "トピック: マージ済みブランチ整理ルール",
+      "file": "topics/git-branching.md",
+      "patterns": [
+        "作業完了後のブランチ整理",
+        "git branch --merged main",
+        "git branch -d <branch>"
+      ]
+    },
+    {
       "name": "Codex CLI 入口: ブランチ事前確認ルール",
       "file": "entrypoints/codex-AGENTS.md",
       "patterns": [
         "git branch --show-current",
         "main` / `master` または今回タスクと不一致"
+      ]
+    },
+    {
+      "name": "Codex CLI 入口: マージ済みブランチ整理ルール",
+      "file": "entrypoints/codex-AGENTS.md",
+      "patterns": [
+        "git branch --merged main",
+        "git branch -d",
+        "未マージブランチは削除しない"
       ]
     },
     {

@@ -32,3 +32,8 @@
   2. `git rebase <upstream-remote>/<base-branch>`
   3. コンフリクト解消後にテストを再実行
   4. 必要に応じて `git push --force-with-lease origin <work-branch>`
+
+### 作業完了後のブランチ整理（推奨）
+- 作業完了時に `git branch --merged main`（`master` 運用なら `master`）を実行し、マージ済み作業ブランチを確認する。
+- 不要なマージ済みブランチは `git branch -d <branch>` で削除する。
+- 未マージブランチは削除しない。`git branch -D` はユーザーの明示指示がある場合のみ使う。

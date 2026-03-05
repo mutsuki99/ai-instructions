@@ -11,6 +11,7 @@
 - コミット前に必ずテストを実行し、結果をコミット本文に短く残す。
 - `git push` 直前に `git fetch <upstream> --prune` でリモート `main` / `master` の更新を確認し、更新があれば `git rebase <upstream>/<base>` とコンフリクト解消・再テストを完了してから push する。
 - `git push` は明示指示がある場合のみ実行する。
+- 作業完了時に `git branch --merged main`（`master` 運用なら `master`）でマージ済みブランチを確認し、不要なブランチは `git branch -d` で削除する（未マージの `-D` は明示指示時のみ）。
 
 ## メッセージ規約
 - 形式: `type(scope): 件名`（Conventional Commits、`type` は英小文字）。

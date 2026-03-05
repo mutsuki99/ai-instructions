@@ -33,6 +33,7 @@
 - **実装変更（機能追加・バグ修正）**は「topics/tdd.md」の TDD（Red → Green → Refactor）を原則適用し、少なくともバグ修正は再現テストから開始する。
 - **PR 作成・レビュー**は「topics/pr.md」を参照（サイズ基準、テンプレ、検証項目）。
 - **デプロイ作業**は「topics/deploy.md」に従い、可能な場合は環境差分の公式 diff/plan を必ず確認し、想定外差分があればデプロイせず報告する。
+- **作業完了時のブランチ整理**として `git branch --merged main` でマージ済みブランチを確認し、不要分は `git branch -d` で削除する。未マージは削除しない（`-D` は明示指示時のみ）。
 - **macOS×Docker(colima)** の癖が出るときは「topics/macos-colima.md」を参照。
 - **入力に制御シーケンスが混入している疑い**があるときは「topics/input-noise.md」を参照（正規化してから解釈する）。
 
