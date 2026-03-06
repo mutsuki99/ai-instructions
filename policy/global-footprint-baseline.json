@@ -2,12 +2,16 @@
   "model": "gpt-5",
   "files": {
     "core.md": {
-      "lines": 46,
-      "token_count": 1024
+      "lines": 48,
+      "token_count": 1079
     },
     "topics/chinese-mix.md": {
       "lines": 23,
       "token_count": 305
+    },
+    "topics/context-integrity.md": {
+      "lines": 88,
+      "token_count": 974
     },
     "topics/deploy.md": {
       "lines": 38,
@@ -54,8 +58,8 @@
       "token_count": 414
     },
     "topics/sdd.md": {
-      "lines": 40,
-      "token_count": 723
+      "lines": 46,
+      "token_count": 861
     },
     "topics/security-deps.md": {
       "lines": 66,
@@ -66,12 +70,12 @@
       "token_count": 680
     },
     "entrypoints/claude-CLAUDE.md": {
-      "lines": 23,
-      "token_count": 358
+      "lines": 24,
+      "token_count": 370
     },
     "entrypoints/codex-AGENTS.md": {
-      "lines": 26,
-      "token_count": 827
+      "lines": 27,
+      "token_count": 865
     },
     "entrypoints/codex-app-commit-instructions.md": {
       "lines": 40,
@@ -85,24 +89,24 @@
   "groups": {
     "core": {
       "file_count": 1,
-      "lines": 46,
-      "token_count": 1024
+      "lines": 48,
+      "token_count": 1079
     },
     "topics": {
-      "file_count": 15,
-      "lines": 554,
-      "token_count": 8915
+      "file_count": 16,
+      "lines": 648,
+      "token_count": 10027
     },
     "entrypoints": {
       "file_count": 4,
-      "lines": 148,
-      "token_count": 2704
+      "lines": 150,
+      "token_count": 2754
     },
     "all": {
-      "file_count": 20,
-      "lines": 748,
-      "token_count": 12643
+      "file_count": 21,
+      "lines": 846,
+      "token_count": 13860
     }
   },
-  "generated_at": "2026-03-06T04:32:57.326160+00:00"
+  "generated_at": "2026-03-06T08:36:15.167856+00:00"
 }

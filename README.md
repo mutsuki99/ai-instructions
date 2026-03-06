@@ -48,6 +48,7 @@ ln -sf ~/.ai-instructions/entrypoints/claude-CLAUDE.md ~/.claude/CLAUDE.md
 - `topics/git-write-operations.md`: git 書き込み操作の安全実行フロー
 - `topics/git-commit-messages.md`: コミットメッセージとバッククォート事故防止
 - `topics/sdd.md`: SDD（仕様駆動開発）運用ルール
+- `topics/context-integrity.md`: Context Rot / Confusion / Poisoning 対策ルール
 - `topics/pr.md`: PR 作成・レビュー運用
 - `topics/tdd.md`: TDD 運用ルール
 - `topics/deploy.md`: デプロイ運用ルール

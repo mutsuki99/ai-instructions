@@ -23,6 +23,7 @@
 - **Git 書き込み操作（add/commit/push/rebase 等）**は `topics/git-workflow.md` のフローに従い、特に `push` / `rebase` は承認前提とする。
 - **許可ルールの prefix は安定化**し、`git` / `gh` / `aws` の read-only 操作は `topics/prefix-rules.md` の正規形で実行する。
 - **実装変更（機能追加・バグ修正）**は `topics/sdd.md` と `topics/tdd.md` を原則適用し、まず仕様を明確化したうえで、少なくともバグ修正は再現テストから開始する。
+- **ロングセッションや仕様変更が多い作業**では `topics/context-integrity.md` の再同期プロトコルを適用する。
 - **PR 作成・レビュー**は `topics/pr.md` に従う。**デプロイ作業**は `topics/deploy.md` に従い、想定外差分があればデプロイせず報告する。
 - **作業完了時**は `git branch --merged main` でマージ済みブランチを確認し、不要分のみ `git branch -d` で削除する。未マージブランチは削除しない（`-D` は明示指示時のみ）。
 - **macOS×Docker(colima)** の癖が出るときは「topics/macos-colima.md」を参照。
@@ -38,6 +39,7 @@
 - topics/git-write-operations.md … 書き込み系 git 操作の安全実行フロー
 - topics/git-commit-messages.md … commit/PR 本文と Conventional Commits の運用
 - topics/sdd.md … 仕様駆動開発（SDD）運用
+- topics/context-integrity.md … Context Rot/Confusion/Poisoning 対策
 - topics/pr.md … PR 作成・レビュー運用
 - topics/tdd.md … TDD 運用
 - topics/deploy.md … デプロイ運用

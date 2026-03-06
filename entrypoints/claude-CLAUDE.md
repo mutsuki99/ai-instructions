@@ -7,6 +7,7 @@
 @~/.ai-instructions/topics/security-deps.md
 @~/.ai-instructions/topics/git-workflow.md
 @~/.ai-instructions/topics/sdd.md
+@~/.ai-instructions/topics/context-integrity.md
 @~/.ai-instructions/topics/tdd.md
 @~/.ai-instructions/topics/deploy.md
 
