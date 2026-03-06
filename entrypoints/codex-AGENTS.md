@@ -14,7 +14,7 @@
 - 作業ブランチは `main` / `master` / 指定リリースブランチの最新コミットから作成する（作成前に `fetch` + `pull --ff-only` で同期）。
 - Git の書き込み操作（add/commit/push/rebase 等）は `~/.ai-instructions/topics/git-workflow.md` の標準フローに従う（`push` / `rebase` は承認前提）。
 - `git` / `gh` / `aws` の read-only 操作は `~/.ai-instructions/topics/prefix-rules.md` の正規形で実行する。
-- 実装変更（機能追加・バグ修正）は `~/.ai-instructions/topics/tdd.md` を原則適用し、少なくともバグ修正は再現テストから開始する。
+- 実装変更（機能追加・バグ修正）は `~/.ai-instructions/topics/sdd.md` と `~/.ai-instructions/topics/tdd.md` を原則適用し、まず仕様を明確化したうえで、少なくともバグ修正は再現テストから開始する。
 - `git push` 直前にリモート `main` / `master` 更新を確認し、更新があれば rebase とコンフリクト解消後に push する。
 - 作業完了時は `git branch --merged main`（`master` 運用なら `master`）でマージ済みブランチを確認し、不要分のみ `git branch -d` で削除する。未マージブランチは削除しない（`-D` は明示指示時のみ）。
 - PR の作成・レビューは `~/.ai-instructions/topics/pr.md` に従う（サイズ基準・テンプレ・検証項目）。

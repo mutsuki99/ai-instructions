@@ -2,8 +2,8 @@
   "model": "gpt-5",
   "files": {
     "core.md": {
-      "lines": 45,
-      "token_count": 986
+      "lines": 46,
+      "token_count": 1024
     },
     "topics/chinese-mix.md": {
       "lines": 23,
@@ -46,59 +46,63 @@
       "token_count": 443
     },
     "topics/pr.md": {
-      "lines": 75,
-      "token_count": 787
+      "lines": 82,
+      "token_count": 863
     },
     "topics/prefix-rules.md": {
       "lines": 22,
       "token_count": 414
+    },
+    "topics/sdd.md": {
+      "lines": 40,
+      "token_count": 723
     },
     "topics/security-deps.md": {
       "lines": 66,
       "token_count": 1166
     },
     "topics/tdd.md": {
-      "lines": 38,
-      "token_count": 654
+      "lines": 39,
+      "token_count": 680
     },
     "entrypoints/claude-CLAUDE.md": {
-      "lines": 22,
-      "token_count": 347
+      "lines": 23,
+      "token_count": 358
     },
     "entrypoints/codex-AGENTS.md": {
       "lines": 26,
-      "token_count": 804
+      "token_count": 827
     },
     "entrypoints/codex-app-commit-instructions.md": {
-      "lines": 39,
-      "token_count": 822
+      "lines": 40,
+      "token_count": 863
     },
     "entrypoints/codex-app-pr-instructions.md": {
-      "lines": 66,
-      "token_count": 900
+      "lines": 59,
+      "token_count": 656
     }
   },
   "groups": {
     "core": {
       "file_count": 1,
-      "lines": 45,
-      "token_count": 986
+      "lines": 46,
+      "token_count": 1024
     },
     "topics": {
-      "file_count": 14,
-      "lines": 506,
-      "token_count": 8090
+      "file_count": 15,
+      "lines": 554,
+      "token_count": 8915
     },
     "entrypoints": {
       "file_count": 4,
-      "lines": 153,
-      "token_count": 2873
+      "lines": 148,
+      "token_count": 2704
     },
     "all": {
-      "file_count": 19,
-      "lines": 704,
-      "token_count": 11949
+      "file_count": 20,
+      "lines": 748,
+      "token_count": 12643
     }
   },
-  "generated_at": "2026-03-06T03:16:01.971443+00:00"
+  "generated_at": "2026-03-06T04:32:57.326160+00:00"
 }
