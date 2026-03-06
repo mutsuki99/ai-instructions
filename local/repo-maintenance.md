@@ -7,6 +7,7 @@
 ## 正本の整理
 - グローバル配布ルール: `core.md` / `topics/*.md` / `entrypoints/*`
 - ローカル運用ルール: `AGENTS.md` / `README.md` / `local/*.md`
+- AI 実行規約とヒューマンサイド運用の境界は `local/ai-human-boundary.md` を正本とする。
 
 ## 編集時の基本フロー
 1. `README.md` で全体構成を確認する。

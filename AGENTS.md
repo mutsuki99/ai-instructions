@@ -6,7 +6,7 @@
 ## 読み取り順序（起点）
 - まず `AGENTS.md` を起点として確認する。
 - 次に `README.md` で現在の構成・導線を把握する。
-- 詳細運用は `local/repo-maintenance.md` と `local/global-rule-monitoring.md` を参照する。
+- 詳細運用は `local/repo-maintenance.md` / `local/global-rule-monitoring.md` / `local/ai-human-boundary.md` を参照する。
 - ルール本文を編集する場合は正本（`core.md`, `topics/*.md`, `entrypoints/*`）を直接確認する。
 
 ## 目的

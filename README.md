@@ -57,6 +57,7 @@ ln -sf ~/.ai-instructions/entrypoints/claude-CLAUDE.md ~/.claude/CLAUDE.md
 ## ローカル運用ルール
 - `local/repo-maintenance.md`: ローカル運用の詳細手順
 - `local/global-rule-monitoring.md`: グローバルルール増減の継続監視ルール
+- `local/ai-human-boundary.md`: AI 実行規約とヒューマンサイド運用の境界定義
 - `core.md` / `topics/*.md` / `entrypoints/*` は配布用グローバル設定として扱い、
   ローカル専用の運用規約はここに直接埋め込まない。
 - グローバル設定側（`core.md` / `topics/*.md` / `entrypoints/*`）から、
