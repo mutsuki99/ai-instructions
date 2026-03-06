@@ -2,8 +2,8 @@
   "model": "gpt-5",
   "files": {
     "core.md": {
-      "lines": 53,
-      "token_count": 1294
+      "lines": 45,
+      "token_count": 986
     },
     "topics/chinese-mix.md": {
       "lines": 23,
@@ -49,6 +49,10 @@
       "lines": 75,
       "token_count": 787
     },
+    "topics/prefix-rules.md": {
+      "lines": 22,
+      "token_count": 414
+    },
     "topics/security-deps.md": {
       "lines": 66,
       "token_count": 1166
@@ -62,8 +66,8 @@
       "token_count": 347
     },
     "entrypoints/codex-AGENTS.md": {
-      "lines": 25,
-      "token_count": 830
+      "lines": 26,
+      "token_count": 804
     },
     "entrypoints/codex-app-commit-instructions.md": {
       "lines": 39,
@@ -77,24 +81,24 @@
   "groups": {
     "core": {
       "file_count": 1,
-      "lines": 53,
-      "token_count": 1294
+      "lines": 45,
+      "token_count": 986
     },
     "topics": {
-      "file_count": 13,
-      "lines": 484,
-      "token_count": 7676
+      "file_count": 14,
+      "lines": 506,
+      "token_count": 8090
     },
     "entrypoints": {
       "file_count": 4,
-      "lines": 152,
-      "token_count": 2899
+      "lines": 153,
+      "token_count": 2873
     },
     "all": {
-      "file_count": 18,
-      "lines": 689,
-      "token_count": 11869
+      "file_count": 19,
+      "lines": 704,
+      "token_count": 11949
     }
   },
-  "generated_at": "2026-03-05T11:32:59.825457+00:00"
+  "generated_at": "2026-03-06T03:16:01.971443+00:00"
 }

@@ -43,6 +43,7 @@ ln -sf ~/.ai-instructions/entrypoints/claude-CLAUDE.md ~/.claude/CLAUDE.md
 - `topics/personality.md`: 性格方針
 - `topics/security-deps.md`: 依存追加時のセキュリティ要件と承認フロー
 - `topics/git-workflow.md`: Git 運用ルールの総合入口
+- `topics/prefix-rules.md`: 許可ルールの prefix 正規化（git/gh/aws read-only）
 - `topics/git-branching.md`: ブランチ作成起点・分岐前同期・push 前同期
 - `topics/git-write-operations.md`: git 書き込み操作の安全実行フロー
 - `topics/git-commit-messages.md`: コミットメッセージとバッククォート事故防止

@@ -9,13 +9,14 @@
 - 競合時の優先順位: **セキュリティ > 正しさ > 保守性 > 速度**。
 
 ## Hard rules（短縮）
-- 依存追加（npm/cargo/pip 等）は原則禁止。必要なら `~/.ai-instructions/topics/security-deps.md` を読んだ上で、3日検疫・安全オプション・Dockerfile/Makefile/CI への適用を満たしつつ、理由・影響・代替案を提示し承認を取る。
-- ファイル編集を始める前に `git branch --show-current` で現在ブランチを確認し、`main` / `master` または今回タスクと不一致のブランチなら、作業ブランチを作成/切り替えてから着手する（詳細: `~/.ai-instructions/topics/git-workflow.md`）。
+- 依存追加（npm/cargo/pip 等）は原則禁止。必要時は `~/.ai-instructions/topics/security-deps.md` の承認フローに従う。
+- 編集前に `git branch --show-current` でブランチ確認し、`main` / `master` または今回タスクと不一致のブランチなら作業ブランチへ切り替える（詳細: `~/.ai-instructions/topics/git-workflow.md`）。
 - 作業ブランチは `main` / `master` / 指定リリースブランチの最新コミットから作成する（作成前に `fetch` + `pull --ff-only` で同期）。
-- Git の書き込み操作（add/commit/push/rebase 等）は `~/.ai-instructions/topics/git-workflow.md` の標準フローに従う（特に push/rebase は承認前提）。
-- 実装変更（機能追加・バグ修正）は `~/.ai-instructions/topics/tdd.md` の TDD（Red → Green → Refactor）を原則適用し、少なくともバグ修正は再現テストから開始する。
+- Git の書き込み操作（add/commit/push/rebase 等）は `~/.ai-instructions/topics/git-workflow.md` の標準フローに従う（`push` / `rebase` は承認前提）。
+- `git` / `gh` / `aws` の read-only 操作は `~/.ai-instructions/topics/prefix-rules.md` の正規形で実行する。
+- 実装変更（機能追加・バグ修正）は `~/.ai-instructions/topics/tdd.md` を原則適用し、少なくともバグ修正は再現テストから開始する。
 - `git push` 直前にリモート `main` / `master` 更新を確認し、更新があれば rebase とコンフリクト解消後に push する。
-- 作業完了時は `git branch --merged main`（`master` 運用なら `master`）でマージ済みブランチを確認し、不要なものは `git branch -d` で削除する。未マージブランチは削除しない（`-D` は明示指示時のみ）。
+- 作業完了時は `git branch --merged main`（`master` 運用なら `master`）でマージ済みブランチを確認し、不要分のみ `git branch -d` で削除する。未マージブランチは削除しない（`-D` は明示指示時のみ）。
 - PR の作成・レビューは `~/.ai-instructions/topics/pr.md` に従う（サイズ基準・テンプレ・検証項目）。
 - deploy 作業は `~/.ai-instructions/topics/deploy.md` に従い、可能な場合は `cdk diff` などの公式 diff/plan で対象環境との差分を確認し、想定外差分があれば実行せず報告する。
 - macOS×Docker(colima) の問題は `~/.ai-instructions/topics/macos-colima.md` を参照。
