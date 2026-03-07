@@ -10,8 +10,8 @@
       "token_count": 305
     },
     "topics/context-integrity.md": {
-      "lines": 45,
-      "token_count": 727
+      "lines": 46,
+      "token_count": 771
     },
     "topics/deploy.md": {
       "lines": 38,
@@ -94,8 +94,8 @@
     },
     "topics": {
       "file_count": 16,
-      "lines": 647,
-      "token_count": 9998
+      "lines": 648,
+      "token_count": 10042
     },
     "entrypoints": {
       "file_count": 4,
@@ -104,9 +104,9 @@
     },
     "all": {
       "file_count": 21,
-      "lines": 846,
-      "token_count": 13871
+      "lines": 847,
+      "token_count": 13915
     }
   },
-  "generated_at": "2026-03-07T05:10:46.686363+00:00"
+  "generated_at": "2026-03-07T05:18:49.637980+00:00"
 }

@@ -175,11 +175,15 @@ def check_forbidden_patterns(config: dict, result: CheckResult) -> None:
 
 
 def _extract_readme_topics(readme_text: str) -> set[str]:
-    return set(re.findall(r"^- `topics/([^`]+\.md)`:", readme_text, flags=re.MULTILINE))
+    return set(
+        re.findall(r"^-\s+`?topics/([^\s`]+\.md)`?\s*[：:….]", readme_text, flags=re.MULTILINE)
+    )
 
 
 def _extract_core_topics(core_text: str) -> set[str]:
-    return set(re.findall(r"^- topics/([^\s]+\.md)\s+…", core_text, flags=re.MULTILINE))
+    return set(
+        re.findall(r"^-\s+topics/([^\s`]+\.md)\s*[：:….]", core_text, flags=re.MULTILINE)
+    )
 
 
 def check_topic_indexes(config: dict, result: CheckResult) -> None:
