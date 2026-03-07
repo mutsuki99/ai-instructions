@@ -112,18 +112,10 @@
       ]
     },
     {
-      "name": "Claude 入口: ブランチ事前確認ルール",
+      "name": "Claude 入口: core.md 常駐読み込み",
       "file": "entrypoints/claude-CLAUDE.md",
       "patterns": [
-        "git branch --show-current",
-        "main` / `master` または今回タスクと不一致"
-      ]
-    },
-    {
-      "name": "Claude 入口: デプロイルール import",
-      "file": "entrypoints/claude-CLAUDE.md",
-      "patterns": [
-        "@~/.ai-instructions/topics/deploy.md"
+        "@~/.ai-instructions/core.md"
       ]
     },
     {
