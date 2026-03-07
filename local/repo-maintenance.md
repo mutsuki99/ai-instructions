@@ -44,17 +44,19 @@
 - ユーザーが明示的に常駐化を承認している。
 
 ### Codex CLI 向けエントリポイント（`entrypoints/codex-AGENTS.md`）
-- Codex CLI は `@import` 非対応のため、`core.md` の Always-on rules を **転記** する例外構成を取っている。
-- 転記内容の同期は `policy/checks.json` の `must_include` チェックで担保する。
-- この例外により Claude 向けより大きくなるが、**soft limit（900 tokens）付近を維持する**。
-- `core.md` の Always-on rules を変更した場合は、同一変更内で `codex-AGENTS.md` を手動同期する。
-- 新トピック追加時は、`codex-AGENTS.md` にもパス参照を 1 行追加する（詳細は書かない）。
-- 既に soft limit に近いため、追加時は既存行の圧縮で相殺することを検討する。
+- Codex CLI は `@import` 非対応だが、ファイル読み取りは可能。
+- **ブートストラップ方式**: エントリポイントに「`core.md` を最初に読め」という指示と最低限の安全ルールだけを置き、core.md 以降はオンデマンドで読ませる。
+- core.md の Always-on rules を転記しない（Claude ルートと同じ重複排除の原則）。
+- エントリポイントに残す安全ルールは以下に限定する（core.md 読み込み前に違反すると取り返しがつかないもの）:
+  - `core.md` 読み込み指示
+  - 日本語応答
+  - ブランチ確認
+  - 依存追加禁止
 
 ### モニタリング
 - `scripts/check-all.sh` のサイズチェックで各エントリポイントのトークン数を監視する。
 - Claude 向け常駐合計の目安: **core.md 単体（約 1,100 tokens）を大きく超えないこと**。
-- Codex CLI 向けの目安: **soft limit 900 tokens 以内**（転記のため Claude より大きくなる）。
+- Codex CLI 向けの目安: **200 tokens 程度**（ブートストラップのみ）。
 
 ## Git 運用メモ（このリポジトリ）
 - このリポジトリでは `git push` は行わない。

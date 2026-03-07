@@ -74,8 +74,8 @@
       "token_count": 98
     },
     "entrypoints/codex-AGENTS.md": {
-      "lines": 27,
-      "token_count": 865
+      "lines": 9,
+      "token_count": 162
     },
     "entrypoints/codex-app-commit-instructions.md": {
       "lines": 40,
@@ -99,14 +99,14 @@
     },
     "entrypoints": {
       "file_count": 4,
-      "lines": 134,
-      "token_count": 2482
+      "lines": 116,
+      "token_count": 1779
     },
     "all": {
       "file_count": 21,
-      "lines": 830,
-      "token_count": 13588
+      "lines": 812,
+      "token_count": 12885
     }
   },
-  "generated_at": "2026-03-07T05:39:00.953882+00:00"
+  "generated_at": "2026-03-07T05:59:32.249186+00:00"
 }
