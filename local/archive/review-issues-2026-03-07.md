@@ -1,13 +1,14 @@
 # レビュー指摘事項（2026-03-07）
 
 構造レビューで検出した改善点を Issue 形式で管理する。
+全 Issue 対応済み（2026-03-07 クローズ）。
 
 ---
 
 ## ISSUE-001: codex-AGENTS.md が「薄いアダプタ」ではなく二重記述
 
 - **優先度:** 高
-- **ステータス:** open
+- **ステータス:** closed
 - **対象:** `entrypoints/codex-AGENTS.md`, `core.md`, `AGENTS.md`
 
 ### 問題
@@ -31,7 +32,7 @@ Codex CLI は `@import` 構文をサポートしていないため、内容を�
 ## ISSUE-002: Codex App 向け entrypoints の手動コピペ同期に自動検出なし
 
 - **優先度:** 高
-- **ステータス:** open
+- **ステータス:** closed
 - **対象:** `entrypoints/codex-app-commit-instructions.md`, `entrypoints/codex-app-pr-instructions.md`
 
 ### 問題
@@ -50,7 +51,7 @@ Codex CLI は `@import` 構文をサポートしていないため、内容を�
 ## ISSUE-003: 常駐合算トークンバジェットの監視なし
 
 - **優先度:** 中
-- **ステータス:** open
+- **ステータス:** closed
 - **対象:** `scripts/check-size.py`, `policy/checks.json`
 
 ### 問題
@@ -69,7 +70,7 @@ Codex CLI は `@import` 構文をサポートしていないため、内容を�
 ## ISSUE-004: `required_files` に漏れ＋自動検出なし
 
 - **優先度:** 中
-- **ステータス:** open
+- **ステータス:** closed
 - **対象:** `policy/checks.json`
 
 ### 問題
@@ -89,7 +90,7 @@ Codex CLI は `@import` 構文をサポートしていないため、内容を�
 ## ISSUE-005: SDD / TDD / Context Integrity の循環参照
 
 - **優先度:** 中
-- **ステータス:** open
+- **ステータス:** closed
 - **対象:** `topics/sdd.md`, `topics/tdd.md`, `topics/context-integrity.md`
 
 ### 問題
@@ -108,7 +109,7 @@ Codex CLI は `@import` 構文をサポートしていないため、内容を�
 ## ISSUE-006: context-integrity プロトコルの実効性
 
 - **優先度:** 低
-- **ステータス:** open
+- **ステータス:** closed
 - **対象:** `topics/context-integrity.md`
 
 ### 問題
@@ -127,7 +128,7 @@ Codex CLI は `@import` 構文をサポートしていないため、内容を�
 ## ISSUE-007: index 抽出パターンの脆さ
 
 - **優先度:** 低
-- **ステータス:** open
+- **ステータス:** closed
 - **対象:** `scripts/check-consistency.py`
 
 ### 問題
