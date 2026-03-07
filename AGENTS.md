@@ -23,26 +23,10 @@
 - `core.md` / `topics/*.md` / `entrypoints/*` は **配布用グローバル設定** として扱い、
   このリポジトリ専用の運用規約を直接書かない。
 - このリポジトリ専用の運用規約は `AGENTS.md` / `README.md` / `local/*.md` に記載する。
-- グローバル設定側（`core.md` / `topics/*.md` / `entrypoints/*`）から、
-  `README.md` / `AGENTS.md` / `CLAUDE.md` / `local/*.md` のようなプロジェクト専用ドキュメントを
-  参照・import しない。
+- グローバル設定側から、プロジェクト専用ドキュメントを参照・import しない。
 
-## 変更ルール
-- `topics` の追加・削除・改名時は、同一変更内で `README.md` の一覧と `core.md` の Index を更新する。
-- 常駐ルールを変えた場合は、`entrypoints/codex-AGENTS.md` と `entrypoints/claude-CLAUDE.md` の影響有無を確認する。
-- Git/PR 運用トピックを変えた場合は、`entrypoints/codex-app-commit-instructions.md` と
-  `entrypoints/codex-app-pr-instructions.md` を同一変更で同期する。
+## 変更時の必須ルール
+- 変更手順・同期ルールの詳細は `local/repo-maintenance.md` を参照する。
+- グローバルルール増減の監視は `local/global-rule-monitoring.md` を参照する。
 - このリポジトリでは `git push` を行わず、変更はローカルコミットで管理する。
-
-## グローバルルール増減の継続監視
-- 監視対象は `core.md` / `topics/*.md` / `entrypoints/*.md`。
-- `scripts/check-all.sh` で増減モニタを毎回実行する。
-- 増減が意図通りなら、同一変更で `uv run python scripts/update_global_footprint_baseline.py` を実行し
-  `policy/global-footprint-baseline.json` を更新する。
-
-## 変更前チェック（最低限）
-- 参照パスが実在すること（`topics/*`, `entrypoints/*`, `local/*`）。
-- 追加したトピックが `README.md` と `core.md` の両方から辿れること。
-- エントリポイントに不要な詳細を埋め込んでいないこと。
-- `core.md` / `topics/*.md` / `entrypoints/*` にプロジェクト専用ドキュメント参照が紛れ込んでいないこと。
-- `scripts/check-all.sh` を「変更の区切りごと」と「コミット直前」の両方で実行する。
+- `scripts/check-all.sh` を「変更の区切りごと」と「コミット直前」に実行する。

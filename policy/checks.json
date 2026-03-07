@@ -135,16 +135,8 @@
       "name": "AGENTS: スコープ分離ルール",
       "file": "AGENTS.md",
       "patterns": [
-        "core.md` / `topics/*.md` / `entrypoints/*` は **配布用グローバル設定**",
+        "配布用グローバル設定",
         "参照・import しない"
-      ]
-    },
-    {
-      "name": "README: スコープ分離ルール",
-      "file": "README.md",
-      "patterns": [
-        "配布用グローバル設定として扱い",
-        "参照・importしない"
       ]
     },
     {
