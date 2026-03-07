@@ -27,62 +27,20 @@
    - 変更時は「何が変わったか」を先に書く。
    - 変更がない項目は `no-change` を明記する。
 4. **再同期サイクル**
-   - 5 ターンごと、または方針転換時に `Snapshot Refresh` を実行する。
+   - 方針転換時、または長時間経過時に再同期を実行する。
+   - ターン数の自律カウントは期待しない。ユーザーが促すか、前提に違和感を覚えた時点で実施する。
    - 再同期時は、失効した仮定を `expired` として列挙する。
 5. **実装前ゲート**
    - 実装前に、対象スコープ・受け入れ条件・テスト対応を固定する。
    - 固定されていない項目がある場合は、実装へ進まない。
 
-## SDD 用プロトコル（固定）
-### A. Snapshot（毎ターン開始時）
-以下の形式をそのまま使う。`TBD` のまま実装開始してはいけない。
-
-```text
-[SDD Snapshot vN]
-spec_source:
-goal:
-non_goals:
-constraints:
-acceptance_criteria:
-  - AC-001:
-  - AC-002:
-unresolved:
-assumptions:
-changed_from_prev:
-  - no-change / <delta>
-```
-
-### B. Implementation Gate（実装前）
-```text
-[Implementation Gate]
-target_ac:
-  - AC-001
-mapped_tests:
-  - TEST-001 (for AC-001)
-touch_files:
-risk_notes:
-gate_result: pass/fail
-```
-
-### C. Evidence（実装後）
-```text
-[Post-Change Evidence]
-traceability:
-  - AC-001 -> TEST-001 -> <file>
-test_results:
-open_issues:
-next_actions:
-```
-
 ## 禁止事項
 - 版番号なしの仕様更新。
-- 受け入れ条件 ID（`AC-xxx`）なしの実装着手。
-- `changed_from_prev` を省略したまま進行すること。
+- 前回からの変更差分を明記せずに進行すること。
 - 未解決事項を隠したまま完了扱いにすること。
 
 ## 完了条件
-- 最新 `Snapshot` が存在し、変更差分が追跡可能である。
-- `AC -> TEST -> 変更ファイル` の対応が確認できる。
+- 最新の仕様・前提の記録が存在し、変更差分が追跡可能である。
 - 未解決事項と次アクションが明示されている。
 
 ---

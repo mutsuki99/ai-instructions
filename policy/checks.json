@@ -8,9 +8,11 @@
     "topics/personality.md",
     "topics/security-deps.md",
     "topics/git-workflow.md",
+    "topics/prefix-rules.md",
     "topics/git-branching.md",
     "topics/git-write-operations.md",
     "topics/git-commit-messages.md",
+    "topics/sdd.md",
     "topics/pr.md",
     "topics/tdd.md",
     "topics/deploy.md",
@@ -23,6 +25,7 @@
     "entrypoints/codex-app-pr-instructions.md",
     "local/repo-maintenance.md",
     "local/global-rule-monitoring.md",
+    "local/ai-human-boundary.md",
     "pyproject.toml",
     "uv.lock",
     "policy/checks.json",
@@ -150,6 +153,50 @@
       ]
     }
   ],
+  "codex_app_sync": [
+    {
+      "name": "Codex App Commit 指示の正本同期",
+      "entrypoint": "entrypoints/codex-app-commit-instructions.md",
+      "sources": [
+        "topics/git-workflow.md",
+        "topics/git-branching.md",
+        "topics/git-write-operations.md",
+        "topics/git-commit-messages.md"
+      ],
+      "required_keywords": [
+        "git branch --show-current",
+        "fetch",
+        "pull --ff-only",
+        "git add",
+        "Conventional Commits",
+        "Breaking:",
+        "Tests:",
+        "Co-authored-by:",
+        "<<'"
+      ]
+    },
+    {
+      "name": "Codex App PR 指示の正本同期",
+      "entrypoint": "entrypoints/codex-app-pr-instructions.md",
+      "sources": [
+        "topics/pr.md",
+        "topics/git-workflow.md"
+      ],
+      "required_keywords": [
+        "git branch --show-current",
+        "1つの目的",
+        "Conventional Commits",
+        "概要",
+        "背景",
+        "仕様",
+        "変更点",
+        "影響範囲",
+        "破壊的変更",
+        "動作確認",
+        "--body-file"
+      ]
+    }
+  ],
   "forbidden_patterns": [
     {
       "name": "グローバル設定からプロジェクト専用ドキュメントを参照しない",
@@ -207,6 +254,22 @@
       "glob": "topics/*.md",
       "soft": { "lines": 120, "token_count": 2000 },
       "hard": { "lines": 220, "token_count": 3200 }
+    }
+  ],
+  "aggregate_limits": [
+    {
+      "name": "Claude Code 高頻度参照セット合算",
+      "files": [
+        "core.md",
+        "topics/security-deps.md",
+        "topics/git-workflow.md",
+        "topics/sdd.md",
+        "topics/context-integrity.md",
+        "topics/tdd.md",
+        "topics/deploy.md"
+      ],
+      "soft": { "token_count": 7000 },
+      "hard": { "token_count": 9000 }
     }
   ]
 }

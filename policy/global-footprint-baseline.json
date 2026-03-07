@@ -3,15 +3,15 @@
   "files": {
     "core.md": {
       "lines": 48,
-      "token_count": 1079
+      "token_count": 1082
     },
     "topics/chinese-mix.md": {
       "lines": 23,
       "token_count": 305
     },
     "topics/context-integrity.md": {
-      "lines": 88,
-      "token_count": 974
+      "lines": 46,
+      "token_count": 771
     },
     "topics/deploy.md": {
       "lines": 38,
@@ -58,16 +58,16 @@
       "token_count": 414
     },
     "topics/sdd.md": {
-      "lines": 46,
-      "token_count": 861
+      "lines": 87,
+      "token_count": 1052
     },
     "topics/security-deps.md": {
       "lines": 66,
       "token_count": 1166
     },
     "topics/tdd.md": {
-      "lines": 39,
-      "token_count": 680
+      "lines": 40,
+      "token_count": 707
     },
     "entrypoints/claude-CLAUDE.md": {
       "lines": 8,
@@ -90,12 +90,12 @@
     "core": {
       "file_count": 1,
       "lines": 48,
-      "token_count": 1079
+      "token_count": 1082
     },
     "topics": {
       "file_count": 16,
       "lines": 648,
-      "token_count": 10027
+      "token_count": 10042
     },
     "entrypoints": {
       "file_count": 4,
@@ -105,8 +105,8 @@
     "all": {
       "file_count": 21,
       "lines": 812,
-      "token_count": 12885
+      "token_count": 12903
     }
   },
-  "generated_at": "2026-03-07T05:59:32.249186+00:00"
+  "generated_at": "2026-03-07T06:36:37.298346+00:00"
 }

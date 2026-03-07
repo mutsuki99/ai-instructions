@@ -7,7 +7,7 @@
 - 仕様は最小でも、**目的 / 非対象 / 受け入れ条件 / 制約 / 未確定事項**を定義する。
 - 不明点は推測で埋めず、確認質問で解消する。暫定仮定は明示して合意を取る。
 - TDD のテストケースは、仕様で定義した受け入れ条件から導出する。
-- ロングセッションでは `topics/context-integrity.md` の固定プロトコルで再同期する。
+- ロングセッションでは `topics/context-integrity.md` の再同期ルールを適用する。
 
 ### 必須フロー（エージェント作業）
 1. 仕様ソース（Issue、要求メモ、ADR、会話ログなど）を特定し、参照先を明記する。
@@ -16,10 +16,49 @@
 4. `topics/tdd.md` に従って Red → Green → Refactor で実装する。
 5. 作業報告または PR に、**仕様 ↔ テスト ↔ 変更点**の対応を残す。
 
-### 運用テンプレート（正本参照）
-- テンプレート本文は `topics/context-integrity.md` の「SDD 用プロトコル（固定）」を正本とする。
-- SDD 作業では同ファイルの `A. Snapshot` → `B. Implementation Gate` → `C. Evidence` を順に使用する。
-- 見出し・キー名・ID 形式（`AC-xxx` / `TEST-xxx`）は正本どおりに固定する。
+### SDD プロトコル
+- `Snapshot` → `Implementation Gate` → `Evidence` の順で運用する。
+- 見出し・キー名・ID 形式（`AC-xxx` / `TEST-xxx`）は以下のテンプレートどおりに固定する。
+
+#### A. Snapshot（毎ターン開始時）
+以下の形式をそのまま使う。`TBD` のまま実装開始してはいけない。
+
+```text
+[SDD Snapshot vN]
+spec_source:
+goal:
+non_goals:
+constraints:
+acceptance_criteria:
+  - AC-001:
+  - AC-002:
+unresolved:
+assumptions:
+changed_from_prev:
+  - no-change / <delta>
+```
+
+#### B. Implementation Gate（実装前）
+```text
+[Implementation Gate]
+target_ac:
+  - AC-001
+mapped_tests:
+  - TEST-001 (for AC-001)
+touch_files:
+risk_notes:
+gate_result: pass/fail
+```
+
+#### C. Evidence（実装後）
+```text
+[Post-Change Evidence]
+traceability:
+  - AC-001 -> TEST-001 -> <file>
+test_results:
+open_issues:
+next_actions:
+```
 
 ### 適用ルール
 - **バグ修正**: 再現条件を仕様として固定し、修正後は回帰条件を受け入れ条件に残す。
@@ -32,6 +71,7 @@
 - 受け入れ条件を定義せずに「完了」と判断すること。
 - 仕様変更を記録せずに実装だけを先行させること。
 - 推測で仕様を補完し、確認なしで確定扱いにすること。
+- 受け入れ条件 ID（`AC-xxx`）なしの実装着手。
 
 ### 例外の扱い
 - ドキュメント・コメント修正など実行パスに影響しない変更は、仕様整理を簡略化してよい。
@@ -42,5 +82,6 @@
 - 仕様ソースと受け入れ条件が、作業報告または PR で追跡可能である。
 - 受け入れ条件に対応するテスト結果が確認できる。
 - 仕様差分がある場合、変更理由と影響範囲が記録されている。
+- `AC -> TEST -> 変更ファイル` の追跡対応が確認できる。
 
 ---

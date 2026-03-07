@@ -71,6 +71,56 @@ def section_suggestions(path: Path, text: str) -> list[str]:
     return msg
 
 
+def check_aggregate_limits(
+    config: dict,
+    encoder,
+    errors: list[str],
+    warnings: list[str],
+) -> None:
+    rules = config.get("aggregate_limits", [])
+    for rule in rules:
+        files = rule.get("files", [])
+        metrics = {"lines": 0, "token_count": 0}
+        missing_files: list[str] = []
+
+        for rel in files:
+            path = ROOT / rel
+            if not path.is_file():
+                missing_files.append(rel)
+                continue
+            text = path.read_text(encoding="utf-8")
+            counted = count_metrics(text, encoder)
+            for key in metrics:
+                metrics[key] += counted.get(key, 0)
+
+        for rel in missing_files:
+            errors.append(
+                f"aggregate={rule.get('name', 'unnamed')}: ファイルが見つかりません: {rel}"
+            )
+
+        soft = rule.get("soft", {})
+        hard = rule.get("hard", {})
+        keys = set(soft.keys()) | set(hard.keys())
+        ordered_keys = sorted(keys, key=lambda k: ({"lines": 0, "token_count": 1}.get(k, 99), k))
+        for key in ordered_keys:
+            if key not in metrics:
+                warnings.append(
+                    f"aggregate={rule.get('name', 'unnamed')}: 未対応の指標 `{key}` が設定されています"
+                )
+                continue
+            value = metrics[key]
+            h = hard.get(key)
+            s = soft.get(key)
+            if h is not None and value > h:
+                errors.append(
+                    f"aggregate={rule.get('name', 'unnamed')}: {key}={value} が hard={h} を超過"
+                )
+            elif s is not None and value > s:
+                warnings.append(
+                    f"aggregate={rule.get('name', 'unnamed')}: {key}={value} が soft={s} を超過"
+                )
+
+
 def main() -> int:
     config = load_config()
     rules = config.get("size_limits", [])
@@ -124,6 +174,13 @@ def main() -> int:
 
         if triggered:
             suggestion_map[rel] = section_suggestions(path, text)
+
+    check_aggregate_limits(
+        config=config,
+        encoder=encoder,
+        errors=errors,
+        warnings=warnings,
+    )
 
     if not errors and not warnings:
         print("[OK] すべてのファイルが閾値内です。")
