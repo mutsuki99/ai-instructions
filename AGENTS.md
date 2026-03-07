@@ -30,6 +30,8 @@
 ## 変更ルール
 - `topics` の追加・削除・改名時は、同一変更内で `README.md` の一覧と `core.md` の Index を更新する。
 - 常駐ルールを変えた場合は、`entrypoints/codex-AGENTS.md` と `entrypoints/claude-CLAUDE.md` の影響有無を確認する。
+- Codex CLI は `@import` 非対応のため、`entrypoints/codex-AGENTS.md` は例外的に `core.md` の Always-on rules を転記している。
+- 転記内容の同期は `policy/checks.json` の `must_include` チェックで担保する。
 - Git/PR 運用トピックを変えた場合は、`entrypoints/codex-app-commit-instructions.md` と
   `entrypoints/codex-app-pr-instructions.md` を同一変更で同期する。
 - このリポジトリでは `git push` を行わず、変更はローカルコミットで管理する。

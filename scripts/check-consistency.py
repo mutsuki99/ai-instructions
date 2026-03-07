@@ -66,6 +66,96 @@ def check_must_include(config: dict, result: CheckResult) -> None:
                 result.error(f"[{rule_name}] 必須パターンが不足: {rel} -> {pat}")
 
 
+def _extract_markdown_headings(text: str, *, min_level: int) -> list[str]:
+    headings: list[str] = []
+    for line in text.splitlines():
+        match = re.match(r"^(#{1,6})\s+(.+?)\s*$", line)
+        if not match:
+            continue
+        if len(match.group(1)) < min_level:
+            continue
+        heading = re.sub(r"\s+#+\s*$", "", match.group(2)).strip()
+        if heading:
+            headings.append(heading)
+    return headings
+
+
+def _normalize_for_partial_match(text: str) -> str:
+    normalized = text.lower()
+    normalized = re.sub(r"[`*_~\[\](){}<>「」『』【】]", "", normalized)
+    normalized = re.sub(r"[\s:：/\\|・,，.。､、_-]+", "", normalized)
+    return normalized
+
+
+def _heading_is_reflected(
+    source_heading: str, entrypoint_text: str, entrypoint_headings: list[str]
+) -> bool:
+    if source_heading in entrypoint_text:
+        return True
+
+    normalized_source = _normalize_for_partial_match(source_heading)
+    if not normalized_source:
+        return False
+
+    normalized_entry = _normalize_for_partial_match(entrypoint_text)
+    if normalized_source in normalized_entry:
+        return True
+
+    for entry_heading in entrypoint_headings:
+        normalized_entry_heading = _normalize_for_partial_match(entry_heading)
+        if not normalized_entry_heading:
+            continue
+        if (
+            normalized_source in normalized_entry_heading
+            or normalized_entry_heading in normalized_source
+        ):
+            return True
+    return False
+
+
+def check_codex_app_sync(config: dict, result: CheckResult) -> None:
+    for rule in config.get("codex_app_sync", []):
+        rule_name = rule.get("name", "codex_app_sync")
+        entrypoint_rel = rule["entrypoint"]
+        entrypoint_path = ROOT / entrypoint_rel
+        if not entrypoint_path.exists():
+            result.error(f"[{rule_name}] entrypoint が存在しません: {entrypoint_rel}")
+            continue
+
+        entrypoint_text = read_text(entrypoint_path)
+        entrypoint_headings = _extract_markdown_headings(entrypoint_text, min_level=2)
+
+        for keyword in rule.get("required_keywords", []):
+            if keyword not in entrypoint_text:
+                result.error(
+                    f"[{rule_name}] required_keywords が不足: "
+                    f"{entrypoint_rel} -> {keyword}"
+                )
+
+        for source_rel in rule.get("sources", []):
+            source_path = ROOT / source_rel
+            if not source_path.exists():
+                result.error(f"[{rule_name}] source が存在しません: {source_rel}")
+                continue
+
+            source_headings = _extract_markdown_headings(
+                read_text(source_path), min_level=2
+            )
+            reflected_count = sum(
+                1
+                for heading in source_headings
+                if _heading_is_reflected(
+                    heading, entrypoint_text, entrypoint_headings
+                )
+            )
+
+            if source_headings and reflected_count == 0:
+                result.warn(
+                    f"[{rule_name}] source の見出しが一切反映されていません: "
+                    f"{source_rel} -> {entrypoint_rel}"
+                )
+
+
 def check_forbidden_patterns(config: dict, result: CheckResult) -> None:
     for rule in config.get("forbidden_patterns", []):
         rule_name = rule.get("name", "forbidden_patterns")
@@ -146,6 +236,7 @@ def main() -> int:
 
     check_required_files(config, result)
     check_must_include(config, result)
+    check_codex_app_sync(config, result)
     check_forbidden_patterns(config, result)
     check_topic_indexes(config, result)
 

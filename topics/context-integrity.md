@@ -33,56 +33,13 @@
    - 実装前に、対象スコープ・受け入れ条件・テスト対応を固定する。
    - 固定されていない項目がある場合は、実装へ進まない。
 
-## SDD 用プロトコル（固定）
-### A. Snapshot（毎ターン開始時）
-以下の形式をそのまま使う。`TBD` のまま実装開始してはいけない。
-
-```text
-[SDD Snapshot vN]
-spec_source:
-goal:
-non_goals:
-constraints:
-acceptance_criteria:
-  - AC-001:
-  - AC-002:
-unresolved:
-assumptions:
-changed_from_prev:
-  - no-change / <delta>
-```
-
-### B. Implementation Gate（実装前）
-```text
-[Implementation Gate]
-target_ac:
-  - AC-001
-mapped_tests:
-  - TEST-001 (for AC-001)
-touch_files:
-risk_notes:
-gate_result: pass/fail
-```
-
-### C. Evidence（実装後）
-```text
-[Post-Change Evidence]
-traceability:
-  - AC-001 -> TEST-001 -> <file>
-test_results:
-open_issues:
-next_actions:
-```
-
 ## 禁止事項
 - 版番号なしの仕様更新。
-- 受け入れ条件 ID（`AC-xxx`）なしの実装着手。
 - `changed_from_prev` を省略したまま進行すること。
 - 未解決事項を隠したまま完了扱いにすること。
 
 ## 完了条件
 - 最新 `Snapshot` が存在し、変更差分が追跡可能である。
-- `AC -> TEST -> 変更ファイル` の対応が確認できる。
 - 未解決事項と次アクションが明示されている。
 
 ---

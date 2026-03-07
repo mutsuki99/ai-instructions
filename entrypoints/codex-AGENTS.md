@@ -2,6 +2,7 @@
 
 このファイルは **Codex CLI** のグローバル指示のエントリポイントです（できるだけ短く保つ）。
 詳細は ~/.ai-instructions/ 配下のトピックを **必要時に必ず開いて参照** してください。
+このファイルの Hard rules は `~/.ai-instructions/core.md` の Always-on rules を転記したものです。正本は `core.md` です。
 
 ## Core（常駐）
 - 以後の応答は **日本語** を優先する。

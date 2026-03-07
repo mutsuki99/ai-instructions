@@ -25,6 +25,8 @@ AI コーディングエージェント向けのグローバル指示を、短�
 mkdir -p ~/.codex
 ln -sf ~/.ai-instructions/entrypoints/codex-AGENTS.md ~/.codex/AGENTS.md
 ```
+Codex CLI は `@import` 非対応のため、`entrypoints/codex-AGENTS.md` は例外的に `core.md` の Always-on rules を転記しています。  
+転記内容の同期は `policy/checks.json` の `must_include` チェックで検証します。
 
 ### Claude Code
 ```sh

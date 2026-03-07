@@ -3,15 +3,15 @@
   "files": {
     "core.md": {
       "lines": 48,
-      "token_count": 1079
+      "token_count": 1082
     },
     "topics/chinese-mix.md": {
       "lines": 23,
       "token_count": 305
     },
     "topics/context-integrity.md": {
-      "lines": 88,
-      "token_count": 974
+      "lines": 45,
+      "token_count": 727
     },
     "topics/deploy.md": {
       "lines": 38,
@@ -58,24 +58,24 @@
       "token_count": 414
     },
     "topics/sdd.md": {
-      "lines": 46,
-      "token_count": 861
+      "lines": 87,
+      "token_count": 1052
     },
     "topics/security-deps.md": {
       "lines": 66,
       "token_count": 1166
     },
     "topics/tdd.md": {
-      "lines": 39,
-      "token_count": 680
+      "lines": 40,
+      "token_count": 707
     },
     "entrypoints/claude-CLAUDE.md": {
       "lines": 24,
       "token_count": 370
     },
     "entrypoints/codex-AGENTS.md": {
-      "lines": 27,
-      "token_count": 865
+      "lines": 28,
+      "token_count": 902
     },
     "entrypoints/codex-app-commit-instructions.md": {
       "lines": 40,
@@ -90,23 +90,23 @@
     "core": {
       "file_count": 1,
       "lines": 48,
-      "token_count": 1079
+      "token_count": 1082
     },
     "topics": {
       "file_count": 16,
-      "lines": 648,
-      "token_count": 10027
+      "lines": 647,
+      "token_count": 9998
     },
     "entrypoints": {
       "file_count": 4,
-      "lines": 150,
-      "token_count": 2754
+      "lines": 151,
+      "token_count": 2791
     },
     "all": {
       "file_count": 21,
       "lines": 846,
-      "token_count": 13860
+      "token_count": 13871
     }
   },
-  "generated_at": "2026-03-06T08:36:15.167856+00:00"
+  "generated_at": "2026-03-07T05:10:46.686363+00:00"
 }
