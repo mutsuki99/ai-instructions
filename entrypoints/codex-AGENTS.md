@@ -7,3 +7,4 @@ core.md に常駐ルール・トピック一覧・MCP 推奨が記載されて�
 - 応答は **日本語** を優先する。
 - 編集前に `git branch --show-current` でブランチ確認し、`main` / `master` または今回タスクと不一致のブランチなら作業ブランチへ切り替える。
 - 依存追加（npm/cargo/pip 等）は原則禁止。
+- AWS CLI は `aws <service> <operation>` から書き始め、`--profile`/`--region` は末尾に置く。先頭に環境変数を付けない。

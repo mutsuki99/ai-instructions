@@ -3,7 +3,7 @@
   "files": {
     "core.md": {
       "lines": 48,
-      "token_count": 1082
+      "token_count": 1123
     },
     "topics/chinese-mix.md": {
       "lines": 23,
@@ -74,8 +74,8 @@
       "token_count": 98
     },
     "entrypoints/codex-AGENTS.md": {
-      "lines": 9,
-      "token_count": 162
+      "lines": 10,
+      "token_count": 209
     },
     "entrypoints/codex-app-commit-instructions.md": {
       "lines": 40,
@@ -90,7 +90,7 @@
     "core": {
       "file_count": 1,
       "lines": 48,
-      "token_count": 1082
+      "token_count": 1123
     },
     "topics": {
       "file_count": 16,
@@ -99,14 +99,14 @@
     },
     "entrypoints": {
       "file_count": 4,
-      "lines": 116,
-      "token_count": 1779
+      "lines": 117,
+      "token_count": 1826
     },
     "all": {
       "file_count": 21,
-      "lines": 812,
-      "token_count": 12903
+      "lines": 813,
+      "token_count": 12991
     }
   },
-  "generated_at": "2026-03-07T06:36:37.298346+00:00"
+  "generated_at": "2026-03-09T10:03:13.941119+00:00"
 }
