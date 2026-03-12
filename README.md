@@ -54,6 +54,7 @@ ln -sf ~/.ai-instructions/entrypoints/claude-CLAUDE.md ~/.claude/CLAUDE.md
 - `topics/deploy.md`: デプロイ運用ルール
 - `topics/macos-colima.md`: macOS × Docker（colima）運用指針
 - `topics/chinese-mix.md`: 中国語（簡体字/繁体字）混入防止ルール
+- `topics/tool-exec-report.md`: ツール実行時の影響報告（aws/gh/curl 等の許可判断材料）
 - `topics/input-noise.md`: 入力ノイズ（制御シーケンス）正規化ルール
 
 ## ローカル運用ルール

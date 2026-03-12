@@ -27,6 +27,7 @@
 - **PR 作成・レビュー**は `topics/pr.md` に従う。**デプロイ作業**は `topics/deploy.md` に従い、想定外差分があればデプロイせず報告する。
 - **作業完了時**は `git branch --merged main` でマージ済みブランチを確認し、不要分のみ `git branch -d` で削除する。未マージブランチは削除しない（`-D` は明示指示時のみ）。
 - **macOS×Docker(colima)** の癖が出るときは「topics/macos-colima.md」を参照。
+- **ツール実行の許可を求めるとき**は `topics/tool-exec-report.md` に従い、操作種別・影響範囲・認証情報・不可逆性・外部送信先を構造化して提示する（参照系は対象外）。
 - **入力に制御シーケンスが混入している疑い**があるときは「topics/input-noise.md」を参照（正規化してから解釈する）。
 
 ## Index（トピック別詳細）
@@ -45,4 +46,5 @@
 - topics/deploy.md … デプロイ運用
 - topics/macos-colima.md … macOS×Docker(colima) 運用指針
 - topics/chinese-mix.md … 中国語（簡体字／繁体字）混入の防止
+- topics/tool-exec-report.md … ツール実行時の影響報告（aws/gh/curl 等の許可判断材料）
 - topics/input-noise.md … Input Normalization / Control Sequence Workaround
