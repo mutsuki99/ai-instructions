@@ -55,6 +55,15 @@
       ]
     },
     {
+      "name": "グローバル: コミットメッセージ必須項目ルール",
+      "file": "core.md",
+      "patterns": [
+        "`git commit` 実行前",
+        "topics/git-commit-messages.md",
+        "本文必須項目を満たす"
+      ]
+    },
+    {
       "name": "トピック: ブランチ事前確認ルール",
       "file": "topics/git-workflow.md",
       "patterns": [

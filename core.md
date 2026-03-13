@@ -21,6 +21,7 @@
 - **依存追加（npm / cargo / pip 等）**は原則禁止。必要時は `topics/security-deps.md` の承認フローに従う。
 - **編集前**に `git branch --show-current` でブランチ確認し、`main` / `master` または今回タスクと不一致のブランチなら作業ブランチへ切り替える（詳細: `topics/git-workflow.md`）。
 - **Git 書き込み操作（add/commit/push/rebase 等）**は `topics/git-workflow.md` のフローに従い、特に `push` / `rebase` は承認前提とする。
+- **`git commit` 実行前**は必ず `topics/git-commit-messages.md` を再確認し、同ファイルで定義された本文必須項目を満たす。
 - **許可ルールの prefix は安定化**し、`git` / `gh` / `aws` の read-only 操作は `topics/prefix-rules.md` の正規形で実行する。AWS CLI は `aws <service> <operation> ... --profile <p> --region <r>` の語順を守り、先頭に環境変数を付けない。
 - **実装変更（機能追加・バグ修正）**は `topics/sdd.md` と `topics/tdd.md` をこの順で原則適用し、まず仕様を明確化したうえで、少なくともバグ修正は再現テストから開始する。
 - **ロングセッションや仕様変更が多い作業**では `topics/context-integrity.md` の再同期プロトコルを適用する。
