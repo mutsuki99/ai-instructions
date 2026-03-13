@@ -6,15 +6,21 @@ AI がツール実行の許可を求める際に、ユーザーが安全性を�
 最終判断はユーザーに委ねる。
 
 ## 適用範囲
-- Bash コマンドのうち、**書き込み・削除・外部通信**を伴うもの
+- **すべてのツール実行**（Bash、MCP ツール、ファイル操作等）のうち、
+  **書き込み・削除・外部通信**を伴うもの
 - 特に `aws` / `gh` / `curl` / `docker` 等のリモート操作
+  （MCP 経由の `call_aws`、GitHub MCP の `create_pull_request` 等も含む）
 - ファイル削除・上書き操作
+- **破壊的 Git 操作**（未マージブランチの強制削除 `git branch -D`、
+  `git reset --hard`、`git push --force` 等）
 - 依存追加（`security-deps.md` の承認フローと併用）
 
 ### 対象外
 - `prefix-rules.md` 記載の参照系コマンド（`git status`, `aws describe-*`,
   `gh pr view` 等の read-only 操作）
 - ローカル読み取り専用のファイル操作（Read / Glob / Grep）
+- MCP ツールのうち参照のみのもの（`find_symbol`, `list_dir`,
+  `issue_read`, `search` 等）
 
 ## 共通報告項目
 
