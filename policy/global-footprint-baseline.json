@@ -2,8 +2,8 @@
   "model": "gpt-5",
   "files": {
     "core.md": {
-      "lines": 48,
-      "token_count": 1123
+      "lines": 52,
+      "token_count": 1134
     },
     "topics/chinese-mix.md": {
       "lines": 23,
@@ -57,6 +57,10 @@
       "lines": 22,
       "token_count": 414
     },
+    "topics/safe-behavior.md": {
+      "lines": 45,
+      "token_count": 564
+    },
     "topics/sdd.md": {
       "lines": 87,
       "token_count": 1052
@@ -68,6 +72,10 @@
     "topics/tdd.md": {
       "lines": 40,
       "token_count": 707
+    },
+    "topics/tool-exec-report.md": {
+      "lines": 102,
+      "token_count": 1352
     },
     "entrypoints/claude-CLAUDE.md": {
       "lines": 8,
@@ -89,13 +97,13 @@
   "groups": {
     "core": {
       "file_count": 1,
-      "lines": 48,
-      "token_count": 1123
+      "lines": 52,
+      "token_count": 1134
     },
     "topics": {
-      "file_count": 16,
-      "lines": 648,
-      "token_count": 10042
+      "file_count": 18,
+      "lines": 795,
+      "token_count": 11958
     },
     "entrypoints": {
       "file_count": 4,
@@ -103,10 +111,10 @@
       "token_count": 1826
     },
     "all": {
-      "file_count": 21,
-      "lines": 813,
-      "token_count": 12991
+      "file_count": 23,
+      "lines": 964,
+      "token_count": 14918
     }
   },
-  "generated_at": "2026-03-09T10:03:13.941119+00:00"
+  "generated_at": "2026-03-30T13:28:53.842571+00:00"
 }
