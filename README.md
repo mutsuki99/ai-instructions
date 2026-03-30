@@ -11,6 +11,7 @@ AI コーディングエージェント向けのグローバル指示を、短�
 - `core.md`: 常駐ルール + topics index（正本）
 - `topics/`: 詳細ルール（正本）
 - `entrypoints/`: 各ツール向けの入口（薄いアダプタ）
+- `skills/`: プロジェクト横断で使える汎用スキル
 - `local/`: このリポジトリ専用の運用ルール
 - `scripts/`: ローカル検証スクリプト
 - `policy/`: 検証ルール定義と監視ベースライン
@@ -38,6 +39,16 @@ ln -sf ~/.ai-instructions/entrypoints/claude-CLAUDE.md ~/.claude/CLAUDE.md
   - `entrypoints/codex-app-pr-instructions.md`
 - `topics/git-workflow.md` / `topics/git-branching.md` / `topics/git-write-operations.md` / `topics/git-commit-messages.md` または `topics/pr.md` を更新した場合は、同じ変更内で上記 2 ファイルも必ず同期更新する。
 
+## スキル一覧
+
+`skills/` にはエージェントが利用できる汎用スキルを格納する。グローバル配布ルール (`core.md` / `topics/`) とは独立したスコープ。
+
+| スキル | 説明 |
+|-------|------|
+| `skills/generating-project-docs` | ドキュメント未整備のプロジェクトに AGENTS.md + README.md + docs/ を生成・拡充 |
+
+セットアップ手順は `local/skills-setup.md` を参照。
+
 ## トピック一覧
 - `topics/language.md`: 日本語優先・英語補助の表記方針
 - `topics/personality.md`: 性格方針
@@ -61,6 +72,7 @@ ln -sf ~/.ai-instructions/entrypoints/claude-CLAUDE.md ~/.claude/CLAUDE.md
 - `local/repo-maintenance.md`: ローカル運用の詳細手順
 - `local/global-rule-monitoring.md`: グローバルルール増減の継続監視ルール
 - `local/ai-human-boundary.md`: AI 実行規約とヒューマンサイド運用の境界定義
+- `local/skills-setup.md`: スキルのセットアップと利用手順（Claude Code / Codex）
 - スコープ分離ルール（グローバル↔ローカルの不参照原則）は `AGENTS.md` を参照。
 
 ## ローカル検証

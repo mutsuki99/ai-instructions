@@ -1,0 +1,71 @@
+# スキルのセットアップと利用
+
+## 概要
+
+`skills/` にはプロジェクト横断で使える汎用スキルを格納する。
+
+- グローバル配布ルール (`core.md` / `topics/`) とは独立したスコープ
+- 各スキルは `skills/{skill-name}/SKILL.md` を正本とする
+- SKILL.md の YAML frontmatter (`name` + `description`) がスキル発見に使われる
+
+## Claude Code でのセットアップ
+
+### 方法 A: ユーザーレベル (推奨)
+
+全プロジェクトからスキルを利用可能にする。
+
+```sh
+mkdir -p ~/.claude/skills
+ln -sf ~/.ai-instructions/skills/generating-project-docs ~/.claude/skills/
+```
+
+Claude Code は `~/.claude/skills/` 配下の各ディレクトリの `SKILL.md` を自動発見する。
+frontmatter の `name` フィールドが Skill tool からの呼び出し名になる。
+
+### 方法 B: プロジェクトレベル
+
+特定プロジェクトでのみスキルを利用可能にする。
+
+```sh
+cd /path/to/project
+mkdir -p .claude/skills
+ln -sf ~/.ai-instructions/skills/generating-project-docs .claude/skills/
+```
+
+## Codex CLI でのセットアップ
+
+```sh
+mkdir -p ~/.codex/skills
+ln -sf ~/.ai-instructions/skills/generating-project-docs ~/.codex/skills/
+```
+
+Codex CLI は `~/.codex/skills/` 配下のスキルを自動認識する。
+
+## スキル一覧
+
+| スキル名 | 呼び出し名 | 説明 |
+|---------|-----------|------|
+| generating-project-docs | `generating-project-docs` | ドキュメント未整備のプロジェクトに AGENTS.md + README.md + docs/ を生成・拡充 |
+
+## スキルの呼び出し方
+
+### Claude Code
+
+スキルは以下の方法で起動される:
+
+1. Skill tool 経由: エージェントが description のトリガー条件に一致すると自動で読み込む
+2. ユーザー指示: 「generating-project-docs スキルを使って」等の明示的な指示
+
+### Codex CLI
+
+AGENTS.md やユーザー指示でスキル名を参照し、エージェントがスキルファイルを読み込む。
+
+## 新規スキル追加時の手順
+
+1. `skills/{skill-name}/SKILL.md` を作成
+   - frontmatter に `name` と `description` を記載
+   - `description` は "Use when..." で始め、トリガー条件のみ記載 (ワークフロー要約は書かない)
+2. 必要に応じてサブエージェントプロンプト等の補助ファイルを同ディレクトリに配置
+3. シンボリックリンクを各ツールのスキルディレクトリに作成
+4. `README.md` の「スキル一覧」テーブルを更新
+5. この `local/skills-setup.md` の「スキル一覧」テーブルも更新
