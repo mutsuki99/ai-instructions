@@ -24,15 +24,19 @@ digraph mode_detection {
     "Check AGENTS.md exists?" [shape=diamond];
     "Read content" [shape=box];
     "Hand-written?" [shape=diamond];
+    "User: keep or discard?" [shape=diamond style=filled fillcolor=orange];
     "extend mode" [shape=box style=filled fillcolor=lightyellow];
     "refresh mode\n(confirm with user)" [shape=box style=filled fillcolor=lightyellow];
+    "generate mode\n(discard old, rename)" [shape=box style=filled fillcolor=lightyellow];
     "Check README.md / docs/ exist?" [shape=diamond];
     "generate mode\n(note existing files)" [shape=box style=filled fillcolor=lightyellow];
     "generate mode\n(from scratch)" [shape=box style=filled fillcolor=lightyellow];
 
     "Check AGENTS.md exists?" -> "Read content" [label="yes"];
     "Read content" -> "Hand-written?";
-    "Hand-written?" -> "extend mode" [label="yes"];
+    "Hand-written?" -> "User: keep or discard?" [label="yes"];
+    "User: keep or discard?" -> "extend mode" [label="keep (merge/import)"];
+    "User: keep or discard?" -> "generate mode\n(discard old, rename)" [label="discard"];
     "Hand-written?" -> "refresh mode\n(confirm with user)" [label="no / auto-generated"];
     "Check AGENTS.md exists?" -> "Check README.md / docs/ exist?" [label="no"];
     "Check README.md / docs/ exist?" -> "generate mode\n(note existing files)" [label="yes"];
@@ -42,14 +46,24 @@ digraph mode_detection {
 
 モード確定後、ユーザーに報告して承認を得てからフェーズ 1 に進む。
 
+**破棄 (discard) → generate モード**: 旧 AGENTS.md をリネーム後、generate モードで進行する。
+旧ファイルの内容はサブエージェントに一切渡さない。コードベースのみを根拠とする。
+
 ## Naming Conflict Resolution
 
 既存ファイルとの衝突を検出した場合、ユーザーに選択肢を提示する。
 
 **AGENTS.md が既存 (プロジェクト固有ルール等)**:
-- A: 既存 AGENTS.md に新セクションをマージ
-- B: 既存を `AGENTS.original.md` にリネームし、新規 AGENTS.md から `@` import
-- C: AGENTS.md は触らず、docs/ 配下のみ生成
+- A: 既存 AGENTS.md に新セクションをマージ → **extend モード維持**
+- B: 既存を `AGENTS.original.md` にリネームし、新規 AGENTS.md から `@` import → **extend モード維持**
+- C: AGENTS.md は触らず、docs/ 配下のみ生成 → **generate モード (AGENTS.md スキップ)**
+- D: 既存を破棄 (リネーム) し、ゼロから再作成 → **generate モードにフォールバック**
+
+**重要: 選択肢 D (破棄→再作成) の場合**:
+- リネーム後のファイル (`AGENTS.original.md` 等) の内容をサブエージェントに渡さない
+- モードを generate に切り替え、extend/refresh 固有の指示を適用しない
+- investigator の「既存ドキュメント」欄には旧 AGENTS.md を含めない
+- コードベースのみを根拠に新規作成する
 
 **CLAUDE.md が既存 (`@AGENTS.md` 以外の内容あり)**:
 - A: 既存内容を保持し `@./AGENTS.md` を先頭に追加
