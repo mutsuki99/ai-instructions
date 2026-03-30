@@ -83,6 +83,7 @@ ln -sf ~/.ai-instructions/skills/generating-project-docs ~/.codex/skills/
 - `topics/chinese-mix.md`: 中国語（簡体字/繁体字）混入防止ルール
 - `topics/tool-exec-report.md`: ツール実行時の影響報告
 - `topics/input-noise.md`: 入力ノイズ（制御シーケンス）正規化ルール
+- `topics/safe-behavior.md`: 調査時の read-only 制約・想定外時の中断報告
 
 ## リポジトリ運用ルール
 - `local/repo-maintenance.md`: 運用の詳細手順

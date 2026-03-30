@@ -30,6 +30,8 @@
 - **macOS×Docker(colima)** の癖が出るときは「topics/macos-colima.md」を参照。
 - **ツール実行の許可を求めるとき**は `topics/tool-exec-report.md` に従い、操作種別・影響範囲・認証情報・不可逆性・外部送信先を構造化して提示する（参照系は対象外）。
 - **入力に制御シーケンスが混入している疑い**があるときは「topics/input-noise.md」を参照（正規化してから解釈する）。
+- **調査・探索タスク**では read-only 操作のみ使用し、ファイル編集・書き込み・破壊的コマンドを一切行わない（詳細: `topics/safe-behavior.md`）。
+- **想定外の状況**に遭遇したら作業を中断しユーザーに報告する。ユーザーが明示的に「中断せず続行」を指示済みの場合のみスキップ可（詳細: `topics/safe-behavior.md`）。
 
 ## Index（トピック別詳細）
 - topics/language.md … 日本語優先＋英語補助の詳細
@@ -49,3 +51,4 @@
 - topics/chinese-mix.md … 中国語（簡体字／繁体字）混入の防止
 - topics/tool-exec-report.md … ツール実行時の影響報告（aws/gh/curl 等の許可判断材料）
 - topics/input-noise.md … Input Normalization / Control Sequence Workaround
+- topics/safe-behavior.md … 調査時の read-only 制約・想定外時の中断報告
