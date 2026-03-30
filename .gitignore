@@ -1,3 +1,5 @@
 tmp/
 scripts/__pycache__/
 .serena/
+.claude/
+.venv/
