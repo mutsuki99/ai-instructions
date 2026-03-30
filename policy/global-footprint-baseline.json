@@ -2,8 +2,8 @@
   "model": "gpt-5",
   "files": {
     "core.md": {
-      "lines": 54,
-      "token_count": 1414
+      "lines": 52,
+      "token_count": 1134
     },
     "topics/chinese-mix.md": {
       "lines": 23,
@@ -97,8 +97,8 @@
   "groups": {
     "core": {
       "file_count": 1,
-      "lines": 54,
-      "token_count": 1414
+      "lines": 52,
+      "token_count": 1134
     },
     "topics": {
       "file_count": 18,
@@ -112,9 +112,9 @@
     },
     "all": {
       "file_count": 23,
-      "lines": 966,
-      "token_count": 15198
+      "lines": 964,
+      "token_count": 14918
     }
   },
-  "generated_at": "2026-03-30T13:02:38.914998+00:00"
+  "generated_at": "2026-03-30T13:28:53.842571+00:00"
 }
