@@ -1,6 +1,6 @@
-# AGENTS.md (project rules for ~/.ai-instructions)
+# AGENTS.md (project rules for ai-instructions)
 
-このファイルは、このリポジトリ（`~/.ai-instructions`）を編集するときの
+このファイルは、このリポジトリ（`ai-instructions`）を編集するときの
 プロジェクト専用ルールです。
 
 ## 読み取り順序（起点）
@@ -29,5 +29,4 @@
 ## 変更時の必須ルール
 - 変更手順・同期ルールの詳細は `local/repo-maintenance.md` を参照する。
 - グローバルルール増減の監視は `local/global-rule-monitoring.md` を参照する。
-- このリポジトリでは `git push` を行わず、変更はローカルコミットで管理する。
 - `scripts/check-all.sh` を「変更の区切りごと」と「コミット直前」に実行する。

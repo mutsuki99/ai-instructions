@@ -34,7 +34,8 @@
     "scripts/check-size.py",
     "scripts/check_global_footprint.py",
     "scripts/update_global_footprint_baseline.py",
-    "scripts/check-all.sh"
+    "scripts/check-all.sh",
+    "LICENSE"
   ],
   "must_include": [
     {
