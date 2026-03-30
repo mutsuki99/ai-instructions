@@ -14,6 +14,9 @@ Task tool (general-purpose / Explore):
     パス: [プロジェクトルートの絶対パス]
     モード: [generate / extend / refresh]
     既存ドキュメント: [ファイル一覧、または「なし」]
+    <!-- generate モード (破棄→再作成) の場合:
+         リネーム済みの旧ファイル (AGENTS.original.md 等) は「なし」扱いとし、
+         既存ドキュメントに含めない。コードベースのみを調査対象とする -->
 
     ## 調査手順
 
