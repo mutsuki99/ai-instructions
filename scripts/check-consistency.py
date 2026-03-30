@@ -174,15 +174,32 @@ def check_forbidden_patterns(config: dict, result: CheckResult) -> None:
                         )
 
 
-def _extract_readme_topics(readme_text: str) -> set[str]:
+def _extract_readme_topic_dirs(readme_text: str) -> set[str]:
+    """README からトピックのサブディレクトリ名を抽出する。
+
+    以下の形式に対応:
+    - リスト形式: `- `topics/git/` … Git 運用`
+    - 表形式:     `| `topics/git/` | Git 運用 | ... |`
+    """
     return set(
-        re.findall(r"^-\s+`?topics/([^\s`]+\.md)`?\s*[：:….]", readme_text, flags=re.MULTILINE)
+        re.findall(
+            r"`topics/([a-z][a-z0-9_-]*)/?`",
+            readme_text,
+        )
     )
 
 
-def _extract_core_topics(core_text: str) -> set[str]:
+def _extract_core_topic_dirs(core_text: str) -> set[str]:
+    """core.md の Index からトピックのサブディレクトリ名を抽出する。
+
+    `- topics/git/ … Git 運用` のようなディレクトリ参照を想定。
+    """
     return set(
-        re.findall(r"^-\s+topics/([^\s`]+\.md)\s*[：:….]", core_text, flags=re.MULTILINE)
+        re.findall(
+            r"^-\s+topics/([a-z][a-z0-9_-]*)/?(?:\s+[：:….].*)?\s*$",
+            core_text,
+            flags=re.MULTILINE,
+        )
     )
 
 
@@ -196,22 +213,34 @@ def check_topic_indexes(config: dict, result: CheckResult) -> None:
         result.error(f"topics ディレクトリが見つかりません: {topics_dir.relative_to(ROOT)}")
         return
 
-    actual_topics = {p.name for p in topics_dir.glob("*.md") if p.is_file()}
+    # topics/ 直下のサブディレクトリ（.md を含むもの）を収集
+    actual_dirs: set[str] = set()
+    for child in sorted(topics_dir.iterdir()):
+        if child.is_dir() and any(child.rglob("*.md")):
+            actual_dirs.add(child.name)
+
+    # topics/ 直下に直接 .md ファイルが残っていないか確認
+    stray_files = sorted(p.name for p in topics_dir.glob("*.md") if p.is_file())
+    if stray_files:
+        result.error(
+            f"topics/ 直下に .md ファイルが残っています（サブディレクトリへ移動してください）: "
+            f"{', '.join(stray_files)}"
+        )
 
     if not readme_file.exists() or not core_file.exists():
         result.error("README.md または core.md が見つからないため index チェックを実行できません")
         return
 
-    readme_topics = _extract_readme_topics(read_text(readme_file))
-    core_topics = _extract_core_topics(read_text(core_file))
+    readme_dirs = _extract_readme_topic_dirs(read_text(readme_file))
+    core_dirs = _extract_core_topic_dirs(read_text(core_file))
 
-    for label, listed in (("README", readme_topics), ("core", core_topics)):
-        missing = sorted(actual_topics - listed)
-        extra = sorted(listed - actual_topics)
+    for label, listed in (("README", readme_dirs), ("core", core_dirs)):
+        missing = sorted(actual_dirs - listed)
+        extra = sorted(listed - actual_dirs)
         if missing:
-            result.error(f"{label} に未記載の topics があります: {', '.join(missing)}")
+            result.error(f"{label} に未記載の topics サブディレクトリがあります: {', '.join(missing)}")
         if extra:
-            result.error(f"{label} に実在しない topics 記載があります: {', '.join(extra)}")
+            result.error(f"{label} に実在しない topics サブディレクトリ記載があります: {', '.join(extra)}")
 
 
 def print_result(result: CheckResult) -> int:

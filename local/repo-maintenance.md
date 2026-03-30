@@ -13,9 +13,10 @@
 - Git/PR 運用トピック変更時は `entrypoints/codex-app-commit-instructions.md` と `entrypoints/codex-app-pr-instructions.md` を同一変更で同期する。
 
 ## 変更前チェック（最低限）
-- 参照パスが実在すること（`topics/*`, `entrypoints/*`, `local/*`）。
+- 参照パスが実在すること（`topics/**/*`, `entrypoints/*`, `local/*`）。
 - 追加したトピックが `README.md` と `core.md` の両方から辿れること。
-- `core.md` / `topics/*.md` / `entrypoints/*` にローカル専用ドキュメント参照が紛れ込んでいないこと。
+- `core.md` / `topics/**/*.md` / `entrypoints/*` にローカル専用ドキュメント参照が紛れ込んでいないこと。
+- `topics/` 直下は 1 段のサブディレクトリのみ許可（2 段以上のネストは禁止）。
 
 ## トークン予算と常駐/オンデマンド方針
 
@@ -25,7 +26,7 @@
 - `@import`（`@` ディレクティブ）はオンデマンドではなく **常駐**（起動時に全展開）である。
 
 ### 原則
-- **常駐は `core.md` のみ**。`topics/*.md` は `@import` しない。
+- **常駐は `core.md` のみ**。`topics/**/*.md` は `@import` しない。
 - `core.md` の Always-on rules に各トピックのパスと要約を記載し、エージェントが必要時に自力で読みに行く導線を維持する。
 - 新しいトピックを追加する場合も、`core.md` の Always-on rules / Index にパスを追記するだけとし、`@import` は追加しない。
 
