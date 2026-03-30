@@ -1,0 +1,160 @@
+---
+name: generating-project-docs
+description: Use when a project lacks documentation (no AGENTS.md, minimal README only) and needs docs generated from codebase, or when existing docs need extending or refreshing
+---
+
+# Generating Project Docs
+
+コードベースを解析し、AI エージェント向け (AGENTS.md) と人間向け (README.md) のドキュメント一式を日本語で生成・拡充するスキル。
+
+4 フェーズをサブエージェントで実行し、メインエージェントがオーケストレーションとユーザー承認ゲートを担う。
+
+## When to Use
+
+- プロジェクトにドキュメントがない、または簡易 README のみ
+- 既存ドキュメントが古い、不完全、コードと乖離している
+- AI エージェントが初見で作業できる AGENTS.md が欲しい
+
+## Mode Detection
+
+スキル起動時、対象プロジェクトのルートを検査してモードを決定する。
+
+```dot
+digraph mode_detection {
+    "Check AGENTS.md exists?" [shape=diamond];
+    "Read content" [shape=box];
+    "Hand-written?" [shape=diamond];
+    "extend mode" [shape=box style=filled fillcolor=lightyellow];
+    "refresh mode\n(confirm with user)" [shape=box style=filled fillcolor=lightyellow];
+    "Check README.md / docs/ exist?" [shape=diamond];
+    "generate mode\n(note existing files)" [shape=box style=filled fillcolor=lightyellow];
+    "generate mode\n(from scratch)" [shape=box style=filled fillcolor=lightyellow];
+
+    "Check AGENTS.md exists?" -> "Read content" [label="yes"];
+    "Read content" -> "Hand-written?";
+    "Hand-written?" -> "extend mode" [label="yes"];
+    "Hand-written?" -> "refresh mode\n(confirm with user)" [label="no / auto-generated"];
+    "Check AGENTS.md exists?" -> "Check README.md / docs/ exist?" [label="no"];
+    "Check README.md / docs/ exist?" -> "generate mode\n(note existing files)" [label="yes"];
+    "Check README.md / docs/ exist?" -> "generate mode\n(from scratch)" [label="no"];
+}
+```
+
+モード確定後、ユーザーに報告して承認を得てからフェーズ 1 に進む。
+
+## Naming Conflict Resolution
+
+既存ファイルとの衝突を検出した場合、ユーザーに選択肢を提示する。
+
+**AGENTS.md が既存 (プロジェクト固有ルール等)**:
+- A: 既存 AGENTS.md に新セクションをマージ
+- B: 既存を `AGENTS.original.md` にリネームし、新規 AGENTS.md から `@` import
+- C: AGENTS.md は触らず、docs/ 配下のみ生成
+
+**CLAUDE.md が既存 (`@AGENTS.md` 以外の内容あり)**:
+- A: 既存内容を保持し `@./AGENTS.md` を先頭に追加
+- B: 既存を `CLAUDE.original.md` にリネーム
+
+デフォルト: AGENTS.md をルートに配置、CLAUDE.md は `@./AGENTS.md` のみ。
+
+## Phase Flow
+
+```dot
+digraph phases {
+    rankdir=TB;
+
+    subgraph cluster_ph1 {
+        label="Ph.1 Investigation";
+        "Dispatch investigator\n(./investigator-prompt.md)" [shape=box];
+        "Receive investigation-report" [shape=box];
+    }
+
+    subgraph cluster_ph2 {
+        label="Ph.2 Structure Design";
+        "Dispatch designer\n(./designer-prompt.md)" [shape=box];
+        "Receive structure-proposal" [shape=box];
+        "USER APPROVAL" [shape=diamond style=filled fillcolor=orange];
+        "User feedback" [shape=box];
+    }
+
+    subgraph cluster_ph3 {
+        label="Ph.3 Document Generation";
+        "For each doc in approved structure" [shape=box];
+        "Dispatch writer\n(./writer-prompt.md)" [shape=box];
+        "Collect generated doc" [shape=box];
+        "More docs?" [shape=diamond];
+    }
+
+    subgraph cluster_ph4 {
+        label="Ph.4 Review";
+        "Dispatch reviewer\n(./reviewer-prompt.md)" [shape=box];
+        "Review result" [shape=diamond];
+        "Fix issues" [shape=box];
+        "Iteration count < 3?" [shape=diamond];
+        "Escalate to user" [shape=box];
+        "FINAL USER APPROVAL" [shape=diamond style=filled fillcolor=orange];
+    }
+
+    "Write files to disk" [shape=box style=filled fillcolor=lightgreen];
+
+    "Dispatch investigator\n(./investigator-prompt.md)" -> "Receive investigation-report";
+    "Receive investigation-report" -> "Dispatch designer\n(./designer-prompt.md)";
+    "Dispatch designer\n(./designer-prompt.md)" -> "Receive structure-proposal";
+    "Receive structure-proposal" -> "USER APPROVAL";
+    "USER APPROVAL" -> "For each doc in approved structure" [label="approved"];
+    "USER APPROVAL" -> "User feedback" [label="rejected"];
+    "User feedback" -> "Dispatch designer\n(./designer-prompt.md)";
+
+    "For each doc in approved structure" -> "Dispatch writer\n(./writer-prompt.md)";
+    "Dispatch writer\n(./writer-prompt.md)" -> "Collect generated doc";
+    "Collect generated doc" -> "More docs?";
+    "More docs?" -> "Dispatch writer\n(./writer-prompt.md)" [label="yes"];
+    "More docs?" -> "Dispatch reviewer\n(./reviewer-prompt.md)" [label="no"];
+
+    "Dispatch reviewer\n(./reviewer-prompt.md)" -> "Review result";
+    "Review result" -> "FINAL USER APPROVAL" [label="PASS"];
+    "Review result" -> "Fix issues" [label="FAIL"];
+    "Fix issues" -> "Iteration count < 3?";
+    "Iteration count < 3?" -> "Dispatch reviewer\n(./reviewer-prompt.md)" [label="yes"];
+    "Iteration count < 3?" -> "Escalate to user" [label="no"];
+    "Escalate to user" -> "FINAL USER APPROVAL";
+    "FINAL USER APPROVAL" -> "Write files to disk" [label="approved"];
+}
+```
+
+## Sub-agent Dispatch Rules
+
+1. **コンテキストはテキスト貼り付け**: サブエージェントにファイルを読ませない。必要な情報は全てプロンプトに含める
+2. **モデル選択**:
+   - Ph.1 調査: capable (コードベース理解に判断力が必要)
+   - Ph.2 設計: capable (最重要フェーズ)
+   - Ph.3 生成: standard (仕様が明確なら十分)
+   - Ph.4 レビュー: capable (品質判断に判断力が必要)
+3. **エスカレーション**: サブエージェントが BLOCKED / NEEDS_CONTEXT を返したら、追加情報を提供して再ディスパッチ。解決しなければユーザーにエスカレーション
+
+## Output Conventions
+
+- **言語**: 日本語。技術用語 (ファイル名、コマンド、ライブラリ名) は英語/ASCII
+- **AGENTS.md**: 最大 300 行。インデックス指向、詳細は docs/ へ委譲
+- **CLAUDE.md**: `@./AGENTS.md` のみ (固定テンプレート)
+- **README.md**: 人間向け入口。AGENTS.md と重複する場合は README.md を正とする
+- **docs/*.md**: 1 ファイル 200-500 行。冒頭に目的を 1 文。相互リンクは相対パス
+- **不確実箇所**: `<!-- TODO: 要確認 -->` コメントを残す
+- **情報の単一性**: 同じ情報を複数ファイルに書かない。参照リンクで対応
+
+## Extend / Refresh Mode
+
+既存ドキュメントがある場合の追加ルール:
+
+- Ph.1 調査にギャップ分析を含める (不足・陳腐化・冗長)
+- Ph.2 設計は差分提案 (追加セクション / 更新セクション / 削除セクション)
+- Ph.3 生成は上書きではなく編集操作
+- Ph.4 レビューは既存内容との整合性も検証
+- 新規追加箇所に `<!-- NEW -->` コメントを付与
+
+## Prompt Templates
+
+- `./investigator-prompt.md` -- Ph.1 調査サブエージェント
+- `./designer-prompt.md` -- Ph.2 構造設計サブエージェント
+- `./writer-prompt.md` -- Ph.3 ドキュメント生成サブエージェント
+- `./reviewer-prompt.md` -- Ph.4 レビューサブエージェント
