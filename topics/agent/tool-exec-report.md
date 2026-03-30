@@ -98,5 +98,5 @@ curl -X POST https://api.example.com/webhook -d '{"event":"deploy"}'
   誤った安心感を与える。
 - 判断材料として事実を提示し、推測を混ぜない。
   不明な項目がある場合は「不明（理由）」と明記する。
-- 既存の承認フロー（`git-write-operations.md`, `security-deps.md`）と
+- 既存の承認フロー（`topics/git/write-operations.md`, `topics/ops/security-deps.md`）と
   矛盾しない。それらのフローにこの報告を追加で付与する形とする。

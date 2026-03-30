@@ -31,7 +31,7 @@ ln -sf ~/.ai-instructions/entrypoints/codex-AGENTS.md ~/.codex/AGENTS.md
 - `entrypoints/codex-app-commit-instructions.md`
 - `entrypoints/codex-app-pr-instructions.md`
 
-`topics/git-workflow.md` 等の関連トピックを更新した場合は、同じ変更内で上記 2 ファイルも必ず同期更新する。
+`topics/git/` 等の関連トピックを更新した場合は、同じ変更内で上記 2 ファイルも必ず同期更新する。
 
 ### Skills
 ```sh
@@ -66,24 +66,14 @@ ln -sf ~/.ai-instructions/skills/generating-project-docs ~/.codex/skills/
 
 ## トピック一覧
 
-- `topics/language.md`: 日本語優先・英語補助の表記方針
-- `topics/personality.md`: 性格方針
-- `topics/security-deps.md`: 依存追加時のセキュリティ要件と承認フロー
-- `topics/git-workflow.md`: Git 運用ルールの総合入口
-- `topics/prefix-rules.md`: 許可ルールの prefix 正規化（git/gh/aws read-only）
-- `topics/git-branching.md`: ブランチ作成起点・分岐前同期・push 前同期
-- `topics/git-write-operations.md`: git 書き込み操作の安全実行フロー
-- `topics/git-commit-messages.md`: コミットメッセージとバッククォート事故防止
-- `topics/sdd.md`: SDD（仕様駆動開発）運用ルール
-- `topics/context-integrity.md`: Context Rot / Confusion / Poisoning 対策ルール
-- `topics/pr.md`: PR 作成・レビュー運用
-- `topics/tdd.md`: TDD 運用ルール
-- `topics/deploy.md`: デプロイ運用ルール
-- `topics/macos-colima.md`: macOS × Docker（colima）運用指針
-- `topics/chinese-mix.md`: 中国語（簡体字/繁体字）混入防止ルール
-- `topics/tool-exec-report.md`: ツール実行時の影響報告
-- `topics/input-noise.md`: 入力ノイズ（制御シーケンス）正規化ルール
-- `topics/safe-behavior.md`: 調査時の read-only 制約・想定外時の中断報告
+| ディレクトリ | 内容 | ファイル |
+|-------------|------|---------|
+| `topics/lang/` | 言語・性格・表記方針 | communication |
+| `topics/git/` | Git 運用 | workflow, branching, write-operations, commit-messages, prefix-rules |
+| `topics/dev/` | 開発方法論 | sdd, tdd, context-integrity |
+| `topics/ops/` | プロセス・承認フロー | pr, deploy, security-deps |
+| `topics/agent/` | エージェント動作制約 | tool-exec-report, safety |
+| `topics/env/` | 環境固有 | macos-colima |
 
 ## リポジトリ運用ルール
 - `local/repo-maintenance.md`: 運用の詳細手順

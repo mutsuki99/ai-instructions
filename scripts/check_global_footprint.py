@@ -11,7 +11,7 @@ import tiktoken
 ROOT = Path(__file__).resolve().parent.parent
 BASELINE_PATH = ROOT / "policy" / "global-footprint-baseline.json"
 MODEL_NAME = "gpt-5"
-TARGET_GLOBS = ("core.md", "topics/*.md", "entrypoints/*.md")
+TARGET_GLOBS = ("core.md", "topics/**/*.md", "entrypoints/*.md")
 
 
 def resolve_encoder():

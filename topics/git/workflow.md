@@ -11,15 +11,15 @@
 - 作業ブランチは `main` / `master` / ユーザー指定リリースブランチの最新コミットから作成する（作成前に `fetch` + `pull --ff-only` で同期）。
 
 ### 詳細トピック
-- `topics/git-branching.md`
+- `topics/git/branching.md`
   - upstream/origin 判定
   - 分岐前の同期手順
   - push 前の上流更新チェックと rebase フロー
-- `topics/git-write-operations.md`
+- `topics/git/write-operations.md`
   - 読み取り系 / 書き込み系コマンドの分類
   - 書き込み操作の標準フロー
   - `git add` での誤追加防止
-- `topics/git-commit-messages.md`
+- `topics/git/commit-messages.md`
   - バッククォート事故防止
   - Conventional Commits 日本語運用
   - `Breaking` / `Tests` メタ情報

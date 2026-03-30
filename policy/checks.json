@@ -4,21 +4,21 @@
     "AGENTS.md",
     "CLAUDE.md",
     "core.md",
-    "topics/language.md",
-    "topics/personality.md",
-    "topics/security-deps.md",
-    "topics/git-workflow.md",
-    "topics/prefix-rules.md",
-    "topics/git-branching.md",
-    "topics/git-write-operations.md",
-    "topics/git-commit-messages.md",
-    "topics/sdd.md",
-    "topics/pr.md",
-    "topics/tdd.md",
-    "topics/deploy.md",
-    "topics/macos-colima.md",
-    "topics/chinese-mix.md",
-    "topics/input-noise.md",
+    "topics/lang/communication.md",
+    "topics/git/workflow.md",
+    "topics/git/branching.md",
+    "topics/git/write-operations.md",
+    "topics/git/commit-messages.md",
+    "topics/git/prefix-rules.md",
+    "topics/dev/sdd.md",
+    "topics/dev/tdd.md",
+    "topics/dev/context-integrity.md",
+    "topics/ops/pr.md",
+    "topics/ops/deploy.md",
+    "topics/ops/security-deps.md",
+    "topics/agent/tool-exec-report.md",
+    "topics/agent/safety.md",
+    "topics/env/macos-colima.md",
     "entrypoints/codex-AGENTS.md",
     "entrypoints/claude-CLAUDE.md",
     "entrypoints/codex-app-commit-instructions.md",
@@ -60,13 +60,13 @@
       "file": "core.md",
       "patterns": [
         "`git commit` 実行前",
-        "topics/git-commit-messages.md",
+        "topics/git/commit-messages.md",
         "本文必須項目を満たす"
       ]
     },
     {
       "name": "トピック: ブランチ事前確認ルール",
-      "file": "topics/git-workflow.md",
+      "file": "topics/git/workflow.md",
       "patterns": [
         "今回タスクと無関係なトピックブランチ",
         "作業ブランチを作成または切り替えてから着手"
@@ -74,7 +74,7 @@
     },
     {
       "name": "トピック: マージ済みブランチ整理ルール",
-      "file": "topics/git-branching.md",
+      "file": "topics/git/branching.md",
       "patterns": [
         "作業完了後のブランチ整理",
         "git branch --merged main",
@@ -85,13 +85,13 @@
       "name": "グローバル: デプロイ差分確認ルール",
       "file": "core.md",
       "patterns": [
-        "topics/deploy.md",
+        "topics/ops/deploy.md",
         "想定外差分があればデプロイせず報告"
       ]
     },
     {
       "name": "トピック: デプロイ差分確認ルール",
-      "file": "topics/deploy.md",
+      "file": "topics/ops/deploy.md",
       "patterns": [
         "公式の diff/plan",
         "想定外差分がある場合、**デプロイは実行しない**",
@@ -168,10 +168,10 @@
       "name": "Codex App Commit 指示の正本同期",
       "entrypoint": "entrypoints/codex-app-commit-instructions.md",
       "sources": [
-        "topics/git-workflow.md",
-        "topics/git-branching.md",
-        "topics/git-write-operations.md",
-        "topics/git-commit-messages.md"
+        "topics/git/workflow.md",
+        "topics/git/branching.md",
+        "topics/git/write-operations.md",
+        "topics/git/commit-messages.md"
       ],
       "required_keywords": [
         "git branch --show-current",
@@ -189,8 +189,8 @@
       "name": "Codex App PR 指示の正本同期",
       "entrypoint": "entrypoints/codex-app-pr-instructions.md",
       "sources": [
-        "topics/pr.md",
-        "topics/git-workflow.md"
+        "topics/ops/pr.md",
+        "topics/git/workflow.md"
       ],
       "required_keywords": [
         "git branch --show-current",
@@ -212,7 +212,7 @@
       "name": "グローバル設定からプロジェクト専用ドキュメントを参照しない",
       "globs": [
         "core.md",
-        "topics/*.md",
+        "topics/**/*.md",
         "entrypoints/*.md"
       ],
       "patterns": [
@@ -261,7 +261,7 @@
     },
     {
       "name": "Topics",
-      "glob": "topics/*.md",
+      "glob": "topics/**/*.md",
       "soft": { "lines": 120, "token_count": 2000 },
       "hard": { "lines": 220, "token_count": 3200 }
     }
@@ -271,12 +271,12 @@
       "name": "Claude Code 高頻度参照セット合算",
       "files": [
         "core.md",
-        "topics/security-deps.md",
-        "topics/git-workflow.md",
-        "topics/sdd.md",
-        "topics/context-integrity.md",
-        "topics/tdd.md",
-        "topics/deploy.md"
+        "topics/ops/security-deps.md",
+        "topics/git/workflow.md",
+        "topics/dev/sdd.md",
+        "topics/dev/context-integrity.md",
+        "topics/dev/tdd.md",
+        "topics/ops/deploy.md"
       ],
       "soft": { "token_count": 7000 },
       "hard": { "token_count": 9000 }
