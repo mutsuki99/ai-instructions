@@ -104,6 +104,8 @@ Task tool (general-purpose / Explore):
     - Scope: small / medium / large
     - Rationale: (判定根拠)
     - Dedicated docs candidates: (独立ドキュメントが必要そうなトピックと根拠)
+    - Source size hints: (docs candidate ごとの関連ファイル数と概算合計行数)
+      - (トピック名): ~N files, ~M lines total
     ```
 
     ## 制約
