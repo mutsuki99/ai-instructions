@@ -6,3 +6,6 @@
 # topics/*.md はオンデマンド参照
 # core.md 内の Always-on rules にパスが記載されているため、
 # 該当する作業が発生した時点で自分で読みに行くこと。
+
+## Claude Code 固有ルール
+- ユーザーに選択・判断を求める場合は `AskUserQuestion` ツールを使うこと。
