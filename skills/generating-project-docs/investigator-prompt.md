@@ -103,9 +103,43 @@ Task tool (general-purpose / Explore):
     ## Complexity Assessment
     - Scope: small / medium / large
     - Rationale: (判定根拠)
-    - Dedicated docs candidates: (独立ドキュメントが必要そうなトピックと根拠)
-    - Source size hints: (docs candidate ごとの関連ファイル数と概算合計行数)
-      - (トピック名): ~N files, ~M lines total
+
+    ## Docs Candidate Assessment
+
+    以下の 5 候補カテゴリについて、調査結果に基づき該当/非該当を判定する。
+    各カテゴリは「何を書くか」ではなく「どの作業文脈に対応するか」で定義されている。
+
+    | カテゴリ ID | 作業文脈 | 採用の判断基準 |
+    |---|---|---|
+    | architecture | ロジック変更・バグ調査 | エントリポイントから処理完了まで 3+ モジュールを跨ぐ |
+    | operations | デプロイ・運用・障害対応 | CI/CD, デプロイ設定, systemd/cron 等の運用構成がある |
+    | configuration | 設定変更・環境追加 | 設定ファイルが 2+ 形式、または環境別パラメータが 10+ |
+    | testing | テスト追加・修正 | テスト固有の前提条件がコード直読みでは分かりにくい |
+    | integration | 外部連携の変更 | 外部 API / メッセージキュー等、プロジェクト外との境界が複雑 |
+
+    各カテゴリを以下のフォーマットで出力する。
+
+    ### architecture
+    - 該当: [yes / no]
+    - 理解コスト (該当 yes の場合のみ):
+      - 分散度: [低/高] -- (理解に必要なファイルが 2+ ディレクトリに跨がるか)
+      - 間接性: [低/高] -- (エントリポイントから実処理まで何段の委譲があるか)
+      - 暗黙知: [低/高] -- (コードに書かれていない前提知識が必要か)
+    - 関連ファイル: (パス一覧)
+    - 推定規模: ~N files, ~M lines
+    - 判定理由: (1-2 文。非該当の場合も必須)
+
+    ### operations
+    (同構造)
+
+    ### configuration
+    (同構造)
+
+    ### testing
+    (同構造)
+
+    ### integration
+    (同構造)
     ```
 
     ## 制約
