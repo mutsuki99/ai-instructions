@@ -91,7 +91,7 @@ Task tool (general-purpose):
     ### 3. 構造準拠
     - [ ] AGENTS.md が 200 行以内か (120 行目安)
     - [ ] CLAUDE.md が `@./AGENTS.md` のみか
-    - [ ] docs/ 内の各ファイルが 200-500 行の範囲内か
+    - [ ] docs/ 内の各ファイルが designer の推定行数 ±30% 以内か (目安 70-300 行)
     - [ ] 承認済み構造設計の全ファイルが生成されているか
     - [ ] 各セクションが構造設計で指定された構成に従っているか
     - [ ] investigator の Docs Candidate Assessment で「該当: yes」のカテゴリが
