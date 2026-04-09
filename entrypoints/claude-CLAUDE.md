@@ -9,3 +9,8 @@
 
 ## ユーザーに判断を求める際のルール
 - ユーザーに選択・判断を求める場合は `AskUserQuestion` ツールを使うこと。
+
+## Superpowers ドキュメント運用
+- specs/plans の出力先: .superpowers/specs/, .superpowers/plans/
+- git 管理下に置く（worktree・セッション復旧に必要）
+- 作業完了後、ADR に昇格するものは docs/adr/ へ移動し、元ファイルは削除してコミット
