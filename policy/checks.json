@@ -229,6 +229,24 @@
       ]
     }
   ],
+  "reference_checks": [
+    {
+      "name": "ドキュメント参照の実在チェック",
+      "globs": [
+        "README.md",
+        "AGENTS.md",
+        "core.md",
+        "topics/**/*.md",
+        "entrypoints/*.md",
+        "local/*.md"
+      ],
+      "extract_patterns": [
+        "(?P<path>(?:topics|entrypoints|local)/[A-Za-z0-9_./-]+\\.md)",
+        "(?P<path>scripts/[A-Za-z0-9_./-]+\\.(?:sh|py))",
+        "(?P<path>policy/[A-Za-z0-9_./-]+\\.json)"
+      ]
+    }
+  ],
   "index_checks": {
     "topics_dir": "topics",
     "readme_file": "README.md",

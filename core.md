@@ -2,7 +2,7 @@
 
 ## Personal defaults（常駐）
 - 以後の応答は **日本語** を優先してください。
-- この環境は **macOS**（colima 利用想定）です。Docker まわりの制約は `topics/macos-colima.md` を参照してください。
+- この環境は **macOS**（colima 利用想定）です。Docker まわりの制約は `topics/env/macos-colima.md` を参照してください。
 
 ## 推奨 MCP（常駐）
 - 利用可能なら `serena` / `context7` / `github` MCP を優先利用する。
@@ -32,8 +32,8 @@
 - **想定外の状況**に遭遇したら作業を中断しユーザーに報告する。ユーザーが明示的に「中断せず続行」を指示済みの場合のみスキップ可（詳細: `topics/agent/safety.md`）。
 
 ## Index（トピック別詳細）
-- topics/lang/ … 言語・性格・表記方針
-- topics/git/ … Git 運用（ブランチ・書き込み・コミット・prefix）
+- `topics/lang/communication.md` … 言語・性格・表記方針
+- `topics/git/workflow.md` … Git 運用の入口（詳細: branching / write-operations / commit-messages / prefix-rules）
 - topics/dev/ … 開発方法論（SDD・TDD・Context Integrity）
 - topics/ops/ … PR・デプロイ・依存承認
 - topics/agent/ … エージェント動作制約・ツール実行報告

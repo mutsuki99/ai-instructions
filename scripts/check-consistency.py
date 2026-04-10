@@ -174,6 +174,26 @@ def check_forbidden_patterns(config: dict, result: CheckResult) -> None:
                         )
 
 
+def check_reference_paths(config: dict, result: CheckResult) -> None:
+    for rule in config.get("reference_checks", []):
+        rule_name = rule.get("name", "reference_checks")
+        extract_regexes = [re.compile(p) for p in rule.get("extract_patterns", [])]
+        targets = iter_globbed_files(rule.get("globs", []))
+
+        for path in targets:
+            rel = path.relative_to(ROOT).as_posix()
+            for i, line in enumerate(read_text(path).splitlines(), start=1):
+                for regex in extract_regexes:
+                    for match in regex.finditer(line):
+                        ref = match.groupdict().get("path", match.group(0))
+                        ref_path = ROOT / ref
+                        if ref_path.exists():
+                            continue
+                        result.error(
+                            f"[{rule_name}] 参照先が存在しません: {rel}:{i} -> {ref}"
+                        )
+
+
 def _extract_readme_topic_dirs(readme_text: str) -> set[str]:
     """README からトピックのサブディレクトリ名を抽出する。
 
@@ -192,11 +212,12 @@ def _extract_readme_topic_dirs(readme_text: str) -> set[str]:
 def _extract_core_topic_dirs(core_text: str) -> set[str]:
     """core.md の Index からトピックのサブディレクトリ名を抽出する。
 
-    `- topics/git/ … Git 運用` のようなディレクトリ参照を想定。
+    `- topics/git/ … Git 運用` や
+    `- `topics/git/workflow.md` … Git 運用の入口` のような参照を想定。
     """
     return set(
         re.findall(
-            r"^-\s+topics/([a-z][a-z0-9_-]*)/?(?:\s+[：:….].*)?\s*$",
+            r"^-\s+`?topics/([a-z][a-z0-9_-]*)/(?:[^`\s]+)?`?(?:\s+[：:….].*)?\s*$",
             core_text,
             flags=re.MULTILINE,
         )
@@ -271,6 +292,7 @@ def main() -> int:
     check_must_include(config, result)
     check_codex_app_sync(config, result)
     check_forbidden_patterns(config, result)
+    check_reference_paths(config, result)
     check_topic_indexes(config, result)
 
     return print_result(result)
