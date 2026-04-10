@@ -176,7 +176,10 @@ digraph phases {
   これらは docs/ へ委譲するか、都度 ls/glob で確認する
 - **CLAUDE.md**: `@./AGENTS.md` のみ (固定テンプレート)
 - **README.md**: 人間向け入口。AGENTS.md と重複する場合は README.md を正とする
-- **docs/*.md**: 1 ファイル 70-300 行目安。冒頭に目的を 1 文。相互リンクは相対パス
+- **docs/ 配下のファイル**: 1 ファイル 70-300 行目安。冒頭に目的を 1 文。相互リンクは相対パス。
+  ファイルが 3 ファイル以上になる場合はサブディレクトリで整理する。
+  推奨ディレクトリ名: `architecture/`, `operations/`, `configuration/`, `testing/`, `integration/`
+  (Docs Candidate Assessment の 5 分類に対応。designer がプロジェクト固有の名前に変更可能)
 - **不確実箇所**: `<!-- TODO: 要確認 -->` コメントを残す
 - **情報の単一性**: 同じ情報を複数ファイルに書かない。参照リンクで対応
 
