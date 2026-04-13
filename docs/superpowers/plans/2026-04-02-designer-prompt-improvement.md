@@ -57,7 +57,7 @@ Expected: 該当行が表示される
 
 - [ ] **Step 3: check-all.sh を実行**
 
-Run: `cd ~/.ai-instructions/.claude/worktrees/agitated-snyder && bash scripts/check-all.sh`
+Run: `bash scripts/check-all.sh`
 Expected: エラーなし
 
 - [ ] **Step 4: コミット**
@@ -136,7 +136,7 @@ Expected: 3 箇所がヒット
 
 - [ ] **Step 5: check-all.sh を実行**
 
-Run: `cd ~/.ai-instructions/.claude/worktrees/agitated-snyder && bash scripts/check-all.sh`
+Run: `bash scripts/check-all.sh`
 Expected: エラーなし
 
 - [ ] **Step 6: コミット**
@@ -181,7 +181,7 @@ Expected: 該当行が表示される
 
 - [ ] **Step 3: check-all.sh を実行**
 
-Run: `cd ~/.ai-instructions/.claude/worktrees/agitated-snyder && bash scripts/check-all.sh`
+Run: `bash scripts/check-all.sh`
 Expected: エラーなし
 
 - [ ] **Step 4: コミット**
@@ -225,7 +225,7 @@ Expected: 該当行が表示される
 
 - [ ] **Step 3: check-all.sh を実行**
 
-Run: `cd ~/.ai-instructions/.claude/worktrees/agitated-snyder && bash scripts/check-all.sh`
+Run: `bash scripts/check-all.sh`
 Expected: エラーなし
 
 - [ ] **Step 4: コミット**
@@ -252,5 +252,5 @@ git commit -m "feat(docs-skill): anti-template 原則に削除テストを追加
 
 - [ ] **Step 2: check-all.sh を最終実行**
 
-Run: `cd ~/.ai-instructions/.claude/worktrees/agitated-snyder && bash scripts/check-all.sh`
+Run: `bash scripts/check-all.sh`
 Expected: エラーなし

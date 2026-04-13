@@ -129,5 +129,5 @@ git commit -m "feat(docs-skill): 削除テストにコード規模チェック�
 
 - [ ] **Step 2: check-all.sh を実行（uv が利用可能な場合のみ）**
 
-Run: `cd ~/.ai-instructions/.claude/worktrees/agitated-snyder && bash scripts/check-all.sh`
+Run: `bash scripts/check-all.sh`
 Expected: エラーなし（uv 未インストールの場合はスキップ）
