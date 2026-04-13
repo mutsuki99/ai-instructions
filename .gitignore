@@ -3,4 +3,5 @@ scripts/__pycache__/
 .serena/
 .claude/
 .venv/
+.superpowers/
 CLAUDE.local.md

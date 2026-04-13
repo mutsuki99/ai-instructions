@@ -227,6 +227,33 @@
         "^# AGENTS\\.md",
         "^# CLAUDE\\.md"
       ]
+    },
+    {
+      "name": "公開リポジトリにローカルパスを含めない",
+      "globs": [
+        "*.md",
+        "**/*.md"
+      ],
+      "patterns": [
+        "/Users/",
+        "/home/"
+      ],
+      "allow_if_line_matches": [
+        "`/Users/`",
+        "`/home/`"
+      ]
+    },
+    {
+      "name": "公開リポジトリに社内プロジェクト情報を含めない",
+      "globs": [
+        "*.md",
+        "**/*.md"
+      ],
+      "patterns": [
+        "log_uploader",
+        "~/git/cit/"
+      ],
+      "allow_if_line_matches": []
     }
   ],
   "reference_checks": [
