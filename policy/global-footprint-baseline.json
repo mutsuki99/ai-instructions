@@ -42,12 +42,12 @@
       "token_count": 414
     },
     "topics/git/workflow.md": {
-      "lines": 28,
-      "token_count": 436
+      "lines": 29,
+      "token_count": 485
     },
     "topics/git/write-operations.md": {
-      "lines": 21,
-      "token_count": 446
+      "lines": 22,
+      "token_count": 481
     },
     "topics/lang/communication.md": {
       "lines": 56,
@@ -90,8 +90,8 @@
     },
     "topics": {
       "file_count": 15,
-      "lines": 797,
-      "token_count": 12096
+      "lines": 799,
+      "token_count": 12180
     },
     "entrypoints": {
       "file_count": 4,
@@ -100,9 +100,9 @@
     },
     "all": {
       "file_count": 20,
-      "lines": 962,
-      "token_count": 15056
+      "lines": 964,
+      "token_count": 15140
     }
   },
-  "generated_at": "2026-04-13T08:20:05.861611+00:00"
+  "generated_at": "2026-04-13T10:16:24.415400+00:00"
 }
