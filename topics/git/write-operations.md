@@ -4,6 +4,7 @@
 - 変更を伴う git 操作は「高リスクな書き込み操作」として扱う。
 - 読み取りのみ: `git status`, `git diff`, `git log`, `git show`, `git branch`, `git tag`, `git remote -v` など。
 - 書き込み: `git add`, `git commit`, `git push`, `git rebase`, `git merge`, `git reset`（オプション次第）など。
+- `git merge` / `git rebase` による main 統合は `workflow.md` のマージポリシーに従う。
 
 ### 書き込み操作の標準フロー（短縮版）
 - 書き込み操作を扱うときは、**まず実行するコマンドをそのまま提示**する。
