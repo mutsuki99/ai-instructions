@@ -1,4 +1,6 @@
-# PR（Pull Request）作成・レビュー運用
+# PR / Issue 作成・レビュー運用
+
+> **スコープ**: このファイルは PR（Pull Request）と Issue の両方を対象とする。
 
 ## PR（Pull Request）作成・レビュー運用
 
@@ -78,5 +80,16 @@
 - マイグレーション:
 - Runbook 更新:
 ```
+
+## 完了報告（PR / Issue 共通）
+
+- PR または Issue を作成・更新した場合は、**URL を必ず応答に含める**。
+  ユーザーがクリックでブラウザを開けるようにする。
+- URL は Markdown リンクまたはプレーンテキストの URL いずれでもよいが、省略しない。
+- 例:
+  ```
+  PR を作成しました: https://github.com/owner/repo/pull/42
+  Issue を作成しました: https://github.com/owner/repo/issues/15
+  ```
 
 ---
