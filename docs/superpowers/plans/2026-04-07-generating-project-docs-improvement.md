@@ -53,7 +53,7 @@
 
 - [ ] **Step 3: scripts/check-all.sh を実行して構文チェック**
 
-Run: `cd ~/.ai-instructions/.claude/worktrees/sad-einstein && bash scripts/check-all.sh`
+Run: `bash scripts/check-all.sh`
 Expected: エラーなし (WARNING は許容)
 
 - [ ] **Step 4: コミット**
@@ -102,7 +102,7 @@ refs: docs/2026-04-07-generating-project-docs-improvement-design.md Increment 1a
 
 - [ ] **Step 3: scripts/check-all.sh を実行して構文チェック**
 
-Run: `cd ~/.ai-instructions/.claude/worktrees/sad-einstein && bash scripts/check-all.sh`
+Run: `bash scripts/check-all.sh`
 Expected: エラーなし
 
 - [ ] **Step 4: コミット**
@@ -140,7 +140,7 @@ refs: docs/2026-04-07-generating-project-docs-improvement-design.md Increment 1c
 
 - [ ] **Step 2: scripts/check-all.sh を実行して構文チェック**
 
-Run: `cd ~/.ai-instructions/.claude/worktrees/sad-einstein && bash scripts/check-all.sh`
+Run: `bash scripts/check-all.sh`
 Expected: エラーなし
 
 - [ ] **Step 3: コミット**
@@ -212,7 +212,7 @@ refs: docs/2026-04-07-generating-project-docs-improvement-design.md Increment 1d
 
 - [ ] **Step 3: scripts/check-all.sh を実行して構文チェック**
 
-Run: `cd ~/.ai-instructions/.claude/worktrees/sad-einstein && bash scripts/check-all.sh`
+Run: `bash scripts/check-all.sh`
 Expected: エラーなし
 
 - [ ] **Step 4: コミット**
@@ -250,7 +250,7 @@ refs: docs/2026-04-07-generating-project-docs-improvement-design.md Increment 2a
 
 - [ ] **Step 2: scripts/check-all.sh を実行して構文チェック**
 
-Run: `cd ~/.ai-instructions/.claude/worktrees/sad-einstein && bash scripts/check-all.sh`
+Run: `bash scripts/check-all.sh`
 Expected: エラーなし
 
 - [ ] **Step 3: コミット**
@@ -295,7 +295,7 @@ refs: docs/2026-04-07-generating-project-docs-improvement-design.md Increment 2c
 
 - [ ] **Step 2: scripts/check-all.sh を実行して構文チェック**
 
-Run: `cd ~/.ai-instructions/.claude/worktrees/sad-einstein && bash scripts/check-all.sh`
+Run: `bash scripts/check-all.sh`
 Expected: エラーなし
 
 - [ ] **Step 3: コミット**
@@ -345,7 +345,7 @@ refs: docs/2026-04-07-generating-project-docs-improvement-design.md Increment 3a
 
 - [ ] **Step 3: scripts/check-all.sh を実行して構文チェック**
 
-Run: `cd ~/.ai-instructions/.claude/worktrees/sad-einstein && bash scripts/check-all.sh`
+Run: `bash scripts/check-all.sh`
 Expected: エラーなし
 
 - [ ] **Step 4: コミット**
@@ -383,7 +383,7 @@ refs: docs/2026-04-07-generating-project-docs-improvement-design.md Increment 3b
 
 - [ ] **Step 2: scripts/check-all.sh を実行して構文チェック**
 
-Run: `cd ~/.ai-instructions/.claude/worktrees/sad-einstein && bash scripts/check-all.sh`
+Run: `bash scripts/check-all.sh`
 Expected: エラーなし
 
 - [ ] **Step 3: コミット**
@@ -420,7 +420,7 @@ refs: docs/2026-04-07-generating-project-docs-improvement-design.md Increment 3d
 
 - [ ] **Step 2: scripts/check-all.sh を実行して構文チェック**
 
-Run: `cd ~/.ai-instructions/.claude/worktrees/sad-einstein && bash scripts/check-all.sh`
+Run: `bash scripts/check-all.sh`
 Expected: エラーなし
 
 - [ ] **Step 3: コミット**
