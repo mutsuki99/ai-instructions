@@ -3,7 +3,7 @@
   "files": {
     "core.md": {
       "lines": 40,
-      "token_count": 980
+      "token_count": 1000
     },
     "topics/agent/safety.md": {
       "lines": 82,
@@ -57,17 +57,17 @@
       "lines": 38,
       "token_count": 631
     },
-    "topics/ops/pr.md": {
-      "lines": 82,
-      "token_count": 863
+    "topics/ops/pr-issue.md": {
+      "lines": 95,
+      "token_count": 1022
     },
     "topics/ops/security-deps.md": {
       "lines": 66,
       "token_count": 1166
     },
     "entrypoints/claude-CLAUDE.md": {
-      "lines": 11,
-      "token_count": 135
+      "lines": 16,
+      "token_count": 228
     },
     "entrypoints/codex-AGENTS.md": {
       "lines": 10,
@@ -79,30 +79,30 @@
     },
     "entrypoints/codex-app-pr-instructions.md": {
       "lines": 59,
-      "token_count": 658
+      "token_count": 660
     }
   },
   "groups": {
     "core": {
       "file_count": 1,
       "lines": 40,
-      "token_count": 980
+      "token_count": 1000
     },
     "topics": {
       "file_count": 15,
-      "lines": 784,
-      "token_count": 11937
+      "lines": 797,
+      "token_count": 12096
     },
     "entrypoints": {
       "file_count": 4,
-      "lines": 120,
-      "token_count": 1865
+      "lines": 125,
+      "token_count": 1960
     },
     "all": {
       "file_count": 20,
-      "lines": 944,
-      "token_count": 14782
+      "lines": 962,
+      "token_count": 15056
     }
   },
-  "generated_at": "2026-04-07T12:12:54.081232+00:00"
+  "generated_at": "2026-04-13T08:20:05.861611+00:00"
 }

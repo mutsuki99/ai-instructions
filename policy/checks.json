@@ -13,7 +13,7 @@
     "topics/dev/sdd.md",
     "topics/dev/tdd.md",
     "topics/dev/context-integrity.md",
-    "topics/ops/pr.md",
+    "topics/ops/pr-issue.md",
     "topics/ops/deploy.md",
     "topics/ops/security-deps.md",
     "topics/agent/tool-exec-report.md",
@@ -189,7 +189,7 @@
       "name": "Codex App PR 指示の正本同期",
       "entrypoint": "entrypoints/codex-app-pr-instructions.md",
       "sources": [
-        "topics/ops/pr.md",
+        "topics/ops/pr-issue.md",
         "topics/git/workflow.md"
       ],
       "required_keywords": [
