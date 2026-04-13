@@ -66,8 +66,8 @@
       "token_count": 1166
     },
     "entrypoints/claude-CLAUDE.md": {
-      "lines": 16,
-      "token_count": 228
+      "lines": 18,
+      "token_count": 283
     },
     "entrypoints/codex-AGENTS.md": {
       "lines": 10,
@@ -95,14 +95,14 @@
     },
     "entrypoints": {
       "file_count": 4,
-      "lines": 125,
-      "token_count": 1960
+      "lines": 127,
+      "token_count": 2015
     },
     "all": {
       "file_count": 20,
-      "lines": 964,
-      "token_count": 15140
+      "lines": 966,
+      "token_count": 15195
     }
   },
-  "generated_at": "2026-04-13T10:16:24.415400+00:00"
+  "generated_at": "2026-04-13T10:46:18.561673+00:00"
 }

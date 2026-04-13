@@ -2,7 +2,7 @@
 
 ## 背景
 
-`example-project` リポジトリに対して Claude Code (`claude/recursing-hamilton`) と Codex (`codex/docs-regenerate-20260407`) で generating-project-docs スキルを実行し、出力を比較評価した。
+`example-project` リポジトリに対して Claude Code (`claude/<session-branch>`) と Codex (`codex/<session-branch>`) で generating-project-docs スキルを実行し、出力を比較評価した。
 
 ### 検出された主要問題
 
