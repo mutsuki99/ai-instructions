@@ -58,8 +58,8 @@
       "token_count": 631
     },
     "topics/ops/pr-issue.md": {
-      "lines": 95,
-      "token_count": 1022
+      "lines": 109,
+      "token_count": 1166
     },
     "topics/ops/security-deps.md": {
       "lines": 66,
@@ -90,8 +90,8 @@
     },
     "topics": {
       "file_count": 15,
-      "lines": 799,
-      "token_count": 12180
+      "lines": 813,
+      "token_count": 12324
     },
     "entrypoints": {
       "file_count": 4,
@@ -100,9 +100,9 @@
     },
     "all": {
       "file_count": 20,
-      "lines": 966,
-      "token_count": 15195
+      "lines": 980,
+      "token_count": 15339
     }
   },
-  "generated_at": "2026-04-13T10:46:18.561673+00:00"
+  "generated_at": "2026-04-21T10:13:58.187579+00:00"
 }

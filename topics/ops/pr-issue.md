@@ -81,6 +81,20 @@
 - Runbook 更新:
 ```
 
+## AI 作成の明記（PR / Issue / コメント共通）
+
+PR・Issue・コメントを AI（Claude Code / Codex 等）が作成・投稿する場合は、
+本文末尾に以下のいずれかを必ず記載する。
+
+- Claude Code: `🤖 Generated with [Claude Code](https://claude.ai/code)`
+- Codex:       `🤖 Generated with Codex`
+
+**適用範囲：**
+- PR 本文・Issue 本文・レビューコメント・一般コメントすべてを含む
+- 人間がレビュー・編集して投稿する場合でも、AI が原文を生成したなら明記する
+
+---
+
 ## 完了報告（PR / Issue 共通）
 
 - PR または Issue を作成・更新した場合は、**URL を必ず応答に含める**。
