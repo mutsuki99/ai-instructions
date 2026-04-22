@@ -1,5 +1,7 @@
 # Git 書き込み操作
 
+> 本ファイルの全節は `[invariant]` 扱い（Git 安全規約）。
+
 ## Git コマンドの実行ルール
 - 変更を伴う git 操作は「高リスクな書き込み操作」として扱う。
 - 読み取りのみ: `git status`, `git diff`, `git log`, `git show`, `git branch`, `git tag`, `git remote -v` など。
