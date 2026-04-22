@@ -69,5 +69,6 @@
 
 ### モニタリング
 - `scripts/check-all.sh` のサイズチェックで各エントリポイントのトークン数を監視する。
-- Claude 向け常駐合計の目安: **core.md 単体（約 1,100 tokens）を大きく超えないこと**。
-- Codex CLI 向けの目安: **200 tokens 程度**（ブートストラップのみ）。
+- Claude 向け起動時ロード合計の目安: **~1,800 tokens 以内**（`entrypoints/claude-CLAUDE.md` + `@import` される `core.md` の合算）。2026-04-22 時点で約 1,760 tokens。
+- Codex CLI 向けの目安: **~300 tokens 程度**（`entrypoints/codex-AGENTS.md` のブートストラップのみ。`core.md` は初回アクション時に読み込むためここには含めない）。2026-04-22 時点で約 254 tokens。
+- 上記の数値は `rule-scope-boundary` プランでカテゴリタグ（`[invariant]` / `[default]` / `[verify-first]`）と解決順位節を導入した結果であり、**根本削減（解決順位節の `topics/agent/rule-scope.md` への一本化、短縮形タグへの切替など）は別途検討する**。
