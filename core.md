@@ -19,7 +19,7 @@
 4. **速度**
 
 ## Always-on rules（常駐・短縮）
-> 本節は既定で `[invariant]` 扱い。`[verify-first]` の条項のみ行末に `[vf]` を明示する。
+> 本節は既定で `[invariant]` 扱い。`[verify-first]` の条項のみ行末に `[verify-first]` を明示する。
 - **依存追加（npm / cargo / pip 等）**は原則禁止。必要時は `topics/ops/security-deps.md` の承認フローに従う。
 - **編集前**に `git branch --show-current` で確認し、`main` / `master` または今回タスクと不一致なら作業ブランチへ切替（`topics/git/workflow.md`）。
 - **Git 書き込み操作（add/commit/push/rebase 等）**は `topics/git/workflow.md` のフローに従い、特に `push` / `rebase` は承認前提とする。
@@ -31,7 +31,7 @@
 - **ロングセッションや仕様変更が多い作業**では `topics/dev/context-integrity.md` の再同期プロトコルを適用する。
 - **PR / Issue 作成・レビュー**は `topics/ops/pr-issue.md` に従う。**デプロイ作業**は `topics/ops/deploy.md` に従い、想定外差分があればデプロイせず報告する。
 - **作業完了時**は `git branch --merged main` で確認し不要分を `git branch -d` で削除。`-D` は明示指示時のみ。
-- **macOS×Docker(colima)** の癖が出るときは「topics/env/macos-colima.md」を参照。 [vf]
+- **macOS×Docker(colima)** の癖が出るときは「topics/env/macos-colima.md」を参照。 [verify-first]
 - **ツール実行の許可を求めるとき**は `topics/agent/tool-exec-report.md` に従い構造化して提示（参照系は対象外）。
 - **入力に制御シーケンスが混入している疑い**があるときは「topics/agent/safety.md」を参照（正規化してから解釈する）。
 - **調査・探索タスク**では read-only 操作のみ使用し、ファイル編集・書き込み・破壊的コマンドを一切行わない（詳細: `topics/agent/safety.md`）。
