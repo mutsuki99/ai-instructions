@@ -34,7 +34,7 @@
 ## Index（トピック別詳細）
 - `topics/lang/communication.md` … 言語・性格・表記方針
 - `topics/git/workflow.md` … Git 運用の入口（詳細: branching / write-operations / commit-messages / prefix-rules）
-- topics/dev/ … 開発方法論（SDD・TDD・Context Integrity）
+- topics/dev/ … 開発方法論（SDD・TDD・Context Integrity・Review）
 - topics/ops/ … PR / Issue・デプロイ・依存承認
 - topics/agent/ … エージェント動作制約・ツール実行報告
 - topics/env/ … 環境固有（macOS/colima）

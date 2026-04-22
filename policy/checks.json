@@ -13,6 +13,7 @@
     "topics/dev/sdd.md",
     "topics/dev/tdd.md",
     "topics/dev/context-integrity.md",
+    "topics/dev/review.md",
     "topics/ops/pr-issue.md",
     "topics/ops/deploy.md",
     "topics/ops/security-deps.md",
