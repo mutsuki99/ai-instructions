@@ -4,6 +4,7 @@
 正本は `~/.ai-instructions/topics/git/workflow.md` / `~/.ai-instructions/topics/git/branching.md` / `~/.ai-instructions/topics/git/write-operations.md` / `~/.ai-instructions/topics/git/commit-messages.md`。
 
 ## 基本方針
+> 本節は `[invariant]` 扱い（Git 安全手順）。
 - 作業開始時に `git branch --show-current` を確認し、`main` / `master` または今回タスクと不一致のブランチなら、そのまま編集せず `git switch -c feat/<topic>` などで作業ブランチを作成/切り替える。
 - 作業ブランチは `main` / `master` / 指定リリースブランチを起点にする。作成前に `git fetch <upstream> --prune` と `git pull --ff-only <upstream> <base>` で起点を最新化してから分岐する。
 - `git add` / `git commit` / `git push` などの書き込み操作は高リスクとして扱い、実行コマンドを明示して承認を取ってから実行する。
@@ -15,6 +16,7 @@
 - 作業完了時に `git branch --merged main`（`master` 運用なら `master`）でマージ済みブランチを確認し、不要なブランチは `git branch -d` で削除する（未マージの `-D` は明示指示時のみ）。
 
 ## メッセージ規約
+> 本節は `[default]` 扱い（プロジェクトで上書き可）。
 - 形式: `type(scope): 件名`（Conventional Commits、`type` は英小文字）。
 - 本文は日本語。1行目は要約、2行目以降に背景・目的・影響を書く。
 - 本文末尾に以下2行を必須で入れる:
@@ -24,10 +26,12 @@
 - AI エージェントのコミットであることを示す `Co-authored-by:` を残す。
 
 ## バッククォート事故防止
+> 本節は `[invariant]` 扱い（シェル安全）。
 - バッククォートを含む本文を `git commit -m` で直接渡さない。
 - `git commit -F - <<'EOF' ... EOF` のように file/stdin 経由で渡す。
 
 ## ひな形
+> 本節は `[default]` 扱い（テンプレ）。
 ```text
 type(scope): 件名
 

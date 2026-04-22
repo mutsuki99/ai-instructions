@@ -4,6 +4,7 @@
 正本は `~/.ai-instructions/topics/ops/pr-issue.md` と `~/.ai-instructions/topics/git/workflow.md`。
 
 ## 基本方針
+> 本節は `[invariant]` 扱い（Git 安全手順 / PR 原則）。
 - 作業開始時に `git branch --show-current` を確認し、`main` / `master` または今回タスクと不一致のブランチなら、PR 用の対象ブランチを作成/切り替えてから変更を入れる。
 - 作業ブランチは `main` / `master` / 指定リリースブランチの最新コミットから作成する（`git fetch <upstream> --prune` + `git pull --ff-only <upstream> <base>` を先に実行）。
 - PR は「1つの目的」に絞る。差分が大きい場合は分割を検討する。
@@ -14,6 +15,7 @@
 - `Breaking: yes` の場合、影響・移行手順・ロールバックを必ず具体化する。
 
 ## 本文の必須構成（順序固定）
+> 本節は `[default]` 扱い（テンプレ順序、プロジェクトで上書き可）。
 1. `概要`
 2. `背景`
 3. `仕様`
@@ -24,10 +26,12 @@
 8. `運用メモ`（必要時のみ）
 
 ## `gh pr create` 実行時の安全ルール
+> 本節は `[invariant]` 扱い。
 - 本文は `--body-file` を使い、CLI 引数へ直接長文を埋め込まない。
 - `git push` 前にリモート更新を確認し、更新があれば rebase・再テスト後に push する。
 
 ## ひな形
+> 本節は `[default]` 扱い（テンプレ）。
 ```md
 ## 概要
 -

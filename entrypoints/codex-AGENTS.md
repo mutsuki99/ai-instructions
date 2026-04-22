@@ -1,10 +1,11 @@
 # AGENTS.md (Global defaults for Codex CLI)
 
-**最初のアクションの前に `~/.ai-instructions/core.md` を読み込むこと。**
+**最初のアクションの前に `~/.ai-instructions/core.md` を読み込むこと。** [invariant]
 core.md に常駐ルール・トピック一覧・MCP 推奨が記載されている。
 
 ## 安全ルール（core.md 読み込み前でも遵守）
-- 応答は **日本語** を優先する。
-- 編集前に `git branch --show-current` でブランチ確認し、`main` / `master` または今回タスクと不一致のブランチなら作業ブランチへ切り替える。
-- 依存追加（npm/cargo/pip 等）は原則禁止。
-- AWS CLI は `aws <service> <operation>` から書き始め、`--profile`/`--region` は末尾に置く。先頭に環境変数を付けない。
+> 本節は `[invariant]` 扱い。ただし「応答言語」のみ `[default]`。
+- 応答は **日本語** を優先する。 [default]
+- 編集前に `git branch --show-current` でブランチ確認し、`main` / `master` または今回タスクと不一致のブランチなら作業ブランチへ切り替える。 [invariant]
+- 依存追加（npm/cargo/pip 等）は原則禁止。 [invariant]
+- AWS CLI は `aws <service> <operation>` から書き始め、`--profile`/`--region` は末尾に置く。先頭に環境変数を付けない。 [invariant]
