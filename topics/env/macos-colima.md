@@ -1,5 +1,7 @@
 # macOS × Docker（colima）運用指針
 
+> 本ファイルの全節は `[verify-first]` 扱い（OS / コンテナ環境に依存）。
+
 ## macOS × Docker（colima）運用指針
 **目的：** よくある権限問題やソケット周りの落とし穴を事前に回避します。
 

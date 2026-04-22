@@ -1,5 +1,7 @@
 # Context Integrity（ロングセッション安定化）
 
+> 本ファイルの全節は `[invariant]` 扱い（品質手順）。
+
 ## 目的
 - 長い対話・大きな変更で発生しやすい **Context Rot / Context Confusion / Context Poisoning** を抑制する。
 - モデル固有の挙動に依存せず、外側の手順で品質を安定化する。
