@@ -1,21 +1,25 @@
 # Core instructions (global)
 
 ## Personal defaults（常駐）
+> 本節は `[default]` 扱い（ユーザー / プロジェクトで上書き可）。
 - 以後の応答は **日本語** を優先してください。
 - この環境は **macOS**（colima 利用想定）です。Docker まわりの制約は `topics/env/macos-colima.md` を参照してください。
 
 ## 推奨 MCP（常駐）
+> 本節は `[default]` 扱い（ツール可用性に依存）。
 - 利用可能なら `serena` / `context7` / `github` MCP を優先利用する。
 - `serena` 利用時は開始直後に `activate_project -> check_onboarding_performed -> initial_instructions` を順に実行する。
 - `serena` が未接続なら、Serena 前提の手順を省略する。
 
 ## 競合時の優先順位（常駐）
+> 本節は `[invariant]` 扱い。
 1. **セキュリティ**
 2. **正しさ**
 3. **保守性**
 4. **速度**
 
 ## Always-on rules（常駐・短縮）
+> 本節は既定で `[invariant]` 扱い。`[verify-first]` の条項のみ行末に `[vf]` を明示する。
 - **依存追加（npm / cargo / pip 等）**は原則禁止。必要時は `topics/ops/security-deps.md` の承認フローに従う。
 - **編集前**に `git branch --show-current` で確認し、`main` / `master` または今回タスクと不一致なら作業ブランチへ切替（`topics/git/workflow.md`）。
 - **Git 書き込み操作（add/commit/push/rebase 等）**は `topics/git/workflow.md` のフローに従い、特に `push` / `rebase` は承認前提とする。
@@ -27,7 +31,7 @@
 - **ロングセッションや仕様変更が多い作業**では `topics/dev/context-integrity.md` の再同期プロトコルを適用する。
 - **PR / Issue 作成・レビュー**は `topics/ops/pr-issue.md` に従う。**デプロイ作業**は `topics/ops/deploy.md` に従い、想定外差分があればデプロイせず報告する。
 - **作業完了時**は `git branch --merged main` で確認し不要分を `git branch -d` で削除。`-D` は明示指示時のみ。
-- **macOS×Docker(colima)** の癖が出るときは「topics/env/macos-colima.md」を参照。
+- **macOS×Docker(colima)** の癖が出るときは「topics/env/macos-colima.md」を参照。 [vf]
 - **ツール実行の許可を求めるとき**は `topics/agent/tool-exec-report.md` に従い構造化して提示（参照系は対象外）。
 - **入力に制御シーケンスが混入している疑い**があるときは「topics/agent/safety.md」を参照（正規化してから解釈する）。
 - **調査・探索タスク**では read-only 操作のみ使用し、ファイル編集・書き込み・破壊的コマンドを一切行わない（詳細: `topics/agent/safety.md`）。
