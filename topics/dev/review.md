@@ -4,6 +4,7 @@
 - グローバル指示（`~/.ai-instructions/`）全体でのレビュー観点・トリガー・報告形式を定義する。
 - 個別プロジェクトのレビュー運用は上書きしない。プロジェクト側で詳細化してよい。
 - 対象はコード・ドキュメント双方。ドキュメント対象時は D-1〜D-6 を追加適用する。
+- 報告形式 `[Review Report v1]` のテンプレと運用ルールは `topics/dev/review-report.md` に分離する。
 
 ## 2. 基本原則
 1. **網羅 > 差分**
@@ -71,37 +72,8 @@
 | T-3 | 作業完了報告前セルフチェック | 変更内容に応じて共通／ドキュメント固有を選択 | 推奨: レポジトリ横断の整合確認が必要な場合は委譲 |
 | T-4 | 他者成果のレビュー | 共通 + 必要に応じてドキュメント固有 | 必須: 読解・確認作業はサブエージェントへ |
 
-## 6. 報告形式 [Review Report v1]
-
-```text
-[Review Report v1]
-trigger: T-1 | T-2 | T-3 | T-4
-scope: changed_only | comprehensive
-target_kind: code | docs | mixed | other
-perspectives_applied:
-  - C-1, C-2, C-3, C-4, C-5
-  - D-1, D-2, D-3, D-4, D-5, D-6  # ドキュメント対象時のみ
-subagent_delegation:
-  - task: <作業内容>
-    agent_type: <Explore / general-purpose / code-reviewer など>
-    result_summary: <要約>
-findings:
-  - id: F-001
-    perspective: C-1 | D-3 | ...
-    location: <file:line または 範囲>
-    severity: blocker | high | medium | low
-    issue: <説明>
-fixes_applied:
-  - F-001: <修正概要>
-residual_issues:
-  - F-xxx: <残った課題> (next_action: <対応案>)
-unresolved:
-  - <推測で判断できず未確認の項目>
-```
-
-### 6.1 運用ルール
-- `findings` が空でも `perspectives_applied` と `subagent_delegation` は必ず埋める（観点適用・委譲の証跡を残すため）。
-- `residual_issues` がある場合は完了判定しない。`open_issues` として次アクションに引き継ぐ。
+## 6. 報告形式
+- 報告形式は `[Review Report v1]`。テンプレと運用ルールは `topics/dev/review-report.md` を参照する。
 
 ## 7. 既存ルールとの関係
 - `topics/dev/sdd.md`: Implementation Gate の `impacted_docs:` と Evidence の `review_report_ref:` から、本トピックの T-1／T-3 を起動する。

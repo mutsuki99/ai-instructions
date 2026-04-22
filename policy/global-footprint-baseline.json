@@ -3,7 +3,7 @@
   "files": {
     "core.md": {
       "lines": 42,
-      "token_count": 1098
+      "token_count": 1101
     },
     "topics/agent/safety.md": {
       "lines": 82,
@@ -17,9 +17,13 @@
       "lines": 46,
       "token_count": 771
     },
+    "topics/dev/review-report.md": {
+      "lines": 47,
+      "token_count": 689
+    },
     "topics/dev/review.md": {
-      "lines": 111,
-      "token_count": 2465
+      "lines": 83,
+      "token_count": 2175
     },
     "topics/dev/sdd.md": {
       "lines": 91,
@@ -90,12 +94,12 @@
     "core": {
       "file_count": 1,
       "lines": 42,
-      "token_count": 1098
+      "token_count": 1101
     },
     "topics": {
-      "file_count": 16,
-      "lines": 928,
-      "token_count": 14830
+      "file_count": 17,
+      "lines": 947,
+      "token_count": 15229
     },
     "entrypoints": {
       "file_count": 4,
@@ -103,10 +107,10 @@
       "token_count": 2015
     },
     "all": {
-      "file_count": 21,
-      "lines": 1097,
-      "token_count": 17943
+      "file_count": 22,
+      "lines": 1116,
+      "token_count": 18345
     }
   },
-  "generated_at": "2026-04-22T03:42:18.626550+00:00"
+  "generated_at": "2026-04-22T06:13:29.022281+00:00"
 }

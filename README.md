@@ -70,7 +70,7 @@ ln -sf ~/.ai-instructions/skills/generating-project-docs ~/.codex/skills/
 |-------------|------|---------|
 | `topics/lang/` | 言語・性格・表記方針 | communication |
 | `topics/git/` | Git 運用 | workflow, branching, write-operations, commit-messages, prefix-rules |
-| `topics/dev/` | 開発方法論 | sdd, tdd, context-integrity, review |
+| `topics/dev/` | 開発方法論 | sdd, tdd, context-integrity, review, review-report |
 | `topics/ops/` | プロセス・承認フロー | pr-issue, deploy, security-deps |
 | `topics/agent/` | エージェント動作制約 | tool-exec-report, safety |
 | `topics/env/` | 環境固有 | macos-colima |
