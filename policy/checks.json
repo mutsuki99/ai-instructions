@@ -310,6 +310,22 @@
         "~/git/cit/"
       ],
       "allow_if_line_matches": []
+    },
+    {
+      "name": "グローバル配布物に特定リポジトリの状態を断定する表現を含めない",
+      "globs": [
+        "core.md",
+        "topics/**/*.md",
+        "entrypoints/*.md"
+      ],
+      "patterns": [
+        "このリポジトリは",
+        "本リポジトリは",
+        ".gitignore 済み",
+        "公開リポジトリのため",
+        "公開リポジトリなので"
+      ],
+      "allow_if_line_matches": []
     }
   ],
   "reference_checks": [
