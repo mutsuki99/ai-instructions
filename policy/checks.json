@@ -20,6 +20,7 @@
     "topics/ops/security-deps.md",
     "topics/agent/tool-exec-report.md",
     "topics/agent/safety.md",
+    "topics/agent/rule-scope.md",
     "topics/env/macos-colima.md",
     "entrypoints/codex-AGENTS.md",
     "entrypoints/claude-CLAUDE.md",
@@ -163,6 +164,31 @@
         "整合性チェック",
         "サイズ/肥大化チェック"
       ]
+    },
+    {
+      "name": "トピック: ルール適用範囲カテゴリ定義",
+      "file": "topics/agent/rule-scope.md",
+      "patterns": [
+        "[invariant]",
+        "[default]",
+        "[verify-first]",
+        "ルール適用の解決順位"
+      ]
+    },
+    {
+      "name": "グローバル: ルール適用の解決順位節",
+      "file": "core.md",
+      "patterns": [
+        "ルール適用の解決順位",
+        "topics/agent/rule-scope.md"
+      ]
+    },
+    {
+      "name": "README: rule-scope トピック記載",
+      "file": "README.md",
+      "patterns": [
+        "tool-exec-report, safety, rule-scope"
+      ]
     }
   ],
   "codex_app_sync": [
@@ -227,7 +253,9 @@
       ],
       "allow_if_line_matches": [
         "^# AGENTS\\.md",
-        "^# CLAUDE\\.md"
+        "^# CLAUDE\\.md",
+        "プロジェクト規約（",
+        "verify-first.*プロジェクト"
       ]
     },
     {

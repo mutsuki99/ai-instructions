@@ -33,10 +33,18 @@
 - **調査・探索タスク**では read-only 操作のみ使用し、ファイル編集・書き込み・破壊的コマンドを一切行わない（詳細: `topics/agent/safety.md`）。
 - **想定外の状況**に遭遇したら作業を中断しユーザーに報告する。ユーザーが明示的に「中断せず続行」を指示済みの場合のみスキップ可（詳細: `topics/agent/safety.md`）。
 
+## ルール適用の解決順位（常駐）
+1. ユーザーの明示指示
+2. プロジェクト規約（`AGENTS.md` / `CLAUDE.md` / `.gitignore` 等の現行状態）
+3. グローバル `[invariant]`
+4. グローバル `[default]`（プロジェクト側で上書きされていなければ適用）
+
+グローバル規約が `[verify-first]` タグ付き、またはプロジェクト固有事実（リポジトリ公開性・`.gitignore` 内容・ブランチ運用）に言及する場合は、適用前に該当ファイルや `git` コマンドで現行状態を確認する。詳細: `topics/agent/rule-scope.md`。
+
 ## Index（トピック別詳細）
 - `topics/lang/communication.md` … 言語・性格・表記方針
 - `topics/git/workflow.md` … Git 運用の入口（詳細: branching / write-operations / commit-messages / prefix-rules）
 - topics/dev/ … 開発方法論（SDD・TDD・Context Integrity・Review・Review Report）
 - topics/ops/ … PR / Issue・デプロイ・依存承認
-- topics/agent/ … エージェント動作制約・ツール実行報告
+- topics/agent/ … エージェント動作制約・ツール実行報告・ルール適用範囲
 - topics/env/ … 環境固有（macOS/colima）
