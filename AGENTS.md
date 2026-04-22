@@ -10,6 +10,7 @@
 - マージポリシーの例外は `local/repo-maintenance.md` を参照する。
 - ルール本文を編集する場合は正本（`core.md`, `topics/*.md`, `entrypoints/*`）を直接確認する。
 - `skills/` 配下にプロジェクト横断スキルがある。セットアップは `local/skills-setup.md` を参照。
+- Superpowers（spec / plan）運用は `local/superpowers-policy.md` を参照する。
 
 ## 目的
 - グローバル指示セットを短い常駐ルールと詳細トピックに分離して保守する。
@@ -26,6 +27,10 @@
   このリポジトリ専用の運用規約を直接書かない。
 - このリポジトリ専用の運用規約は `AGENTS.md` / `README.md` / `local/*.md` に記載する。
 - グローバル設定側から、プロジェクト専用ドキュメントを参照・import しない。
+
+## 新規条項追加時の分類指針
+- グローバル配布物に条項を追加する際は、`topics/agent/rule-scope.md` で定義される `[invariant] / [default] / [verify-first]` のいずれかに必ず分類する。
+- プロジェクト固有事実（`.gitignore` 内容・公開リポジトリか否か・組織名・パス）は本リポジトリでも `local/*.md` に置く。グローバル配布物には「プロジェクト状態の確認手順」のみを置き、状態の断定は置かない。
 
 ## 変更時の必須ルール
 - 変更手順・同期ルールの詳細は `local/repo-maintenance.md` を参照する。

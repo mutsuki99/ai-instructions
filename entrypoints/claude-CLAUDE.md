@@ -11,8 +11,8 @@
 - ユーザーに選択・判断を求める場合は `AskUserQuestion` ツールを使うこと。
 
 ## Superpowers ドキュメント運用
-- specs/plans の出力先: .superpowers/specs/, .superpowers/plans/
-- `.superpowers/` は .gitignore 済み（git 管理外）
-- **公開リポジトリ**のため、ローカルパス・社内プロジェクト名をドキュメントに含めないこと
-- コマンド例にはフルパスではなく相対パスまたは汎用パスを使用する
-- ADR に昇格するものは `docs/adr/` へ移動し、sanitize してからコミット
+- specs/plans のデフォルト出力先: `.superpowers/specs/`, `.superpowers/plans/` [default]
+- spec/plan を新規作成する前に、現在のプロジェクトの `.gitignore` を確認し、`.superpowers/` が無視対象か確かめる [verify-first]
+- 現在のプロジェクトが公開される可能性があると判断した場合、spec/plan にローカルパス・社内識別情報・内部 URL・認証情報を含めない判断を都度行う [verify-first]
+- コマンド例はフルパスではなく相対パスまたは汎用パスを優先する [default]
+- ADR に昇格するものは `docs/adr/` へ移動し、公開前提で sanitize してからコミット [default]

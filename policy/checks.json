@@ -29,6 +29,7 @@
     "local/repo-maintenance.md",
     "local/global-rule-monitoring.md",
     "local/ai-human-boundary.md",
+    "local/superpowers-policy.md",
     "pyproject.toml",
     "uv.lock",
     "policy/checks.json",
@@ -188,6 +189,31 @@
       "file": "README.md",
       "patterns": [
         "tool-exec-report, safety, rule-scope"
+      ]
+    },
+    {
+      "name": "Claude 入口: Superpowers 運用のタグ付け",
+      "file": "entrypoints/claude-CLAUDE.md",
+      "patterns": [
+        "[default]",
+        "[verify-first]"
+      ]
+    },
+    {
+      "name": "Local: Superpowers 運用ポリシー",
+      "file": "local/superpowers-policy.md",
+      "patterns": [
+        "公開",
+        ".superpowers/",
+        "docs/adr/"
+      ]
+    },
+    {
+      "name": "AGENTS: Superpowers 運用参照",
+      "file": "AGENTS.md",
+      "patterns": [
+        "local/superpowers-policy.md",
+        "新規条項追加時の分類指針"
       ]
     }
   ],
