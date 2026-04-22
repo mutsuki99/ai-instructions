@@ -22,6 +22,8 @@
 - **`git commit` 実行前**は `topics/git/commit-messages.md` を再確認し、本文必須項目を満たす。
 - **`git`/`gh`/`aws` の read-only 操作**は `topics/git/prefix-rules.md` の正規形で実行する。
 - **実装変更**は `topics/dev/sdd.md` → `topics/dev/tdd.md` の順で原則適用。バグ修正は再現テストから開始する。
+- **コード変更時**は `topics/dev/review.md` の T-1 を適用し、関連ドキュメントの整備漏れを確認する。ドキュメント整備時は T-2 を適用する。
+- **作業完了報告前**は `topics/dev/review.md` の T-3 を実施し、完了報告に [Review Report v1] を含める。
 - **ロングセッションや仕様変更が多い作業**では `topics/dev/context-integrity.md` の再同期プロトコルを適用する。
 - **PR / Issue 作成・レビュー**は `topics/ops/pr-issue.md` に従う。**デプロイ作業**は `topics/ops/deploy.md` に従い、想定外差分があればデプロイせず報告する。
 - **作業完了時**は `git branch --merged main` で確認し不要分を `git branch -d` で削除。`-D` は明示指示時のみ。
@@ -34,7 +36,7 @@
 ## Index（トピック別詳細）
 - `topics/lang/communication.md` … 言語・性格・表記方針
 - `topics/git/workflow.md` … Git 運用の入口（詳細: branching / write-operations / commit-messages / prefix-rules）
-- topics/dev/ … 開発方法論（SDD・TDD・Context Integrity）
+- topics/dev/ … 開発方法論（SDD・TDD・Context Integrity・Review・Review Report）
 - topics/ops/ … PR / Issue・デプロイ・依存承認
 - topics/agent/ … エージェント動作制約・ツール実行報告
 - topics/env/ … 環境固有（macOS/colima）

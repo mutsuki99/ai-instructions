@@ -46,6 +46,8 @@ target_ac:
 mapped_tests:
   - TEST-001 (for AC-001)
 touch_files:
+impacted_docs:
+  - <path> : <反映方針>
 risk_notes:
 gate_result: pass/fail
 ```
@@ -56,6 +58,8 @@ gate_result: pass/fail
 traceability:
   - AC-001 -> TEST-001 -> <file>
 test_results:
+review_report_ref:
+  - <Review Report v1 のブロック、または参照箇所>
 open_issues:
 next_actions:
 ```
