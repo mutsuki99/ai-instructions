@@ -38,10 +38,12 @@ ln -sf ~/.ai-instructions/entrypoints/codex-AGENTS.md ~/.codex/AGENTS.md
 # Claude Code
 mkdir -p ~/.claude/skills
 ln -sf ~/.ai-instructions/skills/generating-project-docs ~/.claude/skills/
+ln -sf ~/.ai-instructions/skills/reconstructing-commits ~/.claude/skills/
 
 # Codex CLI
 mkdir -p ~/.codex/skills
 ln -sf ~/.ai-instructions/skills/generating-project-docs ~/.codex/skills/
+ln -sf ~/.ai-instructions/skills/reconstructing-commits ~/.codex/skills/
 ```
 
 ## 構成

@@ -1,0 +1,204 @@
+---
+name: reconstructing-commits
+description: Use when a branch has commits made at AI-tool-imposed granularity and the user wants to reshape them into purpose-unit commits before PR/merge, preserving identical final diff
+---
+
+# Reconstructing Commits
+
+AI コーディングツールが生成した細切れコミット・WIP・fixup を、目的単位のコミットへ再構成するスキル。再構成前後の最終差分が完全一致すること（ツリーハッシュ等価性）をハードガードレールとして強制する。
+
+5 フェーズをサブエージェント + メインで実行し、承認ゲートで段階的にユーザー確認を取る。
+
+## When to Use
+
+- AI コーディングで細切れコミットが蓄積したブランチを PR 前に整理したい
+- WIP / fixup / typo fix が履歴に残っていて `git bisect` 耐性を上げたい
+- プロジェクト CC 規約（`topics/git/commit-messages.md`）への準拠を一括で揃えたい
+
+## When NOT to Use
+
+- `main` / `master` 直作業ブランチ（プロジェクト規約で拒否）
+- 作業木が clean でない（先に commit / stash する）
+- 原コミットが 1 つしかない（再構成不要として早期 ABORT）
+- 1 コミットを複数に**分割**したい（本スキルのスコープ外）
+
+## Mode Detection (Phase 0)
+
+起動時にメインエージェントがブランチ状態を検査してモードを決定する。
+
+```dot
+digraph state_detection {
+    "current branch safe?\n(not main/master, clean tree)" [shape=diamond];
+    "ABORT" [shape=box];
+    "upstream set?" [shape=diamond];
+    "Local-only mode" [shape=box];
+    "ahead/behind check" [shape=diamond];
+    "Pushed-safe\n(ahead>0, behind=0)" [shape=box];
+    "Pushed-risky\n(behind>0 or protected)" [shape=box];
+    "merge-base resolvable?" [shape=diamond];
+    "Plan-then-Execute" [shape=box];
+    "Propose-Only" [shape=box];
+
+    "current branch safe?\n(not main/master, clean tree)" -> "ABORT" [label="no"];
+    "current branch safe?\n(not main/master, clean tree)" -> "upstream set?" [label="yes"];
+    "upstream set?" -> "Local-only mode" [label="no"];
+    "upstream set?" -> "ahead/behind check" [label="yes"];
+    "ahead/behind check" -> "Pushed-safe\n(ahead>0, behind=0)" [label="ok"];
+    "ahead/behind check" -> "Pushed-risky\n(behind>0 or protected)" [label="risky"];
+    "Local-only mode" -> "merge-base resolvable?";
+    "Pushed-safe\n(ahead>0, behind=0)" -> "merge-base resolvable?";
+    "Pushed-risky\n(behind>0 or protected)" -> "Propose-Only";
+    "merge-base resolvable?" -> "Plan-then-Execute" [label="yes"];
+    "merge-base resolvable?" -> "Propose-Only" [label="unclear"];
+}
+```
+
+### Phase 0 手順（メインエージェント）
+
+1. `git branch --show-current` でブランチ名を取得。`main` / `master` なら ABORT
+2. `git status --porcelain` が空でないなら ABORT（clean tree を要求）
+3. `git rev-parse --abbrev-ref @{u}` で upstream の有無を確認
+4. upstream あれば `git rev-list --left-right --count @{u}...HEAD` で ahead / behind 取得
+5. `<base>` 候補を解決:
+   - デフォルト: `git merge-base main HEAD`
+   - `main` 不在時: `master` → upstream のデフォルトブランチ順に試行
+   - いずれも解決不能: ユーザーへ明示入力を求める
+6. モード決定:
+   - upstream なし or ahead>0 かつ behind=0 → **Plan-then-Execute 候補**
+   - behind>0 or merge-base 不明瞭 → **Propose-Only 推奨**
+7. ユーザーへモード・base・push 警告を提示し承認取得（AskUserQuestion 推奨）
+
+## Phase Flow
+
+```dot
+digraph phases {
+    rankdir=TB;
+    "Ph.0 State Detection" [shape=box];
+    "MODE APPROVAL" [shape=diamond style=filled fillcolor=orange];
+    "Ph.1-2 Commit Analysis + Grouping\n(sub-agent: capable, read-only git)" [shape=box];
+    "GROUPING APPROVAL" [shape=diamond style=filled fillcolor=orange];
+    "Ph.3 Message Drafting\n(sub-agent: standard)" [shape=box];
+    "MESSAGE APPROVAL" [shape=diamond style=filled fillcolor=orange];
+    "Ph.4 Execution\n(main, Permission required)" [shape=box];
+    "Ph.5 Verification & Metrics" [shape=box];
+    "AI Synthesizes NL Report" [shape=box];
+    "Propose-Only Output\n(stop at Ph.3)" [shape=box];
+
+    "Ph.0 State Detection" -> "MODE APPROVAL";
+    "MODE APPROVAL" -> "Ph.1-2 Commit Analysis + Grouping\n(sub-agent: capable, read-only git)";
+    "Ph.1-2 Commit Analysis + Grouping\n(sub-agent: capable, read-only git)" -> "GROUPING APPROVAL";
+    "GROUPING APPROVAL" -> "Ph.3 Message Drafting\n(sub-agent: standard)" [label="ok"];
+    "GROUPING APPROVAL" -> "Ph.1-2 Commit Analysis + Grouping\n(sub-agent: capable, read-only git)" [label="revise"];
+    "Ph.3 Message Drafting\n(sub-agent: standard)" -> "MESSAGE APPROVAL";
+    "MESSAGE APPROVAL" -> "Ph.4 Execution\n(main, Permission required)" [label="Plan-then-Execute"];
+    "MESSAGE APPROVAL" -> "Propose-Only Output\n(stop at Ph.3)" [label="Propose-Only"];
+    "Ph.4 Execution\n(main, Permission required)" -> "Ph.5 Verification & Metrics";
+    "Ph.5 Verification & Metrics" -> "AI Synthesizes NL Report";
+    "Propose-Only Output\n(stop at Ph.3)" -> "AI Synthesizes NL Report";
+}
+```
+
+## Sub-agent Dispatch Rules
+
+1. **Ph.1-2 Analyzer**: capable モデル。`./analyzer-prompt.md` を使用。サブエージェントに **read-only git 権限**を与える（`git log` / `git show` / `git diff` / `git rev-parse`）。書き込み系・ネットワーク・ファイル書き込みは禁止
+2. **Ph.3 Message Drafter**: standard モデル。`./message-drafter-prompt.md` を使用。入力はテキスト貼り付け（メインが grouping YAML と CC 規約抜粋を整形して渡す）
+3. **エスカレーション**: サブエージェントが `BLOCKED` / `NEEDS_CONTEXT` を返したら追加情報を渡して再ディスパッチ。解決不能ならユーザーへエスカレーション
+
+## Phase 4: Execution（メイン + Permission）
+
+### 4-a. バックアップブランチ作成（無条件必須）
+
+```sh
+git branch backup/<current-branch>-$(date +%Y%m%d%H%M%S) HEAD
+```
+
+削除はユーザー明示指示のみ。
+
+### 4-b. 実行手法の選択
+
+Analyzer 出力 `interleaved` フラグで分岐:
+
+| `interleaved` | 手法 |
+|---|---|
+| `false` | **soft-reset + re-commit**: `git reset --soft <base>` → グループ単位で `git add -- <files>` + `git commit -F -`（heredoc 経由） |
+| `true` | **rebase todo 注入**: `GIT_SEQUENCE_EDITOR` 経由で `--autosquash` 風 todo を注入して `git rebase -i <base>` を非対話実行 |
+
+conflict 発生 / 上記いずれも失敗時は **Propose-Only へ降格**。
+
+### 4-c. 失敗時の自動復旧
+
+Ph.4 のいずれかが失敗（非 0 exit）、または Ph.5 の G-1 不一致の場合:
+
+```sh
+git reset --hard backup/<branch>-<ts>
+```
+
+これも Permission 対象。復旧後、失敗原因と手動対応提案をユーザーへ提示。
+
+### 4-d. Permission 必須の書き込み操作（`topics/git/write-operations.md` 準拠）
+
+各操作の前に**コマンドを提示してから** approve を要求する:
+
+1. `git branch backup/...` — バックアップ作成
+2. `git reset --soft <base>` or `git rebase -i <base>` — 本体再構成
+3. `git add -- <files>` — グループごと（事前に追加予定ファイル一覧を提示）
+4. `git commit -F -` — heredoc でメッセージ流入（バッククォート事故防止）
+5. （失敗時）`git reset --hard backup/...` — 復旧
+6. （ユーザー明示指示時のみ）`git push --force-with-lease` — `--force` は使わない
+
+## Phase 5: Verification & Metrics（メイン）
+
+### ハードガードレール
+
+- **G-1 ツリー等価性**:
+  ```sh
+  BEFORE_TREE=$(git rev-parse "${BEFORE_SHA}^{tree}")
+  AFTER_TREE=$(git rev-parse HEAD^{tree})
+  [ "$BEFORE_TREE" = "$AFTER_TREE" ] || FAIL
+  ```
+  exit code のみを評価（diff 本文を読み込まない）。fail 時は §4-c の自動復旧を発火。
+
+- **G-2 履歴健全性**: `<base>` 維持 / 線形履歴 / `source_commits` の包含（`git cherry` or patch-id で検証）
+
+### ソフトガードレール（警告のみ）
+
+- **G-3 メッセージ規約準拠**（警告）: CC 形式 / 件名 50 文字 / `Breaking:` / `Tests:` / `Co-authored-by:`
+- **G-4**: 新コミット数 == 原コミット数（再構成の価値が薄い）
+- **G-5**: 1 グループの diff が 500 行超
+- **G-6**: Analyzer warnings の継承
+
+### メトリクス
+
+`./metrics-schema.md` に定義した YAML スキーマを内部表現として生成。**ユーザーには YAML の生出力を見せず、メインが自然言語の要約を合成して提示**する。
+
+要約に含める要素:
+1. ガードレール結果（G-1 pass/fail を最初に）
+2. 圧縮率・分布変化の要点（何→何になったか）
+3. 規約違反の具体箇所と修正提案
+4. 次アクション（PR 作成 / 手動修正 / force-push 必要性）
+5. 失敗時のバックアップブランチ名と復旧結果
+
+### ログ保存（デフォルト off）
+
+ユーザー明示指示時のみ `.superpowers/logs/commit-reconstruction/<yyyyMMdd-HHmmss>.md` へ YAML を保存。保存前に `.gitignore` に `.superpowers/` が含まれるか verify（`[verify-first]`）。
+
+## Propose-Only Output
+
+Ph.4 をスキップし、以下を**標準出力で**提示（ファイルは書き出さない — ワークツリーを汚さない）:
+
+1. `rebase-todo.txt` 内容（`--autosquash` 形式）
+2. 各グループのコミットメッセージ（heredoc 形式）
+3. 手動実行手順（具体的なコマンド列）
+
+## Output Conventions
+
+- **言語**: 日本語。git コマンド・SHA・ファイルパス等は英語/ASCII
+- **コミットメッセージ**: `topics/git/commit-messages.md` の CC 日本語運用に準拠（Breaking / Tests / Co-authored-by 必須）
+- **不確実箇所**: ユーザーに `AskUserQuestion` で選択を仰ぐ
+- **報告形式**: 自然言語。YAML 生出力は内部表現のみ
+
+## Prompt Templates
+
+- `./analyzer-prompt.md` — Ph.1-2 Commit Analysis & Grouping サブエージェント
+- `./message-drafter-prompt.md` — Ph.3 Message Drafting サブエージェント
+- `./metrics-schema.md` — Ph.5 内部メトリクス YAML スキーマ

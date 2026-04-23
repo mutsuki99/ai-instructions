@@ -17,6 +17,7 @@
 ```sh
 mkdir -p ~/.claude/skills
 ln -sf ~/.ai-instructions/skills/generating-project-docs ~/.claude/skills/
+ln -sf ~/.ai-instructions/skills/reconstructing-commits ~/.claude/skills/
 ```
 
 Claude Code は `~/.claude/skills/` 配下の各ディレクトリの `SKILL.md` を自動発見する。
@@ -37,6 +38,7 @@ ln -sf ~/.ai-instructions/skills/generating-project-docs .claude/skills/
 ```sh
 mkdir -p ~/.codex/skills
 ln -sf ~/.ai-instructions/skills/generating-project-docs ~/.codex/skills/
+ln -sf ~/.ai-instructions/skills/reconstructing-commits ~/.codex/skills/
 ```
 
 Codex CLI は `~/.codex/skills/` 配下のスキルを自動認識する。
@@ -46,6 +48,7 @@ Codex CLI は `~/.codex/skills/` 配下のスキルを自動認識する。
 | スキル名 | 呼び出し名 | 説明 |
 |---------|-----------|------|
 | generating-project-docs | `generating-project-docs` | ドキュメント未整備のプロジェクトに AGENTS.md + README.md + docs/ を生成・拡充 |
+| reconstructing-commits | `reconstructing-commits` | AI ツール起因の細切れコミットを目的単位へ再構成（前後の最終差分一致をハードガード） |
 
 ## スキルの呼び出し方
 
