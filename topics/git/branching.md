@@ -1,5 +1,7 @@
 # Git ブランチ運用
 
+> 本ファイルは `topics/git/workflow.md` の詳細トピック。ブランチ作成判定・分岐前同期・push 前確認・ブランチ整理を定義する。
+
 ## Git ブランチ運用
 
 ### Git リモート（upstream / origin）の取り扱い

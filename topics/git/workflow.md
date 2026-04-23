@@ -15,21 +15,13 @@
 - 作業ブランチは `main` / `master` / ユーザー指定リリースブランチの最新コミットから作成する（作成前に `fetch` + `pull --ff-only` で同期）。 [verify-first]
 - main/master へのマージは **PR 経由を推奨** とする。直接マージが必要な場合はプロジェクトのルールファイル（AGENTS.md 等）で明示すること。 [default]
 
-### 詳細トピック
-> 本節は `[invariant]` 扱い（参照構造）。
+### 参照構造
+> 本節は `[invariant]` 扱い（参照構造）。workflow.md（本ファイル）は Git 運用の入口。詳細は以下に分岐する。
 
-- `topics/git/branching.md`
-  - upstream/origin 判定
-  - 分岐前の同期手順
-  - push 前の上流更新チェックと rebase フロー
-- `topics/git/write-operations.md`
-  - 読み取り系 / 書き込み系コマンドの分類
-  - 書き込み操作の標準フロー
-  - `git add` での誤追加防止
-- `topics/git/commit-messages.md`
-  - バッククォート事故防止
-  - Conventional Commits 日本語運用
-  - `Breaking` / `Tests` メタ情報
+- `topics/git/branching.md` … リモート判定・分岐前同期・push 前確認・ブランチ整理
+- `topics/git/write-operations.md` … 読み取り/書き込みの分類・安全フロー・`git add` ルール
+- `topics/git/commit-messages.md` … Conventional Commits 形式・必須メタ情報
+- `topics/git/prefix-rules.md` … `git` / `gh` / `aws` の read-only コマンド正規形
 
 ### 運用メモ
 > 本節は `[invariant]` 扱い（例外運用規約）。

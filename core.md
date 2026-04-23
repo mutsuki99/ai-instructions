@@ -11,8 +11,8 @@
 - `serena` 利用時は開始直後に `activate_project -> check_onboarding_performed -> initial_instructions` を順に実行する。
 - `serena` が未接続なら、Serena 前提の手順を省略する。
 
-## 競合時の優先順位（常駐）
-> 本節は `[invariant]` 扱い。
+## 品質優先度（実装時の品質軸）（常駐）
+> 実装・判断で品質トレードオフが発生した際の優先順位。本節は `[invariant]` 扱い。
 1. **セキュリティ**
 2. **正しさ**
 3. **保守性**
@@ -37,7 +37,8 @@
 - **調査・探索タスク**では read-only 操作のみ使用し、ファイル編集・書き込み・破壊的コマンドを一切行わない（詳細: `topics/agent/safety.md`）。
 - **想定外の状況**に遭遇したら作業を中断しユーザーに報告する。ユーザーが明示的に「中断せず続行」を指示済みの場合のみスキップ可（詳細: `topics/agent/safety.md`）。
 
-## ルール適用の解決順位（常駐）
+## ルール適用の解決順位（指示階級）（常駐）
+> 複数の指示・規約が競合した際、どれに従うかを決める階級。
 1. ユーザーの明示指示
 2. プロジェクト規約（`AGENTS.md` / `CLAUDE.md` / `.gitignore` 等の現行状態）
 3. グローバル `[invariant]`
@@ -47,7 +48,7 @@
 
 ## Index（トピック別詳細）
 - `topics/lang/communication.md` … 言語・性格・表記方針
-- `topics/git/workflow.md` … Git 運用の入口（詳細: branching / write-operations / commit-messages / prefix-rules）
+- `topics/git/workflow.md` … Git 運用の入口・責務インデックス（詳細は workflow.md 冒頭の参照図を参照）
 - topics/dev/ … 開発方法論（SDD・TDD・Context Integrity・Review・Review Report）
 - topics/ops/ … PR / Issue・デプロイ・依存承認
 - topics/agent/ … エージェント動作制約・ツール実行報告・ルール適用範囲

@@ -1,5 +1,7 @@
 # グローバル配布物のルール適用範囲 監査結果（2026-04-22）
 
+> 注記 (2026-04-23): 本文中の見出し「競合時の優先順位」は監査当時の表記。現在 core.md では「品質優先度（実装時の品質軸）」に改名済み。また「ルール適用の解決順位」は core.md / topics/agent/rule-scope.md 共に「（指示階級）」を付与する表記に改名済み。本監査ログは履歴整合性のため旧名のまま保持する。
+
 ## 目的
 `topics/agent/rule-scope.md` のカテゴリ制度に基づき、`core.md` / `topics/**/*.md` / `entrypoints/*.md` の全条項を `[invariant] / [default] / [verify-first]` に分類する。本メモを根拠に Task 5〜Task 9 でタグ付与を行う。
 

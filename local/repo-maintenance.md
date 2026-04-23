@@ -24,6 +24,8 @@
 - `topics` の追加・削除・改名時は、同一変更内で `README.md` と `core.md` の一覧を更新する。
 - 常駐ルール（`core.md`）変更時は、各エントリポイントの安全ルールに影響がないか確認する（通常は変更不要）。
 - Git/PR 運用トピック変更時は `entrypoints/codex-app-commit-instructions.md` と `entrypoints/codex-app-pr-instructions.md` を同一変更で同期する。
+- ADR を採択する際は ADR 本文に「反映先ファイル」を明記し、`docs/adr/` に残ったまま正本への反映漏れが起きないようにする。
+- `topics/git/workflow.md` の参照構造を更新した際は、追加・削除された詳細ファイルに合わせて同節の同期を行う。
 
 ## 変更前チェック（最低限）
 - 参照パスが実在すること（`topics/**/*`, `entrypoints/*`, `local/*`）。

@@ -2,12 +2,12 @@
   "model": "gpt-5",
   "files": {
     "core.md": {
-      "lines": 54,
-      "token_count": 1399
+      "lines": 55,
+      "token_count": 1466
     },
     "topics/agent/rule-scope.md": {
       "lines": 53,
-      "token_count": 1017
+      "token_count": 1022
     },
     "topics/agent/safety.md": {
       "lines": 84,
@@ -42,8 +42,8 @@
       "token_count": 640
     },
     "topics/git/branching.md": {
-      "lines": 49,
-      "token_count": 883
+      "lines": 51,
+      "token_count": 928
     },
     "topics/git/commit-messages.md": {
       "lines": 45,
@@ -54,12 +54,12 @@
       "token_count": 438
     },
     "topics/git/workflow.md": {
-      "lines": 37,
-      "token_count": 585
+      "lines": 29,
+      "token_count": 584
     },
     "topics/git/write-operations.md": {
       "lines": 24,
-      "token_count": 504
+      "token_count": 552
     },
     "topics/lang/communication.md": {
       "lines": 62,
@@ -97,13 +97,13 @@
   "groups": {
     "core": {
       "file_count": 1,
-      "lines": 54,
-      "token_count": 1399
+      "lines": 55,
+      "token_count": 1466
     },
     "topics": {
       "file_count": 18,
-      "lines": 1071,
-      "token_count": 17059
+      "lines": 1065,
+      "token_count": 17156
     },
     "entrypoints": {
       "file_count": 4,
@@ -112,9 +112,9 @@
     },
     "all": {
       "file_count": 23,
-      "lines": 1262,
-      "token_count": 20746
+      "lines": 1257,
+      "token_count": 20910
     }
   },
-  "generated_at": "2026-04-22T14:43:31.235971+00:00"
+  "generated_at": "2026-04-23T04:31:39.836869+00:00"
 }
