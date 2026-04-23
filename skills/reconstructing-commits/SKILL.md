@@ -101,8 +101,27 @@ digraph phases {
 ## Sub-agent Dispatch Rules
 
 1. **Ph.1-2 Analyzer**: capable モデル。`./analyzer-prompt.md` を使用。サブエージェントに **read-only git 権限**を与える（`git log` / `git show` / `git diff` / `git rev-parse`）。書き込み系・ネットワーク・ファイル書き込みは禁止
-2. **Ph.3 Message Drafter**: standard モデル。`./message-drafter-prompt.md` を使用。入力はテキスト貼り付け（メインが grouping YAML と CC 規約抜粋を整形して渡す）
+2. **Ph.3 Message Drafter**: standard モデル。`./message-drafter-prompt.md` を使用。入力はテキスト貼り付け（メインが grouping YAML と**対象リポの CC 規約抜粋**を整形して渡す。下記 §Phase 3 前処理を参照）
 3. **エスカレーション**: サブエージェントが `BLOCKED` / `NEEDS_CONTEXT` を返したら追加情報を渡して再ディスパッチ。解決不能ならユーザーへエスカレーション
+
+## Phase 3 前処理: 対象リポ CC 規約の動的検出（メイン）
+
+スキルは ai-instructions の CC 規約を決め打ちしない。Ph.3 ディスパッチ前に、**対象リポ固有の CC 運用**をメインが検出し、抜粋本文として message drafter へ渡す。
+
+検出ソース（優先順位順）:
+
+1. 対象リポの `AGENTS.md` / `CLAUDE.md` / `CONTRIBUTING.md` 等にコミット規約の記述があれば抜粋
+2. `docs/adr/` や `docs/conventions/` にコミット規約 ADR があれば抜粋
+3. 上記が無ければ `git log -30 --pretty=format:"%H%n%s%n%b%n---"` で直近コミットのメッセージを観察し、以下のシグナルを抽出:
+   - 件名の言語（英 / 日）と `type(scope): subject` 形式の採用有無
+   - 本文末尾の trailer の種類（`Breaking:` / `Tests:` / `Refs:` / `Co-authored-by:` / `Signed-off-by:` 等）
+   - `Breaking` の表記（`yes/no` / `なし` / `none` / `BREAKING CHANGE:` ブロックのみ）
+   - `Refs:` / `Closes:` / `Fixes:` の運用
+   - `Co-authored-by: Claude` 等の AI 併記の有無（任意 / 必須 / 不使用）
+
+検出結果は `message-drafter-prompt.md` 側に貼り付ける CC 抜粋へ反映する。対象リポが明示的に Co-authored-by を求めていない場合は**強制しない**（ai-instructions の規約を他リポへ上書きしない）。
+
+検出不能・曖昧な場合はユーザーへ確認する（AskUserQuestion 推奨）。
 
 ## Phase 4: Execution（メイン + Permission）
 
@@ -119,18 +138,30 @@ git branch backup/<current-branch>-$(date +%Y%m%d%H%M%S) "$BEFORE_SHA"
 
 ### 4-b. 実行手法の選択
 
-Analyzer 出力 `interleaved` フラグで分岐:
+Analyzer 出力の `interleaved` と `files_overlap` の組合せで分岐:
 
-| `interleaved` | 手法 |
-|---|---|
-| `false` | **soft-reset + re-commit**: `git reset --soft <base>` → グループ単位で `git add -- <files>` + `git commit -F -`（heredoc 経由） |
-| `true` | **rebase todo 注入**: `GIT_SEQUENCE_EDITOR` 経由で `--autosquash` 風 todo を注入し、**`GIT_EDITOR=true`（または同等の non-interactive editor）も併設**して `git rebase -i <base>` を非対話実行。`reword` / `squash` / `fixup` が todo に含まれる場合、git は commit メッセージ編集用に別途 `$GIT_EDITOR` を起動するため、`GIT_SEQUENCE_EDITOR` だけ差し替えると対話プロンプトに落ちる |
+| 手法 | 採用条件 | 備考 |
+|---|---|---|
+| **cherry-pick chain**（推奨デフォルト） | `files_overlap: true` または `interleaved: true`、もしくは orchestration を単純に保ちたい場合 | `git reset --hard <base>` 後、各グループを順次 cherry-pick。`action: preserve` は `git cherry-pick <sha>`、`action: squash` は `git cherry-pick --no-commit <sha1> <sha2>... && git commit -F -`。conflict が per-commit で発生するので原因特定が容易 |
+| **soft-reset + re-commit** | `interleaved: false` **かつ** `files_overlap: false` の場合のみ | `git reset --soft <base>` → グループ単位で `git add -- <files>` + `git commit -F -`（heredoc 経由）。最軽量だが、ファイル重複があると最初にそのファイルを add したグループへ全差分が吸収され、後続グループが空 commit になって粒度が壊れる |
+| **rebase todo 注入** | 上記が採用できない、または非対話環境で todo レベルの制御が必要な場合 | `GIT_SEQUENCE_EDITOR` で todo 注入に加え、`reword` / `squash` / `fixup` のメッセージ編集で呼ばれる `$GIT_EDITOR` も併設する必要がある（`GIT_EDITOR=true` 等） |
+
+**重要**: `files_overlap: true` のとき soft-reset 経路を採用してはいけない（G-1 は pass するが per-commit 粒度が失われる）。
 
 conflict 発生 / 上記いずれも失敗時は **Propose-Only へ降格**。
 
-rebase todo 注入の呼び出し例:
+呼び出し例:
 
 ```sh
+# cherry-pick chain
+git reset --hard <base>
+git cherry-pick <sha-for-preserve-group>
+git cherry-pick --no-commit <sha1> <sha2>
+git commit -F - <<'EOF'
+<composed message for squashed group>
+EOF
+
+# rebase todo 注入
 GIT_SEQUENCE_EDITOR=<todo-injector> GIT_EDITOR=true git rebase -i <base>
 ```
 
@@ -167,7 +198,8 @@ git reset --hard backup/<branch>-<ts>
   ```
   exit code のみを評価（diff 本文を読み込まない）。fail 時は §4-c の自動復旧を発火。
 
-- **G-2 履歴健全性**: `<base>` 維持 / 線形履歴 / `source_commits` の包含（`git cherry` or patch-id で検証）
+- **G-2a 履歴健全性（全グループ対象）**: `<base>` 維持 / 線形履歴（マージコミット 0）の 2 点を検証。squash の有無に関わらず pass すべき基本条件
+- **G-2b Patch-id 包含（`action: preserve` グループのみ）**: `action: preserve` とマークされたグループは、元の単独コミットの diff と新コミットの diff が完全一致するはずなので、`git show <sha> | git patch-id` で比較して一致を確認する。`action: squash` グループは合成 diff の性質上 patch-id が一致しないため、G-2b の検証対象外。squash グループの内容保証は G-1 のツリー等価性が担う
 
 ### ソフトガードレール（警告のみ）
 

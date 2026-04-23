@@ -49,7 +49,13 @@ Agent tool:
          warnings に "commit <sha>: diff too large for deep inspection" を追記
     6. 原コミットが時系列で interleave しているか（G1 のコミットと G2 のコミットが
        時間順で混在しているか）を判定し、`interleaved: true/false` を出力
-    7. 原コミットが 1 つの場合は `groups: []` + `notes: ["single commit, reconstruction not needed"]` を返す
+    7. **ファイル重複判定**: グループ間で同一ファイルが複数の groups[].files に
+       出現するかを判定し、`files_overlap: true/false` を出力。出現する場合は
+       `overlapping_files` に具体のパス一覧を追記する。メインはこれを見て
+       soft-reset 方式を禁止し、rebase-todo / cherry-pick chain 経路へ切替える
+    8. 各グループに `action` を付与: `source_commits` が 1 件なら `preserve`
+       （メッセージを含めてそのまま維持可）、2 件以上なら `squash`（合成メッセージが必要）
+    9. 原コミットが 1 つの場合は `groups: []` + `notes: ["single commit, reconstruction not needed"]` を返す
 
     ## 出力スキーマ（厳守）
 
@@ -58,10 +64,13 @@ Agent tool:
     ```yaml
     base: <resolved-base-sha>
     interleaved: true | false
+    files_overlap: true | false
+    overlapping_files: [<path1>, <path2>]   # files_overlap=true のとき必須、false のとき省略可
     groups:
       - id: G1
         type: feat | fix | docs | style | refactor | perf | test | build | ci | chore | revert
         scope: <任意の scope 文字列、省略可>
+        action: preserve | squash           # source_commits が 1 件なら preserve、2 件以上なら squash
         intent_summary: "<日本語で 1 文>"
         source_commits: [<short-sha>, <short-sha>]
         files: [<path1>, <path2>]
