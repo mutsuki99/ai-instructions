@@ -108,8 +108,11 @@ digraph phases {
 
 ### 4-a. バックアップブランチ作成（無条件必須）
 
+実行開始時点の HEAD を `BEFORE_SHA` として**必ずここで**キャプチャする。Ph.5 の G-1 検証で比較基準として使うため、soft-reset / rebase 等の書き換え操作より前に取得しないと、検証が自明に pass してガードレールが無効化される。
+
 ```sh
-git branch backup/<current-branch>-$(date +%Y%m%d%H%M%S) HEAD
+BEFORE_SHA=$(git rev-parse HEAD)
+git branch backup/<current-branch>-$(date +%Y%m%d%H%M%S) "$BEFORE_SHA"
 ```
 
 削除はユーザー明示指示のみ。
@@ -121,9 +124,15 @@ Analyzer 出力 `interleaved` フラグで分岐:
 | `interleaved` | 手法 |
 |---|---|
 | `false` | **soft-reset + re-commit**: `git reset --soft <base>` → グループ単位で `git add -- <files>` + `git commit -F -`（heredoc 経由） |
-| `true` | **rebase todo 注入**: `GIT_SEQUENCE_EDITOR` 経由で `--autosquash` 風 todo を注入して `git rebase -i <base>` を非対話実行 |
+| `true` | **rebase todo 注入**: `GIT_SEQUENCE_EDITOR` 経由で `--autosquash` 風 todo を注入し、**`GIT_EDITOR=true`（または同等の non-interactive editor）も併設**して `git rebase -i <base>` を非対話実行。`reword` / `squash` / `fixup` が todo に含まれる場合、git は commit メッセージ編集用に別途 `$GIT_EDITOR` を起動するため、`GIT_SEQUENCE_EDITOR` だけ差し替えると対話プロンプトに落ちる |
 
 conflict 発生 / 上記いずれも失敗時は **Propose-Only へ降格**。
+
+rebase todo 注入の呼び出し例:
+
+```sh
+GIT_SEQUENCE_EDITOR=<todo-injector> GIT_EDITOR=true git rebase -i <base>
+```
 
 ### 4-c. 失敗時の自動復旧
 
