@@ -108,20 +108,33 @@ digraph phases {
 
 スキルは ai-instructions の CC 規約を決め打ちしない。Ph.3 ディスパッチ前に、**対象リポ固有の CC 運用**をメインが検出し、抜粋本文として message drafter へ渡す。
 
-検出ソース（優先順位順）:
+### 検出対象の分類
+
+検出は 2 レイヤに分ける。**AI 起因コミットであることの開示はグローバル規約として常に維持し、動的検出の対象にしない**。
+
+**A. グローバル常駐（検出対象外・常に適用）**
+
+- **`Co-authored-by:` 行による AI 併記** — `topics/git/commit-messages.md` の「AI エージェントによるコミットであることがわかるよう `Co-authored-by:` を残す」条項に基づき、対象リポの履歴が使っていなくても付与する。対象リポの `AGENTS.md` / `CONTRIBUTING.md` 等に**明示的な除外指示**（例:「Co-authored-by 行は付けない」）がある場合のみ、ユーザー確認のうえ除外してよい
+
+**B. 動的検出（対象リポに合わせる）**
+
+- 件名の言語（英 / 日）と `type(scope): subject` 形式の採用有無
+- `Breaking` の表記スタイル（`yes/no` / `なし` / `none` / `BREAKING CHANGE:` ブロックのみ）
+- `Tests:` trailer の粒度（`pass/fail/skip` の簡潔形式 / 実施内容の自由記述）
+- `Refs:` / `Closes:` / `Fixes:` の運用（issue 番号フォーマット含む）
+- `Signed-off-by:` の有無
+
+### 検出ソース（B 層向け、優先順位順）
 
 1. 対象リポの `AGENTS.md` / `CLAUDE.md` / `CONTRIBUTING.md` 等にコミット規約の記述があれば抜粋
 2. `docs/adr/` や `docs/conventions/` にコミット規約 ADR があれば抜粋
-3. 上記が無ければ `git log -30 --pretty=format:"%H%n%s%n%b%n---"` で直近コミットのメッセージを観察し、以下のシグナルを抽出:
-   - 件名の言語（英 / 日）と `type(scope): subject` 形式の採用有無
-   - 本文末尾の trailer の種類（`Breaking:` / `Tests:` / `Refs:` / `Co-authored-by:` / `Signed-off-by:` 等）
-   - `Breaking` の表記（`yes/no` / `なし` / `none` / `BREAKING CHANGE:` ブロックのみ）
-   - `Refs:` / `Closes:` / `Fixes:` の運用
-   - `Co-authored-by: Claude` 等の AI 併記の有無（任意 / 必須 / 不使用）
+3. 上記が無ければ `git log -30 --pretty=format:"%H%n%s%n%b%n---"` で直近コミットのメッセージを観察してシグナル抽出
 
-検出結果は `message-drafter-prompt.md` 側に貼り付ける CC 抜粋へ反映する。対象リポが明示的に Co-authored-by を求めていない場合は**強制しない**（ai-instructions の規約を他リポへ上書きしない）。
+### message-drafter への受け渡し
 
-検出不能・曖昧な場合はユーザーへ確認する（AskUserQuestion 推奨）。
+検出結果（B 層）は `message-drafter-prompt.md` 側に貼り付ける CC 抜粋へ反映する。A 層（Co-authored-by）はこの検出結果に関わらず必ず付与対象として含める。
+
+検出不能・曖昧な場合、および A 層の除外指示が疑わしい場合はユーザーへ確認する（AskUserQuestion 推奨）。
 
 ## Phase 4: Execution（メイン + Permission）
 
