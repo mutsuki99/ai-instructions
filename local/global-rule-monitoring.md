@@ -25,3 +25,4 @@
 - 増減したファイルが意図した責務分割に一致しているか。
 - `README.md` と `core.md` の index 同期が完了しているか。
 - Codex App 向け短縮指示の同期が必要な変更かどうか。
+- グローバル配布物（`core.md` / `topics/**/*.md` / `entrypoints/*.md`）にプロジェクト固有事実が混入していないか（`local/scope-contamination-review.md` の D-7 チェックを実施）。

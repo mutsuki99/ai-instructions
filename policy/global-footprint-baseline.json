@@ -26,8 +26,8 @@
       "token_count": 716
     },
     "topics/dev/review.md": {
-      "lines": 94,
-      "token_count": 2305
+      "lines": 108,
+      "token_count": 2816
     },
     "topics/dev/sdd.md": {
       "lines": 93,
@@ -79,7 +79,7 @@
     },
     "entrypoints/claude-CLAUDE.md": {
       "lines": 19,
-      "token_count": 361
+      "token_count": 329
     },
     "entrypoints/codex-AGENTS.md": {
       "lines": 11,
@@ -102,19 +102,19 @@
     },
     "topics": {
       "file_count": 18,
-      "lines": 1065,
-      "token_count": 17156
+      "lines": 1079,
+      "token_count": 17667
     },
     "entrypoints": {
       "file_count": 4,
       "lines": 137,
-      "token_count": 2288
+      "token_count": 2256
     },
     "all": {
       "file_count": 23,
-      "lines": 1257,
-      "token_count": 20910
+      "lines": 1271,
+      "token_count": 21389
     }
   },
-  "generated_at": "2026-04-23T04:31:39.836869+00:00"
+  "generated_at": "2026-04-27T06:07:55.778785+00:00"
 }

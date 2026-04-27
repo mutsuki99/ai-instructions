@@ -18,9 +18,10 @@
 - sanitize の基本観点は `local/repo-maintenance.md` の「公開リポジトリに関する注意」を参照する。
 
 ## グローバル規約との関係
-- `entrypoints/claude-CLAUDE.md` の「Superpowers ドキュメント運用」節は **全プロジェクト向けの汎用手順** として書かれている（`[verify-first]` 判断を含む）。
-- 本ファイルは **ai-instructions での具体的な判断結果**（公開リポジトリである / `.gitignore` 登録済みである / ADR 先は `docs/adr/` である）を記載する。
-- 両者は補完関係であり、重複ではない。グローバル側の `[verify-first]` を満たすために確認する内容を、ai-instructions では本ファイルに事前記載していると位置づける。
+- `entrypoints/claude-CLAUDE.md` の「Superpowers ドキュメント運用」節は **手順の骨格のみ** を持ち、プロジェクト固有のパス定数・公開性前提を含まない。
+- 本ファイル `local/superpowers-policy.md` が ai-instructions 固有の具体（公開リポジトリである / `.gitignore` 登録済みパス / ADR 保存先 `docs/adr/`）を一手に担う唯一の正本である。
+- グローバル側の `[verify-first]` 判断を、本ファイルが事前判定済みの結果として代替する。
+- グローバル側に ai-instructions 固有のパス・公開性前提が混入していたら `local/scope-contamination-review.md` のチェックリストで検出し、本ファイルへ移送する。
 
 ## 参照
 - `AGENTS.md` — 正本の考え方・スコープ分離ルール

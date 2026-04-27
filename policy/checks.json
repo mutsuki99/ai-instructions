@@ -28,6 +28,7 @@
     "entrypoints/codex-app-pr-instructions.md",
     "local/repo-maintenance.md",
     "local/global-rule-monitoring.md",
+    "local/scope-contamination-review.md",
     "local/ai-human-boundary.md",
     "local/superpowers-policy.md",
     "pyproject.toml",
@@ -192,14 +193,6 @@
       ]
     },
     {
-      "name": "Claude 入口: Superpowers 運用のタグ付け",
-      "file": "entrypoints/claude-CLAUDE.md",
-      "patterns": [
-        "[default]",
-        "[verify-first]"
-      ]
-    },
-    {
       "name": "Local: Superpowers 運用ポリシー",
       "file": "local/superpowers-policy.md",
       "patterns": [
@@ -326,6 +319,35 @@
         "公開リポジトリなので"
       ],
       "allow_if_line_matches": []
+    },
+    {
+      "name": "グローバル配布物にプロジェクト固有のパス定数を直書きしない",
+      "globs": [
+        "core.md",
+        "topics/**/*.md",
+        "entrypoints/*.md"
+      ],
+      "patterns": [
+        ".superpowers/",
+        "docs/adr/"
+      ],
+      "allow_if_line_matches": []
+    },
+    {
+      "name": "グローバル配布物に公開リポジトリ前提の婉曲表現を含めない",
+      "globs": [
+        "core.md",
+        "topics/**/*.md",
+        "entrypoints/*.md"
+      ],
+      "patterns": [
+        "公開前提",
+        "公開リポジトリ前提",
+        "公開される可能性"
+      ],
+      "allow_if_line_matches": [
+        "公開可否を判断"
+      ]
     }
   ],
   "reference_checks": [
