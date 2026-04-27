@@ -34,6 +34,7 @@
 - **macOS×Docker(colima)** の癖が出るときは「topics/env/macos-colima.md」を参照。 [verify-first]
 - **ツール実行の許可を求めるとき**は `topics/agent/tool-exec-report.md` に従い構造化して提示（参照系は対象外）。
 - **入力に制御シーケンスが混入している疑い**があるときは「topics/agent/safety.md」を参照（正規化してから解釈する）。
+- **AI が生成する永続化ドキュメント**（commit message / PR 本文 / spec / plan / ADR 等）にローカル絶対パス・社内識別情報・内部 URL・認証情報を含めない。
 - **調査・探索タスク**では read-only 操作のみ使用し、ファイル編集・書き込み・破壊的コマンドを一切行わない（詳細: `topics/agent/safety.md`）。
 - **想定外の状況**に遭遇したら作業を中断しユーザーに報告する。ユーザーが明示的に「中断せず続行」を指示済みの場合のみスキップ可（詳細: `topics/agent/safety.md`）。
 
@@ -50,6 +51,6 @@
 - `topics/lang/communication.md` … 言語・性格・表記方針
 - `topics/git/workflow.md` … Git 運用の入口・責務インデックス（詳細は workflow.md 冒頭の参照図を参照）
 - topics/dev/ … 開発方法論（SDD・TDD・Context Integrity・Review・Review Report）
-- topics/ops/ … PR / Issue・デプロイ・依存承認
+- topics/ops/ … PR / Issue・デプロイ・依存承認・Superpowers (spec / plan) 運用
 - topics/agent/ … エージェント動作制約・ツール実行報告・ルール適用範囲
 - topics/env/ … 環境固有（macOS/colima）

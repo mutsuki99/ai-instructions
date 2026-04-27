@@ -18,6 +18,7 @@
     "topics/ops/pr-issue.md",
     "topics/ops/deploy.md",
     "topics/ops/security-deps.md",
+    "topics/ops/superpowers.md",
     "topics/agent/tool-exec-report.md",
     "topics/agent/safety.md",
     "topics/agent/rule-scope.md",
@@ -321,14 +322,24 @@
       "allow_if_line_matches": []
     },
     {
-      "name": "グローバル配布物にプロジェクト固有のパス定数を直書きしない",
+      "name": "グローバル常駐配布物に Superpowers 既定パスを直書きしない",
+      "globs": [
+        "core.md",
+        "entrypoints/*.md"
+      ],
+      "patterns": [
+        ".superpowers/"
+      ],
+      "allow_if_line_matches": []
+    },
+    {
+      "name": "グローバル配布物に ADR 保存先のパスを直書きしない",
       "globs": [
         "core.md",
         "topics/**/*.md",
         "entrypoints/*.md"
       ],
       "patterns": [
-        ".superpowers/",
         "docs/adr/"
       ],
       "allow_if_line_matches": []

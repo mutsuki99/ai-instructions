@@ -2,8 +2,8 @@
   "model": "gpt-5",
   "files": {
     "core.md": {
-      "lines": 55,
-      "token_count": 1466
+      "lines": 56,
+      "token_count": 1532
     },
     "topics/agent/rule-scope.md": {
       "lines": 53,
@@ -77,9 +77,13 @@
       "lines": 68,
       "token_count": 1191
     },
+    "topics/ops/superpowers.md": {
+      "lines": 22,
+      "token_count": 440
+    },
     "entrypoints/claude-CLAUDE.md": {
-      "lines": 19,
-      "token_count": 329
+      "lines": 12,
+      "token_count": 156
     },
     "entrypoints/codex-AGENTS.md": {
       "lines": 11,
@@ -97,24 +101,24 @@
   "groups": {
     "core": {
       "file_count": 1,
-      "lines": 55,
-      "token_count": 1466
+      "lines": 56,
+      "token_count": 1532
     },
     "topics": {
-      "file_count": 18,
-      "lines": 1079,
-      "token_count": 17667
+      "file_count": 19,
+      "lines": 1101,
+      "token_count": 18107
     },
     "entrypoints": {
       "file_count": 4,
-      "lines": 137,
-      "token_count": 2256
+      "lines": 130,
+      "token_count": 2083
     },
     "all": {
-      "file_count": 23,
-      "lines": 1271,
-      "token_count": 21389
+      "file_count": 24,
+      "lines": 1287,
+      "token_count": 21722
     }
   },
-  "generated_at": "2026-04-27T06:07:55.778785+00:00"
+  "generated_at": "2026-04-27T11:28:58.082137+00:00"
 }

@@ -1,29 +1,25 @@
-# Superpowers 運用（ai-instructions 固有ポリシー）
+# Superpowers 運用（ai-instructions 固有 / 公開リポジトリ拡張）
 
-このファイルは ai-instructions リポジトリでの Superpowers（spec / plan / skill）運用を定める。
-配布用グローバル設定（`core.md` / `topics/*.md` / `entrypoints/*`）には書かない、このリポジトリ固有の前提と手順をここに集約する。
+`topics/ops/superpowers.md` の汎用 Superpowers 運用を base として継承し、
+ai-instructions の公開リポジトリ前提（`AGENTS.md` 参照）に基づく追加 sanitize と固有出力先を定める。
 
-## 前提
-- ai-instructions は **GitHub 上で公開** されたリポジトリである。
-- `.gitignore` で `.superpowers/` / `.claude/` / `CLAUDE.local.md` 等を除外しており、spec / plan は git 管理外である。
-- 公開リポジトリのため、spec / plan には次を含めない:
-  - ローカルファイルシステムのフルパス（ユーザーホーム配下の絶対パス等。具体パターンは `.githooks/pre-commit` を参照）
-  - 社内プロジェクト名・リポジトリ名（`policy/checks.json` の `forbidden_patterns` を参照）
-  - 組織名・チーム名・個人の識別情報
-  - 内部 URL / IP アドレス / 認証情報
+## 公開リポジトリ向け追加 sanitize（base への上乗せ）
 
-## 運用ルール
+汎用 sanitize（`topics/ops/superpowers.md` §2）に加えて、コミット前に次の混入が無いか確認する。
+
+- ローカルファイルシステムのフルパス（具体パターンは `.githooks/pre-commit` を参照）
+- 社内プロジェクト名・リポジトリ名（`policy/checks.json` の `forbidden_patterns` を参照）
+- 組織名・チーム名・個人の識別情報
+- 内部 URL / IP アドレス / 認証情報
+
+## ai-instructions 固有の出力先・昇格先
+
 - spec / plan は `.superpowers/specs/` と `.superpowers/plans/` に保存し、通常はコミットしない。
-- spec / plan を ADR へ昇格させる場合のみ、`docs/adr/` へ移動し、公開リポジトリ前提で sanitize してからコミットする。
-- sanitize の基本観点は `local/repo-maintenance.md` の「公開リポジトリに関する注意」を参照する。
-
-## グローバル規約との関係
-- `entrypoints/claude-CLAUDE.md` の「Superpowers ドキュメント運用」節は **手順の骨格のみ** を持ち、プロジェクト固有のパス定数・公開性前提を含まない。
-- 本ファイル `local/superpowers-policy.md` が ai-instructions 固有の具体（公開リポジトリである / `.gitignore` 登録済みパス / ADR 保存先 `docs/adr/`）を一手に担う唯一の正本である。
-- グローバル側の `[verify-first]` 判断を、本ファイルが事前判定済みの結果として代替する。
-- グローバル側に ai-instructions 固有のパス・公開性前提が混入していたら `local/scope-contamination-review.md` のチェックリストで検出し、本ファイルへ移送する。
+- spec / plan を ADR へ昇格させる場合は `docs/adr/` へ移動し、上記の公開リポ sanitize を経てからコミットする。
 
 ## 参照
-- `AGENTS.md` — 正本の考え方・スコープ分離ルール
-- `local/repo-maintenance.md` — 公開リポジトリに関する注意・同期ルール
-- `entrypoints/claude-CLAUDE.md` — グローバル側の Superpowers 運用
+- `AGENTS.md` — プロジェクト前提（公開リポジトリ状態を含む）
+- `topics/ops/superpowers.md` — 汎用 Superpowers 運用（base）
+- `topics/dev/review.md` D-6 — 永続化レイヤー整合（universal sanitize の正本）
+- `local/repo-maintenance.md` — 公開リポジトリ運用の詳細・同期ルール
+- `local/scope-contamination-review.md` — D-7 配布スコープ整合
