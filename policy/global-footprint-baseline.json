@@ -2,12 +2,16 @@
   "model": "gpt-5",
   "files": {
     "core.md": {
-      "lines": 56,
-      "token_count": 1532
+      "lines": 57,
+      "token_count": 1597
+    },
+    "topics/agent/local-project-instructions.md": {
+      "lines": 23,
+      "token_count": 557
     },
     "topics/agent/rule-scope.md": {
-      "lines": 53,
-      "token_count": 1022
+      "lines": 54,
+      "token_count": 1052
     },
     "topics/agent/safety.md": {
       "lines": 84,
@@ -101,13 +105,13 @@
   "groups": {
     "core": {
       "file_count": 1,
-      "lines": 56,
-      "token_count": 1532
+      "lines": 57,
+      "token_count": 1597
     },
     "topics": {
-      "file_count": 19,
-      "lines": 1101,
-      "token_count": 18107
+      "file_count": 20,
+      "lines": 1125,
+      "token_count": 18694
     },
     "entrypoints": {
       "file_count": 4,
@@ -115,10 +119,10 @@
       "token_count": 2083
     },
     "all": {
-      "file_count": 24,
-      "lines": 1287,
-      "token_count": 21722
+      "file_count": 25,
+      "lines": 1312,
+      "token_count": 22374
     }
   },
-  "generated_at": "2026-04-27T11:28:58.082137+00:00"
+  "generated_at": "2026-04-28T10:53:09.053355+00:00"
 }

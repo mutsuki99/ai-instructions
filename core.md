@@ -22,6 +22,7 @@
 > 本節は既定で `[invariant]` 扱い。`[verify-first]` の条項のみ行末に `[verify-first]` を明示する。
 - **依存追加（npm / cargo / pip 等）**は原則禁止。必要時は `topics/ops/security-deps.md` の承認フローに従う。
 - **編集前**に `git branch --show-current` で確認し、`main` / `master` または今回タスクと不一致なら作業ブランチへ切替（`topics/git/workflow.md`）。
+- `CLAUDE.local.md` が存在する場合は、プロジェクト / リポジトリごとの非公開ローカル指示として read-only で読む。詳細: `topics/agent/local-project-instructions.md`。 [verify-first]
 - **Git 書き込み操作（add/commit/push/rebase 等）**は `topics/git/workflow.md` のフローに従い、特に `push` / `rebase` は承認前提とする。
 - **`git commit` 実行前**は `topics/git/commit-messages.md` を再確認し、本文必須項目を満たす。
 - **`git`/`gh`/`aws` の read-only 操作**は `topics/git/prefix-rules.md` の正規形で実行する。
@@ -52,5 +53,5 @@
 - `topics/git/workflow.md` … Git 運用の入口・責務インデックス（詳細は workflow.md 冒頭の参照図を参照）
 - topics/dev/ … 開発方法論（SDD・TDD・Context Integrity・Review・Review Report）
 - topics/ops/ … PR / Issue・デプロイ・依存承認・Superpowers (spec / plan) 運用
-- topics/agent/ … エージェント動作制約・ツール実行報告・ルール適用範囲
+- topics/agent/ … エージェント動作制約・ツール実行報告・ルール適用範囲・ローカルプロジェクト指示
 - topics/env/ … 環境固有（macOS/colima）

@@ -44,7 +44,7 @@
 - `@import`（`@` ディレクティブ）はオンデマンドではなく **常駐**（起動時に全展開）である。
 
 ### 原則
-- **常駐は `core.md` のみ**。`topics/**/*.md` は `@import` しない。
+- **配布物の常駐は `core.md` のみ**。`topics/**/*.md` は `@import` しない。
 - `core.md` の Always-on rules に各トピックのパスと要約を記載し、エージェントが必要時に自力で読みに行く導線を維持する。
 - 新しいトピックを追加する場合も、`core.md` の Always-on rules / Index にパスを追記するだけとし、`@import` は追加しない。
 
@@ -63,6 +63,7 @@
   - 日本語応答
   - ブランチ確認
   - 依存追加禁止
+  - AWS CLI 形式
 
 ## Git hooks のセットアップ
 - リポジトリクローン後に以下を実行する:
@@ -74,6 +75,6 @@
 
 ### モニタリング
 - `scripts/check-all.sh` のサイズチェックで各エントリポイントのトークン数を監視する。
-- Claude 向け起動時ロード合計の目安: **~1,800 tokens 以内**（`entrypoints/claude-CLAUDE.md` + `@import` される `core.md` の合算）。2026-04-22 時点で約 1,760 tokens。
-- Codex CLI 向けの目安: **~300 tokens 程度**（`entrypoints/codex-AGENTS.md` のブートストラップのみ。`core.md` は初回アクション時に読み込むためここには含めない）。2026-04-22 時点で約 254 tokens。
+- Claude 向け起動時ロード合計の目安: **~1,800 tokens 以内**（`entrypoints/claude-CLAUDE.md` + `@import` される `core.md` の合算）。2026-04-28 時点で約 1,753 tokens。
+- Codex CLI 向けの目安: **~300 tokens 程度**（`entrypoints/codex-AGENTS.md` のブートストラップのみ。`core.md` は初回アクション時に読み込むためここには含めない）。2026-04-28 時点で約 254 tokens。
 - 上記の数値は `rule-scope-boundary` プランでカテゴリタグ（`[invariant]` / `[default]` / `[verify-first]`）と解決順位節を導入した結果であり、**根本削減（解決順位節の `topics/agent/rule-scope.md` への一本化、短縮形タグへの切替など）は別途検討する**。

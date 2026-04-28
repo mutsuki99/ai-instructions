@@ -22,6 +22,7 @@
     "topics/agent/tool-exec-report.md",
     "topics/agent/safety.md",
     "topics/agent/rule-scope.md",
+    "topics/agent/local-project-instructions.md",
     "topics/env/macos-colima.md",
     "entrypoints/codex-AGENTS.md",
     "entrypoints/claude-CLAUDE.md",
@@ -36,6 +37,7 @@
     "uv.lock",
     "policy/checks.json",
     "policy/global-footprint-baseline.json",
+    ".gitignore",
     "scripts/check-consistency.py",
     "scripts/check-size.py",
     "scripts/check_global_footprint.py",
@@ -112,10 +114,28 @@
       ]
     },
     {
+      "name": "グローバル: CLAUDE.local.md ローカル追加指示",
+      "file": "core.md",
+      "patterns": [
+        "CLAUDE.local.md",
+        "非公開ローカル指示",
+        "read-only",
+        "topics/agent/local-project-instructions.md",
+        "[verify-first]"
+      ]
+    },
+    {
       "name": "Codex CLI 入口: ブランチ事前確認（安全ルール）",
       "file": "entrypoints/codex-AGENTS.md",
       "patterns": [
         "git branch --show-current"
+      ]
+    },
+    {
+      "name": "Gitignore: CLAUDE.local.md 除外",
+      "file": ".gitignore",
+      "patterns": [
+        "CLAUDE.local.md"
       ]
     },
     {
@@ -179,6 +199,29 @@
       ]
     },
     {
+      "name": "トピック: ローカルプロジェクト指示",
+      "file": "topics/agent/local-project-instructions.md",
+      "patterns": [
+        "CLAUDE.local.md",
+        "プロジェクト / リポジトリごとの非公開ローカル指示",
+        "AGENTS.override.md",
+        "AGENTS.md",
+        "fallback",
+        "git worktree list",
+        "永続化文書",
+        "[verify-first]"
+      ]
+    },
+    {
+      "name": "トピック: CLAUDE.local.md verify-first 分類",
+      "file": "topics/agent/rule-scope.md",
+      "patterns": [
+        "CLAUDE.local.md",
+        "ローカル指示ファイル",
+        "[verify-first]"
+      ]
+    },
+    {
       "name": "グローバル: ルール適用の解決順位節",
       "file": "core.md",
       "patterns": [
@@ -187,10 +230,10 @@
       ]
     },
     {
-      "name": "README: rule-scope トピック記載",
+      "name": "README: agent トピック記載",
       "file": "README.md",
       "patterns": [
-        "tool-exec-report, safety, rule-scope"
+        "tool-exec-report, safety, rule-scope, local-project-instructions"
       ]
     },
     {
@@ -267,6 +310,7 @@
         "@~/.ai-instructions/README.md",
         "@~/.ai-instructions/AGENTS.md",
         "@~/.ai-instructions/CLAUDE.md",
+        "local/",
         "`README.md`",
         "`AGENTS.md`",
         "`CLAUDE.md`"
@@ -275,6 +319,9 @@
         "^# AGENTS\\.md",
         "^# CLAUDE\\.md",
         "プロジェクト規約（",
+        "プロジェクト指示（",
+        "Codex の自動 discovery",
+        "fallback 名に入れても",
         "verify-first.*プロジェクト"
       ]
     },
@@ -402,6 +449,12 @@
       "glob": "core.md",
       "soft": { "lines": 90, "token_count": 1300 },
       "hard": { "lines": 150, "token_count": 2000 }
+    },
+    {
+      "name": "CLAUDE.local",
+      "glob": "CLAUDE.local.md",
+      "soft": { "lines": 40, "token_count": 600 },
+      "hard": { "lines": 80, "token_count": 1000 }
     },
     {
       "name": "Entrypoints",
