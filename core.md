@@ -20,6 +20,7 @@
 
 ## Always-on rules（常駐・短縮）
 > 本節は既定で `[invariant]` 扱い。`[verify-first]` の条項のみ行末に `[verify-first]` を明示する。
+- **認証コマンド**（ユーザーによる承認やブラウザ操作を伴う login / credential 操作）はエージェントから実行しない。詳細: `topics/agent/safety.md`。
 - **依存追加（npm / cargo / pip 等）**は原則禁止。必要時は `topics/ops/security-deps.md` の承認フローに従う。
 - **編集前**に `git branch --show-current` で確認し、`main` / `master` または今回タスクと不一致なら作業ブランチへ切替（`topics/git/workflow.md`）。
 - `CLAUDE.local.md` が存在する場合は、プロジェクト / リポジトリごとの非公開ローカル指示として read-only で読む。詳細: `topics/agent/local-project-instructions.md`。 [verify-first]

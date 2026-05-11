@@ -2,8 +2,8 @@
   "model": "gpt-5",
   "files": {
     "core.md": {
-      "lines": 57,
-      "token_count": 1597
+      "lines": 58,
+      "token_count": 1647
     },
     "topics/agent/local-project-instructions.md": {
       "lines": 23,
@@ -14,8 +14,8 @@
       "token_count": 1052
     },
     "topics/agent/safety.md": {
-      "lines": 84,
-      "token_count": 1041
+      "lines": 108,
+      "token_count": 1362
     },
     "topics/agent/tool-exec-report.md": {
       "lines": 104,
@@ -105,13 +105,13 @@
   "groups": {
     "core": {
       "file_count": 1,
-      "lines": 57,
-      "token_count": 1597
+      "lines": 58,
+      "token_count": 1647
     },
     "topics": {
       "file_count": 20,
-      "lines": 1125,
-      "token_count": 18694
+      "lines": 1149,
+      "token_count": 19015
     },
     "entrypoints": {
       "file_count": 4,
@@ -120,9 +120,9 @@
     },
     "all": {
       "file_count": 25,
-      "lines": 1312,
-      "token_count": 22374
+      "lines": 1337,
+      "token_count": 22745
     }
   },
-  "generated_at": "2026-04-28T10:53:09.053355+00:00"
+  "generated_at": "2026-05-11T13:24:23.003163+00:00"
 }
