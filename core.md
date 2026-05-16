@@ -28,6 +28,7 @@
 - **`git commit` 実行前**は `topics/git/commit-messages.md` を再確認し、本文必須項目を満たす。
 - **`git`/`gh`/`aws` の read-only 操作**は `topics/git/prefix-rules.md` の正規形で実行する。
 - **実装変更**は `topics/dev/sdd.md` → `topics/dev/tdd.md` の順で原則適用。バグ修正は再現テストから開始する。
+- **ドキュメント作成前**は `topics/dev/doc-lifecycle.md` の 3 層分類（永続化／意思決定記録／一時記録）を判断し、一時記録は既定で非コミット領域へ出力する。具体的な出力先・コミット可否はプロジェクト規約で上書き可。
 - **コード変更時**は `topics/dev/review.md` の T-1 を適用し、関連ドキュメントの整備漏れを確認する。ドキュメント整備時は T-2 を適用する。
 - **作業完了報告前**は `topics/dev/review.md` の T-3 を実施し、完了報告に [Review Report v1] を含める。
 - **ロングセッションや仕様変更が多い作業**では `topics/dev/context-integrity.md` の再同期プロトコルを適用する。
@@ -52,7 +53,7 @@
 ## Index（トピック別詳細）
 - `topics/lang/communication.md` … 言語・性格・表記方針
 - `topics/git/workflow.md` … Git 運用の入口・責務インデックス（詳細は workflow.md 冒頭の参照図を参照）
-- topics/dev/ … 開発方法論（SDD・TDD・Context Integrity・Review・Review Report）
+- topics/dev/ … 開発方法論（SDD・TDD・Context Integrity・Review・Review Report・Doc Lifecycle）
 - topics/ops/ … PR / Issue・デプロイ・依存承認・Superpowers (spec / plan) 運用
 - topics/agent/ … エージェント動作制約・ツール実行報告・ルール適用範囲・ローカルプロジェクト指示
 - topics/env/ … 環境固有（macOS/colima）
