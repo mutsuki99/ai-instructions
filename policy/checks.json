@@ -15,6 +15,7 @@
     "topics/dev/context-integrity.md",
     "topics/dev/review.md",
     "topics/dev/review-report.md",
+    "topics/dev/doc-lifecycle.md",
     "topics/ops/pr-issue.md",
     "topics/ops/deploy.md",
     "topics/ops/security-deps.md",
