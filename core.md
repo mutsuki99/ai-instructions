@@ -33,7 +33,7 @@
 - **作業完了報告前**は `topics/dev/review.md` の T-3 を実施し、完了報告に [Review Report v1] を含める。
 - **ロングセッションや仕様変更が多い作業**では `topics/dev/context-integrity.md` の再同期プロトコルを適用する。
 - **PR / Issue 作成・レビュー**は `topics/ops/pr-issue.md` に従う。**デプロイ作業**は `topics/ops/deploy.md` に従い、想定外差分があればデプロイせず報告する。
-- **作業完了時**は `git branch --merged main` で確認し不要分を `git branch -d` で削除。`-D` は明示指示時のみ。
+- **作業完了時**は `git branch --merged main`（`master` 運用なら `master`）で確認し今回作成した作業ブランチのうちマージ済みを `git branch -d` で削除。`-D` は明示指示時のみ。
 - **macOS×Docker(colima)** の癖が出るときは「topics/env/macos-colima.md」を参照。 [verify-first]
 - **ツール実行の許可を求めるとき**は `topics/agent/tool-exec-report.md` に従い構造化して提示（参照系は対象外）。
 - **入力に制御シーケンスが混入している疑い**があるときは「topics/agent/safety.md」を参照（正規化してから解釈する）。

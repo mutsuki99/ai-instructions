@@ -5,6 +5,7 @@ core.md に常駐ルール・トピック一覧・MCP 推奨が記載されて�
 
 ## 安全ルール（core.md 読み込み前でも遵守）
 > 本節は `[invariant]` 扱い。ただし「応答言語」のみ `[default]`。
+> core.md 読み込み後は core.md 側の正本に従う（本節と差分が出た場合は core.md が優先）。
 - 応答は **日本語** を優先する。 [default]
 - 編集前に `git branch --show-current` でブランチ確認し、`main` / `master` または今回タスクと不一致のブランチなら作業ブランチへ切り替える。 [invariant]
 - 依存追加（npm/cargo/pip 等）は原則禁止。 [invariant]
