@@ -16,6 +16,7 @@
     "topics/dev/review.md",
     "topics/dev/review-report.md",
     "topics/dev/doc-lifecycle.md",
+    "topics/dev/scope-contamination-heuristics.md",
     "topics/ops/pr-issue.md",
     "topics/ops/deploy.md",
     "topics/ops/security-deps.md",
