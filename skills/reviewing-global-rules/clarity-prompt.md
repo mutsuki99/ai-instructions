@@ -11,13 +11,15 @@ Task tool (general-purpose):
 
     ## 評価対象
 
-    以下のファイル本文を読み、明瞭性の観点で所見を列挙してください。
+    以下のファイル群を **Read ツール** で読み込み、明瞭性の観点で所見を列挙してください。テキスト貼り付けは廃止。
 
-    [メインが core.md / topics/**/*.md / entrypoints/*.md の本文をここに貼り付ける]
+    - `core.md`
+    - `topics/**/*.md`（22 ファイル。`ls topics/*/*.md` で取得可）
+    - `entrypoints/*.md`（4 ファイル）
 
     ## 機械チェック結果（重複検出回避用）
 
-    [メインが check-all.sh 出力をここに貼り付ける]
+    [メインが Phase 0 の check-all.sh 出力（軸関連 WARN 抜粋）を貼り付ける]
 
     ## 検出対象
 
@@ -46,7 +48,7 @@ Task tool (general-purpose):
 
     ## 禁止事項
 
-    - ファイル書き換え、コミット、破壊的操作
+    - ファイル書き換え、コミット、破壊的操作（**Read のみ許可**）
     - 他軸の検出対象に踏み込むこと
     - ツール側 SDK の機能調査
 
@@ -58,12 +60,12 @@ Task tool (general-purpose):
     確信度の判定:
     - `high`: 該当表現が解釈分岐を生むことを 1 例で示せる
     - `medium`: 文脈次第で解釈分岐が起きうるが、現状用法では問題ない可能性
-    - `low`: 違和感はあるが具体的な分岐例を示せない。スコープ外境界の判断が不能な場合は `escalate: true` を付与
+    - `low`: 違和感はあるが具体的な分岐例を示せない。**自軸／他軸／スコープ外の境界判断が明確に不能な場合のみ** `escalate: true` を付与（low 全件への自動付与は避ける）
 ```
 
 ## メイン側の前処理
 
-1. 評価対象ファイルを Read で読み込み、貼り付け。
-2. Phase 0 の `check-all.sh` 出力を貼り付け。
-3. サブエージェント (`general-purpose`) 起動。
+1. 評価対象ファイルパスリストを構築（例: `ls topics/*/*.md entrypoints/*.md core.md`）。サブエージェントが自ら Read する設計のため、本文貼り付けは不要。
+2. Phase 0 の `check-all.sh` 出力（軸関連 WARN 抜粋）を貼り付け。
+3. サブエージェント (`general-purpose`) を `run_in_background: true` で起動。
 4. YAML を `.superpowers/reviews/<YYYY-MM-DD>-clarity.md` へ書き出す。

@@ -11,13 +11,16 @@ Task tool (general-purpose):
 
     ## 評価対象
 
-    以下のファイル本文を読み、整合性の観点で所見を列挙してください。
+    以下のファイル群を **Read ツール** で読み込み、整合性の観点で所見を列挙してください。テキスト貼り付けは廃止（27 ファイル × 軸数のトークン爆発回避）。
 
-    [メインが core.md / topics/**/*.md / entrypoints/*.md の本文をここに貼り付ける]
+    - `core.md`
+    - `topics/**/*.md`（22 ファイル。`ls topics/*/*.md` で取得可）
+    - `entrypoints/*.md`（4 ファイル: claude-CLAUDE.md / codex-AGENTS.md / codex-app-commit-instructions.md / codex-app-pr-instructions.md）
 
     ## 機械チェック結果（重複検出回避用）
 
-    [メインが Phase 0 の check-all.sh 出力をここに貼り付ける]
+    [メインが Phase 0 の check-all.sh 出力を貼り付ける。consistency 軸では特に
+     `[整合性] codex_app_sync` 関連 WARN は機械検出済みのため対象外と明示する]
 
     上記の機械チェックで既に検出されている観点（参照実在 / forbidden_patterns
     / size_limits 等）は本軸の対象外。**自然言語レベル**の整合性に集中せよ。
@@ -47,7 +50,7 @@ Task tool (general-purpose):
 
     ## 禁止事項
 
-    - ファイル書き換え、コミット、破壊的操作
+    - ファイル書き換え、コミット、破壊的操作（**Read のみ許可**）
     - 他軸の検出対象に踏み込むこと
     - ツール側 SDK の機能調査
 
@@ -59,12 +62,12 @@ Task tool (general-purpose):
     確信度の判定:
     - `high`: 該当箇所を 1 行特定でき、矛盾・重複・タグ漏れが明確
     - `medium`: 該当箇所は特定できるが、解釈次第で別意図とも読める
-    - `low`: 兆候はあるが裏付けが弱い。スコープ外境界の判断が不能な場合は `escalate: true` を付与
+    - `low`: 兆候はあるが裏付けが弱い。**自軸／他軸／スコープ外の境界判断が明確に不能な場合のみ** `escalate: true` を付与（low 全件への自動付与は避ける）
 ```
 
 ## メイン側の前処理
 
-1. 評価対象ファイル (`core.md`, `topics/**/*.md`, `entrypoints/*.md`) を Read で読み込み、上記プロンプトの該当プレースホルダ位置に貼り付ける。
-2. Phase 0 で取得した `check-all.sh` 出力（または該当抜粋）を貼り付ける。
-3. サブエージェント (`general-purpose`) を起動し、YAML 出力を受け取る。
+1. 評価対象ファイルパスリストを構築（例: `ls topics/*/*.md entrypoints/*.md core.md`）。サブエージェントが自ら Read する設計のため、本文貼り付けは不要。
+2. Phase 0 の `check-all.sh` 出力から consistency 軸関連の WARN（整合性同期警告等）を抜粋して貼り付ける。
+3. サブエージェント (`general-purpose`) を `run_in_background: true` で起動し、YAML 出力を受け取る。
 4. YAML を `.superpowers/reviews/<YYYY-MM-DD>-consistency.md` へ書き出す（Phase 2 で実施）。

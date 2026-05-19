@@ -99,47 +99,54 @@ digraph phases {
 
 1. 引数パース。未知の軸 ID は abort。
 2. `git branch --show-current` で `main` / `master` でないこと確認。不一致なら作業ブランチへ切替を提案（`core.md` Always-on rules 準拠）。
-3. `./scripts/check-all.sh` 実行。失敗時は abort し、機械チェック修正を促す。
+3. `./scripts/check-all.sh` 実行。**ERROR で abort**（機械チェック修正を促す）。**WARN は許容**して進行し、Phase 1 の軸入力として渡す（軸別に関連 WARN を抜粋すること）。
 4. `git log --since="6 months ago" --oneline -- core.md topics/ entrypoints/` 取得（currency 軸用）。
-5. `.gitignore` に `.superpowers/` が含まれていることを確認（一時記録 commit 防止のため）。`[verify-first]`
+5. `.gitignore` に `.superpowers/` および `.codex/` が含まれていることを確認（一時記録と Codex 配置の commit 防止のため）。`[verify-first]`
 6. 実行計画（対象ファイル / 選択軸 / 出力先 / ADR 判定方針）を `AskUserQuestion` で承認取得。
+
+> **並列実行**: step 1〜5 は独立に並列実行可能（git branch / check-all.sh / git log / .gitignore verify）。step 6 のみ前段完了後に発火する。
 
 ### Phase 1: Per-axis Review（並列ディスパッチ）
 
 選択軸の数だけサブエージェントを並列起動する。
-Claude Code は `Agent` ツール（subagent_type は `general-purpose`。ファイル読みはメインが貼り付け済みのため不要）、Codex CLI は同等の subagent 起動メカニズム。
+Claude Code は `Agent` ツールを `run_in_background: true` で並列ディスパッチし、完了通知を順次受信する（subagent_type は `general-purpose`、Read 権限あり）。Codex CLI は同等の subagent 起動メカニズム。
 
 **共通入力（全軸へ配布）**:
-- 評価対象ファイル本文（メインがテキスト貼り付け）
-- Phase 0 の `check-all.sh` 出力(構造化テキスト)
+- 評価対象ファイルパスリスト（`core.md`, `topics/**/*.md`, `entrypoints/*.md`）。サブエージェントは Read ツールで自ら本文を読み込む（テキスト貼り付けは廃止: ファイル数 × 軸数のトークン爆発回避）
+- Phase 0 の `check-all.sh` 出力（**軸別に関連 WARN を抜粋して強調**することを推奨。例: footprint 軸には size_limits 関連 WARN、compatibility 軸には codex_app_sync 関連 WARN を強調）
 - Phase 0 の `git log` 直近コミット一覧
-- `./report-schema.md` の Review Report v1 拡張スキーマ
+- `./report-schema.md` の Review Report v1 拡張スキーマへの参照
 
 **軸固有入力**:
 - `currency`: `git log` 詳細形式 + 直近インシデントキーワードリスト（任意・メインが抽出）
 - `discipline`: `local/scope-contamination-review.md` の D-7 チェックリスト + `policy/checks.json` の `forbidden_patterns`（重複検出回避） + `AGENTS.md` §「新規条項追加時の分類指針」
 - `efficiency`: `check-size.py` 出力詳細 + `size_limits` 値
-- `compatibility`: `entrypoints/` 配下のファイル本文を分離掲載（相互比較を容易にするため）
+- `compatibility`: `entrypoints/` 配下のファイルパスを分離掲載（サブエージェントが Read で相互比較）
 - `footprint`: `check_global_footprint.py` 出力 + `global-footprint-baseline.json` + `size_limits` / `aggregate_limits` 全値
 - `consistency` / `clarity`: 共通入力のみ
 
 **サブエージェントの責務**:
+- 渡されたファイルパスリストを Read ツールで読む
 - 軸の検出対象に該当する所見を列挙
 - Review Report v1 形式で構造化出力
 - 確信度（high/medium/low）を所見ごとに付与
 - 修正方針候補を 1〜3 個提案（ファイル書き換えはしない）
-- 確信度 low かつスコープ判断不能な所見に `escalate: true`
+- 確信度 low **かつ**「自軸／他軸／スコープ外」の境界判断が**明確に不能**な所見にのみ `escalate: true`（low 全件への自動付与は避ける）
 
 **サブエージェント禁止事項**:
-- ファイル書き換え、コミット、破壊的操作
+- ファイル書き換え、コミット、破壊的操作（**Read のみ許可**）
 - 自分の軸以外の所見を返すこと（他軸の領分に侵入しない）
 - ツール側 SDK の調査
 
 ### Phase 2: Merge & Deduplicate（メインエージェント）
 
-1. 同一ファイル・同一行範囲・同一原因の所見を 1 件に統合（複数軸が同じ症状を別観点から指摘するのは正常。レポート上は統合）。
-2. 軸別の一時記録ファイルを書き出す: `.superpowers/reviews/<YYYY-MM-DD>-<axis>.md`
-3. 統合レポート（軸横断サマリ）を組み立てる。
+1. **マージ規則** — 以下を満たす所見群を 1 件に統合する:
+   - `file` が同一
+   - `line_range` が完全一致または部分重複
+   - 同一原因と判断できる（軸固有の `detection_target` 表現は別でも、根本原因が同じなら統合対象）
+   - 統合後の所見は `related: [<axis>-<id>, ...]` で元の軸別 ID をリンクとして保持し、複数軸からの指摘である証跡を残す
+2. 軸別の一時記録ファイルを書き出す: `.superpowers/reviews/<YYYY-MM-DD>-<axis>.md`（個別の所見はマージ前のものを各軸ファイルに保持。`related` フィールドは追記）
+3. 統合レポート（軸横断サマリ）を組み立てる（マージ後の代表所見一覧）。
 
 ### Phase 3: ADR Promotion Triage（メインエージェント）
 
@@ -169,10 +176,10 @@ Claude Code は `Agent` ツール（subagent_type は `general-purpose`。ファ
 
 ## Sub-agent Dispatch Rules
 
-1. **コンテキストはテキスト貼り付け**: サブエージェントにファイル読みはさせない。
+1. **コンテキストはファイルパスリスト + Read 権限**: サブエージェントには評価対象ファイルパスリストを渡し、Read ツールで本文を読ませる。テキスト貼り付けは廃止（27 ファイル × 7 軸 = ~190k トークンの重複爆発を回避）。
 2. **モデル選択**: 全軸 capable（自然言語レビューに判断力が必要）。
-3. **並列起動**: 複数軸選択時は並列実行。軸間に依存はない。
-4. **エスカレーション**: `escalate: true` フラグ付きの所見はユーザーに個別確認。
+3. **並列起動**: 複数軸選択時は `run_in_background: true` で並列ディスパッチし、完了通知を順次受信する。軸間に依存はない。
+4. **エスカレーション**: `escalate: true` フラグ付きの所見はユーザーに個別確認。発火条件は「確信度 low **かつ** 境界判断が明確に不能」に限定し、low 全件への自動付与は避ける。
 
 ## Output Conventions
 

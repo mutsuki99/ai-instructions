@@ -11,10 +11,12 @@ Task tool (general-purpose):
 
     ## 評価対象
 
-    以下のファイル本文を読み、効率（配置の妥当性と分量配分）の観点で
-    所見を列挙してください。
+    以下のファイル群を **Read ツール** で読み込み、効率（配置の妥当性と分量配分）の
+    観点で所見を列挙してください。テキスト貼り付けは廃止。
 
-    [メインが core.md / topics/**/*.md / entrypoints/*.md の本文をここに貼り付ける]
+    - `core.md`
+    - `topics/**/*.md`（22 ファイル。`ls topics/*/*.md` で取得可）
+    - `entrypoints/*.md`（4 ファイル）
 
     ## 軸固有入力
 
@@ -52,7 +54,7 @@ Task tool (general-purpose):
 
     ## 禁止事項
 
-    - ファイル書き換え、コミット、破壊的操作
+    - ファイル書き換え、コミット、破壊的操作（**Read のみ許可**）
     - 他軸の検出対象に踏み込むこと
     - ツール側 SDK の機能調査
 
@@ -64,7 +66,7 @@ Task tool (general-purpose):
     確信度の判定:
     - `high`: 該当条項のサイズと内容（重要度・頻度）の乖離を具体的に示せる
     - `medium`: 配置に違和感はあるが、代替配置のメリットが大きいとは言い切れない
-    - `low`: 直感的な再配置案。スコープ外境界の判断が不能な場合は `escalate: true` を付与
+    - `low`: 直感的な再配置案。**自軸／他軸／スコープ外の境界判断が明確に不能な場合のみ** `escalate: true` を付与（low 全件への自動付与は避ける）
 
     配置変更を含む提案（常駐 ↔ オンデマンド再配置）は `adr_candidate: true` を付与
     することを推奨（メイン側で Phase 3 で最終判定）。
@@ -72,8 +74,8 @@ Task tool (general-purpose):
 
 ## メイン側の前処理
 
-1. 評価対象ファイルを Read で読み込み、貼り付け。
+1. 評価対象ファイルパスリストを構築（例: `ls topics/*/*.md entrypoints/*.md core.md`）。サブエージェントが自ら Read する設計のため、本文貼り付けは不要。
 2. Phase 0 の `check-size.py` 出力を貼り付け（ファイル別の行数・トークン数）。
 3. `policy/checks.json` の `size_limits` を抜粋して貼り付け。
-4. サブエージェント (`general-purpose`) 起動。
+4. サブエージェント (`general-purpose`) を `run_in_background: true` で起動。
 5. YAML を `.superpowers/reviews/<YYYY-MM-DD>-efficiency.md` へ書き出す。

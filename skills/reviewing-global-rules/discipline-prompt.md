@@ -13,9 +13,11 @@ Task tool (general-purpose):
 
     ## 評価対象
 
-    以下のファイル本文を読み、規律の観点で所見を列挙してください。
+    以下のファイル群を **Read ツール** で読み込み、規律の観点で所見を列挙してください。テキスト貼り付けは廃止。
 
-    [メインが core.md / topics/**/*.md / entrypoints/*.md の本文をここに貼り付ける]
+    - `core.md`
+    - `topics/**/*.md`（22 ファイル。`ls topics/*/*.md` で取得可）
+    - `entrypoints/*.md`（4 ファイル）
 
     ## 軸固有入力
 
@@ -68,7 +70,7 @@ Task tool (general-purpose):
 
     ## 禁止事項
 
-    - ファイル書き換え、コミット、破壊的操作
+    - ファイル書き換え、コミット、破壊的操作（**Read のみ許可**）
     - 他軸の検出対象に踏み込むこと
     - ツール側 SDK の機能調査
 
@@ -83,14 +85,14 @@ Task tool (general-purpose):
     確信度の判定:
     - `high`: 該当箇所を 1 行特定でき、規律違反が明確（D-7 のチェック番号で示せる）
     - `medium`: 違反候補だが解釈余地あり
-    - `low`: 兆候のみ。スコープ外境界の判断が不能な場合は `escalate: true` を付与
+    - `low`: 兆候のみ。**自軸／他軸／スコープ外の境界判断が明確に不能な場合のみ** `escalate: true` を付与（low 全件への自動付与は避ける）
 ```
 
 ## メイン側の前処理
 
-1. 評価対象ファイルを Read で読み込み、貼り付け。
+1. 評価対象ファイルパスリストを構築（例: `ls topics/*/*.md entrypoints/*.md core.md`）。サブエージェントが自ら Read する設計のため、本文貼り付けは不要。
 2. `local/scope-contamination-review.md` の §「自然言語チェック（D-7 の問い）」を抜粋して貼り付け。
 3. `policy/checks.json` の `forbidden_patterns` を抜粋して貼り付け。
 4. `AGENTS.md` の §「新規条項追加時の分類指針」を抜粋して貼り付け。
-5. サブエージェント (`general-purpose`) 起動。
+5. サブエージェント (`general-purpose`) を `run_in_background: true` で起動。
 6. YAML を `.superpowers/reviews/<YYYY-MM-DD>-discipline.md` へ書き出す。

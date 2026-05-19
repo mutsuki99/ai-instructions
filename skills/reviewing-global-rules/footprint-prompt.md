@@ -14,9 +14,15 @@ Task tool (general-purpose):
     AI エージェント向けグローバルルール配布物のトークン消費量。
     対象パス: `core.md`, `topics/**/*.md`, `entrypoints/*.md`
 
-    [メインが対象ファイルのトークン量・行数の構造化表をここに貼り付ける]
+    本軸では本文 Read は基本的に不要（行数・トークン数は check_global_footprint.py
+    出力で代替）。**内容の密度を確認したい場合は Read ツールで個別ファイルを参照
+    してよい**（特に soft 超過ファイルの構造判断）。
 
     ## 軸固有入力（評価の根拠）
+
+    以下 3 種の数値・閾値情報は、メインから貼り付け済みか、または
+    **Read ツールで `policy/global-footprint-baseline.json` および
+    `policy/checks.json` を読んで取得**する:
 
     ### check_global_footprint.py 出力
 
@@ -24,11 +30,11 @@ Task tool (general-purpose):
 
     ### policy/global-footprint-baseline.json
 
-    [メインが現在の baseline 値を貼り付ける]
+    [メインが現在の baseline 値を貼り付ける（または Read で取得）]
 
     ### policy/checks.json の size_limits / aggregate_limits
 
-    [メインが size_limits と aggregate_limits を抜粋して貼り付ける]
+    [メインが size_limits と aggregate_limits を抜粋して貼り付ける（または Read で取得）]
 
     ## 検出対象
 
@@ -68,7 +74,7 @@ Task tool (general-purpose):
 
     ## 禁止事項
 
-    - ファイル書き換え、コミット、破壊的操作
+    - ファイル書き換え、コミット、破壊的操作（**Read のみ許可**）
     - 他軸の検出対象に踏み込むこと
     - `scripts/**` の Python コード改修提案（指摘までで止める）
 
@@ -83,14 +89,13 @@ Task tool (general-purpose):
     確信度の判定:
     - `high`: 数値的根拠あり（閾値超過、baseline 乖離が check_global_footprint.py 出力で確認可能等）
     - `medium`: 数値的根拠は弱いが、傾向として違和感あり
-    - `low`: 直感のみ。スコープ外境界の判断が不能な場合は `escalate: true` を付与
+    - `low`: 直感のみ。**自軸／他軸／スコープ外の境界判断が明確に不能な場合のみ** `escalate: true` を付与（low 全件への自動付与は避ける）
 ```
 
 ## メイン側の前処理
 
-1. 評価対象ファイル本体は本軸では Read 不要（行数・トークン数は check_global_footprint.py 出力で代替）。ただし内容を確認したい場合は Read してもよい。
+1. 評価対象ファイル本体は本軸では Read 不要（行数・トークン数は check_global_footprint.py 出力で代替）。サブエージェントが内容を確認したい場合は自ら Read する。
 2. Phase 0 の `check_global_footprint.py` 出力を貼り付け。
-3. `policy/global-footprint-baseline.json` を Read で読み込み、貼り付け。
-4. `policy/checks.json` の `size_limits` と `aggregate_limits` を抜粋して貼り付け。
-5. サブエージェント (`general-purpose`) 起動。
-6. YAML を `.superpowers/reviews/<YYYY-MM-DD>-footprint.md` へ書き出す。
+3. `policy/global-footprint-baseline.json` の値と `policy/checks.json` の `size_limits` / `aggregate_limits` を貼り付け（サブエージェントが Read で取得することも可）。
+4. サブエージェント (`general-purpose`) を `run_in_background: true` で起動。
+5. YAML を `.superpowers/reviews/<YYYY-MM-DD>-footprint.md` へ書き出す。
