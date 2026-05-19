@@ -14,7 +14,7 @@ Task tool (general-purpose):
     以下のファイル群を **Read ツール** で読み込み、整合性の観点で所見を列挙してください。テキスト貼り付けは廃止（27 ファイル × 軸数のトークン爆発回避）。
 
     - `core.md`
-    - `topics/**/*.md`（22 ファイル。`ls topics/*/*.md` で取得可）
+    - `topics/**/*.md`（`ls topics/*/*.md` で実ファイル一覧を取得）
     - `entrypoints/*.md`（4 ファイル: claude-CLAUDE.md / codex-AGENTS.md / codex-app-commit-instructions.md / codex-app-pr-instructions.md）
 
     ## 機械チェック結果（重複検出回避用）
@@ -51,7 +51,7 @@ Task tool (general-purpose):
     ## 禁止事項
 
     - ファイル書き換え、コミット、破壊的操作（**Read のみ許可**）
-    - 他軸の検出対象に踏み込むこと
+    - 他軸の検出対象を**主原因として**返すこと（軸境界に跨る所見は `secondary_axes: [<関連軸>]` で関連報告は許可。他軸が主原因と判断したら `primary_axis: <他軸>` で handoff する）
     - ツール側 SDK の機能調査
 
     ## 出力フォーマット

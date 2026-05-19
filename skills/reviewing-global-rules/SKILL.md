@@ -102,14 +102,26 @@ digraph phases {
 3. `./scripts/check-all.sh` 実行。**ERROR で abort**（機械チェック修正を促す）。**WARN は許容**して進行し、Phase 1 の軸入力として渡す（軸別に関連 WARN を抜粋すること）。
 4. `git log --since="6 months ago" --oneline -- core.md topics/ entrypoints/` 取得（currency 軸用）。
 5. `.gitignore` に `.superpowers/` および `.codex/` が含まれていることを確認（一時記録と Codex 配置の commit 防止のため）。`[verify-first]`
-6. 実行計画（対象ファイル / 選択軸 / 出力先 / ADR 判定方針）を `AskUserQuestion` で承認取得。
+6. **軸固有 metrics 取得**（efficiency / footprint 軸選択時のみ必須）:
+   - `uv run python scripts/check-size.py` 実行 → ファイル別行数・トークン数の表 → efficiency 軸入力
+   - `uv run python scripts/check_global_footprint.py` 実行 → 現行 footprint 値 → footprint 軸入力
+   - `policy/global-footprint-baseline.json` を Read → footprint 軸の比較基準
+   - `policy/checks.json` の `size_limits` / `aggregate_limits` を Read → efficiency / footprint 軸の閾値根拠
+   - 上記が取得できない場合は該当軸を abort（軸入力が空のまま実行すると false negative を生む）
+7. 実行計画（対象ファイル / 選択軸 / 出力先 / ADR 判定方針）を `AskUserQuestion` で承認取得。
 
-> **並列実行**: step 1〜5 は独立に並列実行可能（git branch / check-all.sh / git log / .gitignore verify）。step 6 のみ前段完了後に発火する。
+> **並列実行**: step 1〜6 は独立に並列実行可能（git branch / check-all.sh / git log / .gitignore verify / metrics 取得）。step 7 のみ前段完了後に発火する。
 
 ### Phase 1: Per-axis Review（並列ディスパッチ）
 
 選択軸の数だけサブエージェントを並列起動する。
-Claude Code は `Agent` ツールを `run_in_background: true` で並列ディスパッチし、完了通知を順次受信する（subagent_type は `general-purpose`、Read 権限あり）。Codex CLI は同等の subagent 起動メカニズム。
+Claude Code は `Agent` ツールを `run_in_background: true` で並列ディスパッチし、完了通知を順次受信する（subagent_type は `general-purpose`、Read 権限あり）。Codex CLI は同等の subagent 起動メカニズムを使用（並列実行のセマンティクスはツール依存。並列起動が不可能な場合は逐次実行に降格してよい）。
+
+> **ツール用語の補注**: 本 SKILL.md は Claude Code 寄りの語彙（`Agent` / `Skill` / `AskUserQuestion` / `run_in_background`）を使用している。Codex CLI / Codex App では:
+> - `Agent` ツール → 同等の subagent 起動メカニズム（無ければ逐次実行）
+> - `AskUserQuestion` → テキスト出力での明示質問
+> - `run_in_background` → ツールの async サポート有無に依存（無ければ逐次）
+> ツール非対応で実行不能な手順がある場合、ユーザーに明示してから進行する。
 
 **共通入力（全軸へ配布）**:
 - 評価対象ファイルパスリスト（`core.md`, `topics/**/*.md`, `entrypoints/*.md`）。サブエージェントは Read ツールで自ら本文を読み込む（テキスト貼り付けは廃止: ファイル数 × 軸数のトークン爆発回避）
@@ -128,25 +140,34 @@ Claude Code は `Agent` ツールを `run_in_background: true` で並列ディ�
 **サブエージェントの責務**:
 - 渡されたファイルパスリストを Read ツールで読む
 - 軸の検出対象に該当する所見を列挙
-- Review Report v1 形式で構造化出力
+- Review Report v1 形式で構造化出力（`run_status` / `files_read` を含めて返却推奨）
 - 確信度（high/medium/low）を所見ごとに付与
-- 修正方針候補を 1〜3 個提案（ファイル書き換えはしない）
+- **評価対象ファイルへの**修正方針候補を 1〜3 個提案（書き換え自体は行わない）
 - 確信度 low **かつ**「自軸／他軸／スコープ外」の境界判断が**明確に不能**な所見にのみ `escalate: true`（low 全件への自動付与は避ける）
+- 軸境界に跨る所見は、自軸が主原因（primary_axis）と判断できれば自軸で報告し、`secondary_axes: [<関連軸>]` フィールドで関連軸を示してよい。逆に他軸が主原因と判断したら `primary_axis: <他軸>` を付けて handoff する
 
 **サブエージェント禁止事項**:
-- ファイル書き換え、コミット、破壊的操作（**Read のみ許可**）
-- 自分の軸以外の所見を返すこと（他軸の領分に侵入しない）
+- **評価対象ファイル**の書き換え、コミット、破壊的操作（**Read のみ許可**。`.superpowers/reviews/` への一時記録書き出しはメインの責務）
+- 自分の軸の検出対象に該当しない所見を「主原因として」返すこと（secondary_axes 経由の関連報告は許可）
 - ツール側 SDK の調査
 
 ### Phase 2: Merge & Deduplicate（メインエージェント）
 
-1. **マージ規則** — 以下を満たす所見群を 1 件に統合する:
+1. **マージ前の入力検証** — 各軸の YAML を以下の基準で検証する:
+   - YAML として parse 可能か
+   - 必須フィールド (`axis` / `findings`) が存在するか
+   - `severity` / `confidence` が値域内 (`blocker|high|medium|low` / `high|medium|low`)
+   - `run_status` が `failed` の場合は再ディスパッチ（2 回失敗でユーザーにエスカレート）
+   - 値域外や parse 不能なら `run_status: partial` 扱いとして記録
+2. **マージ規則** — 以下を満たす所見群を 1 件に統合する:
    - `file` が同一
    - `line_range` が完全一致または部分重複
    - 同一原因と判断できる（軸固有の `detection_target` 表現は別でも、根本原因が同じなら統合対象）
-   - 統合後の所見は `related: [<axis>-<id>, ...]` で元の軸別 ID をリンクとして保持し、複数軸からの指摘である証跡を残す
-2. 軸別の一時記録ファイルを書き出す: `.superpowers/reviews/<YYYY-MM-DD>-<axis>.md`（個別の所見はマージ前のものを各軸ファイルに保持。`related` フィールドは追記）
-3. 統合レポート（軸横断サマリ）を組み立てる（マージ後の代表所見一覧）。
+   - サブエージェントが `primary_axis` / `secondary_axes` を記入していれば、これを尊重して代表所見を選ぶ
+   - 代表所見は severity が最も高いもの優先、同等なら confidence 順
+   - 統合後の代表所見は `related: [<axis>-<id>, ...]` で吸収された他軸の所見 ID をリンクとして保持
+3. 軸別の一時記録ファイルを書き出す: `.superpowers/reviews/<YYYY-MM-DD-HHMMSS>-<axis>.md`（同日再実行による上書きを避けるためタイムスタンプ秒精度。個別の所見はマージ前のものを各軸ファイルに保持し、`related` フィールドは追記）。**この `.superpowers/reviews/` への書き出しは「評価対象ファイル書き換え禁止」の例外であり、メインの責務**。
+4. 統合レポート（軸横断サマリ）を組み立てる（マージ後の代表所見一覧）。
 
 ### Phase 3: ADR Promotion Triage（メインエージェント）
 
@@ -184,9 +205,10 @@ Claude Code は `Agent` ツールを `run_in_background: true` で並列ディ�
 ## Output Conventions
 
 - **言語**: 日本語。ファイルパス・コマンド・タグ等は英語/ASCII。
-- **報告形式**: Review Report v1（`./report-schema.md` に準拠）。
-- **一時記録**: `.superpowers/reviews/<YYYY-MM-DD>-<axis>.md`（`.gitignore` 配下、commit 対象外）。
-- **ファイル書き換え**: 本 Skill では行わない（レビューに留める）。
+- **報告形式**: Review Report v1 派生スキーマ（`./report-schema.md` に準拠）。
+- **一時記録**: `.superpowers/reviews/<YYYY-MM-DD-HHMMSS>-<axis>.md`（`.gitignore` 配下、commit 対象外、タイムスタンプ秒精度で同日再実行を分離）。
+- **評価対象ファイルの書き換え**: 本 Skill では一切行わない（レビューに留める）。
+- **`.superpowers/reviews/` への書き出し**: メインエージェントが Phase 2 で実施（評価対象ファイル書き換え禁止の例外）。
 - **ADR**: 本 Skill 内で生成しない。Phase 3 で候補抽出のみ。
 
 ## Prompt Templates

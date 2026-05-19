@@ -15,7 +15,7 @@ Task tool (general-purpose):
     観点で所見を列挙してください。テキスト貼り付けは廃止。
 
     - `core.md`
-    - `topics/**/*.md`（22 ファイル。`ls topics/*/*.md` で取得可）
+    - `topics/**/*.md`（`ls topics/*/*.md` で実ファイル一覧を取得）
     - `entrypoints/*.md`（4 ファイル）
 
     ## 軸固有入力
@@ -55,7 +55,7 @@ Task tool (general-purpose):
     ## 禁止事項
 
     - ファイル書き換え、コミット、破壊的操作（**Read のみ許可**）
-    - 他軸の検出対象に踏み込むこと
+    - 他軸の検出対象を**主原因として**返すこと（軸境界に跨る所見は `secondary_axes: [<関連軸>]` で関連報告は許可。他軸が主原因と判断したら `primary_axis: <他軸>` で handoff する）
     - ツール側 SDK の機能調査
 
     ## 出力フォーマット
