@@ -1,6 +1,6 @@
 # ドキュメント作成時の層分類
 
-> 本トピックはドキュメント作成前の層分類ガイダンスを定義する。事後レビュー観点・層の定義そのものは `topics/dev/review.md` D-6 が canonical。本ファイルでは定義を重複させない。
+> 本トピックはドキュメント作成前の層分類ガイダンス（既定の出力先・コミット可否を含む）。3 層（永続化ドキュメント／意思決定記録／一時記録）の **canonical 定義は本ファイル §1** とする。事後レビュー観点（D-6 の双方向チェック）は `topics/dev/review.md` を参照する。
 
 ## 1. 作成前に判断する 3 層
 > 本節は `[invariant]` 扱い（作成時の必須判断）。
@@ -36,7 +36,7 @@
 - 具体的な移送方向・検出症状は `topics/dev/review.md` D-6 §4.2 が canonical。
 
 ## 4. 参照
-- `topics/dev/review.md` D-6 — 層の定義（canonical）と事後レビュー観点
+- `topics/dev/review.md` D-6 — 事後レビュー観点（層の双方向チェック）。層の定義は本ファイル §1 が canonical
 - `topics/ops/superpowers.md` — Superpowers spec / plan の出力先（canonical）
 - `topics/agent/rule-scope.md` — タグ（`[invariant]` / `[default]` / `[verify-first]`）の定義
 - `core.md` 指示階級 — ルール適用の解決順位

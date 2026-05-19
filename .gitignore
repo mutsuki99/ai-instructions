@@ -2,6 +2,7 @@ tmp/
 scripts/__pycache__/
 .serena/
 .claude/
+.codex/
 .venv/
 .superpowers/
 CLAUDE.local.md

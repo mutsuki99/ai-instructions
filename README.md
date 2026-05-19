@@ -34,6 +34,9 @@ ln -sf ~/.ai-instructions/entrypoints/codex-AGENTS.md ~/.codex/AGENTS.md
 `topics/git/` 等の関連トピックを更新した場合は、同じ変更内で上記 2 ファイルも必ず同期更新する。
 
 ### Skills
+
+**汎用スキル（グローバル配置可能）:**
+
 ```sh
 # Claude Code
 mkdir -p ~/.claude/skills
@@ -46,6 +49,15 @@ ln -sf ~/.ai-instructions/skills/generating-project-docs ~/.codex/skills/
 ln -sf ~/.ai-instructions/skills/reconstructing-commits ~/.codex/skills/
 ```
 
+**プロジェクト専用スキル（本リポジトリ内でのみ起動。グローバル配置非推奨）:**
+
+```sh
+# 本リポジトリのルートで実行
+mkdir -p .claude/skills .codex/skills
+ln -sf ../../skills/reviewing-global-rules .claude/skills/
+ln -sf ../../skills/reviewing-global-rules .codex/skills/
+```
+
 ## 構成
 
 | パス | 役割 |
@@ -53,7 +65,7 @@ ln -sf ~/.ai-instructions/skills/reconstructing-commits ~/.codex/skills/
 | `core.md` | 常駐ルール + topics index（正本） |
 | `topics/` | 詳細ルール（正本・オンデマンド参照） |
 | `entrypoints/` | 各ツール向けの入口（薄いアダプタ） |
-| `skills/` | プロジェクト横断で使える汎用スキル |
+| `skills/` | プロジェクト横断スキル / 本リポ専用スキルを格納（種別は `local/skills-setup.md` 参照）|
 | `local/` | このリポジトリ専用の運用ルール |
 | `scripts/` | 検証スクリプト |
 | `policy/` | 検証ルール定義と監視ベースライン |
