@@ -9,7 +9,7 @@
 > 本節は `[default]` 扱い（ツール可用性に依存）。
 - 利用可能なら `serena` / `context7` / `github` MCP を優先利用する。
 - `serena` 利用時は開始直後に `activate_project -> check_onboarding_performed -> initial_instructions` を順に実行する。
-- `serena` が未接続なら、Serena 前提の手順を省略する。
+- `serena` / `context7` / `github` のいずれも、未接続/未対応のものに依存する前提手順は省略する。
 
 ## 品質優先度（実装時の品質軸）（常駐）
 > 実装・判断で品質トレードオフが発生した際の優先順位。本節は `[invariant]` 扱い。
