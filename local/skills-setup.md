@@ -2,7 +2,7 @@
 
 ## 概要
 
-`skills/` にはプロジェクト横断で使える汎用スキルを格納する。
+`skills/` にはプロジェクト横断で使える汎用スキル、および本リポジトリ専用のスキルを格納する。スキルごとの種別は §「スキル一覧」の **配置** 列を参照。
 
 - グローバル配布ルール (`core.md` / `topics/`) とは独立したスコープ
 - 各スキルは `skills/{skill-name}/SKILL.md` を正本とする
@@ -43,12 +43,29 @@ ln -sf ~/.ai-instructions/skills/reconstructing-commits ~/.codex/skills/
 
 Codex CLI は `~/.codex/skills/` 配下のスキルを自動認識する。
 
+## プロジェクト専用スキルのセットアップ
+
+`reviewing-global-rules` 等の「本プロジェクト専用」スキルは、グローバル配置すると
+他プロジェクトで誤起動するリスクがあるため、本リポジトリ内のみで起動できるよう
+プロジェクトレベル配置（symlink）のみを採用する。
+
+```sh
+# 本リポジトリのルートで実行
+mkdir -p .claude/skills .codex/skills
+ln -sf ../../skills/reviewing-global-rules .claude/skills/
+ln -sf ../../skills/reviewing-global-rules .codex/skills/
+```
+
+`.claude/` および `.codex/` は `.gitignore` 配下のためコミットされない。
+clone 直後の他者環境ではユーザー自身で上記コマンドを実行する。
+
 ## スキル一覧
 
-| スキル名 | 呼び出し名 | 説明 |
-|---------|-----------|------|
-| generating-project-docs | `generating-project-docs` | ドキュメント未整備のプロジェクトに AGENTS.md + README.md + docs/ を生成・拡充 |
-| reconstructing-commits | `reconstructing-commits` | AI ツール起因の細切れコミットを目的単位へ再構成（前後の最終差分一致をハードガード） |
+| スキル名 | 呼び出し名 | 配置 | 説明 |
+|---------|-----------|------|------|
+| generating-project-docs | `generating-project-docs` | グローバル可 | ドキュメント未整備のプロジェクトに AGENTS.md + README.md + docs/ を生成・拡充 |
+| reconstructing-commits | `reconstructing-commits` | グローバル可 | AI ツール起因の細切れコミットを目的単位へ再構成（前後の最終差分一致をハードガード） |
+| reviewing-global-rules | `reviewing-global-rules` | **本プロジェクト専用** | グローバルルール（`core.md` / `topics/**/*.md` / `entrypoints/*.md`）を 7 軸で段階レビュー。他プロジェクトでの起動禁止。 |
 
 ## スキルの呼び出し方
 
