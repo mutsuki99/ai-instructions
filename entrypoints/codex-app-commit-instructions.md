@@ -19,7 +19,7 @@
 > 本節は `[default]` 扱い（プロジェクトで上書き可）。
 - 形式: `type(scope): 件名`（Conventional Commits、`type` は英小文字）。
 - 本文は日本語。1行目は要約、2行目以降に背景・目的・影響を書く。
-- 本文末尾に以下2行を必須で入れる:
+- 本文末尾に既定で以下2行を入れる（プロジェクト規約で簡略化可）:
   - `Breaking: yes/no`
   - `Tests: pass/fail/skip`（必要なら最小限の補足を括弧で追記）
 - `Breaking: yes` の場合は本文中に `BREAKING CHANGE:` を明記し、影響と移行手順を書く。
