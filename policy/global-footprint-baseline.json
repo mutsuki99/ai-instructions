@@ -27,15 +27,15 @@
     },
     "topics/dev/doc-lifecycle.md": {
       "lines": 42,
-      "token_count": 862
+      "token_count": 896
     },
     "topics/dev/review-report.md": {
       "lines": 49,
       "token_count": 716
     },
     "topics/dev/review.md": {
-      "lines": 110,
-      "token_count": 2861
+      "lines": 107,
+      "token_count": 2771
     },
     "topics/dev/sdd.md": {
       "lines": 93,
@@ -67,7 +67,7 @@
     },
     "topics/git/write-operations.md": {
       "lines": 24,
-      "token_count": 552
+      "token_count": 566
     },
     "topics/lang/communication.md": {
       "lines": 62,
@@ -114,8 +114,8 @@
     },
     "topics": {
       "file_count": 21,
-      "lines": 1193,
-      "token_count": 19922
+      "lines": 1190,
+      "token_count": 19880
     },
     "entrypoints": {
       "file_count": 4,
@@ -124,9 +124,9 @@
     },
     "all": {
       "file_count": 26,
-      "lines": 1382,
-      "token_count": 23740
+      "lines": 1379,
+      "token_count": 23698
     }
   },
-  "generated_at": "2026-05-16T04:19:37.709850+00:00"
+  "generated_at": "2026-05-19T04:02:43.174268+00:00"
 }

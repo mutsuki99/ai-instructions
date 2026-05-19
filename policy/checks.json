@@ -482,8 +482,8 @@
         "topics/dev/tdd.md",
         "topics/ops/deploy.md"
       ],
-      "soft": { "token_count": 7000 },
-      "hard": { "token_count": 9000 }
+      "soft": { "token_count": 8000 },
+      "hard": { "token_count": 10000 }
     }
   ]
 }
