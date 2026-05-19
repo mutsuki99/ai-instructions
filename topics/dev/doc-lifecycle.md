@@ -23,7 +23,7 @@
 |---|---|---|
 | 永続化ドキュメント | プロジェクト規約に従う（一般に `docs/` 等） | 要 |
 | 意思決定記録 | プロジェクト規約に従う（ADR は専用ディレクトリを設けることが多い） | 要 |
-| 一時記録 | `.superpowers/`（`.gitignore` 済みであること） | 不要（コミットしない） |
+| 一時記録 | プロジェクト規約に従う（Superpowers を採用する場合は `topics/ops/superpowers.md` 参照、コミット対象外領域を `.gitignore` で除外する） | 不要（コミットしない） |
 
 - Superpowers spec / plan の具体的な出力先・昇格手順は `topics/ops/superpowers.md` が canonical。
 - プロジェクト規約（`AGENTS.md` / `CLAUDE.md` / `local/*` 等）が異なる出力先・コミット方針を規定していればそちらが優先（解決順位は `core.md` の指示階級を参照）。

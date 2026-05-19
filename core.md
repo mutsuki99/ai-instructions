@@ -3,7 +3,7 @@
 ## Personal defaults（常駐）
 > 本節は `[default]` 扱い（ユーザー / プロジェクトで上書き可）。
 - 以後の応答は **日本語** を優先してください。
-- この環境は **macOS**（colima 利用想定）です。Docker まわりの制約は `topics/env/macos-colima.md` を参照してください。
+- macOS / colima を想定したユーザーは Docker まわりの制約として `topics/env/macos-colima.md` を参照してください。
 
 ## 推奨 MCP（常駐）
 > 本節は `[default]` 扱い（ツール可用性に依存）。
@@ -28,7 +28,7 @@
 - **`git commit` 実行前**は `topics/git/commit-messages.md` を再確認し、本文必須項目を満たす。
 - **`git`/`gh`/`aws` の read-only 操作**は `topics/git/prefix-rules.md` の正規形で実行する。
 - **実装変更**は `topics/dev/sdd.md` → `topics/dev/tdd.md` の順で原則適用。バグ修正は再現テストから開始する。
-- **ドキュメント作成前**は `topics/dev/doc-lifecycle.md` の 3 層分類（永続化／意思決定記録／一時記録）を判断し、一時記録は既定で非コミット領域へ出力する。具体的な出力先・コミット可否はプロジェクト規約で上書き可。
+- **ドキュメント作成前**は `topics/dev/doc-lifecycle.md` の 3 層分類（永続化／意思決定記録／一時記録）を判断し、一時記録は既定で非コミット領域へ出力する。具体的な出力先・コミット可否はプロジェクト規約で上書き可。 [default]
 - **コード変更時**は `topics/dev/review.md` の T-1 を適用し、関連ドキュメントの整備漏れを確認する。ドキュメント整備時は T-2 を適用する。
 - **作業完了報告前**は `topics/dev/review.md` の T-3 を実施し、完了報告に [Review Report v1] を含める。
 - **ロングセッションや仕様変更が多い作業**では `topics/dev/context-integrity.md` の再同期プロトコルを適用する。
