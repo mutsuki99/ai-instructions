@@ -117,7 +117,7 @@ Claude Code は `Agent` ツール（subagent_type は `general-purpose`。ファ
 
 **軸固有入力**:
 - `currency`: `git log` 詳細形式 + 直近インシデントキーワードリスト（任意・メインが抽出）
-- `discipline`: `local/scope-contamination-review.md` の D-7 チェックリスト + `policy/checks.json` の `forbidden_patterns`（重複検出回避）
+- `discipline`: `local/scope-contamination-review.md` の D-7 チェックリスト + `policy/checks.json` の `forbidden_patterns`（重複検出回避） + `AGENTS.md` §「新規条項追加時の分類指針」
 - `efficiency`: `check-size.py` 出力詳細 + `size_limits` 値
 - `compatibility`: `entrypoints/` 配下のファイル本文を分離掲載（相互比較を容易にするため）
 - `footprint`: `check_global_footprint.py` 出力 + `global-footprint-baseline.json` + `size_limits` / `aggregate_limits` 全値
