@@ -11,10 +11,10 @@ Task tool (general-purpose):
 
     ## 評価対象
 
-    以下のファイル群を **Read ツール** で読み込み、整合性の観点で所見を列挙してください。テキスト貼り付けは廃止（27 ファイル × 軸数のトークン爆発回避）。
+    以下のファイル群を **Read ツール** で読み込み、整合性の観点で所見を列挙してください。テキスト貼り付けは廃止（全評価対象ファイル × 軸数のトークン爆発回避）。
 
     - `core.md`
-    - `topics/**/*.md`（`ls topics/*/*.md` で実ファイル一覧を取得）
+    - `topics/**/*.md`（`find topics -name '*.md'` で実ファイル一覧を取得）
     - `entrypoints/*.md`（4 ファイル: claude-CLAUDE.md / codex-AGENTS.md / codex-app-commit-instructions.md / codex-app-pr-instructions.md）
 
     ## 機械チェック結果（重複検出回避用）
@@ -57,7 +57,7 @@ Task tool (general-purpose):
     ## 出力フォーマット
 
     `./report-schema.md` の Review Report v1 拡張スキーマに従い、YAML として返却せよ。
-    所見が 0 件の場合も `findings: []` を含む YAML を返却すること。
+    所見が 0 件の場合も `findings: []` を含む YAML を返却すること。可能なら `run_status: ok` と `files_read: [<実際に Read したファイルパス>, ...]` を併記する（Phase 2 の検証精度向上のため）。
 
     確信度の判定:
     - `high`: 該当箇所を 1 行特定でき、矛盾・重複・タグ漏れが明確
@@ -67,7 +67,7 @@ Task tool (general-purpose):
 
 ## メイン側の前処理
 
-1. 評価対象ファイルパスリストを構築（例: `ls topics/*/*.md entrypoints/*.md core.md`）。サブエージェントが自ら Read する設計のため、本文貼り付けは不要。
+1. 評価対象ファイルパスリストを構築（例: `find core.md entrypoints topics -name '*.md'`）。サブエージェントが自ら Read する設計のため、本文貼り付けは不要。
 2. Phase 0 の `check-all.sh` 出力から consistency 軸関連の WARN（整合性同期警告等）を抜粋して貼り付ける。
 3. サブエージェント (`general-purpose`) を `run_in_background: true` で起動し、YAML 出力を受け取る。
-4. YAML を `.superpowers/reviews/<YYYY-MM-DD>-consistency.md` へ書き出す（Phase 2 で実施）。
+4. YAML を `.superpowers/reviews/<YYYY-MM-DD-HHMMSS>-consistency.md` へ書き出す（Phase 2 で実施、秒精度で同日再実行を分離）。

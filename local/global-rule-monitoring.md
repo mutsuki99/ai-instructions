@@ -2,7 +2,7 @@
 
 ## 監視対象
 - `core.md`
-- `topics/*.md`
+- `topics/**/*.md`
 - `entrypoints/*.md`
 
 ## 監視指標

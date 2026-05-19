@@ -15,14 +15,18 @@ Task tool (general-purpose):
     観点で所見を列挙してください。テキスト貼り付けは廃止。
 
     - `core.md`
-    - `topics/**/*.md`（`ls topics/*/*.md` で実ファイル一覧を取得）
+    - `topics/**/*.md`（`find topics -name '*.md'` で実ファイル一覧を取得）
     - `entrypoints/*.md`（4 ファイル）
 
     ## 軸固有入力
 
-    ### check-size.py 出力詳細
+    ### baseline metrics (read-only、過去 snapshot)
 
-    [メインが Phase 0 の check-size.py 出力（行数・トークン数のファイル別表）を貼り付ける]
+    [メインが `policy/global-footprint-baseline.json` の `files` 部分（ファイル別 lines / token_count）を貼り付ける]
+
+    ### current metrics (read-only、現在値)
+
+    [メインが Phase 0 step 6 で `uv run python -c "from scripts.check_global_footprint import collect_metrics; ..."` で取得した JSON の `files` 部分を貼り付ける]
 
     ### policy/checks.json の size_limits
 
@@ -61,7 +65,7 @@ Task tool (general-purpose):
     ## 出力フォーマット
 
     `./report-schema.md` の Review Report v1 拡張スキーマに従い、YAML として返却せよ。
-    所見が 0 件の場合も `findings: []` を含む YAML を返却すること。
+    所見が 0 件の場合も `findings: []` を含む YAML を返却すること。可能なら `run_status: ok` と `files_read: [<実際に Read したファイルパス>, ...]` を併記する（Phase 2 の検証精度向上のため）。
 
     確信度の判定:
     - `high`: 該当条項のサイズと内容（重要度・頻度）の乖離を具体的に示せる
@@ -74,8 +78,9 @@ Task tool (general-purpose):
 
 ## メイン側の前処理
 
-1. 評価対象ファイルパスリストを構築（例: `ls topics/*/*.md entrypoints/*.md core.md`）。サブエージェントが自ら Read する設計のため、本文貼り付けは不要。
-2. Phase 0 の `check-size.py` 出力を貼り付け（ファイル別の行数・トークン数）。
-3. `policy/checks.json` の `size_limits` を抜粋して貼り付け。
-4. サブエージェント (`general-purpose`) を `run_in_background: true` で起動。
-5. YAML を `.superpowers/reviews/<YYYY-MM-DD>-efficiency.md` へ書き出す。
+1. 評価対象ファイルパスリストを構築（例: `find core.md entrypoints topics -name '*.md'`）。サブエージェントが自ら Read する設計のため、本文貼り付けは不要。
+2. Phase 0 step 6 で取得した baseline metrics（`policy/global-footprint-baseline.json` の files 部分）を貼り付け。
+3. Phase 0 step 6 で `collect_metrics()` で取得した JSON の `files` 部分を貼り付け。
+4. `policy/checks.json` の `size_limits` を抜粋して貼り付け。
+5. サブエージェント (`general-purpose`) を `run_in_background: true` で起動。
+6. YAML を `.superpowers/reviews/<YYYY-MM-DD-HHMMSS>-efficiency.md` へ書き出す（秒精度で同日再実行を分離）。

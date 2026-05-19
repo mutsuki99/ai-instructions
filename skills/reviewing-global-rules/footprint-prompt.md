@@ -18,19 +18,28 @@ Task tool (general-purpose):
     出力で代替）。**内容の密度を確認したい場合は Read ツールで個別ファイルを参照
     してよい**（特に soft 超過ファイルの構造判断）。
 
-    ## 軸固有入力（評価の根拠）
+    ## 軸固有入力（評価の根拠 / read-only）
 
-    以下 3 種の数値・閾値情報は、メインから貼り付け済みか、または
+    以下の数値・閾値情報は、メインから Phase 0 step 6 で取得済み、または
     **Read ツールで `policy/global-footprint-baseline.json` および
-    `policy/checks.json` を読んで取得**する:
+    `policy/checks.json` を読んで取得**する。**baseline は比較基準として
+    固定し、書き換えない**。
 
-    ### check_global_footprint.py 出力
+    ### baseline metrics (read-only、過去 snapshot)
 
-    [メインが Phase 0 の check_global_footprint.py 出力を貼り付ける]
+    [メインが `policy/global-footprint-baseline.json` の `files` 部分を
+     貼り付ける。ファイル別 lines / token_count の baseline 値]
 
-    ### policy/global-footprint-baseline.json
+    ### current metrics (read-only、現在値)
 
-    [メインが現在の baseline 値を貼り付ける（または Read で取得）]
+    [メインが Phase 0 step 6 で
+     `uv run python -c "from scripts.check_global_footprint import collect_metrics; ..."`
+     で取得した JSON の `files` 部分を貼り付ける]
+
+    ### delta = current - baseline
+
+    [メインが算出した差分一覧（ファイル名、lines_delta、token_count_delta）。
+     差分のあるファイルのみリストする]
 
     ### policy/checks.json の size_limits / aggregate_limits
 
@@ -81,21 +90,27 @@ Task tool (general-purpose):
     ## 出力フォーマット
 
     `./report-schema.md` の Review Report v1 拡張スキーマに従い、YAML として返却せよ。
-    所見が 0 件の場合も `findings: []` を含む YAML を返却すること。
+    所見が 0 件の場合も `findings: []` を含む YAML を返却すること。可能なら `run_status: ok` と `files_read: [<実際に Read したファイルパス>, ...]` を併記する（Phase 2 の検証精度向上のため）。
 
     `detection_target` には「トークン絶対値」「size_limits 閾値」「baseline 鮮度」
     「チェックスクリプト過不足」等の軸固有ラベルを記載する。
 
     確信度の判定:
-    - `high`: 数値的根拠あり（閾値超過、baseline 乖離が check_global_footprint.py 出力で確認可能等）
+    - `high`: 数値的根拠あり（閾値超過、baseline と current の乖離が明確に確認可能等）
     - `medium`: 数値的根拠は弱いが、傾向として違和感あり
     - `low`: 直感のみ。**自軸／他軸／スコープ外の境界判断が明確に不能な場合のみ** `escalate: true` を付与（low 全件への自動付与は避ける）
+
+    **重要**: baseline と current に差分があった場合は所見として「baseline 更新候補」を
+    `proposed_actions` で報告すること。**baseline.json 自体は書き換えない**
+    （Skill が footprint drift の検出対象を自分で消さないため）。
 ```
 
 ## メイン側の前処理
 
-1. 評価対象ファイル本体は本軸では Read 不要（行数・トークン数は check_global_footprint.py 出力で代替）。サブエージェントが内容を確認したい場合は自ら Read する。
-2. Phase 0 の `check_global_footprint.py` 出力を貼り付け。
-3. `policy/global-footprint-baseline.json` の値と `policy/checks.json` の `size_limits` / `aggregate_limits` を貼り付け（サブエージェントが Read で取得することも可）。
-4. サブエージェント (`general-purpose`) を `run_in_background: true` で起動。
-5. YAML を `.superpowers/reviews/<YYYY-MM-DD>-footprint.md` へ書き出す。
+1. 評価対象ファイル本体は本軸では Read 不要（baseline + current metrics で代替）。サブエージェントが内容密度を確認したい場合は自ら Read する。
+2. Phase 0 step 6 で取得した **baseline metrics**（baseline.json の files 部分）を貼り付け。
+3. Phase 0 step 6 で `collect_metrics()` で取得した JSON の `files` 部分（**current metrics**）を貼り付け。
+4. Phase 0 step 6 で算出した **delta**（current - baseline）を貼り付け。
+5. `policy/checks.json` の `size_limits` / `aggregate_limits` を貼り付け（サブエージェントが Read で取得することも可）。
+6. サブエージェント (`general-purpose`) を `run_in_background: true` で起動。
+7. YAML を `.superpowers/reviews/<YYYY-MM-DD-HHMMSS>-footprint.md` へ書き出す（秒精度で同日再実行を分離）。**baseline.json 自体は書き換えない**。

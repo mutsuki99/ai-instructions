@@ -36,7 +36,7 @@
 - 具体的な移送方向・検出症状は `topics/dev/review.md` D-6 §4.2 が canonical。
 
 ## 4. 参照
-- `topics/dev/review.md` D-6 — 層の定義（canonical）と事後レビュー観点
+- `topics/dev/review.md` D-6 — 事後レビュー観点（層の双方向チェック）。層の定義は本ファイル §1 が canonical
 - `topics/ops/superpowers.md` — Superpowers spec / plan の出力先（canonical）
 - `topics/agent/rule-scope.md` — タグ（`[invariant]` / `[default]` / `[verify-first]`）の定義
 - `core.md` 指示階級 — ルール適用の解決順位

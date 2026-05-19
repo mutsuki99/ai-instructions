@@ -14,7 +14,7 @@ Task tool (general-purpose):
     以下のファイル群を **Read ツール** で読み込み、明瞭性の観点で所見を列挙してください。テキスト貼り付けは廃止。
 
     - `core.md`
-    - `topics/**/*.md`（`ls topics/*/*.md` で実ファイル一覧を取得）
+    - `topics/**/*.md`（`find topics -name '*.md'` で実ファイル一覧を取得）
     - `entrypoints/*.md`（4 ファイル）
 
     ## 機械チェック結果（重複検出回避用）
@@ -55,7 +55,7 @@ Task tool (general-purpose):
     ## 出力フォーマット
 
     `./report-schema.md` の Review Report v1 拡張スキーマに従い、YAML として返却せよ。
-    所見が 0 件の場合も `findings: []` を含む YAML を返却すること。
+    所見が 0 件の場合も `findings: []` を含む YAML を返却すること。可能なら `run_status: ok` と `files_read: [<実際に Read したファイルパス>, ...]` を併記する（Phase 2 の検証精度向上のため）。
 
     確信度の判定:
     - `high`: 該当表現が解釈分岐を生むことを 1 例で示せる
@@ -65,7 +65,7 @@ Task tool (general-purpose):
 
 ## メイン側の前処理
 
-1. 評価対象ファイルパスリストを構築（例: `ls topics/*/*.md entrypoints/*.md core.md`）。サブエージェントが自ら Read する設計のため、本文貼り付けは不要。
+1. 評価対象ファイルパスリストを構築（例: `find core.md entrypoints topics -name '*.md'`）。サブエージェントが自ら Read する設計のため、本文貼り付けは不要。
 2. Phase 0 の `check-all.sh` 出力（軸関連 WARN 抜粋）を貼り付け。
 3. サブエージェント (`general-purpose`) を `run_in_background: true` で起動。
-4. YAML を `.superpowers/reviews/<YYYY-MM-DD>-clarity.md` へ書き出す。
+4. YAML を `.superpowers/reviews/<YYYY-MM-DD-HHMMSS>-clarity.md` へ書き出す（秒精度で同日再実行を分離）。

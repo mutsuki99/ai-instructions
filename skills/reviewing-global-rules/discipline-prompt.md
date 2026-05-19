@@ -16,7 +16,7 @@ Task tool (general-purpose):
     以下のファイル群を **Read ツール** で読み込み、規律の観点で所見を列挙してください。テキスト貼り付けは廃止。
 
     - `core.md`
-    - `topics/**/*.md`（`ls topics/*/*.md` で実ファイル一覧を取得）
+    - `topics/**/*.md`（`find topics -name '*.md'` で実ファイル一覧を取得）
     - `entrypoints/*.md`（4 ファイル）
 
     ## 軸固有入力
@@ -77,7 +77,7 @@ Task tool (general-purpose):
     ## 出力フォーマット
 
     `./report-schema.md` の Review Report v1 拡張スキーマに従い、YAML として返却せよ。
-    所見が 0 件の場合も `findings: []` を含む YAML を返却すること。
+    所見が 0 件の場合も `findings: []` を含む YAML を返却すること。可能なら `run_status: ok` と `files_read: [<実際に Read したファイルパス>, ...]` を併記する（Phase 2 の検証精度向上のため）。
 
     `detection_target` には D-7 のチェック番号（1〜5）またはタグ妥当性・
     分類指針遵守・境界違反などの軸固有ラベルを記載する。
@@ -90,9 +90,9 @@ Task tool (general-purpose):
 
 ## メイン側の前処理
 
-1. 評価対象ファイルパスリストを構築（例: `ls topics/*/*.md entrypoints/*.md core.md`）。サブエージェントが自ら Read する設計のため、本文貼り付けは不要。
+1. 評価対象ファイルパスリストを構築（例: `find core.md entrypoints topics -name '*.md'`）。サブエージェントが自ら Read する設計のため、本文貼り付けは不要。
 2. `local/scope-contamination-review.md` の §「自然言語チェック（D-7 の問い）」を抜粋して貼り付け。
 3. `policy/checks.json` の `forbidden_patterns` を抜粋して貼り付け。
 4. `AGENTS.md` の §「新規条項追加時の分類指針」を抜粋して貼り付け。
 5. サブエージェント (`general-purpose`) を `run_in_background: true` で起動。
-6. YAML を `.superpowers/reviews/<YYYY-MM-DD>-discipline.md` へ書き出す。
+6. YAML を `.superpowers/reviews/<YYYY-MM-DD-HHMMSS>-discipline.md` へ書き出す（秒精度で同日再実行を分離）。

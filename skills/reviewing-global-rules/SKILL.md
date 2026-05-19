@@ -102,12 +102,18 @@ digraph phases {
 3. `./scripts/check-all.sh` 実行。**ERROR で abort**（機械チェック修正を促す）。**WARN は許容**して進行し、Phase 1 の軸入力として渡す（軸別に関連 WARN を抜粋すること）。
 4. `git log --since="6 months ago" --oneline -- core.md topics/ entrypoints/` 取得（currency 軸用）。
 5. `.gitignore` に `.superpowers/` および `.codex/` が含まれていることを確認（一時記録と Codex 配置の commit 防止のため）。`[verify-first]`
-6. **軸固有 metrics 取得**（efficiency / footprint 軸選択時のみ必須）:
-   - `uv run python scripts/check-size.py` 実行 → ファイル別行数・トークン数の表 → efficiency 軸入力
-   - `uv run python scripts/check_global_footprint.py` 実行 → 現行 footprint 値 → footprint 軸入力
-   - `policy/global-footprint-baseline.json` を Read → footprint 軸の比較基準
+6. **軸固有 metrics 取得**（efficiency / footprint 軸選択時のみ必須。**read-only**）:
+   - **baseline metrics** (read-only、過去 snapshot): `policy/global-footprint-baseline.json` を Read。**書き換え禁止**（baseline は比較基準として固定する）
+   - **current metrics** (read-only、現在値): 以下のコマンドで JSON 取得する（LLM 推測ではなく既存スクリプトの関数を呼ぶ）:
+     ```sh
+     uv run python -c "from scripts.check_global_footprint import collect_metrics; import json; print(json.dumps(collect_metrics(), ensure_ascii=False, indent=2))"
+     ```
+     baseline.json と同じ構造の JSON が標準出力される（`model` / `files` / `groups`）
+   - **delta**: メインが `current - baseline` を計算し、差分のあるファイル一覧（ファイル名、`lines_delta`、`token_count_delta`）を軸入力に含める
    - `policy/checks.json` の `size_limits` / `aggregate_limits` を Read → efficiency / footprint 軸の閾値根拠
-   - 上記が取得できない場合は該当軸を abort（軸入力が空のまま実行すると false negative を生む）
+   - **baseline 自動更新は禁止**: `scripts/update_global_footprint_baseline.py` を Phase 0 内で実行しない。差分があれば footprint 軸の所見として「baseline 更新候補」を `proposed_actions` で報告する（footprint drift の検出対象を Skill が自分で消さないため）
+   - 上記コマンドが失敗する / 必要な metrics が取得できない場合は該当軸を abort（軸入力が空のまま実行すると false negative を生む）
+   - **環境制約**: `uv` の cache 初期化に書き込みが必要なため、完全 read-only sandbox では失敗しうる。失敗時は該当軸（efficiency / footprint）をスキップして他軸の評価を継続する
 7. 実行計画（対象ファイル / 選択軸 / 出力先 / ADR 判定方針）を `AskUserQuestion` で承認取得。
 
 > **並列実行**: step 1〜6 は独立に並列実行可能（git branch / check-all.sh / git log / .gitignore verify / metrics 取得）。step 7 のみ前段完了後に発火する。
@@ -132,9 +138,9 @@ Claude Code は `Agent` ツールを `run_in_background: true` で並列ディ�
 **軸固有入力**:
 - `currency`: `git log` 詳細形式 + 直近インシデントキーワードリスト（任意・メインが抽出）
 - `discipline`: `local/scope-contamination-review.md` の D-7 チェックリスト + `policy/checks.json` の `forbidden_patterns`（重複検出回避） + `AGENTS.md` §「新規条項追加時の分類指針」
-- `efficiency`: `check-size.py` 出力詳細 + `size_limits` 値
+- `efficiency`: Phase 0 step 6 で取得した baseline metrics + current metrics + `size_limits` 値 + `check-all.sh` の関連 WARN 抜粋
 - `compatibility`: `entrypoints/` 配下のファイルパスを分離掲載（サブエージェントが Read で相互比較）
-- `footprint`: `check_global_footprint.py` 出力 + `global-footprint-baseline.json` + `size_limits` / `aggregate_limits` 全値
+- `footprint`: Phase 0 step 6 で取得した baseline metrics + current metrics + delta + `size_limits` / `aggregate_limits` 全値 + `check-all.sh` の関連 WARN 抜粋
 - `consistency` / `clarity`: 共通入力のみ
 
 **サブエージェントの責務**:
@@ -154,11 +160,10 @@ Claude Code は `Agent` ツールを `run_in_background: true` で並列ディ�
 ### Phase 2: Merge & Deduplicate（メインエージェント）
 
 1. **マージ前の入力検証** — 各軸の YAML を以下の基準で検証する:
-   - YAML として parse 可能か
-   - 必須フィールド (`axis` / `findings`) が存在するか
-   - `severity` / `confidence` が値域内 (`blocker|high|medium|low` / `high|medium|low`)
-   - `run_status` が `failed` の場合は再ディスパッチ（2 回失敗でユーザーにエスカレート）
-   - 値域外や parse 不能なら `run_status: partial` 扱いとして記録
+   - **YAML として parse 可能か** → 不能なら `run_status: failed` 扱いとして再ディスパッチ（parse 不能の場合 YAML 内に `run_status` を書けないため、メイン側で外形的に判定する）
+   - **必須フィールド (`axis` / `findings`) が存在するか** → 欠落なら `run_status: failed` 扱いとして再ディスパッチ
+   - **`severity` / `confidence` が値域内** (`blocker|high|medium|low` / `high|medium|low`)、および `primary_axis` / `secondary_axes` が有効な軸 ID か → 値域外は `run_status: partial` として記録（再ディスパッチしない）
+   - 再ディスパッチを 2 回繰り返したらユーザーにエスカレートする
 2. **マージ規則** — 以下を満たす所見群を 1 件に統合する:
    - `file` が同一
    - `line_range` が完全一致または部分重複
@@ -197,7 +202,7 @@ Claude Code は `Agent` ツールを `run_in_background: true` で並列ディ�
 
 ## Sub-agent Dispatch Rules
 
-1. **コンテキストはファイルパスリスト + Read 権限**: サブエージェントには評価対象ファイルパスリストを渡し、Read ツールで本文を読ませる。テキスト貼り付けは廃止（27 ファイル × 7 軸 = ~190k トークンの重複爆発を回避）。
+1. **コンテキストはファイルパスリスト + Read 権限**: サブエージェントには評価対象ファイルパスリストを渡し、Read ツールで本文を読ませる。テキスト貼り付けは廃止（全評価対象ファイル × 軸数のトークン重複爆発を回避）。
 2. **モデル選択**: 全軸 capable（自然言語レビューに判断力が必要）。
 3. **並列起動**: 複数軸選択時は `run_in_background: true` で並列ディスパッチし、完了通知を順次受信する。軸間に依存はない。
 4. **エスカレーション**: `escalate: true` フラグ付きの所見はユーザーに個別確認。発火条件は「確信度 low **かつ** 境界判断が明確に不能」に限定し、low 全件への自動付与は避ける。

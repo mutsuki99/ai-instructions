@@ -27,7 +27,7 @@
     },
     "topics/dev/doc-lifecycle.md": {
       "lines": 42,
-      "token_count": 896
+      "token_count": 909
     },
     "topics/dev/review-report.md": {
       "lines": 49,
@@ -115,7 +115,7 @@
     "topics": {
       "file_count": 21,
       "lines": 1190,
-      "token_count": 19880
+      "token_count": 19893
     },
     "entrypoints": {
       "file_count": 4,
@@ -125,8 +125,8 @@
     "all": {
       "file_count": 26,
       "lines": 1379,
-      "token_count": 23698
+      "token_count": 23711
     }
   },
-  "generated_at": "2026-05-19T04:02:43.174268+00:00"
+  "generated_at": "2026-05-19T04:17:25.720395+00:00"
 }

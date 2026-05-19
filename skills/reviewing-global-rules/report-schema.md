@@ -57,7 +57,7 @@ findings:
 - `findings[].detection_target`: 軸プロンプトに列挙された検出対象カテゴリ名（自由記述ラベルでよい）。
 - `findings[].summary`: 1 行（80 字目安）要約。
 - `findings[].detail`: 根拠・現状記述・問題説明の自由記述。
-- `findings[].proposed_actions`: 修正方針候補（1〜3 個）。**評価対象ファイルへの書き換えは含まない**（書き換えは Skill のスコープ外。本 Skill は `.superpowers/reviews/` への一時記録書き出しのみ行う）。
+- `findings[].proposed_actions`: 修正方針候補（1〜3 個）。**評価対象ファイルへの具体的な修正提案を含めてよい**（例: 「該当行を `X` に書き換える」「セクションを別ファイルへ移管する」）。ただし Skill 自身は実際の書き換え操作を行わず、提案までに留める。書き出しが許容されるのは `.superpowers/reviews/` 配下の一時記録のみ（メイン Phase 2 の責務）。
 - `findings[].adr_candidate`: ADR 昇格候補のヒント。Phase 3 でメインが最終判定する。
 - `findings[].escalate`: ユーザー個別確認が必要な場合に `true`。**確信度 `low` 単独では原則 false。`low` かつ「自軸／他軸／スコープ外」の境界判断が明確に不能な場合のみ `true`** とする（low 全件への自動付与は避ける）。
 - `findings[].out_of_scope_marker`: 評価対象外で検出された所見を別案件としてマーク。`true` の場合は原則として `adr_candidate: false`、`escalate: false`、`proposed_actions: []`（省略可）とする。
@@ -94,22 +94,23 @@ files_read:
   - topics/dev/doc-lifecycle.md
 findings:
   - id: consistency-001
-    file: topics/dev/review.md
-    line_range: L57-L62
+    file: core.md
+    line_range: L42-L45
     severity: medium
     confidence: high
-    detection_target: "条項間矛盾"
-    summary: "review.md D-6 の「一時記録」定義が doc-lifecycle.md と乖離"
+    detection_target: "タグ妥当性"
+    summary: "Always-on rules 内の条項に [verify-first] タグが部分的にしか付与されておらず判定基準が不明確"
     detail: |
-      review.md §4.1 では「過去の出来事を残す層」と定義、doc-lifecycle.md §1 では
-      「後に読み返さない作業メモ」と定義しており、リリースノートの分類が不一致。
+      core.md L21 で「本節は既定で [invariant] 扱い」と宣言されているが、
+      L42-L45 の一部条項は環境状態に依存するため [verify-first] が必要。
+      行末タグの有無で判定するには冒頭宣言と個別タグの併用ルールが必要。
     proposed_actions:
-      - review.md §4.1 を doc-lifecycle.md と揃える
-      - もしくは canonical を一方に統一する
-    adr_candidate: true
+      - 該当条項に行末タグ [verify-first] を個別明示する
+      - もしくは「環境依存条項は冒頭宣言から除外する」運用注記を追記
+    adr_candidate: false
     escalate: false
     out_of_scope_marker: false
-    secondary_axes: [clarity, currency]
+    secondary_axes: [discipline]
 ```
 
 ## 親レポートへの統合（Phase 2 マージ規則）
@@ -131,10 +132,16 @@ YAML 本文はユーザーに直接提示せず、Phase 4 で必要に応じて�
 
 ## 不正出力時の扱い
 
-サブエージェント出力が YAML として parse 不能、または必須フィールド（`axis` / `findings`）が欠落している場合、メインは:
+サブエージェント出力の不正は 2 種に分けて処理する:
 
-1. 該当軸を `run_status: failed` として記録
+### parse 不能 / 必須フィールド欠落 → `failed` + 再ディスパッチ
+
+YAML として parse 不能、または `axis` / `findings` が欠落している場合（parse 不能なら出力 YAML 内に `run_status` を書けないため、メインが外形的に判定する）:
+
+1. 該当軸を `run_status: failed` 扱いとしてメイン側で記録
 2. 修正方針を添えて同一軸で再ディスパッチを試みる
 3. 2 回失敗したらユーザーにエスカレートする
 
-`severity` / `confidence` の値域外（例: `severity: warning`）は parse 可能だが規約違反とみなし、`run_status: partial` で記録する。
+### 値域外 → `partial` + 記録のみ
+
+`severity` / `confidence` / `primary_axis` / `secondary_axes` の値域外（例: `severity: warning`、未知の軸 ID 等）は parse 可能だが規約違反とみなし、`run_status: partial` で記録し再ディスパッチはしない。所見自体は採用し、後続の Phase 2 マージでメインが値域を補正する。
