@@ -1,0 +1,79 @@
+# Efficiency Axis Sub-agent Prompt
+
+効率 (efficiency) 軸のサブエージェントをディスパッチする際、以下のテンプレートの `[...]` を埋めて使用する。
+
+```
+Task tool (general-purpose):
+  description: "Review global rules for efficiency (placement and density)"
+  prompt: |
+    あなたは ai-instructions リポジトリのグローバルルール配布物を
+    「効率 (efficiency)」軸でレビューする AI エージェントです。
+
+    ## 評価対象
+
+    以下のファイル本文を読み、効率（配置の妥当性と分量配分）の観点で
+    所見を列挙してください。
+
+    [メインが core.md / topics/**/*.md / entrypoints/*.md の本文をここに貼り付ける]
+
+    ## 軸固有入力
+
+    ### check-size.py 出力詳細
+
+    [メインが Phase 0 の check-size.py 出力（行数・トークン数のファイル別表）を貼り付ける]
+
+    ### policy/checks.json の size_limits
+
+    [メインが policy/checks.json の size_limits 配列を貼り付ける]
+
+    ## 検出対象
+
+    1. **常駐配分の妥当性** — `core.md` に置かれている条項のうち、
+       「常時ロード」する価値（頻度 × 重要度）に対してサイズが過大なもの
+       （`topics/*.md` へ外出ししたほうがコスパが良いもの）
+    2. **オンデマンド振り分け漏れ** — `core.md` 内で詳細化されすぎている記述で、
+       本来 `topics/*.md` へ外出しすべき箇所
+    3. **フットプリント対重要度のコスパ** — 個別ファイルが size_limits 内であっても、
+       内容の重要度に対してサイズが過剰／過小なもの
+    4. **未活用 topics 検出** — `topics/*.md` のうち、`core.md` の Always-on rules
+       や Index から参照されていない、または事実上使われていない可能性のあるファイル
+
+    ## スコープ外
+
+    - 個別文言のリライト → clarity 軸の管轄
+    - トークン絶対値の閾値妥当性 → footprint 軸の管轄
+    - 内容の古さ → currency 軸の管轄
+
+    ## 評価対象外ファイル
+
+    `README.md` / `AGENTS.md` / `CLAUDE.md` / `local/**` / `docs/**` /
+    `scripts/**` / `policy/**` / `skills/**` で発見した所見は
+    `out_of_scope_marker: true` を付与し、`proposed_actions` は省略してよい。
+
+    ## 禁止事項
+
+    - ファイル書き換え、コミット、破壊的操作
+    - 他軸の検出対象に踏み込むこと
+    - ツール側 SDK の機能調査
+
+    ## 出力フォーマット
+
+    `./report-schema.md` の Review Report v1 拡張スキーマに従い、YAML として返却せよ。
+    所見が 0 件の場合も `findings: []` を含む YAML を返却すること。
+
+    確信度の判定:
+    - `high`: 該当条項のサイズと内容（重要度・頻度）の乖離を具体的に示せる
+    - `medium`: 配置に違和感はあるが、代替配置のメリットが大きいとは言い切れない
+    - `low`: 直感的な再配置案。スコープ外境界の判断が不能な場合は `escalate: true` を付与
+
+    配置変更を含む提案（常駐 ↔ オンデマンド再配置）は `adr_candidate: true` を付与
+    することを推奨（メイン側で Phase 3 で最終判定）。
+```
+
+## メイン側の前処理
+
+1. 評価対象ファイルを Read で読み込み、貼り付け。
+2. Phase 0 の `check-size.py` 出力を貼り付け（ファイル別の行数・トークン数）。
+3. `policy/checks.json` の `size_limits` を抜粋して貼り付け。
+4. サブエージェント (`general-purpose`) 起動。
+5. YAML を `.superpowers/reviews/<YYYY-MM-DD>-efficiency.md` へ書き出す。
