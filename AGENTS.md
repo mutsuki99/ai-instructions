@@ -36,6 +36,18 @@
 - グローバル配布物に条項を追加する際は、`topics/agent/rule-scope.md` で定義される `[invariant] / [default] / [verify-first]` のいずれかに必ず分類する。
 - プロジェクト固有事実（`.gitignore` 内容・公開リポジトリか否か・組織名・パス）は本リポジトリでも `local/*.md` に置く。グローバル配布物には「プロジェクト状態の確認手順」のみを置き、状態の断定は置かない。
 
+## 新規 entrypoint 追加時の core.md 参照パターン
+
+新規ツール用の entrypoint を `entrypoints/` 配下に追加する場合、core.md の読み込み方式は各ツールの memory / import 仕様に従う。代表的な対応:
+
+| ツール | 参照方式 |
+|---|---|
+| Claude Code | `@~/.ai-instructions/core.md` 構文（memory import） |
+| Codex CLI / Codex App | 自然言語指示で「最初のアクション前に `~/.ai-instructions/core.md` を読み込むこと」と明記 |
+| その他（Gemini 等） | ツールの memory / import 仕様に従う |
+
+entrypoint は「core.md 読込前でも遵守すべき安全ルール」のみを含め、core.md と差分が出た場合は core.md 側を優先することを明示する。
+
 ## 変更時の必須ルール
 - 変更手順・同期ルールの詳細は `local/repo-maintenance.md` を参照する。
 - グローバルルール増減の監視は `local/global-rule-monitoring.md` を参照する。

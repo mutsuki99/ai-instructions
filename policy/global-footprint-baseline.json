@@ -2,48 +2,52 @@
   "model": "gpt-5",
   "files": {
     "core.md": {
-      "lines": 59,
-      "token_count": 1735
+      "lines": 51,
+      "token_count": 1336
     },
     "topics/agent/local-project-instructions.md": {
       "lines": 23,
       "token_count": 557
     },
     "topics/agent/rule-scope.md": {
-      "lines": 54,
-      "token_count": 1052
+      "lines": 81,
+      "token_count": 1762
     },
     "topics/agent/safety.md": {
-      "lines": 108,
-      "token_count": 1362
+      "lines": 118,
+      "token_count": 1776
     },
     "topics/agent/tool-exec-report.md": {
-      "lines": 104,
-      "token_count": 1379
+      "lines": 118,
+      "token_count": 1654
     },
     "topics/dev/context-integrity.md": {
       "lines": 48,
       "token_count": 792
     },
     "topics/dev/doc-lifecycle.md": {
-      "lines": 42,
-      "token_count": 909
+      "lines": 52,
+      "token_count": 1301
     },
     "topics/dev/review-report.md": {
       "lines": 49,
       "token_count": 716
     },
     "topics/dev/review.md": {
-      "lines": 107,
-      "token_count": 2771
+      "lines": 89,
+      "token_count": 2228
+    },
+    "topics/dev/scope-contamination-heuristics.md": {
+      "lines": 41,
+      "token_count": 848
     },
     "topics/dev/sdd.md": {
       "lines": 93,
-      "token_count": 1117
+      "token_count": 1136
     },
     "topics/dev/tdd.md": {
       "lines": 42,
-      "token_count": 731
+      "token_count": 753
     },
     "topics/env/macos-colima.md": {
       "lines": 38,
@@ -54,8 +58,8 @@
       "token_count": 928
     },
     "topics/git/commit-messages.md": {
-      "lines": 45,
-      "token_count": 685
+      "lines": 55,
+      "token_count": 845
     },
     "topics/git/prefix-rules.md": {
       "lines": 24,
@@ -78,55 +82,55 @@
       "token_count": 655
     },
     "topics/ops/pr-issue.md": {
-      "lines": 117,
-      "token_count": 1261
+      "lines": 102,
+      "token_count": 1105
     },
     "topics/ops/security-deps.md": {
       "lines": 68,
-      "token_count": 1191
+      "token_count": 1206
     },
     "topics/ops/superpowers.md": {
-      "lines": 22,
-      "token_count": 440
+      "lines": 24,
+      "token_count": 549
     },
     "entrypoints/claude-CLAUDE.md": {
       "lines": 12,
-      "token_count": 156
+      "token_count": 186
     },
     "entrypoints/codex-AGENTS.md": {
-      "lines": 11,
-      "token_count": 254
+      "lines": 13,
+      "token_count": 369
     },
     "entrypoints/codex-app-commit-instructions.md": {
       "lines": 44,
-      "token_count": 936
+      "token_count": 948
     },
     "entrypoints/codex-app-pr-instructions.md": {
-      "lines": 63,
-      "token_count": 737
+      "lines": 65,
+      "token_count": 744
     }
   },
   "groups": {
     "core": {
       "file_count": 1,
-      "lines": 59,
-      "token_count": 1735
+      "lines": 51,
+      "token_count": 1336
     },
     "topics": {
-      "file_count": 21,
-      "lines": 1190,
-      "token_count": 19893
+      "file_count": 22,
+      "lines": 1271,
+      "token_count": 22158
     },
     "entrypoints": {
       "file_count": 4,
-      "lines": 130,
-      "token_count": 2083
+      "lines": 134,
+      "token_count": 2247
     },
     "all": {
-      "file_count": 26,
-      "lines": 1379,
-      "token_count": 23711
+      "file_count": 27,
+      "lines": 1456,
+      "token_count": 25741
     }
   },
-  "generated_at": "2026-05-19T04:17:25.720395+00:00"
+  "generated_at": "2026-05-20T02:05:24.320070+00:00"
 }

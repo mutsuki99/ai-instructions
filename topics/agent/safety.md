@@ -72,37 +72,47 @@
 
 ## D. 入力ノイズ正規化（制御シーケンス）
 
-### TL;DR
+### 適用条件
+端末入力に escape / control sequence の断片が混入したとき。
+
+### ルール（TL;DR）
 - 端末由来の制御文字（例: `[200~`, `[A` など）は **ノイズとして無視**して解釈する。
 - ノイズ除去の確認は求めない。
 - 除去した断片はユーザーへエコーバックしない。
+- sanitized text と original text の両方がある場合は **必ず sanitized text を真の指示として採用** する。
+- 除去後に意図解釈に足る文字（非空白 3 文字以上）が残らない場合は、メッセージを空とみなしユーザーに再入力を求める。
+- ユーザーが「自分が入力した内容を見せて」と問うた場合は、sanitized text を canonical として提示する。
 
-### Background
-On this environment, the terminal may inject escape/control sequences into the prompt input.
-This can appear as literal fragments like:
-- `[200~` / `[201~` (bracketed paste)
-- `[A` `[B` `[C` `[D` (arrow keys / cursor movement)
-- `[[C[C2[C00~...` (corrupted escape fragments)
+### 検出対象の正規表現
+LLM がパターンを認識しやすいよう英語表記で記載する（規範は上記ルールに従い、本節は検出仕様）:
+- Bracketed paste markers: `\[[0-9]{3}~` (e.g. `[200~`, `[201~`)
+- Arrow / cursor control fragments: `\[[ABCD]` (e.g. `[A`, `[B`, `[C`, `[D`)
+- ANSI CSI fragments leaking without ESC: `\[[0-9;]*[A-Za-z]`
+- Truncated `[` runs: 自然言語の構成に寄与しない連続 `[`
 
-### Instruction
-When interpreting the user's instruction, you MUST treat such fragments as terminal control noise and ignore them.
+## E. 永続化ドキュメントへの秘匿情報混入禁止
 
-#### 1) Normalize the input before understanding intent
-Remove any occurrences of:
-- Bracketed paste markers: `\[[0-9]{3}~` such as `[200~`, `[201~`
-- Arrow / cursor control fragments: `\[[ABCD]` such as `[A`, `[B`, `[C`, `[D`
-- Common ANSI CSI fragments that may leak without ESC: `\[[0-9;]*[A-Za-z]`
-- Repeated stray `[` caused by truncated ESC sequences: runs of `[` that do not contribute to natural language
+### 適用条件
+AI が生成・編集する永続化ドキュメント全般。
 
-If both the sanitized text and the original text are present, ALWAYS prefer the sanitized text as the true instruction.
+### 対象例
+- commit message
+- PR / Issue 本文・コメント
+- spec / plan（Superpowers 採用時の意思決定記録ドラフト）
+- ADR（意思決定記録）
+- 永続化ドキュメント（README、運用 Runbook、設計ドキュメント等）
 
-#### 2) Do not ask the user to confirm control-code removal
-Assume the control fragments are accidental unless the user explicitly states they are intentional content.
+### 含めない情報
+- ローカルファイルシステムの絶対パス（macOS / Linux のホームディレクトリ配下を起点とするもの等）
+- 社内プロジェクト名・リポジトリ名・組織名・チーム名・個人の識別情報
+- 内部 URL / IP アドレス
+- 認証情報（API トークン・パスワード・credential 等）
 
-#### 3) Output behavior
-- Never echo the removed control fragments back to the user.
-- If the user asks "what did I type?", show the sanitized instruction as the canonical version.
+### ルール
+- AI が原文を生成する成果物では、上記「含めない情報」を意図的に含めない。
+- ユーザーが明示的に含めるよう指示した場合は除く（ただし含めるリスクをユーザーに伝える）。
+- ローカルパスや内部 URL を参照したい場合は、相対パス化または `<placeholder>` 形式で抽象化する。
 
-#### 4) Safety valve
-If sanitization would delete most of the message (e.g., fewer than 3 non-whitespace characters remain),
-then treat the message as empty and ask the user to retype their instruction plainly.
+### 既存ルールとの関係
+- グローバル配布物（`core.md` / `topics/**/*.md` / `entrypoints/*.md`）からプロジェクト固有事実を排除する D-7 観点（`topics/dev/review.md` §4.3）と相補的。本節は「AI 生成成果物」、D-7 は「グローバル配布物」を対象とする。
+- 機械検出は `policy/checks.json` の `forbidden_patterns` でカバー可能な範囲は自動化し、本節はカバー外領域を含めた行動規範として機能する。

@@ -18,6 +18,33 @@
 - 節（見出し）単位で一括適用したい場合、見出し直後に「本節は `[default]` 扱い」等を 1 行で宣言してよい。
 - タグ未指定の条項は **`[invariant]` 扱い**（安全側デフォルト）。
 
+## Index（トピック別詳細）
+- `topics/lang/communication.md` … 言語・性格・表記方針
+- `topics/git/workflow.md` … Git 運用の入口・責務インデックス（詳細は workflow.md 冒頭の参照図）
+- `topics/git/branching.md` … ブランチ作成 / 分岐前同期 / push 前確認 / 作業完了後整理
+- `topics/git/commit-messages.md` … Conventional Commits 日本語運用 / 必須メタ情報
+- `topics/git/write-operations.md` … Git 書き込み操作のフロー
+- `topics/git/prefix-rules.md` … `git` / `gh` / `aws` 等の read-only 正規形
+- `topics/dev/sdd.md` / `topics/dev/tdd.md` / `topics/dev/context-integrity.md` … SDD / TDD / context 再同期
+- `topics/dev/review.md` / `topics/dev/review-report.md` … レビュー観点 / 報告形式
+- `topics/dev/doc-lifecycle.md` … 永続化レイヤー（永続化ドキュメント / 意思決定記録 / 一時記録）の分類と移送
+- `topics/dev/scope-contamination-heuristics.md` … D-7 判定軸の自然言語チェック
+- `topics/ops/pr-issue.md` … PR / Issue 作成・レビュー運用
+- `topics/ops/deploy.md` … デプロイ運用
+- `topics/ops/security-deps.md` … 依存追加の検疫・承認フロー
+- `topics/ops/superpowers.md` … Superpowers (spec / plan) 運用（採用時のみ適用）
+- `topics/agent/safety.md` … 安全行動（read-only / 認証フロー / 入力ノイズ / 想定外中断 / 秘匿情報）
+- `topics/agent/tool-exec-report.md` … ツール実行の影響報告・選択質問
+- `topics/agent/rule-scope.md`（本ファイル） … ルール適用範囲タグの定義・指示階級
+- `topics/agent/local-project-instructions.md` … ローカルプロジェクト指示の取り扱い
+- `topics/env/macos-colima.md` … macOS / colima 環境固有の挙動
+
+## Always-on rules のスタイルガイド
+- `core.md` の Always-on rules は常駐ロード対象のため、各条項は **1 行で完結** させる。
+- 詳細は対応する topic への参照のみ置き、例示・列挙・補足説明を条項内に書かない。
+- どうしても例示が必要な場合は該当 topic へ移送し、常駐側はトリガー語 + 参照リンクのみとする。
+- 同じ topic を 3 回以上参照する条項群が出現したら、まとめて 1 条項に統合できないかを検討する。
+
 ## 短縮形（予備）
 - 容量制約が厳しい場合のみ、以下の短縮形を使用してよい:
   - `[inv]` = `[invariant]`
