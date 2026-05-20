@@ -50,6 +50,6 @@
 - `topics/lang/communication.md` … 言語・性格・表記方針
 - `topics/git/workflow.md` … Git 運用の入口・責務インデックス（詳細は workflow.md 冒頭の参照図を参照）
 - topics/dev/ … 開発方法論（SDD・TDD・Context Integrity・Review・Review Report・Doc Lifecycle）
-- topics/ops/ … PR / Issue・デプロイ・依存承認・Superpowers (spec / plan) 運用
+- topics/ops/ … PR / Issue・デプロイ・依存承認・Superpowers (spec / plan) 運用（Superpowers は採用時のみ適用）
 - topics/agent/ … エージェント動作制約・ツール実行報告・ルール適用範囲・ローカルプロジェクト指示
 - topics/env/ … 環境固有（macOS/colima）

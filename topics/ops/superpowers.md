@@ -1,11 +1,13 @@
 # Superpowers (spec / plan) 運用
 
+> **適用条件**: 本トピックは Superpowers (spec / plan) 機能を採用しているプロジェクトでのみ適用する。未導入のプロジェクトでは全節をスキップしてよい。判断に迷う場合は安全側（適用する側）に倒すか、プロジェクト規約を確認する。
+>
 > 各条項の末尾に範囲タグを明示する。タグ未指定は `[invariant]` 扱い。
 
 ## 1. 出力先
 
 - spec / plan の出力先・コミット可否はプロジェクト規約に従う [default]
-- プロジェクト規約が未定義の場合は、`.gitignore` に `.superpowers/` を追加したうえで `.superpowers/specs/` / `.superpowers/plans/` を既定の出力先とする [default]
+- プロジェクト規約が未定義かつ Superpowers を採用している場合は、`.gitignore` に `.superpowers/` を追加したうえで `.superpowers/specs/` / `.superpowers/plans/` を既定の出力先とする（Superpowers 未採用なら本条項は適用しない） [default]
 - コマンド例はフルパスではなく相対パスまたは汎用パスを優先する [default]
 
 ## 2. Universal Sanitize（永続化レイヤー整合の適用）
