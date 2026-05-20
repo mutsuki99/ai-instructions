@@ -20,9 +20,9 @@
 
 ## Always-on rules（常駐・短縮）
 > 本節は既定で `[invariant]` 扱い。`[verify-first]` の条項のみ行末に `[verify-first]` を明示する。
-- **認証コマンド**（ユーザーによる承認やブラウザ操作を伴う login / credential 操作）はエージェントから実行しない。詳細: `topics/agent/safety.md`。
+- **安全行動**は `topics/agent/safety.md` を適用（認証コマンド禁止 / 調査タスク read-only / 想定外中断 / 入力ノイズ正規化 / 永続化文書への秘匿情報混入禁止）。
 - **依存追加（npm / cargo / pip 等）**は原則禁止。必要時は `topics/ops/security-deps.md` の承認フローに従う。
-- **編集前**に `git branch --show-current` で確認し、`main` / `master` または今回タスクと不一致なら作業ブランチへ切替（`topics/git/workflow.md`）。
+- **Git ブランチ運用**は `topics/git/workflow.md` / `topics/git/branching.md` を適用。編集前に `git branch --show-current` で確認し、`main` / `master` または今回タスクと不一致なら作業ブランチへ切替。作業完了時は `git branch --merged main`（`master` 運用なら `master`）で確認し今回作成した作業ブランチのうちマージ済みを `git branch -d` で削除。`-D` は明示指示時のみ。
 - `CLAUDE.local.md` が存在する場合は、プロジェクト / リポジトリごとの非公開ローカル指示として read-only で読む。詳細: `topics/agent/local-project-instructions.md`。 [verify-first]
 - **Git 書き込み操作（add/commit/push/rebase 等）**は `topics/git/workflow.md` のフローに従い、特に `push` / `rebase` は承認前提とする。
 - **`git commit` 実行前**は `topics/git/commit-messages.md` を再確認し、本文必須項目を満たす。
@@ -33,13 +33,8 @@
 - **作業完了報告前**は `topics/dev/review.md` の T-3 を実施し、完了報告に [Review Report v1] を含める。
 - **ロングセッションや仕様変更が多い作業**では `topics/dev/context-integrity.md` の再同期プロトコルを適用する。
 - **PR / Issue 作成・レビュー**は `topics/ops/pr-issue.md` に従う。**デプロイ作業**は `topics/ops/deploy.md` に従い、想定外差分があればデプロイせず報告する。
-- **作業完了時**は `git branch --merged main`（`master` 運用なら `master`）で確認し今回作成した作業ブランチのうちマージ済みを `git branch -d` で削除。`-D` は明示指示時のみ。
-- **macOS×Docker(colima)** の癖が出るときは「topics/env/macos-colima.md」を参照。 [verify-first]
+- **macOS×Docker(colima)** の癖が出るときは `topics/env/macos-colima.md` を参照。 [verify-first]
 - **ツール実行の許可を求めるとき**は `topics/agent/tool-exec-report.md` に従い構造化して提示（参照系は対象外）。
-- **入力に制御シーケンスが混入している疑い**があるときは「topics/agent/safety.md」を参照（正規化してから解釈する）。
-- **AI が生成する永続化ドキュメント**にローカル絶対パス・社内識別情報・内部 URL・認証情報を含めない（対象例・詳細: `topics/agent/safety.md` §E）。
-- **調査・探索タスク**では read-only 操作のみ使用し、ファイル編集・書き込み・破壊的コマンドを一切行わない（詳細: `topics/agent/safety.md`）。
-- **想定外の状況**に遭遇したら作業を中断しユーザーに報告する。ユーザーが明示的に「中断せず続行」を指示済みの場合のみスキップ可（詳細: `topics/agent/safety.md`）。
 
 ## ルール適用の解決順位（指示階級）（常駐）
 > 指示階級: ユーザー指示 > プロジェクト規約 > グローバル `[invariant]` > グローバル `[default]`。
@@ -47,9 +42,10 @@
 > 詳細・判定ヒューリスティクス・Always-on rules スタイルガイドは `topics/agent/rule-scope.md` を参照。
 
 ## Index（トピック別詳細）
-- `topics/lang/communication.md` … 言語・性格・表記方針
-- `topics/git/workflow.md` … Git 運用の入口・責務インデックス（詳細は workflow.md 冒頭の参照図を参照）
-- topics/dev/ … 開発方法論（SDD・TDD・Context Integrity・Review・Review Report・Doc Lifecycle）
-- topics/ops/ … PR / Issue・デプロイ・依存承認・Superpowers (spec / plan) 運用（Superpowers は採用時のみ適用）
-- topics/agent/ … エージェント動作制約・ツール実行報告・ルール適用範囲・ローカルプロジェクト指示
-- topics/env/ … 環境固有（macOS/colima）
+> 各トピックの概要・参照導線は `topics/agent/rule-scope.md` §Index が canonical。
+- `topics/lang/`
+- `topics/git/`
+- `topics/dev/`
+- `topics/ops/`
+- `topics/agent/`
+- `topics/env/`
