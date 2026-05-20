@@ -51,12 +51,18 @@ ln -sf ~/.ai-instructions/skills/reconstructing-commits ~/.codex/skills/
 
 **プロジェクト専用スキル（本リポジトリ内でのみ起動。グローバル配置非推奨）:**
 
+Claude Code 向けの symlink (`.claude/skills/reviewing-global-rules`, `.agents/skills`) は
+git で追跡されているため clone / worktree 作成時に自動展開される。手動セットアップ不要。
+
+Codex CLI 向けは引き続き手動でセットアップする：
+
 ```sh
 # 本リポジトリのルートで実行
-mkdir -p .claude/skills .codex/skills
-ln -sf ../../skills/reviewing-global-rules .claude/skills/
+mkdir -p .codex/skills
 ln -sf ../../skills/reviewing-global-rules .codex/skills/
 ```
+
+詳細は `local/skills-setup.md` を参照。
 
 ## 構成
 

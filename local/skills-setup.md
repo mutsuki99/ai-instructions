@@ -49,15 +49,29 @@ Codex CLI は `~/.codex/skills/` 配下のスキルを自動認識する。
 他プロジェクトで誤起動するリスクがあるため、本リポジトリ内のみで起動できるよう
 プロジェクトレベル配置（symlink）のみを採用する。
 
+### Claude Code 向け（symlink は git 管理済み）
+
+本リポジトリでは `.gitignore` を例外指定（`!.claude/skills/`, `!.claude/skills/**`, `!.agents/`）し、
+以下の symlink を git で追跡している：
+
+- `.claude/skills/reviewing-global-rules → ../../skills/reviewing-global-rules`
+- `.agents/skills → ../.claude/skills`
+
+そのため **clone / worktree 作成時にも自動展開される**。手動セットアップは不要。
+
+新規 worktree でリンクが欠落している場合は、`git checkout HEAD -- .claude/skills/ .agents/skills`
+で復元できる。
+
+### Codex CLI 向け（symlink は未追跡）
+
+`.codex/` は引き続き `.gitignore` 全体対象のため、clone / worktree 直後はユーザー自身で
+以下を実行する：
+
 ```sh
 # 本リポジトリのルートで実行
-mkdir -p .claude/skills .codex/skills
-ln -sf ../../skills/reviewing-global-rules .claude/skills/
+mkdir -p .codex/skills
 ln -sf ../../skills/reviewing-global-rules .codex/skills/
 ```
-
-`.claude/` および `.codex/` は `.gitignore` 配下のためコミットされない。
-clone 直後の他者環境ではユーザー自身で上記コマンドを実行する。
 
 ## スキル一覧
 
