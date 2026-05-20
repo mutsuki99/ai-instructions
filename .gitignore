@@ -1,8 +1,18 @@
 tmp/
 scripts/__pycache__/
 .serena/
-.claude/
+# .claude/ 全体を ignore しつつ、skills だけ追跡対象にする。
+# グローバル ~/.gitignore で `.claude` ディレクトリごと ignore されているので
+# まず `!.claude/` でディレクトリ自体を例外復帰し、次に `.claude/*` で直下を ignore、
+# 最後に `!.claude/skills/` と `!.claude/skills/**` で skills 配下だけ追跡対象に戻す。
+!.claude/
+.claude/*
+!.claude/skills/
+!.claude/skills/**
 .codex/
 .venv/
 .superpowers/
 CLAUDE.local.md
+
+# グローバル ~/.gitignore で .agents が ignore されているのを本リポジトリで上書き
+!.agents/
