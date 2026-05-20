@@ -465,6 +465,12 @@
       "hard": { "lines": 140, "token_count": 1300 }
     },
     {
+      "name": "Topics-review",
+      "glob": "topics/dev/review.md",
+      "soft": { "lines": 140, "token_count": 2300 },
+      "hard": { "lines": 220, "token_count": 3200 }
+    },
+    {
       "name": "Topics",
       "glob": "topics/**/*.md",
       "soft": { "lines": 120, "token_count": 2000 },

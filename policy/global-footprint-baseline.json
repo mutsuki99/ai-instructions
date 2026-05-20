@@ -2,20 +2,20 @@
   "model": "gpt-5",
   "files": {
     "core.md": {
-      "lines": 59,
-      "token_count": 1735
+      "lines": 55,
+      "token_count": 1627
     },
     "topics/agent/local-project-instructions.md": {
       "lines": 23,
       "token_count": 557
     },
     "topics/agent/rule-scope.md": {
-      "lines": 54,
-      "token_count": 1052
+      "lines": 60,
+      "token_count": 1209
     },
     "topics/agent/safety.md": {
-      "lines": 108,
-      "token_count": 1362
+      "lines": 118,
+      "token_count": 1776
     },
     "topics/agent/tool-exec-report.md": {
       "lines": 104,
@@ -26,24 +26,28 @@
       "token_count": 792
     },
     "topics/dev/doc-lifecycle.md": {
-      "lines": 42,
-      "token_count": 909
+      "lines": 52,
+      "token_count": 1301
     },
     "topics/dev/review-report.md": {
       "lines": 49,
       "token_count": 716
     },
     "topics/dev/review.md": {
-      "lines": 107,
-      "token_count": 2771
+      "lines": 89,
+      "token_count": 2228
+    },
+    "topics/dev/scope-contamination-heuristics.md": {
+      "lines": 41,
+      "token_count": 848
     },
     "topics/dev/sdd.md": {
       "lines": 93,
-      "token_count": 1117
+      "token_count": 1136
     },
     "topics/dev/tdd.md": {
       "lines": 42,
-      "token_count": 731
+      "token_count": 753
     },
     "topics/env/macos-colima.md": {
       "lines": 38,
@@ -78,12 +82,12 @@
       "token_count": 655
     },
     "topics/ops/pr-issue.md": {
-      "lines": 117,
-      "token_count": 1261
+      "lines": 102,
+      "token_count": 1105
     },
     "topics/ops/security-deps.md": {
       "lines": 68,
-      "token_count": 1191
+      "token_count": 1206
     },
     "topics/ops/superpowers.md": {
       "lines": 22,
@@ -94,39 +98,39 @@
       "token_count": 156
     },
     "entrypoints/codex-AGENTS.md": {
-      "lines": 11,
-      "token_count": 254
+      "lines": 12,
+      "token_count": 291
     },
     "entrypoints/codex-app-commit-instructions.md": {
       "lines": 44,
-      "token_count": 936
+      "token_count": 948
     },
     "entrypoints/codex-app-pr-instructions.md": {
-      "lines": 63,
-      "token_count": 737
+      "lines": 65,
+      "token_count": 744
     }
   },
   "groups": {
     "core": {
       "file_count": 1,
-      "lines": 59,
-      "token_count": 1735
+      "lines": 55,
+      "token_count": 1627
     },
     "topics": {
-      "file_count": 21,
-      "lines": 1190,
-      "token_count": 19893
+      "file_count": 22,
+      "lines": 1224,
+      "token_count": 21061
     },
     "entrypoints": {
       "file_count": 4,
-      "lines": 130,
-      "token_count": 2083
+      "lines": 133,
+      "token_count": 2139
     },
     "all": {
-      "file_count": 26,
-      "lines": 1379,
-      "token_count": 23711
+      "file_count": 27,
+      "lines": 1412,
+      "token_count": 24827
     }
   },
-  "generated_at": "2026-05-19T04:17:25.720395+00:00"
+  "generated_at": "2026-05-20T01:11:58.209817+00:00"
 }
