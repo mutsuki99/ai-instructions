@@ -449,7 +449,7 @@
     {
       "name": "Core",
       "glob": "core.md",
-      "soft": { "lines": 90, "token_count": 1300 },
+      "soft": { "lines": 90, "token_count": 1450 },
       "hard": { "lines": 150, "token_count": 2000 }
     },
     {

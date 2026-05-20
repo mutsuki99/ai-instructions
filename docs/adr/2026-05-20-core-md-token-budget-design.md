@@ -1,6 +1,9 @@
-# core.md 推奨トークン予算の検討 設計（Draft）
+# core.md 推奨トークン予算の検討 設計
 
-> **ステータス**: Draft（2026-05-20）。後続セッションで議論を深めて確定する。
+> **ステータス**: 採用（2026-05-20）。
+>
+> **採用案**: 候補 A — **Core soft=1450 / hard=2000**。
+> 残縮約案 3 つ（safety.md 参照統合 / ブランチ系統合 / Index 移送）を実装した結果、core.md は 1637 → 1336 tokens (-301) に縮約。soft=1450 で 114 tokens の余裕を保ち、ユーザー方針「毎回読み込まれる前提ファイルなので厳し目に」と整合する。
 >
 > 関連 ADR: `docs/adr/2026-05-19-core-md-footprint-reduction-design.md`（縮約実装の親 ADR、Core soft 閾値の判断は本 ADR に分離した）
 
@@ -85,13 +88,24 @@ ADR-A で (b) は最小化、(c) は L31 / L40 / L44-L51 を圧縮済み。残�
    - 効果: -80 トークン
    - リスク: core.md 単独で topic 一覧が見えない。ただし rule-scope.md は indexing の責務を担うため整合的
 
-## 採用後の作業
+## 採用後の作業（採用済み）
 
-1. 候補 A / B / C のいずれかを確定（本 ADR を Status=採用 に書き換え）
-2. 採用候補に応じて以下を実施:
-   - 候補 A/B: `policy/checks.json` の Core soft を変更、`local/todos/` に残縮約 TODO を登録
-   - 候補 C: 残縮約案を順次実装する spec を作成（ADR-A の派生）
-3. baseline.json を更新
+1. ✅ 残縮約案 3 つを実装（commit c840f11）
+   - safety.md 参照 5 項目を 1 条項に統合
+   - ブランチ系 2 条項を 1 条項に統合（must_include パターン保持）
+   - Index 概要文を rule-scope.md §Index へ移送、core.md は dir 一覧 6 行のみに
+2. ✅ `policy/checks.json` の Core soft=1300 → 1450 へ変更
+3. ✅ baseline.json を更新
+
+## 採用後の実測値
+
+- core.md: 1336 tokens (soft=1450 まで 114 tokens の余裕)
+- 縮約効果: 元 1735 → 縮約後 1336 = 計 -399 tokens (-23.0%)
+
+## 将来の追加縮約候補（採用時点では未対応）
+
+- Index 節をさらに圧縮（dir 一覧 6 行 → 1 行参照のみ）。ただし整合性チェック (`scripts/check-consistency.py`) の dir 検出ロジックを更新する必要があり、ADR 化を伴う。
+- L4「以後の応答は日本語を優先」を `topics/lang/communication.md` 参照に統合可能だが、`[default]` トリガーとしての視認性低下が懸念。
 
 ## 参照所見
 

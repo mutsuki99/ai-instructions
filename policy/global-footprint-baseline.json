@@ -2,24 +2,24 @@
   "model": "gpt-5",
   "files": {
     "core.md": {
-      "lines": 55,
-      "token_count": 1627
+      "lines": 51,
+      "token_count": 1336
     },
     "topics/agent/local-project-instructions.md": {
       "lines": 23,
       "token_count": 557
     },
     "topics/agent/rule-scope.md": {
-      "lines": 60,
-      "token_count": 1209
+      "lines": 81,
+      "token_count": 1762
     },
     "topics/agent/safety.md": {
       "lines": 118,
       "token_count": 1776
     },
     "topics/agent/tool-exec-report.md": {
-      "lines": 104,
-      "token_count": 1379
+      "lines": 118,
+      "token_count": 1654
     },
     "topics/dev/context-integrity.md": {
       "lines": 48,
@@ -58,8 +58,8 @@
       "token_count": 928
     },
     "topics/git/commit-messages.md": {
-      "lines": 45,
-      "token_count": 685
+      "lines": 55,
+      "token_count": 845
     },
     "topics/git/prefix-rules.md": {
       "lines": 24,
@@ -90,16 +90,16 @@
       "token_count": 1206
     },
     "topics/ops/superpowers.md": {
-      "lines": 22,
-      "token_count": 440
+      "lines": 24,
+      "token_count": 549
     },
     "entrypoints/claude-CLAUDE.md": {
       "lines": 12,
-      "token_count": 156
+      "token_count": 186
     },
     "entrypoints/codex-AGENTS.md": {
-      "lines": 12,
-      "token_count": 291
+      "lines": 13,
+      "token_count": 369
     },
     "entrypoints/codex-app-commit-instructions.md": {
       "lines": 44,
@@ -113,24 +113,24 @@
   "groups": {
     "core": {
       "file_count": 1,
-      "lines": 55,
-      "token_count": 1627
+      "lines": 51,
+      "token_count": 1336
     },
     "topics": {
       "file_count": 22,
-      "lines": 1224,
-      "token_count": 21061
+      "lines": 1271,
+      "token_count": 22158
     },
     "entrypoints": {
       "file_count": 4,
-      "lines": 133,
-      "token_count": 2139
+      "lines": 134,
+      "token_count": 2247
     },
     "all": {
       "file_count": 27,
-      "lines": 1412,
-      "token_count": 24827
+      "lines": 1456,
+      "token_count": 25741
     }
   },
-  "generated_at": "2026-05-20T01:11:58.209817+00:00"
+  "generated_at": "2026-05-20T02:05:24.320070+00:00"
 }
