@@ -479,7 +479,7 @@
   ],
   "aggregate_limits": [
     {
-      "name": "Claude Code 高頻度参照セット合算",
+      "name": "Claude Code 常駐セット合算",
       "files": [
         "core.md",
         "topics/ops/security-deps.md",
@@ -491,6 +491,22 @@
       ],
       "soft": { "token_count": 8000 },
       "hard": { "token_count": 10000 }
+    },
+    {
+      "name": "Claude Code コード変更セッション合算",
+      "files": [
+        "core.md",
+        "topics/ops/security-deps.md",
+        "topics/git/workflow.md",
+        "topics/dev/sdd.md",
+        "topics/dev/context-integrity.md",
+        "topics/dev/tdd.md",
+        "topics/ops/deploy.md",
+        "topics/dev/review.md",
+        "topics/dev/doc-lifecycle.md"
+      ],
+      "soft": { "token_count": 10500 },
+      "hard": { "token_count": 13000 }
     }
   ]
 }
