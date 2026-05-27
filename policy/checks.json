@@ -511,5 +511,31 @@
       "soft": { "token_count": 10500 },
       "hard": { "token_count": 13000 }
     }
+  ],
+  "group_limits": [
+    {
+      "name": "core 合算",
+      "group": "core",
+      "soft": { "token_count": 1600 },
+      "hard": { "token_count": 2000 }
+    },
+    {
+      "name": "topics 合算",
+      "group": "topics",
+      "soft": { "token_count": 25000 },
+      "hard": { "token_count": 30000 }
+    },
+    {
+      "name": "entrypoints 合算",
+      "group": "entrypoints",
+      "soft": { "token_count": 2800 },
+      "hard": { "token_count": 3500 }
+    },
+    {
+      "name": "グローバルルール全体合算",
+      "group": "all",
+      "soft": { "token_count": 30000 },
+      "hard": { "token_count": 35000 }
+    }
   ]
 }

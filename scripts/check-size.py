@@ -4,14 +4,16 @@
 from __future__ import annotations
 
 import json
+import os
 import sys
 from pathlib import Path
 
 import tiktoken
 
-ROOT = Path(__file__).resolve().parent.parent
-CONFIG_PATH = ROOT / "policy" / "checks.json"
+ROOT = Path(os.environ.get("CHECK_ROOT", Path(__file__).resolve().parent.parent))
+CONFIG_PATH = Path(os.environ.get("CHECK_CONFIG_PATH", ROOT / "policy" / "checks.json"))
 MODEL_NAME = "gpt-5"
+NEAR_SOFT_MARGIN_PERCENT = 5.0
 
 
 def load_config() -> dict:
@@ -119,6 +121,14 @@ def check_aggregate_limits(
                 warnings.append(
                     f"aggregate={rule.get('name', 'unnamed')}: {key}={value} が soft={s} を超過"
                 )
+            elif s is not None and value <= s and key == "token_count" and s > 0:
+                remaining = s - value
+                margin_percent = (remaining / s) * 100
+                if margin_percent < NEAR_SOFT_MARGIN_PERCENT:
+                    warnings.append(
+                        f"aggregate={rule.get('name', 'unnamed')}: {key}={value} が soft={s} まで残り "
+                        f"{remaining}t ({margin_percent:.1f}%)、soft 直前に到達"
+                    )
 
 
 def main() -> int:

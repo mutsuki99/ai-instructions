@@ -4,14 +4,20 @@
 from __future__ import annotations
 
 import json
+import os
 from pathlib import Path
 
 import tiktoken
 
-ROOT = Path(__file__).resolve().parent.parent
-BASELINE_PATH = ROOT / "policy" / "global-footprint-baseline.json"
+ROOT = Path(os.environ.get("CHECK_ROOT", Path(__file__).resolve().parent.parent))
+BASELINE_PATH = Path(
+    os.environ.get("CHECK_BASELINE_PATH", ROOT / "policy" / "global-footprint-baseline.json")
+)
+CONFIG_PATH = Path(os.environ.get("CHECK_CONFIG_PATH", ROOT / "policy" / "checks.json"))
 MODEL_NAME = "gpt-5"
 TARGET_GLOBS = ("core.md", "topics/**/*.md", "entrypoints/*.md")
+KNOWN_GROUPS = ("core", "topics", "entrypoints", "all")
+NEAR_SOFT_MARGIN_PERCENT = 5.0
 
 
 def resolve_encoder():
@@ -89,26 +95,125 @@ def compare(baseline: dict, current: dict) -> list[str]:
     return msgs
 
 
+def load_config() -> dict:
+    """policy/checks.json を読み込む。存在しない場合は空 dict を返す。"""
+    if not CONFIG_PATH.exists():
+        return {}
+    try:
+        return json.loads(CONFIG_PATH.read_text(encoding="utf-8"))
+    except json.JSONDecodeError:
+        return {}
+
+
+def evaluate_group_limits(
+    config: dict,
+    current: dict,
+    errors: list[str],
+    warnings: list[str],
+) -> None:
+    """policy/checks.json の group_limits を評価し、errors/warnings に追記する。
+
+    既存の baseline 差分監視とは独立した絶対ガード。
+    """
+    rules = config.get("group_limits", [])
+    if not isinstance(rules, list):
+        return
+
+    groups = current.get("groups", {})
+
+    for rule in rules:
+        name = rule.get("name", "unnamed")
+        group = rule.get("group")
+        soft = rule.get("soft", {})
+        hard = rule.get("hard", {})
+
+        if group not in KNOWN_GROUPS:
+            errors.append(
+                f"[group_limits] {name}: unknown group `{group}` (expected one of {list(KNOWN_GROUPS)})"
+            )
+            continue
+
+        if not isinstance(soft, dict) or not isinstance(hard, dict):
+            errors.append(f"[group_limits] {name}: invalid soft/hard 定義")
+            continue
+
+        keys = set(soft.keys()) | set(hard.keys())
+        if not keys:
+            warnings.append(f"[group_limits] {name}: missing threshold (soft/hard 共に未定義)")
+            continue
+
+        current_metrics = groups.get(group, {})
+        for key in sorted(keys):
+            s = soft.get(key)
+            h = hard.get(key)
+
+            if s is not None and h is not None and s > h:
+                errors.append(
+                    f"[group_limits] {name}: invalid limits, soft={s} > hard={h} ({key})"
+                )
+                continue
+
+            value = current_metrics.get(key)
+            if value is None:
+                warnings.append(
+                    f"[group_limits] {name}: 集計に `{key}` が存在しません"
+                )
+                continue
+
+            if h is not None and value > h:
+                errors.append(
+                    f"[group_limits] {name}: current={value}t が hard={h} を超過 ({key})"
+                )
+            elif s is not None and value > s:
+                warnings.append(
+                    f"[group_limits] {name}: current={value}t が soft={s} を超過 ({key})"
+                )
+            elif s is not None and value <= s:
+                # 残マージン WARN: token_count 指標のみ対象
+                if key == "token_count" and s > 0:
+                    remaining = s - value
+                    margin_percent = (remaining / s) * 100
+                    if margin_percent < NEAR_SOFT_MARGIN_PERCENT:
+                        warnings.append(
+                            f"[group_limits] {name}: current={value}t が soft={s} まで残り "
+                            f"{remaining}t ({margin_percent:.1f}%)、soft 直前に到達"
+                        )
+
+
 def main() -> int:
     print("=== グローバルルール増減モニタ ===")
 
+    config = load_config()
+    current = collect_metrics()
+
+    errors: list[str] = []
+    warnings: list[str] = []
+
+    # group_limits は baseline 差分の有無と独立に評価する
+    evaluate_group_limits(config, current, errors, warnings)
+
+    for msg in errors:
+        print(f"[ERROR] {msg}")
+    for msg in warnings:
+        print(f"[WARN]  {msg}")
+
     if not BASELINE_PATH.exists():
-        print(f"[ERROR] ベースラインが見つかりません: {BASELINE_PATH.relative_to(ROOT)}")
+        print(f"[ERROR] ベースラインが見つかりません: {BASELINE_PATH}")
         print("[INFO] まず `uv run python scripts/update_global_footprint_baseline.py` を実行してください。")
         return 1
 
     baseline = json.loads(BASELINE_PATH.read_text(encoding="utf-8"))
-    current = collect_metrics()
     changes = compare(baseline, current)
 
-    if not changes:
+    if changes:
+        for msg in changes:
+            print(f"[WARN] {msg}")
+        print("\n[INFO] 変更が意図通りなら、`uv run python scripts/update_global_footprint_baseline.py` でベースラインを更新してください（AI 自動実行禁止、ユーザー明示承認必須）。")
+    elif not errors and not warnings:
         print("[OK] ベースラインとの差分はありません。")
-        return 0
 
-    for msg in changes:
-        print(f"[WARN] {msg}")
-
-    print("\n[INFO] 変更が意図通りなら、`uv run python scripts/update_global_footprint_baseline.py` でベースラインを更新してください。")
+    if errors:
+        return 1
     return 0
 
 

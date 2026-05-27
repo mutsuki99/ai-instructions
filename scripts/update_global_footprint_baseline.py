@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import json
+import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -13,7 +14,17 @@ ROOT = Path(__file__).resolve().parent.parent
 BASELINE_PATH = ROOT / "policy" / "global-footprint-baseline.json"
 
 
+def print_approval_warning() -> None:
+    """承認制を運用ルールで担保するための警告を標準エラーへ出力する。"""
+    print("[WARN] このスクリプトは baseline を上書きします。", file=sys.stderr)
+    print("[WARN] AI エージェントは独自判断で実行しないでください。", file=sys.stderr)
+    print("[WARN] ユーザーが差分を確認し明示承認した場合のみ実行してください。", file=sys.stderr)
+    print("[WARN] 詳細: local/global-rule-monitoring.md", file=sys.stderr)
+
+
 def main() -> int:
+    print_approval_warning()
+
     data = collect_metrics()
     data["generated_at"] = datetime.now(timezone.utc).isoformat()
 
