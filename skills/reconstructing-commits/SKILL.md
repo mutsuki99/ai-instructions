@@ -144,7 +144,7 @@ digraph phases {
 
 ```sh
 BEFORE_SHA=$(git rev-parse HEAD)
-git branch backup/<current-branch>-$(date +%Y%m%d%H%M%S) "$BEFORE_SHA"
+git branch backup/reconstructing-commits/<current-branch>/$(date +%Y%m%d%H%M%S) "$BEFORE_SHA"
 ```
 
 削除はユーザー明示指示のみ。
@@ -183,7 +183,7 @@ GIT_SEQUENCE_EDITOR=<todo-injector> GIT_EDITOR=true git rebase -i <base>
 Ph.4 のいずれかが失敗（非 0 exit）、または Ph.5 の G-1 不一致の場合:
 
 ```sh
-git reset --hard backup/<branch>-<ts>
+git reset --hard backup/reconstructing-commits/<branch>/<ts>
 ```
 
 これも Permission 対象。復旧後、失敗原因と手動対応提案をユーザーへ提示。
@@ -192,11 +192,11 @@ git reset --hard backup/<branch>-<ts>
 
 各操作の前に**コマンドを提示してから** approve を要求する:
 
-1. `git branch backup/...` — バックアップ作成
+1. `git branch backup/reconstructing-commits/<branch>/<ts>` — バックアップ作成
 2. `git reset --soft <base>` or `git rebase -i <base>` — 本体再構成
 3. `git add -- <files>` — グループごと（事前に追加予定ファイル一覧を提示）
 4. `git commit -F -` — heredoc でメッセージ流入（バッククォート事故防止）
-5. （失敗時）`git reset --hard backup/...` — 復旧
+5. （失敗時）`git reset --hard backup/reconstructing-commits/<branch>/<ts>` — 復旧
 6. （ユーザー明示指示時のみ）`git push --force-with-lease` — `--force` は使わない
 
 ## Phase 5: Verification & Metrics（メイン）
