@@ -8,10 +8,13 @@ import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
+import check_global_footprint as footprint
 from check_global_footprint import collect_metrics
 
-ROOT = Path(__file__).resolve().parent.parent
-BASELINE_PATH = ROOT / "policy" / "global-footprint-baseline.json"
+# CHECK_ROOT / CHECK_BASELINE_PATH 環境変数オーバーライドを check_global_footprint と
+# 共有することで、collect_metrics が読む root と書き込み先 baseline のずれを防ぐ。
+ROOT = footprint.ROOT
+BASELINE_PATH = footprint.BASELINE_PATH
 
 
 def print_approval_warning() -> None:

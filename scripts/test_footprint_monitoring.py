@@ -314,6 +314,81 @@ def test_case_6_check_size_aggregate_near_soft() -> None:
         print("[PASS] case 6: check-size.py aggregate_limits で残マージン < 5% WARN")
 
 
+def test_case_7_group_limits_missing_threshold() -> None:
+    """soft / hard 片方欠落時に missing threshold WARN が出る (Codex レビュー指摘対応)。"""
+    with tempfile.TemporaryDirectory() as td:
+        root = Path(td)
+        write_minimal_tree(root)
+        write_config(
+            root,
+            {
+                "group_limits": [
+                    {
+                        "name": "soft 欠落セット",
+                        "group": "core",
+                        "hard": {"token_count": 10000},
+                    },
+                    {
+                        "name": "hard 欠落セット",
+                        "group": "topics",
+                        "soft": {"token_count": 10000},
+                    },
+                ]
+            },
+        )
+        write_baseline_matching(root)
+        result = run_check_footprint(root)
+
+        assert result.returncode == 0, f"expected exit 0, got {result.returncode}: {result.stdout}"
+        assert "missing threshold" in result.stdout, f"expected missing threshold WARN: {result.stdout}"
+        # soft 欠落・hard 欠落の両方が WARN として出ているはず
+        assert result.stdout.count("missing threshold") >= 2, (
+            f"expected at least 2 missing threshold WARN, got: {result.stdout}"
+        )
+        print("[PASS] case 7: soft/hard 片方欠落で missing threshold WARN 2 件")
+
+
+def test_case_8_baseline_update_respects_check_root() -> None:
+    """update_global_footprint_baseline.py が CHECK_ROOT 設定時に
+    repo の baseline を上書きせず、一時 root の baseline に書き込むこと (Codex 指摘対応)。"""
+    update_script = SCRIPTS_DIR / "update_global_footprint_baseline.py"
+    repo_baseline = ROOT_DIR / "policy" / "global-footprint-baseline.json"
+    repo_baseline_before = repo_baseline.read_text(encoding="utf-8")
+
+    with tempfile.TemporaryDirectory() as td:
+        root = Path(td)
+        write_minimal_tree(root)
+
+        env = os.environ.copy()
+        env["CHECK_ROOT"] = str(root)
+        env["CHECK_CONFIG_PATH"] = str(root / "policy" / "checks.json")
+        env["CHECK_BASELINE_PATH"] = str(root / "policy" / "global-footprint-baseline.json")
+
+        result = subprocess.run(
+            [sys.executable, str(update_script)],
+            env=env,
+            capture_output=True,
+            text=True,
+        )
+        assert result.returncode == 0, f"expected exit 0, got {result.returncode}: {result.stderr}"
+
+        # 一時 root に baseline が書き込まれている
+        tmp_baseline = root / "policy" / "global-footprint-baseline.json"
+        assert tmp_baseline.exists(), f"baseline should be written to tmp root: {tmp_baseline}"
+
+        # stderr に承認制警告が表示されている
+        assert "AI エージェントは独自判断で実行しないでください" in result.stderr, (
+            f"approval warning missing in stderr: {result.stderr}"
+        )
+
+    # repo の baseline が変更されていない
+    repo_baseline_after = repo_baseline.read_text(encoding="utf-8")
+    assert repo_baseline_before == repo_baseline_after, (
+        "repo baseline must not be modified when CHECK_ROOT points elsewhere"
+    )
+    print("[PASS] case 8: CHECK_ROOT 下で baseline 更新が tmp に閉じ、承認警告も表示")
+
+
 def main() -> int:
     cases = [
         test_case_1_no_group_limits_backward_compat,
@@ -322,6 +397,8 @@ def main() -> int:
         test_case_4_group_limits_over_hard,
         test_case_5_group_limits_invalid,
         test_case_6_check_size_aggregate_near_soft,
+        test_case_7_group_limits_missing_threshold,
+        test_case_8_baseline_update_respects_check_root,
     ]
 
     failed = 0

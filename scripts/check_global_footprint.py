@@ -147,7 +147,18 @@ def evaluate_group_limits(
             s = soft.get(key)
             h = hard.get(key)
 
-            if s is not None and h is not None and s > h:
+            # spec §6: soft / hard 不在は WARN で missing threshold を報告
+            # 片方でも欠落していたら警告し、該当 key の閾値判定はスキップ
+            if s is None or h is None:
+                soft_repr = "absent" if s is None else s
+                hard_repr = "absent" if h is None else h
+                warnings.append(
+                    f"[group_limits] {name}: missing threshold "
+                    f"({key}: soft={soft_repr}, hard={hard_repr})"
+                )
+                continue
+
+            if s > h:
                 errors.append(
                     f"[group_limits] {name}: invalid limits, soft={s} > hard={h} ({key})"
                 )
@@ -160,15 +171,15 @@ def evaluate_group_limits(
                 )
                 continue
 
-            if h is not None and value > h:
+            if value > h:
                 errors.append(
                     f"[group_limits] {name}: current={value}t が hard={h} を超過 ({key})"
                 )
-            elif s is not None and value > s:
+            elif value > s:
                 warnings.append(
                     f"[group_limits] {name}: current={value}t が soft={s} を超過 ({key})"
                 )
-            elif s is not None and value <= s:
+            else:
                 # 残マージン WARN: token_count 指標のみ対象
                 if key == "token_count" and s > 0:
                     remaining = s - value
