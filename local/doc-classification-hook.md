@@ -104,7 +104,7 @@ jq --arg hook_path "$AI_INSTRUCTIONS_PATH/scripts/hooks/doc-classify-precommit.s
 ./scripts/hooks/test-doc-classify-precommit.sh
 ```
 
-検証ケース（14 件）:
+検証観点（16 件、negative 2 件含む）:
 1. jq 存在チェック
 2. tool_name != Bash → 透過
 3. 非 git コマンド → 透過
@@ -118,7 +118,9 @@ jq --arg hook_path "$AI_INSTRUCTIONS_PATH/scripts/hooks/doc-classify-precommit.s
 11. git add + untracked .json のみ → 透過
 12. 非 git ディレクトリ → 透過
 13. 不在 cwd → 透過
-14. DOC_CLASS_ACK=1 前置 → 透過（ack スキップ）
+14. DOC_CLASS_ACK=1 先頭 prefix → 透過（ack スキップ）
+15. **(negative)** commit message 本文に DOC_CLASS_ACK 文字列 → 依然 deny
+16. **(negative)** heredoc 本文に DOC_CLASS_ACK 文字列（先頭行は `git commit -F - <<...`） → 依然 deny
 
 ## 関連
 

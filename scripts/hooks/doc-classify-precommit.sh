@@ -2,7 +2,7 @@
 set -euo pipefail
 
 # Doc Classification Pre-Commit Guard
-# 仕様: .superpowers/specs/2026-05-27-doc-classification-precommit-design.md (v3)
+# 運用ドキュメント: local/doc-classification-hook.md
 # 設計原則:
 #   - hook の失敗が AI の作業を止めない（全例外を握りつぶし exit 0）
 #   - 条件付きブロック型: .md/.rst を含む git add/commit を permissionDecision: deny で一度止める
