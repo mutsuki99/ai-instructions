@@ -315,7 +315,6 @@
         "@~/.ai-instructions/README.md",
         "@~/.ai-instructions/AGENTS.md",
         "@~/.ai-instructions/CLAUDE.md",
-        "local/",
         "`README.md`",
         "`AGENTS.md`",
         "`CLAUDE.md`"
@@ -329,6 +328,18 @@
         "fallback 名に入れても",
         "verify-first.*プロジェクト"
       ]
+    },
+    {
+      "name": "グローバル配布物に local/ ディレクトリ名を直書きしない",
+      "globs": [
+        "core.md",
+        "topics/**/*.md",
+        "entrypoints/*.md"
+      ],
+      "patterns": [
+        "local/"
+      ],
+      "allow_if_line_matches": []
     },
     {
       "name": "公開リポジトリにローカルパスを含めない",
