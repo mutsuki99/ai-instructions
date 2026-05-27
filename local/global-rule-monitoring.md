@@ -14,11 +14,19 @@
 ## 実行コマンド
 - 通常: `./scripts/check-all.sh`
 - ベースライン更新: `uv run python scripts/update_global_footprint_baseline.py`
+  （AI 自動実行禁止、ユーザー明示承認必須）
 
 ## 運用ルール
 - グローバル配布ルールを増減した変更では、`check-all.sh` の監視結果を確認する。
-- 差分が意図通りなら、同一変更でベースラインを更新する。
+- 差分が意図通りであり、**かつユーザーが差分を確認し明示承認した場合にのみ**、
+  同一変更でベースラインを更新する。AI エージェントは独自判断で
+  `update_global_footprint_baseline.py` を実行しない。差分監視が
+  「変更時の意図確認」として機能するための必須条件である。
 - 差分が意図しない場合はベースラインを更新せず、構成を修正する。
+
+> 注記: `policy/checks.json` の `group_limits` は baseline 差分とは独立した
+> 絶対上限ガード（core / topics / entrypoints / all の累積 token）として機能する。
+> hard 超過時は ERROR（exit 1）、soft 超過および soft 直前到達（残マージン < 5%）は WARN。
 - `skills/**/SKILL.md` 本体および配下 `*-prompt.md` の行数推移も baseline 監視対象に含めるか定期的に再評価する（現状は未計測。Skill 起動時に展開されるため、常駐ではないが肥大化ドリフトの把握に有用）。
 
 ## レビュー時の確認点
