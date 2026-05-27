@@ -28,7 +28,7 @@
 | 一時記録 | プロジェクト規約に従う（Superpowers を採用する場合は `topics/ops/superpowers.md` 参照、コミット対象外領域を `.gitignore` で除外する） | 不要（コミットしない） |
 
 - Superpowers spec / plan の具体的な出力先・昇格手順は `topics/ops/superpowers.md` が canonical。
-- プロジェクト規約（`AGENTS.md` / `CLAUDE.md` / `local/*` 等）が異なる出力先・コミット方針を規定していればそちらが優先（解決順位は `core.md` の指示階級を参照）。
+- プロジェクト規約（`AGENTS.md` / `CLAUDE.md` 等、各プロジェクトのルートに配置されたルールファイル）が異なる出力先・コミット方針を規定していればそちらが優先（解決順位は `core.md` の指示階級を参照）。
 
 ## 3. 層の昇格・降格（双方向の移送）
 > 本節は `[invariant]` 扱い（双方向の整合性、移送方向の canonical 定義）。
