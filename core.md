@@ -29,6 +29,7 @@
 - **`git`/`gh`/`aws` の read-only 操作**は `topics/git/prefix-rules.md` の正規形で実行する。
 - **実装変更**は `topics/dev/sdd.md` → `topics/dev/tdd.md` の順で原則適用。バグ修正は再現テストから開始する。
 - **ドキュメント作成前**は `topics/dev/doc-lifecycle.md` の 3 層分類を判断する。 [default]
+- **ドキュメント系拡張子（.md / .rst 等）を含む `git add` / `git commit` の前**は `topics/dev/doc-lifecycle.md` §4 コミット前チェックリスト を必ず適用する。
 - **コード変更時**は `topics/dev/review.md` の T-1 を適用し、関連ドキュメントの整備漏れを確認する。ドキュメント整備時は T-2 を適用する。
 - **作業完了報告前**は `topics/dev/review.md` の T-3 を実施し、完了報告に [Review Report v1] を含める。
 - **ロングセッションや仕様変更が多い作業**では `topics/dev/context-integrity.md` の再同期プロトコルを適用する。

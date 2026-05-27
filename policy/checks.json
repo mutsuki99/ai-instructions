@@ -275,7 +275,10 @@
         "Breaking:",
         "Tests:",
         "Co-authored-by:",
-        "<<'"
+        "<<'",
+        "doc-lifecycle.md",
+        "3 層分類",
+        "git restore --staged"
       ]
     },
     {
