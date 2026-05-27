@@ -38,7 +38,13 @@ def main() -> int:
 
     all_group = data["groups"]["all"]
     print("=== グローバルルール増減モニタ（ベースライン更新）===")
-    print(f"[OK] {BASELINE_PATH.relative_to(ROOT)} を更新しました。")
+    # CHECK_BASELINE_PATH を CHECK_ROOT 外に向けた場合 relative_to は落ちるため、
+    # ValueError を catch して絶対パス表示にフォールバックする。
+    try:
+        display_path = BASELINE_PATH.relative_to(ROOT)
+    except ValueError:
+        display_path = BASELINE_PATH
+    print(f"[OK] {display_path} を更新しました。")
     print(
         "[INFO] all: "
         f"files={all_group['file_count']} "
