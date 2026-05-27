@@ -54,8 +54,8 @@
       "token_count": 640
     },
     "topics/git/branching.md": {
-      "lines": 51,
-      "token_count": 928
+      "lines": 52,
+      "token_count": 1039
     },
     "topics/git/commit-messages.md": {
       "lines": 55,
@@ -118,8 +118,8 @@
     },
     "topics": {
       "file_count": 22,
-      "lines": 1286,
-      "token_count": 22588
+      "lines": 1287,
+      "token_count": 22699
     },
     "entrypoints": {
       "file_count": 4,
@@ -128,9 +128,9 @@
     },
     "all": {
       "file_count": 27,
-      "lines": 1473,
-      "token_count": 26325
+      "lines": 1474,
+      "token_count": 26436
     }
   },
-  "generated_at": "2026-05-27T08:08:46.150916+00:00"
+  "generated_at": "2026-05-27T13:58:58.895053+00:00"
 }

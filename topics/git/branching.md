@@ -49,3 +49,4 @@
 - 作業完了時に `git branch --merged main`（`master` 運用なら `master`）を実行し、マージ済み作業ブランチを確認する。
 - 不要なマージ済みブランチは `git branch -d <branch>` で削除する。
 - 未マージブランチは削除しない。`git branch -D` はユーザーの明示指示がある場合のみ使う。
+- `backup/*` プレフィックスのバックアップブランチも作業完了時の確認対象とする（未マージ ref として作成されるため上記の `git branch --merged` では検出されない）。保持の必要が無いものは AskUserQuestion で承認を取得してから `git branch -D <ref>` で削除する（AskUserQuestion による承認は本節「ユーザーの明示指示」に該当する）。

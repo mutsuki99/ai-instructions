@@ -144,10 +144,16 @@ digraph phases {
 
 ```sh
 BEFORE_SHA=$(git rev-parse HEAD)
-git branch backup/<current-branch>-$(date +%Y%m%d%H%M%S) "$BEFORE_SHA"
+git branch backup/reconstructing-commits/<current-branch>/$(date +%Y%m%d%H%M%S) "$BEFORE_SHA"
 ```
 
-削除はユーザー明示指示のみ。
+直後、メインエージェントは TodoWrite に「作業完了時のクリーンアップ」タスクを追加する。description は self-contained（スキル再読不要で実行可能）とし、**作成した実 ref 名・列挙コマンド・承認手段・削除コマンド**を含める。`<branch>` / `<ts>` 部分は本実行で確定した値に置換すること。description テンプレート例:
+
+> 作業完了時 cleanup: `backup/reconstructing-commits/<branch>/<ts>` の削除を提案する。
+> 列挙: `git branch --list 'backup/reconstructing-commits/*'`
+> 各 ref について AskUserQuestion で削除可否を確認 → `git branch -D <ref>`（未マージ ref のため `-d` 不可）。
+
+削除は作業完了時に AskUserQuestion で承認を取得してから `git branch -D <ref>` で実行する（未マージ ref のため `-d` では削除不可）。手順詳細は §Session-end Cleanup を参照。
 
 ### 4-b. 実行手法の選択
 
@@ -183,7 +189,7 @@ GIT_SEQUENCE_EDITOR=<todo-injector> GIT_EDITOR=true git rebase -i <base>
 Ph.4 のいずれかが失敗（非 0 exit）、または Ph.5 の G-1 不一致の場合:
 
 ```sh
-git reset --hard backup/<branch>-<ts>
+git reset --hard backup/reconstructing-commits/<branch>/<ts>
 ```
 
 これも Permission 対象。復旧後、失敗原因と手動対応提案をユーザーへ提示。
@@ -192,11 +198,11 @@ git reset --hard backup/<branch>-<ts>
 
 各操作の前に**コマンドを提示してから** approve を要求する:
 
-1. `git branch backup/...` — バックアップ作成
+1. `git branch backup/reconstructing-commits/<branch>/<ts>` — バックアップ作成
 2. `git reset --soft <base>` or `git rebase -i <base>` — 本体再構成
 3. `git add -- <files>` — グループごと（事前に追加予定ファイル一覧を提示）
 4. `git commit -F -` — heredoc でメッセージ流入（バッククォート事故防止）
-5. （失敗時）`git reset --hard backup/...` — 復旧
+5. （失敗時）`git reset --hard backup/reconstructing-commits/<branch>/<ts>` — 復旧
 6. （ユーザー明示指示時のみ）`git push --force-with-lease` — `--force` は使わない
 
 ## Phase 5: Verification & Metrics（メイン）
@@ -235,6 +241,36 @@ git reset --hard backup/<branch>-<ts>
 ### ログ保存（デフォルト off）
 
 ユーザー明示指示時のみ `.superpowers/logs/commit-reconstruction/<yyyyMMdd-HHmmss>.md` へ YAML を保存。保存前に `.gitignore` に `.superpowers/` が含まれるか verify（`[verify-first]`）。
+
+## Session-end Cleanup
+
+Ph.5 まで完了した後、メインエージェントは**作業完了時**（タスク完了 / セッション終了 / 完了報告作成前）に本スキル由来のバックアップブランチをクリーンアップ対象として提示する。
+
+### 手順
+
+1. 列挙: `git branch --list 'backup/reconstructing-commits/*'`
+2. 各 ref について AskUserQuestion で削除可否を確認する。判断材料:
+   - 当該セッションで作成か（refname 末尾の `<timestamp>` から推定。`<timestamp>` は `YYYYMMDDHHMMSS` 形式の 14 桁数字）
+   - 当該セッションで Ph.5 G-1 が pass したか（会話文脈から判定。過去セッション作成の孤児で文脈が無い場合は「不明」とし、AskUserQuestion で「保留を推奨」として提示する）
+   - 元ブランチ（refname の `<branch>` 部分）が PR マージ済み／作業完了済みか
+   - 元ブランチが既に削除／rename されて存在しない場合は、親不在の旨を AskUserQuestion で提示してユーザー判断を仰ぐ
+3. 承認された ref を `git branch -D <ref>` で削除（バックアップは未マージ ref のため `-d` では削除不可）
+
+### §4-c 自動復旧で使用済みのバックアップ
+
+復旧に使った後でも ref は残置される。ユーザーが手動修正に進んだか確認のうえ削除可否を判断し、不明確なら AskUserQuestion で「保留を推奨」として提示する（AskUserQuestion 自体は省略しない）。
+
+### 親ブランチ名の抽出
+
+`refname = backup/reconstructing-commits/<branch>/<timestamp>` で `<timestamp>` は 14 桁数字（`YYYYMMDDHHMMSS`）。`<branch>` がスラッシュを含む場合（例 `feature/foo`）でも、末尾の `/<14 桁数字>` を剥がした残りが親ブランチ名となる。
+
+### 同一セッション内での確実性担保
+
+Ph.4-a でバックアップを作成したメインエージェントは、作成直後に TodoWrite で作業完了時 cleanup タスクを追加する（§4-a 参照）。作業完了報告前に未消化 todo を処理する習性により、忘却リスクを最小化する。
+
+### クロスセッション孤児
+
+別セッションで作成され滞留したバックアップは、`topics/git/branching.md` §作業完了後のブランチ整理 の汎用 `backup/*` チェック規約により次回作業完了時に検出される。
 
 ## Propose-Only Output
 
