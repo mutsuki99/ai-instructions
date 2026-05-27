@@ -147,7 +147,11 @@ BEFORE_SHA=$(git rev-parse HEAD)
 git branch backup/reconstructing-commits/<current-branch>/$(date +%Y%m%d%H%M%S) "$BEFORE_SHA"
 ```
 
-直後、メインエージェントは TodoWrite に「作業完了時のクリーンアップ」タスクを追加する。description は self-contained（スキル再読不要で実行可能）とし、列挙コマンド・承認手段・削除コマンドを含める（例:「`git branch --list 'backup/reconstructing-commits/*'` で列挙 → AskUserQuestion で削除確認 → `git branch -D <ref>`」）。
+直後、メインエージェントは TodoWrite に「作業完了時のクリーンアップ」タスクを追加する。description は self-contained（スキル再読不要で実行可能）とし、**作成した実 ref 名・列挙コマンド・承認手段・削除コマンド**を含める。`<branch>` / `<ts>` 部分は本実行で確定した値に置換すること。description テンプレート例:
+
+> 作業完了時 cleanup: `backup/reconstructing-commits/<branch>/<ts>` の削除を提案する。
+> 列挙: `git branch --list 'backup/reconstructing-commits/*'`
+> 各 ref について AskUserQuestion で削除可否を確認 → `git branch -D <ref>`（未マージ ref のため `-d` 不可）。
 
 削除は作業完了時に AskUserQuestion で承認を取得してから `git branch -D <ref>` で実行する（未マージ ref のため `-d` では削除不可）。手順詳細は §Session-end Cleanup を参照。
 
@@ -246,14 +250,14 @@ Ph.5 まで完了した後、メインエージェントは**作業完了時**�
 
 1. 列挙: `git branch --list 'backup/reconstructing-commits/*'`
 2. 各 ref について AskUserQuestion で削除可否を確認する。判断材料:
-   - 当該セッションで作成か（refname 末尾の `<timestamp>` から推定）
-   - 当該セッションで Ph.5 G-1 が pass したか（会話文脈から判定）
+   - 当該セッションで作成か（refname 末尾の `<timestamp>` から推定。`<timestamp>` は `YYYYMMDDHHMMSS` 形式の 14 桁数字）
+   - 当該セッションで Ph.5 G-1 が pass したか（会話文脈から判定。過去セッション作成の孤児で文脈が無い場合は「不明」とし、AskUserQuestion で「保留を推奨」として提示する）
    - 元ブランチ（refname の `<branch>` 部分）が PR マージ済み／作業完了済みか
 3. 承認された ref を `git branch -D <ref>` で削除（バックアップは未マージ ref のため `-d` では削除不可）
 
 ### §4-c 自動復旧で使用済みのバックアップ
 
-復旧に使った後でも ref は残置される。ユーザーが手動修正に進んだか確認のうえ削除可否を判断し、不明確なら保留を提案する。
+復旧に使った後でも ref は残置される。ユーザーが手動修正に進んだか確認のうえ削除可否を判断し、不明確なら AskUserQuestion で「保留を推奨」として提示する（AskUserQuestion 自体は省略しない）。
 
 ### 親ブランチ名の抽出
 
