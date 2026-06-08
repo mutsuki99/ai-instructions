@@ -3,7 +3,7 @@
   "files": {
     "core.md": {
       "lines": 52,
-      "token_count": 1395
+      "token_count": 1443
     },
     "topics/agent/local-project-instructions.md": {
       "lines": 23,
@@ -54,8 +54,8 @@
       "token_count": 640
     },
     "topics/git/branching.md": {
-      "lines": 52,
-      "token_count": 1039
+      "lines": 73,
+      "token_count": 1650
     },
     "topics/git/commit-messages.md": {
       "lines": 55,
@@ -114,12 +114,12 @@
     "core": {
       "file_count": 1,
       "lines": 52,
-      "token_count": 1395
+      "token_count": 1443
     },
     "topics": {
       "file_count": 22,
-      "lines": 1287,
-      "token_count": 22699
+      "lines": 1308,
+      "token_count": 23310
     },
     "entrypoints": {
       "file_count": 4,
@@ -128,9 +128,9 @@
     },
     "all": {
       "file_count": 27,
-      "lines": 1474,
-      "token_count": 26436
+      "lines": 1495,
+      "token_count": 27095
     }
   },
-  "generated_at": "2026-05-27T13:58:58.895053+00:00"
+  "generated_at": "2026-06-08T09:04:36.930219+00:00"
 }
