@@ -110,7 +110,16 @@ Task tool (general-purpose):
 
     ### CLAUDE.md 固有ルール (CLAUDE.md 担当時のみ適用)
 
-    以下の固定内容のみ出力する:
+    CLAUDE.md は原則として **メインエージェントが AGENTS.md へのシンボリックリンクとして作成する**ため、
+    通常 writer はディスパッチされない。
+
+    writer がディスパッチされるのは以下の例外ケースのみ:
+
+    - ユーザーがシンボリックリンクを明示的に拒否した
+    - 既存 CLAUDE.md の内容を保持しつつ `@./AGENTS.md` をマージする (Naming Conflict 選択肢 A)
+    - シンボリックリンク非対応の環境であることが判明している
+
+    上記のいずれかでディスパッチされた場合、以下の固定内容のみ出力する:
 
     ```markdown
     # CLAUDE.md (project entrypoint for Claude Code)
@@ -118,8 +127,9 @@ Task tool (general-purpose):
     @./AGENTS.md
     ```
 
-    上記 2 行 (ヘッダー行 + @import 行) のみを出力する。ヘッダー行は省略しない。
-    これ以外の内容は書かない。
+    上記 (ヘッダー行 + 空行 + @import 行) のみを出力する。ヘッダー行は省略しない。
+    既存内容とのマージ指示が併記されている場合は、その既存内容を `@./AGENTS.md` 行の下に保持する。
+    それ以外の追記は行わない。
 
     ### README.md 固有ルール (README.md 担当時のみ適用)
 

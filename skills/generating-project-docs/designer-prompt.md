@@ -205,8 +205,12 @@ Task tool (general-purpose):
     - 根拠: (調査レポートからのエビデンス)
 
     ### 2. CLAUDE.md (project root)
-    - 内容: `@./AGENTS.md` のみ
-    - 根拠: Claude Code 規約
+    - 既存の有無: [なし / あり (内容サマリ)]
+    - 作成方法:
+      - 既存なし → AGENTS.md へのシンボリックリンク (デフォルト)
+      - 既存ありで保持 → `@./AGENTS.md` をヘッダーに含むテキストファイル
+      - 既存ありで破棄 → リネーム後、新規 CLAUDE.md をシンボリックリンクで作成
+    - 根拠: Claude Code 規約 + AGENTS.md を SSOT として CLAUDE.md の二重管理を避ける運用方針
 
     ### 3. README.md (project root)
     - 目的: 人間向け入口
