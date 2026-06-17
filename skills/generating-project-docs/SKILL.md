@@ -87,10 +87,22 @@ digraph mode_detection {
 - コードベースのみを根拠に新規作成する
 
 **CLAUDE.md が既存 (`@AGENTS.md` 以外の内容あり)**:
-- A: 既存内容を保持し `@./AGENTS.md` を先頭に追加
-- B: 既存を `CLAUDE.original.md` にリネーム
+- A: 既存内容を保持し `@./AGENTS.md` を先頭に追加 (テキストファイル維持)
+- B: 既存を `CLAUDE.original.md` にリネームし、新規 CLAUDE.md を AGENTS.md へのシンボリックリンクとして作成
 
-デフォルト: AGENTS.md をルートに配置、CLAUDE.md は `@./AGENTS.md` のみ。
+**新規作成 (CLAUDE.md 不在)**: AGENTS.md へのシンボリックリンクとして作成するのがデフォルト。
+AGENTS.md を SSOT とし、CLAUDE.md は二重管理を避ける。
+
+シンボリックリンク作成コマンド (プロジェクトルートで実行):
+```bash
+ln -s AGENTS.md CLAUDE.md
+```
+
+シンボリックリンクをフォールバックしてテキストファイルにするケース:
+- ユーザーが明示的にシンボリックリンクを拒否した
+- シンボリックリンクが扱えない環境 (Windows + 非 NTFS、symlink 非対応の VCS フック等) であることが判明している
+
+フォールバック時の内容は `@./AGENTS.md` のみを含むテキストファイル (writer-prompt.md 参照)。
 
 ## Phase Flow
 
@@ -174,7 +186,9 @@ digraph phases {
   書くべき情報: 読み取り順序 (用途ベース導線)、目的 (1-2文)、守るべきルール、頻用コマンド、落とし穴。
   書くべきでない情報: ファイル一覧、ディレクトリ構造、アーキテクチャ詳細、網羅的な docs/ ファイルリスト。
   これらは docs/ へ委譲するか、都度 ls/glob で確認する
-- **CLAUDE.md**: `@./AGENTS.md` のみ (固定テンプレート)
+- **CLAUDE.md**: 新規作成時は AGENTS.md へのシンボリックリンク (デフォルト)。
+  既存内容との統合が必要な場合 (Naming Conflict 選択肢 A) のみ `@./AGENTS.md` を含むテキストファイル。
+  シンボリックリンク作成はメインエージェントが `ln -s AGENTS.md CLAUDE.md` で行い、writer はディスパッチしない
 - **README.md**: 人間向け入口。AGENTS.md と重複する場合は README.md を正とする
 - **docs/ 配下のファイル**: 1 ファイル 70-300 行目安。冒頭に目的を 1 文。相互リンクは相対パス。
   ファイルが 3 ファイル以上になる場合はサブディレクトリで整理する。
