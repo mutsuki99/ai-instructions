@@ -14,6 +14,7 @@
 - `git push` 直前に `git fetch <upstream> --prune` でリモート `main` / `master` の更新を確認し、更新があれば `git rebase <upstream>/<base>` とコンフリクト解消・再テストを完了してから push する。
 - `git push` は明示指示がある場合のみ実行する。
 - 作業完了時に `git branch --merged main`（`master` 運用なら `master`）でマージ済みブランチを確認し、不要なブランチは `git branch -d` で削除する（未マージの `-D` は明示指示時のみ）。
+- ローカルで直接マージする場合（`git merge`）は、プロジェクト規約 / ユーザー指示 / コミット過多のいずれにも該当しない限り、`--no-ff` オプション付きのマージを第一選択とする。
 - `.md` / `.rst` ファイルを含む `git add` / `git commit` の前は、`~/.ai-instructions/topics/dev/doc-lifecycle.md` §4 のチェックリストを適用し、3 層分類（永続化／意思決定／一時記録）を判定する。一時記録は `git restore --staged` で除外してから再実行する。
 
 ## メッセージ規約
