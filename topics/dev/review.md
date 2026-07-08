@@ -77,13 +77,14 @@ D-7（配布スコープの整合）の判定軸（4 問のヒューリスティ
 ## 6. 報告形式
 > 本節は `[invariant]` 扱い（形式規約）。
 
-- 報告形式は `[Review Report v1]`。テンプレと運用ルールは `topics/dev/review-report.md` を参照する。
+- **記録用**の構造化形式は `[Review Report v1]`。テンプレと運用ルールは `topics/dev/review-report.md` を参照する。
+- **人への提示用**は同ファイル §6 の人向けサマリ（平文）を用いる。T-3 の完了報告・PR で会話に出すのはサマリ側とし、構造化テンプレは Evidence 側に記録する。
 
 ## 7. 既存ルールとの関係
 > 本節は `[invariant]` 扱い（参照関係）。
 
 - `topics/dev/sdd.md`: Implementation Gate の `impacted_docs:` と Evidence の `review_report_ref:` から、本トピックの T-1／T-3 を起動する。
 - `topics/dev/tdd.md`: DoD 時に T-3 が発火する前提。tdd.md 本体には記述を増やさない。
-- `topics/ops/pr-issue.md`: PR 本文の「動作確認」欄の近傍に、sdd.md の Evidence に記録された [Review Report v1] の要約を転記する。PR テンプレの変更は行わない。
+- `topics/ops/pr-issue.md`: PR 本文の「動作確認」欄の近傍に、`review-report.md` §6 の人向けサマリを転記する（記録用 [Review Report v1] は Evidence 側）。PR テンプレの変更は行わない。
 - `topics/ops/deploy.md`: 「想定外差分」ゲートが優先。本ルールは deploy 前提を上書きしない。
 - `topics/agent/safety.md`: 「想定外中断」が優先。本ルールは安全系の割り込みを上書きしない。
