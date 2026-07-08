@@ -31,7 +31,7 @@
 - **ドキュメント作成前**は `topics/dev/doc-lifecycle.md` の 3 層分類を判断する。 [default]
 - **ドキュメント系拡張子（.md / .rst 等）を含む `git add` / `git commit` の前**は `topics/dev/doc-lifecycle.md` §4 コミット前チェックリスト を必ず適用する。
 - **コード変更時**は `topics/dev/review.md` の T-1 を適用し、関連ドキュメントの整備漏れを確認する。ドキュメント整備時は T-2 を適用する。
-- **作業完了報告前**は `topics/dev/review.md` の T-3 を実施し、完了報告に [Review Report v1] を含める。
+- **作業完了報告前**は `topics/dev/review.md` の T-3 を実施し、完了報告には人向けサマリを含める（構造化記録 [Review Report v1] は Evidence 側に残す）。
 - **ロングセッションや仕様変更が多い作業**では `topics/dev/context-integrity.md` の再同期プロトコルを適用する。
 - **PR / Issue 作成・レビュー**は `topics/ops/pr-issue.md` に従う。**デプロイ作業**は `topics/ops/deploy.md` に従い、想定外差分があればデプロイせず報告する。
 - **macOS×Docker(colima)** の癖が出るときは `topics/env/macos-colima.md` を参照。 [verify-first]
