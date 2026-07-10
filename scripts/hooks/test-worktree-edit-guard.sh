@@ -109,6 +109,13 @@ if [ -n "$out" ]; then
 fi
 echo "PASS: scratchpad (/private/tmp, /tmp) → transparent"
 
+# Case: HOME 配下の tmp（~/tmp/）は許可
+out=$(run_edit "$WT_ROOT" "$HOME/tmp/foo.txt")
+if [ -n "$out" ]; then
+  echo "FAIL: \$HOME/tmp should be transparent, got: $out"; exit 1
+fi
+echo "PASS: \$HOME/tmp → transparent"
+
 # Case: メインチェックアウト内セッション（linked worktree でない）→ 透過
 out=$(run_edit "$MAIN_ROOT" "$MAIN_ROOT/../elsewhere.md")
 if [ -n "$out" ]; then

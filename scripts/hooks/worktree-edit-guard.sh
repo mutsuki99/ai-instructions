@@ -59,6 +59,12 @@ esac
 case "$abs" in
   /tmp/*|/private/tmp/*) exit 0 ;;
 esac
+# HOME 配下の tmp（~/tmp/）も許可（HOME 未設定時はスキップ）
+if [ -n "${HOME:-}" ]; then
+  case "$abs" in
+    "$HOME"/tmp/*) exit 0 ;;
+  esac
+fi
 
 # worktree ルート配下なら許可
 case "$abs" in
