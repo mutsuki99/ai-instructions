@@ -29,6 +29,11 @@
 2. `AGENTS.md` と本ファイルを確認する。
 3. 変更対象がグローバル配布ルールかローカル運用ルールかを先に決める。
 
+### worktree での編集時の注意（正本の罠）
+- 本リポジトリは `~/.claude/` 配下へ symlink されたグローバル設定の正本であり、メインチェックアウト（`~/.ai-instructions/`）の絶対パスが injected context に現れやすい。
+- worktree で `core.md` / `topics/**` 等を編集する際、この context 由来の絶対パス（`~/.ai-instructions/<file>`）をそのまま使うと、cwd の worktree ではなく **メインチェックアウトを誤って書き換える**（同名ファイルが両チェックアウトに実在し `git status` を見るまで気付きにくい）。
+- 必ず worktree コピー（相対パス、または worktree ルート配下の絶対パス）を対象にする。行動則は `topics/git/branching.md` の worktree 節、機械的遮断は `local/worktree-edit-guard.md` を参照。
+
 ## 同期ルール
 - `topics` の追加・削除・改名時は、同一変更内で `README.md` と `core.md` の一覧を更新する。
 - 常駐ルール（`core.md`）変更時は、各エントリポイントの安全ルールに影響がないか確認する（通常は変更不要）。
