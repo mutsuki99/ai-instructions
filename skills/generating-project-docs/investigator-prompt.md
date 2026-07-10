@@ -37,7 +37,7 @@ Task tool (general-purpose / Explore):
        - 例: 「実装変更時はテスト変更を最小限にする」「コミットメッセージは日本語」
        - generate モード (破棄→再作成) であっても、破棄確認ゲートに使用するため抽出する
 
-    serena MCP が利用可能なら symbolic tools を優先してください。
+    serena MCP が利用可能かつプロジェクトに .serena がコミットされている場合、symbolic tools を優先してください。
 
     ## 出力フォーマット
 
