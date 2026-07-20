@@ -1,0 +1,42 @@
+# ADR index
+
+このディレクトリは、ai-instructions 自身の設計判断を保存する意思決定記録層です。
+現行仕様・手順の正本は `core.md` / `topics/` / `entrypoints/` / `local/` / `policy/` /
+`scripts/` に置き、ADR だけを読まないと現状が分からない状態にしません。
+
+## Status
+
+| Status | 意味 |
+|---|---|
+| Proposed | 提案中。実装前 |
+| Accepted | 採用済み。`Reflected in` で反映先を追跡 |
+| Superseded | 後続 ADR に全部または一部を置換された |
+| Rejected | 検討したが不採用 |
+
+古い設計文書に Status が明記されていない場合、実装コミットが確認できるものは本索引で
+`Accepted (implemented)` と分類する。履歴文書の本文は遡及編集せず、状態の正本を本表へ集約する。
+
+## Decisions
+
+| Date | Decision | Status | Note |
+|---|---|---|---|
+| 2026-04-02 | [designer-prompt 改善](2026-04-02-designer-prompt-improvement-design.md) | Accepted (implemented) | `eec956a` ほか |
+| 2026-04-02 | [削除テストへのコード規模チェック統合](2026-04-02-code-size-gate-design.md) | Accepted (implemented) | `8f426ce`, `d8cf8a8` |
+| 2026-04-07 | [generating-project-docs 改修](2026-04-07-generating-project-docs-improvement-design.md) | Accepted (implemented) | `beba0dc` ほか |
+| 2026-04-07 | [generating-project-docs 品質安定化](2026-04-07-stabilize-generating-project-docs-design.md) | Accepted (implemented) | `90c79fd` ほか |
+| 2026-05-19 | [core.md 常駐肥大対策](2026-05-19-core-md-footprint-reduction-design.md) | Accepted; partially superseded | 今回 ADR で追加縮約 |
+| 2026-05-19 | [review/doc-lifecycle SSOT 整理](2026-05-19-review-doc-lifecycle-ssot-design.md) | Accepted | 参照ドリフトは今回修正 |
+| 2026-05-19 | [safety.md 入力ノイズ整理](2026-05-19-safety-md-english-section-design.md) | Accepted | 実装済み |
+| 2026-05-20 | [aggregate_limits 再構成](2026-05-20-aggregate-limits-restructure-design.md) | Accepted; partially superseded | セット定義を今回再評価 |
+| 2026-05-20 | [core.md トークン予算](2026-05-20-core-md-token-budget-design.md) | Accepted; partially superseded | 閾値は維持、本文を追加縮約 |
+| 2026-05-20 | [Superpowers optional 化](2026-05-20-superpowers-optional-design.md) | Accepted; partially superseded | 固定出力先の global default を撤回 |
+| 2026-05-20 | [entrypoint / ツール非依存条項整理](2026-05-20-tool-neutral-conventions-design.md) | Accepted; partially superseded | 能力ベース fallback を強化 |
+| 2026-07-20 | [project-template モノリポジトリ取り込み](2026-07-20-project-template-monorepo-import.md) | Accepted | コンポーネント境界を維持 |
+| 2026-07-20 | [グローバルルール再設計](2026-07-20-global-rules-refactoring-design.md) | Accepted | 今回の監査と実装計画 |
+
+## Maintenance
+
+- 新規 ADR には Status、Context、Decision、Consequences、`Reflected in` を含める。
+- 方針を置換するときは旧 ADR を削除せず、本表と新 ADR に supersede 関係を記録する。
+- ADR 採用後は同じ変更系列で正本へ反映し、`./scripts/check-all.sh` を実行する。
+- 一時レビュー結果は `.superpowers/reviews/` に置き、ADR から必須参照しない。
