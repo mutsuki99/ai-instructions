@@ -132,6 +132,7 @@ cp -a project-template/template/. path/to/new-project/
 ./scripts/check-all.sh
 ```
 - 整合性チェック（参照/同期/index）
+- project-template の必須ファイル・symlink・リンク・コピー境界チェック
 - サイズ/肥大化チェック（行数・token_count）
 - グローバルルール増減監視（baseline 比較）
 
