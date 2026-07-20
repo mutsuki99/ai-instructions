@@ -35,6 +35,9 @@
     "local/scope-contamination-review.md",
     "local/ai-human-boundary.md",
     "local/superpowers-policy.md",
+    "local/doc-classification-hook.md",
+    "local/worktree-edit-guard.md",
+    "docs/adr/README.md",
     "pyproject.toml",
     "uv.lock",
     "policy/checks.json",
@@ -44,9 +47,16 @@
     "scripts/check-size.py",
     "scripts/check_global_footprint.py",
     "scripts/check-project-template.py",
+    "scripts/test_consistency.py",
+    "scripts/test_footprint_monitoring.py",
     "scripts/test_project_template_checks.py",
     "scripts/update_global_footprint_baseline.py",
     "scripts/check-all.sh",
+    "scripts/hooks/doc-classify-precommit.sh",
+    "scripts/hooks/test-doc-classify-precommit.sh",
+    "scripts/hooks/worktree-edit-guard.sh",
+    "scripts/hooks/test-worktree-edit-guard.sh",
+    ".githooks/pre-commit",
     "LICENSE"
   ],
   "project_template_checks": {
@@ -125,15 +135,6 @@
       "patterns": [
         "git branch --show-current",
         "main` / `master` または今回タスクと不一致"
-      ]
-    },
-    {
-      "name": "グローバル: マージ済みブランチ整理ルール",
-      "file": "core.md",
-      "patterns": [
-        "git branch --merged main",
-        "git branch -d",
-        "-D` は明示指示時のみ"
       ]
     },
     {
@@ -337,6 +338,12 @@
         "topics/git/write-operations.md",
         "topics/git/commit-messages.md"
       ],
+      "source_markers": {
+        "topics/git/workflow.md": ["git branch --show-current"],
+        "topics/git/branching.md": ["git fetch", "git pull --ff-only", "rebase"],
+        "topics/git/write-operations.md": ["git add", "承認"],
+        "topics/git/commit-messages.md": ["Conventional Commits", "Breaking:", "Tests:", "Co-authored-by:", "<<'"]
+      },
       "required_keywords": [
         "git branch --show-current",
         "fetch",
@@ -359,6 +366,10 @@
         "topics/ops/pr-issue.md",
         "topics/git/workflow.md"
       ],
+      "source_markers": {
+        "topics/ops/pr-issue.md": ["1つの目的", "概要", "背景", "仕様", "変更点", "影響範囲", "破壊的変更", "動作確認"],
+        "topics/git/workflow.md": ["git branch --show-current"]
+      },
       "required_keywords": [
         "git branch --show-current",
         "1つの目的",

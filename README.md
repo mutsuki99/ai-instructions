@@ -6,7 +6,7 @@ AI コーディングエージェント向けのグローバル指示セット�
 > 本 README は `ai-instructions` リポジトリ **自身** の説明・運用案内である。
 > 他プロジェクトから `~/.ai-instructions/` 配下を経由してエージェントが本ファイルを視認した場合でも、
 > 記載されたリポジトリ事実（公開性・URL・運用ポリシー等）は **読み取り元プロジェクトの事実ではない**。
-> グローバル配布対象は `core.md` / `topics/*.md` / `entrypoints/*` のみ。`project-template/template/` は
+> グローバル配布対象は `core.md` / `topics/**/*.md` / `entrypoints/*` のみ。`project-template/template/` は
 > 別のコピー成果物であり、グローバル設定としては配布しない。`README.md` / `AGENTS.md` / `local/` は
 > 本リポジトリ専用の運用文書である。
 
@@ -76,14 +76,14 @@ ln -sf ../../skills/reviewing-global-rules .codex/skills/
 
 | パス | 役割 |
 |------|------|
-| `core.md` | 常駐ルール + topics index（正本） |
+| `core.md` | 常駐ルール + canonical index への入口 |
 | `topics/` | 詳細ルール（正本・オンデマンド参照） |
 | `entrypoints/` | 各ツール向けの入口（薄いアダプタ） |
 | `project-template/` | プロジェクトテンプレートの保守コンポーネント |
 | `project-template/template/` | 新規プロジェクトへコピーする成果物 |
 | `skills/` | プロジェクト横断スキル / 本リポ専用スキルを格納（種別は `local/skills-setup.md` 参照）|
 | `local/` | このリポジトリ専用の運用ルール |
-| `docs/` | モノリポジトリ自身の ADR など |
+| `docs/` | モノリポジトリ自身の ADR など（索引: `docs/adr/README.md`） |
 | `scripts/` | 検証スクリプト |
 | `policy/` | 検証ルール定義と監視ベースライン |
 
@@ -131,7 +131,7 @@ cp -a project-template/template/. path/to/new-project/
 ```sh
 ./scripts/check-all.sh
 ```
-- 整合性チェック（参照/同期/index）
+- 整合性チェック（参照/同期/index）・回帰テスト・hook テスト
 - project-template の必須ファイル・symlink・リンク・コピー境界チェック
 - サイズ/肥大化チェック（行数・token_count）
 - グローバルルール増減監視（baseline 比較）

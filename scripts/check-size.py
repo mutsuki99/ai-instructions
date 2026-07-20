@@ -54,7 +54,7 @@ def section_suggestions(path: Path, text: str) -> list[str]:
     if not heads:
         return [
             "見出し（`##`）が少ないため、責務ごとにセクションを分割してください。",
-            "必要なら新規 `topics/*.md` へ移し、README/core の一覧も同時更新してください。",
+            "必要なら新規 `topics/<category>/<topic>.md` へ移し、README/core の一覧も同時更新してください。",
         ]
 
     spans: list[tuple[int, str]] = []
