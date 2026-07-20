@@ -9,7 +9,7 @@
 
 | タグ | 意味 | エージェントの扱い |
 |------|------|-------------------|
-| `[invariant]` | 常に不変で適用される | 安全規約・全環境共通の基本動作。ユーザーの明示指示のみが上回る。 |
+| `[invariant]` | グローバル設定内で常時適用する | 上位のユーザー明示指示・プロジェクト規約がなければ常に適用する。 |
 | `[default]` | デフォルト値。プロジェクト規約 / ユーザー指示で上書き可能 | プロジェクト側に反する規約があればそちらを優先。 |
 | `[verify-first]` | 適用前にプロジェクト側の事実確認が必要 | 適用前に `.gitignore` / `git remote -v` / プロジェクト `AGENTS.md` 等を確認。確認結果により適用要否を判断。 |
 
@@ -26,7 +26,7 @@
 - `topics/git/write-operations.md` … Git 書き込み操作のフロー
 - `topics/git/prefix-rules.md` … `git` / `gh` / `aws` 等の read-only 正規形
 - `topics/dev/sdd.md` / `topics/dev/tdd.md` / `topics/dev/context-integrity.md` … SDD / TDD / context 再同期
-- `topics/dev/review.md` / `topics/dev/review-report.md` … レビュー観点 / 報告形式
+- `topics/dev/review.md` / `topics/dev/review-summary.md` / `topics/dev/review-report.md` … レビュー観点 / 人向け提示 / 構造化記録
 - `topics/dev/doc-lifecycle.md` … 永続化レイヤー（永続化ドキュメント / 意思決定記録 / 一時記録）の分類と移送
 - `topics/dev/scope-contamination-heuristics.md` … D-7 判定軸の自然言語チェック
 - `topics/ops/pr-issue.md` … PR / Issue 作成・レビュー運用
@@ -64,11 +64,11 @@
 
 ### `[invariant]` に分類する典型
 - 安全規約 / 不変の禁止事項（依存追加原則禁止、制御シーケンス正規化、`--no-verify` 禁止 等）
-- 全環境共通の基本動作（日本語応答、調査タスクで read-only）
+- 全環境共通の基本動作（調査タスクで read-only 等）
 - グローバル PR / Issue 作成時の報告フォーマット
 
 ### `[default]` に分類する典型
-- デフォルトパス / デフォルトツール（spec 出力先、推奨 MCP）
+- 上書き可能な言語・表記・推奨ツール
 - 推奨テンプレ（PR テンプレ、コミットメッセージ形式）
 - プロジェクト側で上書き可能と明記された慣例（`main` 直接マージ禁止の PR 推奨ポリシー 等）
 
@@ -78,4 +78,5 @@
 - 特定の環境（OS / コンテナ / オーケストレータ）に依存する記述
 - 任意のローカル指示ファイル（例: `CLAUDE.local.md`）の存在と適用可否
 
-判定に迷う場合は `[invariant]` に倒す（安全側）。
+判定に迷う場合は、プロジェクト状態の確認で決まるなら `[verify-first]`、慣例なら `[default]`、
+どのプロジェクトでも必須の行動だけを `[invariant]` とする。

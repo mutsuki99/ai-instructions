@@ -214,6 +214,15 @@ def main() -> int:
         return 1
 
     baseline = json.loads(BASELINE_PATH.read_text(encoding="utf-8"))
+    baseline_model = baseline.get("model")
+    current_model = current.get("model")
+    if baseline_model != current_model:
+        print(
+            "[ERROR] tokenizer model 不一致: "
+            f"baseline={baseline_model!r}, current={current_model!r}"
+        )
+        print("[INFO] model を確認し、承認済みの baseline 再計算を行ってください。")
+        return 1
     changes = compare(baseline, current)
 
     if changes:

@@ -51,9 +51,61 @@ wt_root="$(git -C "$cwd" rev-parse --show-toplevel 2>/dev/null || true)"
 
 # 相対パスは cwd 起点で絶対化
 case "$target" in
-  /*) abs="$target" ;;
-  *)  abs="$cwd/$target" ;;
+  /*) candidate="$target" ;;
+  *)  candidate="$cwd/$target" ;;
 esac
+
+# 比較前に `.` / `..` と既存 symlink を解決する。
+# 未作成の末尾要素は、最長の既存 ancestor を物理パスへ解決してから再結合する。
+canonicalize_target() {
+  local input="$1" current suffix part resolved parent base combined
+  current="$input"
+  suffix=""
+  while [ ! -e "$current" ] && [ ! -L "$current" ]; do
+    [ "$current" != "/" ] || return 1
+    part="${current##*/}"
+    suffix="/$part$suffix"
+    current="${current%/*}"
+    [ -n "$current" ] || current="/"
+  done
+
+  if [ -L "$current" ]; then
+    command -v realpath >/dev/null 2>&1 || return 1
+    resolved="$(realpath "$current" 2>/dev/null)" || return 1
+  elif [ -d "$current" ]; then
+    resolved="$(cd -P "$current" 2>/dev/null && pwd -P)" || return 1
+  elif [ -f "$current" ] && [ -z "$suffix" ]; then
+    parent="${current%/*}"
+    base="${current##*/}"
+    [ -n "$parent" ] || parent="/"
+    parent="$(cd -P "$parent" 2>/dev/null && pwd -P)" || return 1
+    resolved="$parent/$base"
+  else
+    return 1
+  fi
+
+  # 既存 ancestor の symlink を物理解決した後、未作成 suffix の `.` / `..` を畳む。
+  combined="$resolved$suffix"
+  printf '%s\n' "$combined" | awk -F/ '
+    {
+      depth = 0
+      for (i = 1; i <= NF; i++) {
+        if ($i == "" || $i == ".") continue
+        if ($i == "..") {
+          if (depth > 0) depth--
+          continue
+        }
+        parts[++depth] = $i
+      }
+      out = "/"
+      for (i = 1; i <= depth; i++) out = out (i > 1 ? "/" : "") parts[i]
+      print out
+    }
+  '
+}
+
+abs="$(canonicalize_target "$candidate" 2>/dev/null || true)"
+[ -n "$abs" ] || abs="<unresolved:$candidate>"
 
 # スクラッチパッド/一時領域は許可（Claude Code のスクラッチパッドは /private/tmp/claude-* 配下）
 case "$abs" in

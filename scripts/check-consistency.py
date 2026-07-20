@@ -51,6 +51,22 @@ def check_required_files(config: dict, result: CheckResult) -> None:
             result.error(f"必須ファイルが存在しません: {rel}")
 
 
+def check_registered_topic_files(config: dict, result: CheckResult) -> None:
+    """topics 配下の Markdown が required_files に明示登録されているか確認する。"""
+    registered = {
+        rel
+        for rel in config.get("required_files", [])
+        if rel.startswith("topics/") and rel.endswith(".md")
+    }
+    actual = {
+        path.relative_to(ROOT).as_posix()
+        for path in (ROOT / "topics").glob("**/*.md")
+        if path.is_file()
+    }
+    for rel in sorted(actual - registered):
+        result.error(f"topics の Markdown が required_files 未登録です: {rel}")
+
+
 def check_must_include(config: dict, result: CheckResult) -> None:
     for rule in config.get("must_include", []):
         rule_name = rule.get("name", "must_include")
@@ -66,53 +82,6 @@ def check_must_include(config: dict, result: CheckResult) -> None:
                 result.error(f"[{rule_name}] 必須パターンが不足: {rel} -> {pat}")
 
 
-def _extract_markdown_headings(text: str, *, min_level: int) -> list[str]:
-    headings: list[str] = []
-    for line in text.splitlines():
-        match = re.match(r"^(#{1,6})\s+(.+?)\s*$", line)
-        if not match:
-            continue
-        if len(match.group(1)) < min_level:
-            continue
-        heading = re.sub(r"\s+#+\s*$", "", match.group(2)).strip()
-        if heading:
-            headings.append(heading)
-    return headings
-
-
-def _normalize_for_partial_match(text: str) -> str:
-    normalized = text.lower()
-    normalized = re.sub(r"[`*_~\[\](){}<>「」『』【】]", "", normalized)
-    normalized = re.sub(r"[\s:：/\\|・,，.。､、_-]+", "", normalized)
-    return normalized
-
-
-def _heading_is_reflected(
-    source_heading: str, entrypoint_text: str, entrypoint_headings: list[str]
-) -> bool:
-    if source_heading in entrypoint_text:
-        return True
-
-    normalized_source = _normalize_for_partial_match(source_heading)
-    if not normalized_source:
-        return False
-
-    normalized_entry = _normalize_for_partial_match(entrypoint_text)
-    if normalized_source in normalized_entry:
-        return True
-
-    for entry_heading in entrypoint_headings:
-        normalized_entry_heading = _normalize_for_partial_match(entry_heading)
-        if not normalized_entry_heading:
-            continue
-        if (
-            normalized_source in normalized_entry_heading
-            or normalized_entry_heading in normalized_source
-        ):
-            return True
-    return False
-
-
 def check_codex_app_sync(config: dict, result: CheckResult) -> None:
     for rule in config.get("codex_app_sync", []):
         rule_name = rule.get("name", "codex_app_sync")
@@ -123,8 +92,6 @@ def check_codex_app_sync(config: dict, result: CheckResult) -> None:
             continue
 
         entrypoint_text = read_text(entrypoint_path)
-        entrypoint_headings = _extract_markdown_headings(entrypoint_text, min_level=2)
-
         for keyword in rule.get("required_keywords", []):
             if keyword not in entrypoint_text:
                 result.error(
@@ -132,28 +99,25 @@ def check_codex_app_sync(config: dict, result: CheckResult) -> None:
                     f"{entrypoint_rel} -> {keyword}"
                 )
 
+        source_markers = rule.get("source_markers", {})
         for source_rel in rule.get("sources", []):
             source_path = ROOT / source_rel
             if not source_path.exists():
                 result.error(f"[{rule_name}] source が存在しません: {source_rel}")
                 continue
 
-            source_headings = _extract_markdown_headings(
-                read_text(source_path), min_level=2
-            )
-            reflected_count = sum(
-                1
-                for heading in source_headings
-                if _heading_is_reflected(
-                    heading, entrypoint_text, entrypoint_headings
-                )
-            )
-
-            if source_headings and reflected_count == 0:
+            markers = source_markers.get(source_rel, [])
+            if not markers:
                 result.warn(
-                    f"[{rule_name}] source の見出しが一切反映されていません: "
-                    f"{source_rel} -> {entrypoint_rel}"
+                    f"[{rule_name}] source_markers が未定義です: {source_rel}"
                 )
+                continue
+            for marker in markers:
+                if marker not in entrypoint_text:
+                    result.error(
+                        f"[{rule_name}] source marker が不足: "
+                        f"{source_rel} -> {entrypoint_rel} -> {marker}"
+                    )
 
 
 def check_forbidden_patterns(config: dict, result: CheckResult) -> None:
@@ -248,6 +212,17 @@ def check_topic_indexes(config: dict, result: CheckResult) -> None:
             f"{', '.join(stray_files)}"
         )
 
+    nested_files = sorted(
+        path.relative_to(topics_dir).as_posix()
+        for path in topics_dir.glob("**/*.md")
+        if path.is_file() and len(path.relative_to(topics_dir).parts) != 2
+    )
+    if nested_files:
+        result.error(
+            "topics/ はカテゴリ/ファイルの1段構成のみ許可し、2 段以上を禁止します: "
+            f"{', '.join(nested_files)}"
+        )
+
     if not readme_file.exists() or not core_file.exists():
         result.error("README.md または core.md が見つからないため index チェックを実行できません")
         return
@@ -289,6 +264,7 @@ def main() -> int:
     result = CheckResult()
 
     check_required_files(config, result)
+    check_registered_topic_files(config, result)
     check_must_include(config, result)
     check_codex_app_sync(config, result)
     check_forbidden_patterns(config, result)

@@ -4,11 +4,11 @@
 本 Skill 向けに以下のフィールドを軸サブエージェントが返す。
 
 > **派生関係**: 基底の Review Report v1 は `trigger` / `scope` / `target_kind` /
-> `perspectives_applied` / `subagent_delegation` / `findings` / `fixes_applied` /
-> `residual_issues` / `unresolved` を持つテンプレ。本 Skill は定期見直し用途のため、
+> `perspectives_applied` / `delegation` / `findings` / `resolved` / `residual` /
+> `unresolved` を持つテンプレ。本 Skill は定期見直し用途のため、
 > 必須最小フィールドを `axis` / `findings` 中心へ簡素化し、Skill 固有の補助フィールド
 > （`adr_candidate` / `escalate` / `out_of_scope_marker` / `related` 等）を追加する。
-> 基底スキーマと互換性が必要な場合は `unresolved` / `subagent_delegation` を optional
+> 基底スキーマと互換性が必要な場合は `unresolved` / `delegation` を optional
 > に追加してよい。
 
 ## スキーマ

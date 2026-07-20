@@ -35,10 +35,12 @@ hook 非対応のエージェント（Codex CLI 等）はプロンプト規約�
 - 対象が worktree ルート（`git rev-parse --show-toplevel`）配下でなければ
   `hookSpecificOutput.permissionDecision: "deny"` + reason を出力
 - スクラッチパッド等の一時領域（`/tmp/*` / `/private/tmp/*` / `$HOME/tmp/*`）は許可
-- 相対パスは `cwd` 起点で絶対化してから判定（＝worktree 配下に解決され許可）
+- 相対パスは `cwd` 起点で絶対化し、`.` / `..` と既存 symlink を解決してから判定
+- 解決不能な対象は、active な linked worktree 内では安全性を確認できないため deny
 - スクリプト自体の失敗（git / jq 不在等）は exit 0 で透過
 
-設計原則: **hook の失敗が AI の作業を止めない**。検知漏れより透過誤りの方が許容される。
+設計原則: hook 自体の失敗は透過する。ただし active な linked worktree で対象パスを安全に
+解決できない場合は、外部編集の可能性があるため deny する。
 
 ### bypass（意図的な repo 外編集）
 
@@ -107,19 +109,23 @@ jq --arg hook_path "$AI_INSTRUCTIONS_PATH/scripts/hooks/worktree-edit-guard.sh" 
 ./scripts/hooks/test-worktree-edit-guard.sh
 ```
 
-検証観点（12 件）:
+検証観点（16 件）:
 1. worktree → メインチェックアウトの Edit → deny
 2. worktree → worktree コピー（絶対パス）→ 透過
 3. worktree → 相対パス（cwd 起点で worktree 配下に解決）→ 透過
-4. worktree → メインチェックアウトの Write → deny
-5. worktree → メインチェックアウトの NotebookEdit → deny
-6. スクラッチパッド（`/private/tmp` / `/tmp`）→ 透過
-7. `$HOME/tmp`（`~/tmp/`）→ 透過
-8. メインチェックアウト内セッション（linked worktree でない）→ 透過（ガード非作動）
-9. `AI_WORKTREE_EDIT_ACK` bypass → 透過
-10. 対象外ツール（Bash）→ 透過
-11. 非 git ディレクトリ → 透過
-12. 不在 cwd → 透過
+4. `../` による worktree 外 traversal → deny
+5. `/tmp/../` による許可領域 traversal → deny
+6. worktree 内 symlink 経由の外部編集 → deny
+7. symlink 解決後の `..` による領域外遷移 → deny
+8. worktree → メインチェックアウトの Write → deny
+9. worktree → メインチェックアウトの NotebookEdit → deny
+10. スクラッチパッド（`/private/tmp` / `/tmp`）→ 透過
+11. `$HOME/tmp`（`~/tmp/`）→ 透過
+12. メインチェックアウト内セッション（linked worktree でない）→ 透過（ガード非作動）
+13. `AI_WORKTREE_EDIT_ACK` bypass → 透過
+14. 対象外ツール（Bash）→ 透過
+15. 非 git ディレクトリ → 透過
+16. 不在 cwd → 透過
 
 ## 関連
 

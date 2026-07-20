@@ -84,6 +84,35 @@ if [ -n "$out" ]; then
 fi
 echo "PASS: worktree→relative path → transparent"
 
+# Security regression: 相対 path traversal で worktree 外へ出る Edit → deny
+out=$(run_edit "$WT_ROOT" "../escape.md")
+if [ "$(decision_of "$out")" != "deny" ]; then
+  echo "FAIL: relative path traversal should deny, got: $out"; exit 1
+fi
+echo "PASS: relative path traversal → deny"
+
+# Security regression: 許可領域を文字列 prefix にして traversal する Edit → deny
+out=$(run_edit "$WT_ROOT" "/tmp/../etc/hosts")
+if [ "$(decision_of "$out")" != "deny" ]; then
+  echo "FAIL: scratchpad traversal should deny, got: $out"; exit 1
+fi
+echo "PASS: scratchpad traversal → deny"
+
+# Security regression: worktree 内 symlink から外部へ抜ける Edit → deny
+ln -s "$MAIN_ROOT" "$WT_ROOT/outside-link"
+out=$(run_edit "$WT_ROOT" "$WT_ROOT/outside-link/core.md")
+if [ "$(decision_of "$out")" != "deny" ]; then
+  echo "FAIL: symlink escape should deny, got: $out"; exit 1
+fi
+echo "PASS: symlink escape → deny"
+
+# Security regression: symlink を先に解決してから `..` を評価する
+out=$(run_edit "$WT_ROOT" "$WT_ROOT/outside-link/../escape.md")
+if [ "$(decision_of "$out")" != "deny" ]; then
+  echo "FAIL: symlink/.. escape should deny, got: $out"; exit 1
+fi
+echo "PASS: symlink/.. escape → deny"
+
 # Case: Write ツールでも同様に deny
 out=$(run_edit "$WT_ROOT" "$MAIN_ROOT/core.md" "Write")
 if [ "$(decision_of "$out")" != "deny" ]; then

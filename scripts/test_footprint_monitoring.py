@@ -422,6 +422,25 @@ def test_case_9_project_template_is_excluded() -> None:
         print("[PASS] case 9: project-template は global footprint 対象外")
 
 
+def test_case_10_tokenizer_model_mismatch_is_error() -> None:
+    """baseline と current の tokenizer が異なる比較を拒否すること。"""
+    with tempfile.TemporaryDirectory() as tmp:
+        root = Path(tmp)
+        write_minimal_tree(root)
+        write_config(root, {})
+        write_baseline_matching(root)
+        baseline_path = root / "policy" / "global-footprint-baseline.json"
+        baseline = json.loads(baseline_path.read_text(encoding="utf-8"))
+        baseline["model"] = "different-model"
+        baseline_path.write_text(json.dumps(baseline), encoding="utf-8")
+
+        result = run_check_footprint(root)
+
+        assert result.returncode == 1, result.stdout
+        assert "tokenizer model 不一致" in result.stdout, result.stdout
+        print("[PASS] case 10: tokenizer model mismatch is rejected")
+
+
 def main() -> int:
     cases = [
         test_case_1_no_group_limits_backward_compat,
@@ -433,6 +452,7 @@ def main() -> int:
         test_case_7_group_limits_missing_threshold,
         test_case_8_baseline_update_respects_check_root,
         test_case_9_project_template_is_excluded,
+        test_case_10_tokenizer_model_mismatch_is_error,
     ]
 
     failed = 0
