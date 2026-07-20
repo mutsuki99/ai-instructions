@@ -51,6 +51,12 @@
 - 本コンポーネントを含むモノリポジトリ全体にはルート `LICENSE` の MIT License を適用する。コピー後のプロジェクトは `project-template/template/README.md` のライセンス欄を利用者が設定する。
 - global footprint の対象は引き続き `core.md` / `topics/**/*.md` / `entrypoints/*.md` に限定し、project-template を混入させない。
 
+### import 前履歴の調査
+
+- モノリポジトリ内の project-template の履歴は import コミットから始まり、取り込み元の個別コミット履歴は含まれない。
+- import 前の変更理由を調べる場合は、`docs/adr/2026-07-20-project-template-monorepo-import.md` に記録した provenance を基点に旧 project-template リポジトリを参照する。
+- 旧リポジトリを削除・アーカイブする場合は本運用を先に見直し、必要な履歴の保存場所と参照方法を別途決定する。
+
 ## 変更前チェック（最低限）
 - 参照パスが実在すること（`topics/**/*`, `entrypoints/*`, `local/*`）。
 - 追加したトピックが `README.md` と `core.md` の両方から辿れること。

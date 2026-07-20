@@ -44,3 +44,11 @@
 - template の過去履歴を調べる場合は provenance の commit を基点に旧リポジトリを参照する必要がある。
 - 入れ子の `template/AGENTS.md` は探索仕様上 template 以下へ作用するため、コンポーネント保守規約で成果物としての位置付けを明示する。
 - project-template 専用検証を `scripts/check-all.sh` に追加し、global footprint とは独立して維持する。
+
+## Reflected In
+
+- `AGENTS.md` / `README.md`: 3 スコープ、配布・コピー境界、参照方向
+- `local/repo-maintenance.md`: コンポーネント保守、コピー方法、ライセンス、footprint、import 前履歴の調査
+- `project-template/AGENTS.md` / `project-template/README.md`: コンポーネントとコピー成果物の境界、入れ子指示の扱い
+- `project-template/docs/rule-overlap-map.md`: グローバル規約と template 規約の対応関係
+- `policy/checks.json` / `scripts/check-project-template.py` / `scripts/check-all.sh`: project-template の検証境界
