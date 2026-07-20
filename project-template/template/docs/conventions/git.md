@@ -9,6 +9,9 @@
   意味のある名前へ `git branch -m` でリネームしてから作業する。
 - 編集前に現在ブランチを確認する: `git branch --show-current`。
   `main` / `master` 上、または今回のタスクと無関係なブランチなら作業ブランチへ切り替える。
+- linked worktree で作業する場合は、`git rev-parse --show-toplevel` で現在の worktree ルートを確認し、
+  ファイルの作成・変更をその配下に限定する。ツールや指示に表示された絶対パスが別 checkout を
+  指す場合があるため、そのまま編集先へ流用せず、現在の worktree を基準に解決する。
 - 作業完了後はマージ済みブランチを掃除する: `git branch --merged <default-branch>`（`<default-branch>` は
   既定ブランチ名 `main` / `master` 等に置換）で確認し、今回作成したマージ済みブランチを
   `git branch -d` で削除（`-D` は明示指示時のみ）。

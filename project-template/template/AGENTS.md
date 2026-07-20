@@ -53,7 +53,8 @@ AI が最初に参照する正規コマンドをここに集約する。
   → 詳細: [docs/conventions/documentation.md](docs/conventions/documentation.md)
 - **言語・表記**: 技術用語を機械的に直訳しない（定着訳 → 説明訳 → カタカナ → 原語併記の順で選ぶ）。
   → 詳細: [docs/conventions/communication.md](docs/conventions/communication.md)
-- **Git**: `main` へ直接 push しない。作業ブランチは `type/scope` 形式。コミットは Conventional Commits（日本語）。
+- **Git**: `main` へ直接 push しない。作業ブランチは `type/scope` 形式。linked worktree では現在の
+  worktree 配下だけを編集する。コミットは Conventional Commits（日本語）。
   → 詳細: [docs/conventions/git.md](docs/conventions/git.md)
 - **開発フロー**: 実装前に仕様を明文化（仕様先行）。バグ修正・機能追加はテスト駆動（Red→Green→Refactor）。変更時はチェックリストを通す。コードコメントは最小限にし「なぜ(WHY)」に限る（仕様・背景は `docs/` へ）。
   → 詳細: [docs/conventions/development.md](docs/conventions/development.md)
