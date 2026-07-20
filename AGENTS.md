@@ -18,7 +18,7 @@
 - 次に `README.md` で現在の構成・導線を把握する。
 - 詳細運用は `local/repo-maintenance.md` / `local/global-rule-monitoring.md` / `local/ai-human-boundary.md` / `local/scope-contamination-review.md` / `local/doc-classification-hook.md` / `local/worktree-edit-guard.md` を参照する。
 - マージポリシーの例外は `local/repo-maintenance.md` を参照する。
-- ルール本文を編集する場合は正本（`core.md`, `topics/*.md`, `entrypoints/*`）を直接確認する。
+- ルール本文を編集する場合は正本（`core.md`, `topics/**/*.md`, `entrypoints/*`）を直接確認する。
 - `skills/` 配下にプロジェクト横断スキルがある。セットアップは `local/skills-setup.md` を参照。
 - Superpowers（spec / plan）運用は `local/superpowers-policy.md` を参照する。
 
@@ -41,12 +41,12 @@
 - グローバル配布物から `project-template/` 固有文書を参照・import しない。重複規約は `project-template/docs/rule-overlap-map.md` で対応関係を管理する。
 
 ## 正本の考え方
-- ルールの正本は `core.md` と `topics/*.md`。同じ規定を複数ファイルに重複記載しない。
+- ルールの正本は `core.md` と `topics/**/*.md`。同じ規定を複数ファイルに重複記載しない。
 - `entrypoints/*` は各ツール形式への薄いアダプタとして保つ。
 - `README.md` は導入・構成・最短導線の説明に限定する。
 
 ## スコープ分離（重要）
-- `core.md` / `topics/*.md` / `entrypoints/*` は **配布用グローバル設定** として扱い、
+- `core.md` / `topics/**/*.md` / `entrypoints/*` は **配布用グローバル設定** として扱い、
   このリポジトリ専用の運用規約を直接書かない。
 - このリポジトリ専用の運用規約は `AGENTS.md` / `README.md` / `local/*.md` に記載する。
 - グローバル設定側から、本リポジトリ固有文書または project-template 固有文書を参照・import しない。

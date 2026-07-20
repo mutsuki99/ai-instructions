@@ -10,11 +10,13 @@
 - 差分評価は「想定内のみデプロイ可、想定外が 1 件でもあれば中止」を原則にする。
 
 ### デプロイ前チェック（必須）
-- 対象環境を固定して確認する（account / region / cluster / namespace / stack / workspace）。
+- 対象環境を固定して確認する（account / region / cluster / namespace / stack / workspace）。設定値の推測ではなく、公式の read-only identity/context コマンドで実値を取得する。
+- 期待する対象と取得した実値を並べて記録し、不一致または取得不能ならデプロイしない。
 - 以下の順序で確認する:
-  1. ツール公式の diff/plan を実行する。
-  2. 差分がチケット/PR の目的・対象と一致するか確認する。
-  3. 破壊的変更（delete/replace/権限変更）が含まれるか確認する。
+  1. 公式の read-only 確認で実行主体と対象環境を確定する。
+  2. ツール公式の diff/plan を実行する。
+  3. 差分がチケット/PR の目的・対象と一致するか確認する。
+  4. 破壊的変更（delete/replace/権限変更）が含まれるか確認する。
 - 代表例:
   - AWS CDK: `cdk diff <stack>`
   - Terraform: `terraform plan`

@@ -17,7 +17,7 @@ scope: changed_only | comprehensive
 target_kind: code | docs | mixed | other
 perspectives_applied:
   - C-1, C-2, C-3, C-4, C-5
-  - D-1, D-2, D-3, D-4, D-5, D-6  # ドキュメント対象時のみ
+  - D-1, D-2, D-3, D-4, D-5, D-6, D-7  # ドキュメント対象時のみ
 subagent_delegation:
   - task: <作業内容>
     agent_type: <Explore / general-purpose / code-reviewer など>
@@ -49,7 +49,7 @@ unresolved:
 ## 6. 人向けサマリ（提示用）
 > 本節は `[invariant]` 扱い（提示形式規約）。
 
-§3 は記録・受け渡し用。完了報告・PR には**記号を使わない平文サマリ**を用いる。記号 ID（`C-2` / `D-3` / `F-001` 等）は表の逆引きが要る暗黙知なのでサマリに出さず、§3 の記録側だけに閉じ込める。観点は「矛盾」「事実誤り」「リンク切れ」「未完了(TODO 残存)」等の**平易な日本語名**で述べる（§3 観点表の名称）。severity は `緊急 / 要対応 / 要検討 / 情報`。
+§3 は記録・受け渡し用。完了報告・PR には**記号を使わない平文サマリ**を用いる。記号 ID（`C-2` / `D-3` / `F-001` 等）は出さず、観点は `topics/dev/review.md` §3 / §4 の平易な日本語名で述べる。severity は `緊急 / 要対応 / 要検討 / 情報`。
 
 ```text
 【レビューサマリ】

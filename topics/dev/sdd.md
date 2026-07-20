@@ -19,10 +19,10 @@
 5. 作業報告または PR に、**仕様 ↔ テスト ↔ 変更点**の対応を残す。
 
 ### SDD プロトコル
-- `Snapshot` → `Implementation Gate` → `Evidence` の順で運用する。
+- `Snapshot` → `Implementation Gate` → `Evidence` の順で運用する。Snapshot は開始時・仕様変更時・コンテキスト再同期時に更新し、通常ターンは差分と未解決事項だけを追記する。
 - 見出し・キー名・ID 形式（`AC-xxx` / `TEST-xxx`）は以下のテンプレートどおりに固定する。
 
-#### A. Snapshot（毎ターン開始時）
+#### A. Snapshot（開始・仕様変更・再同期時）
 以下の形式をそのまま使う。`TBD` のまま実装開始してはいけない。
 
 ```text

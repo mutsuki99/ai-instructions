@@ -2,7 +2,7 @@
 
 ## Personal defaults（常駐）
 > 本節は `[default]` 扱い（ユーザー / プロジェクトで上書き可）。
-- 以後の応答は **日本語** を優先してください。
+- 応答・文書表記は `topics/lang/communication.md` に従い、**日本語**を優先してください。
 - macOS / colima を想定したユーザーは Docker まわりの制約として `topics/env/macos-colima.md` を参照してください。
 
 ## 推奨 MCP（常駐）
@@ -22,7 +22,7 @@
 > 本節は既定で `[invariant]` 扱い。`[verify-first]` の条項のみ行末に `[verify-first]` を明示する。
 - **安全行動**は `topics/agent/safety.md` を適用（認証コマンド禁止 / 調査タスク read-only / 想定外中断 / 入力ノイズ正規化 / 永続化文書への秘匿情報混入禁止）。
 - **依存追加（npm / cargo / pip 等）**は原則禁止。必要時は `topics/ops/security-deps.md` の承認フローに従う。
-- **Git ブランチ運用**は `topics/git/workflow.md` / `topics/git/branching.md` を適用。編集前に `git branch --show-current` で確認し、`main` / `master` または今回タスクと不一致なら作業ブランチへ切替。AI 由来の自動生成名（例: `claude/<adj>-<noun>-<hex>`）の場合は意味のある名前へ `git branch -m` でリネームし告知する。作業完了時は `git branch --merged main`（`master` 運用なら `master`）で確認し今回作成した作業ブランチのうちマージ済みを `git branch -d` で削除。`-D` は明示指示時のみ。
+- **Git ブランチ運用**は編集前に `git branch --show-current` で確認し、`main` / `master` または今回タスクと不一致なら作業ブランチへ切替。命名・起点・完了後整理は `topics/git/workflow.md` / `topics/git/branching.md` を適用。 [verify-first]
 - `CLAUDE.local.md` が存在する場合は、プロジェクト / リポジトリごとの非公開ローカル指示として read-only で読む。詳細: `topics/agent/local-project-instructions.md`。 [verify-first]
 - **Git 書き込み操作（add/commit/push/rebase 等）**は `topics/git/workflow.md` のフローに従い、特に `push` / `rebase` は承認前提とする。
 - **`git commit` 実行前**は `topics/git/commit-messages.md` を再確認し、本文必須項目を満たす。
