@@ -14,6 +14,7 @@
     "topics/dev/tdd.md",
     "topics/dev/context-integrity.md",
     "topics/dev/review.md",
+    "topics/dev/review-summary.md",
     "topics/dev/review-report.md",
     "topics/dev/doc-lifecycle.md",
     "topics/dev/scope-contamination-heuristics.md",
@@ -571,38 +572,61 @@
       "glob": "topics/**/*.md",
       "soft": { "lines": 120, "token_count": 2000 },
       "hard": { "lines": 220, "token_count": 3200 }
+    },
+    {
+      "name": "Skill definitions",
+      "glob": "skills/**/SKILL.md",
+      "soft": { "lines": 320, "token_count": 6000 },
+      "hard": { "lines": 450, "token_count": 8000 }
+    },
+    {
+      "name": "Skill prompts",
+      "glob": "skills/**/*-prompt.md",
+      "soft": { "lines": 280, "token_count": 4000 },
+      "hard": { "lines": 360, "token_count": 5500 }
+    },
+    {
+      "name": "Skill references",
+      "glob": "skills/**/*.md",
+      "soft": { "lines": 240, "token_count": 4000 },
+      "hard": { "lines": 340, "token_count": 5500 }
     }
   ],
   "aggregate_limits": [
     {
-      "name": "Claude Code 常駐セット合算",
+      "name": "Bootstrap 最大セット",
       "files": [
         "core.md",
-        "topics/ops/security-deps.md",
-        "topics/git/workflow.md",
+        "entrypoints/codex-AGENTS.md"
+      ],
+      "soft": { "token_count": 1800 },
+      "hard": { "token_count": 2200 }
+    },
+    {
+      "name": "標準実装セット",
+      "files": [
+        "core.md",
+        "entrypoints/codex-AGENTS.md",
         "topics/dev/sdd.md",
-        "topics/dev/context-integrity.md",
         "topics/dev/tdd.md",
-        "topics/ops/deploy.md"
+        "topics/dev/review.md"
+      ],
+      "soft": { "token_count": 6000 },
+      "hard": { "token_count": 7500 }
+    },
+    {
+      "name": "コード・文書変更セット",
+      "files": [
+        "core.md",
+        "entrypoints/codex-AGENTS.md",
+        "topics/dev/sdd.md",
+        "topics/dev/tdd.md",
+        "topics/dev/review.md",
+        "topics/dev/review-summary.md",
+        "topics/dev/doc-lifecycle.md"
       ],
       "soft": { "token_count": 8000 },
       "hard": { "token_count": 10000 }
-    },
-    {
-      "name": "Claude Code コード変更セッション合算",
-      "files": [
-        "core.md",
-        "topics/ops/security-deps.md",
-        "topics/git/workflow.md",
-        "topics/dev/sdd.md",
-        "topics/dev/context-integrity.md",
-        "topics/dev/tdd.md",
-        "topics/ops/deploy.md",
-        "topics/dev/review.md",
-        "topics/dev/doc-lifecycle.md"
-      ],
-      "soft": { "token_count": 10500 },
-      "hard": { "token_count": 13000 }
     }
   ],
   "group_limits": [

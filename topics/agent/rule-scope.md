@@ -26,7 +26,7 @@
 - `topics/git/write-operations.md` … Git 書き込み操作のフロー
 - `topics/git/prefix-rules.md` … `git` / `gh` / `aws` 等の read-only 正規形
 - `topics/dev/sdd.md` / `topics/dev/tdd.md` / `topics/dev/context-integrity.md` … SDD / TDD / context 再同期
-- `topics/dev/review.md` / `topics/dev/review-report.md` … レビュー観点 / 報告形式
+- `topics/dev/review.md` / `topics/dev/review-summary.md` / `topics/dev/review-report.md` … レビュー観点 / 人向け提示 / 構造化記録
 - `topics/dev/doc-lifecycle.md` … 永続化レイヤー（永続化ドキュメント / 意思決定記録 / 一時記録）の分類と移送
 - `topics/dev/scope-contamination-heuristics.md` … D-7 判定軸の自然言語チェック
 - `topics/ops/pr-issue.md` … PR / Issue 作成・レビュー運用

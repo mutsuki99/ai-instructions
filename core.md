@@ -2,14 +2,14 @@
 
 ## Personal defaults（常駐）
 > 本節は `[default]` 扱い（ユーザー / プロジェクトで上書き可）。
-- 応答・文書表記は `topics/lang/communication.md` に従い、**日本語**を優先してください。
-- macOS / colima を想定したユーザーは Docker まわりの制約として `topics/env/macos-colima.md` を参照してください。
+- 応答・文書表記は `topics/lang/communication.md` に従い、**日本語**を優先する。
+- macOS / colima の Docker 制約は `topics/env/macos-colima.md` を参照する。
 
 ## 推奨 MCP（常駐）
 > 本節は `[default]` 扱い（ツール可用性に依存）。
 - 利用可能なら `context7` / `github` MCP を優先利用する。
-- `serena` MCP はプロジェクトに `.serena` がコミットされている場合のみ有効化する（未コミットなら自動有効化しない）。利用する場合は開始直後に `activate_project -> check_onboarding_performed -> initial_instructions` を順に実行する。
-- いずれの MCP も、未接続/未対応のものに依存する前提手順は省略する。
+- `serena` は `.serena` が追跡済みの場合だけ有効化し、開始時に `activate_project -> check_onboarding_performed -> initial_instructions` を実行する。
+- 未接続・未対応の MCP に依存する手順は省略する。
 
 ## 品質優先度（実装時の品質軸）（常駐）
 > 実装・判断で品質トレードオフが発生した際の優先順位。本節は `[invariant]` 扱い。
@@ -22,7 +22,7 @@
 > 本節は既定で `[invariant]` 扱い。`[verify-first]` の条項のみ行末に `[verify-first]` を明示する。
 - **安全行動**は `topics/agent/safety.md` を適用（認証コマンド禁止 / 調査タスク read-only / 想定外中断 / 入力ノイズ正規化 / 永続化文書への秘匿情報混入禁止）。
 - **依存追加（npm / cargo / pip 等）**は原則禁止。必要時は `topics/ops/security-deps.md` の承認フローに従う。
-- **Git ブランチ運用**は編集前に `git branch --show-current` で確認し、`main` / `master` または今回タスクと不一致なら作業ブランチへ切替。命名・起点・完了後整理は `topics/git/workflow.md` / `topics/git/branching.md` を適用。 [verify-first]
+- **Git ブランチ**は編集前に `git branch --show-current` で確認し、`main` / `master` または今回タスクと不一致なら作業ブランチへ切替。詳細は `topics/git/workflow.md` / `topics/git/branching.md`。 [verify-first]
 - `CLAUDE.local.md` が存在する場合は、プロジェクト / リポジトリごとの非公開ローカル指示として read-only で読む。詳細: `topics/agent/local-project-instructions.md`。 [verify-first]
 - **Git 書き込み操作（add/commit/push/rebase 等）**は `topics/git/workflow.md` のフローに従い、特に `push` / `rebase` は承認前提とする。
 - **`git commit` 実行前**は `topics/git/commit-messages.md` を再確認し、本文必須項目を満たす。
@@ -31,7 +31,7 @@
 - **ドキュメント作成前**は `topics/dev/doc-lifecycle.md` の 3 層分類を判断する。 [default]
 - **ドキュメント系拡張子（.md / .rst 等）を含む `git add` / `git commit` の前**は `topics/dev/doc-lifecycle.md` §4 コミット前チェックリスト を必ず適用する。
 - **コード変更時**は `topics/dev/review.md` の T-1 を適用し、関連ドキュメントの整備漏れを確認する。ドキュメント整備時は T-2 を適用する。
-- **作業完了報告前**は `topics/dev/review.md` の T-3 を実施し、完了報告には人向けサマリを含める（構造化記録 [Review Report v1] は Evidence 側に残す）。
+- **作業完了報告前**は `topics/dev/review.md` の T-3 を実施し、`topics/dev/review-summary.md` の人向けサマリで報告する。構造化記録は必要時のみ Evidence に残す。
 - **ロングセッションや仕様変更が多い作業**では `topics/dev/context-integrity.md` の再同期プロトコルを適用する。
 - **PR / Issue 作成・レビュー**は `topics/ops/pr-issue.md` に従う。**デプロイ作業**は `topics/ops/deploy.md` に従い、想定外差分があればデプロイせず報告する。
 - **macOS×Docker(colima)** の癖が出るときは `topics/env/macos-colima.md` を参照。 [verify-first]

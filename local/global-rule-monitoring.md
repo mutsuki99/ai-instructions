@@ -27,7 +27,7 @@
 > 注記: `policy/checks.json` の `group_limits` は baseline 差分とは独立した
 > 絶対上限ガード（core / topics / entrypoints / all の累積 token）として機能する。
 > hard 超過時は ERROR（exit 1）、soft 超過および soft 直前到達（残マージン < 5%）は WARN。
-- `skills/**/SKILL.md` 本体および配下 `*-prompt.md` の行数推移も baseline 監視対象に含めるか定期的に再評価する（現状は未計測。Skill 起動時に展開されるため、常駐ではないが肥大化ドリフトの把握に有用）。
+- `skills/**/SKILL.md` と補助 prompt / reference は常駐ではないため global baseline から分離し、`check-size.py` のファイル単位 soft/hard 上限で監視する。
 
 ## レビュー時の確認点
 - 増減したファイルが意図した責務分割に一致しているか。
@@ -37,11 +37,14 @@
 
 ## `aggregate_limits` の運用
 
-`policy/checks.json` の `aggregate_limits` は Claude Code が高頻度に参照するファイルセットの合算 token を監視する。現在値は `./scripts/check-all.sh` で取得し、文書へ時点値を固定しない。soft/hard は実態の合算値に余裕を持たせて設定する。
+`policy/checks.json` の `aggregate_limits` は同時に読む経路の合算 token を監視する。現在値は `./scripts/check-all.sh` で取得し、文書へ時点値を固定しない。
 
 - セット定義（`files`）の変更は本ファイルでの意図記録と `policy/checks.json` の同時編集を必須とする。
-- `topics/dev/review.md` は T-1/T-2/T-3 起動時のみ読むため常駐セットから除外し、コード変更セッションセットで別に監視する。
-- 高頻度参照ファイルを追加する場合は、soft までの余裕（`soft - 現状合算`）と hard までの余裕を別々に確認する。
+- **Bootstrap 最大セット**: 最大の tool entrypoint と `core.md`。常駐量を表す。
+- **標準実装セット**: Bootstrap + SDD + TDD + review。通常のコード変更で同時参照する範囲。
+- **コード・文書変更セット**: 標準実装 + doc lifecycle + review summary。
+- dependency / deploy / context resync / structured report は発火時だけ読む補助topicとし、個別上限とtopics合算で監視する。
+- セット変更時は `docs/adr/2026-07-20-global-rules-refactoring-design.md` の読み込みクラスと同期する。
 
 ## `policy/global-footprint-baseline.json` の `model` フィールド運用
 
