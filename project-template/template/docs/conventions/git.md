@@ -1,0 +1,75 @@
+# Git 運用規約
+
+## 1. ブランチ運用
+
+- `main`（または `master`）へ**直接 push しない**。必ず作業ブランチを切る。
+- 作業ブランチ名は **`<type>/<scope>`** 形式（例: `feat/login`, `fix/null-guard`, `docs/adr-update`）。
+  `<type>` は下記コミット規約の type に準じる。
+- AI ツールが自動生成した無意味なブランチ名（例: `claude/<adj>-<noun>-<hex>`）は、
+  意味のある名前へ `git branch -m` でリネームしてから作業する。
+- 編集前に現在ブランチを確認する: `git branch --show-current`。
+  `main` / `master` 上、または今回のタスクと無関係なブランチなら作業ブランチへ切り替える。
+- 作業完了後はマージ済みブランチを掃除する: `git branch --merged <default-branch>`（`<default-branch>` は
+  既定ブランチ名 `main` / `master` 等に置換）で確認し、今回作成したマージ済みブランチを
+  `git branch -d` で削除（`-D` は明示指示時のみ）。
+
+## 2. コミットメッセージ（Conventional Commits・日本語）
+
+形式:
+
+```
+<type>(<scope>): <要約（日本語）>
+
+<本文：背景・理由・変更概要（日本語）>
+
+<footer：必要なメタ情報>
+```
+
+- **type**: `feat` / `fix` / `docs` / `refactor` / `test` / `chore` / `build` / `ci` など。
+- **粒度**: 1 コミット 1 目的。仕様変更と実装、実装とフォーマットを混ぜない。
+- **本文**: 「何を・なぜ」を日本語で書く。「どうやって」は差分が語るので最小限。
+- **footer の必須メタ**（該当時）:
+  - 破壊的変更: `BREAKING CHANGE: <内容>`
+  - テストの有無・方針: `Tests: <追加/変更/なし＋理由>`
+  - 共同作業者: `Co-authored-by: <name> <email>`
+- 生成物・ローカルキャッシュ・秘匿情報をコミットしない（`.gitignore` を整備。§3）。
+
+## 3. `.gitignore` の整備
+
+- `.gitignore` はプロジェクトの技術スタックに合わせて見直す。巨大な汎用 ignore を丸ごと貼らず、
+  実際に使う言語・フレームワーク・ツールに必要な項目だけを追加する。
+- コミットしないもの: 生成物、依存ディレクトリ、ローカルキャッシュ、個人用ツール作業領域、
+  秘密情報を含む環境ファイル。
+- コミットするもの: ロックファイル、公開可能な設定サンプル、再現性に必要な設定、
+  CI / ビルド定義。
+- `.env` 系の実値ファイルはコミットしない。共有が必要な場合は `.env.example` /
+  `.env.<name>.example` を用意し、値はプレースホルダにする。
+
+## 4. シェル安全（コミット時）
+
+- メッセージにバッククォートや `$()` を含めると展開されうる。**heredoc** で渡すことを推奨:
+
+  ```sh
+  git commit -F - <<'EOF'
+  feat(scope): 要約
+  
+  本文。
+  EOF
+  ```
+
+## 5. 参照系コマンドの正規形
+
+read-only 操作は prefix を固定し、可変値を prefix に含めない。複合（`|` `&&` `;` `$()`）は分割実行する。
+
+- `git status` / `git diff` / `git log` / `git branch --show-current` / `git branch --merged`
+- `gh pr view` / `gh pr checks`
+
+## 6. PR
+
+- PR の粒度はコンポーネント／論理単位。レビュー可能な大きさに保つ。
+- 重要変更は [review.md](review.md) の多層レビューを適用する。
+- **マージ時はリモートブランチも削除**し、残存ブランチがノイズにならないようにする。
+  - 推奨: リポジトリ設定で "Automatically delete head branches" を有効化しておく。
+  - 手動でマージする場合は `gh pr merge --delete-branch` を使うか、
+    マージ後に `git push <remote> --delete <branch>` でリモートブランチを削除する。
+  - `main` / `master` などの保護ブランチは対象外。

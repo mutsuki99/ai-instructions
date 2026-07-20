@@ -1,0 +1,26 @@
+# === 一時作業領域（コミット不可） ===
+# セッションを跨ぐ必要のない scratch。詳細は docs/conventions/documentation.md
+.superpowers/
+tmp/
+
+# === AI / 開発ツールの作業領域 ===
+.serena/
+.claude/
+CLAUDE.local.md
+
+# === ローカル環境変数・秘密情報 ===
+.env
+.env.*
+!.env.example
+!.env.*.example
+
+# === ビルド成果物・依存（使う技術スタックに応じてコメント解除・追記）===
+# 初期値は言語非依存。実際に使う分だけ有効化する（巨大な汎用 ignore を丸ごと貼らない）。
+# Node:   node_modules/  dist/  build/
+# Python: __pycache__/  *.pyc  .venv/  .pytest_cache/
+# Ruby:   vendor/bundle/  *.gem
+# JVM:    target/  build/  .gradle/
+
+# === OS / エディタ ===
+.DS_Store
+*.swp
