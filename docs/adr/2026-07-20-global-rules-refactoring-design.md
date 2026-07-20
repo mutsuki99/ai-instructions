@@ -53,6 +53,19 @@ Canonical Context の正本は `context-integrity.md` とする。完全 Snapsho
 同時に読む必要がない形へ圧縮する。現行 soft/hard 閾値は、意味上の整理が完了するまで引き上げない。
 baseline は全差分と意図を提示し、ユーザーの明示承認を得るまで更新しない。
 
+読み込み経路と予算は次のとおりとする。合算監視は実際に同時参照する経路を表し、条件付き topic を
+便宜的に常駐扱いしない。
+
+| クラス | 内容 | 目標 |
+|---|---|---|
+| Bootstrap | tool entrypoint + `core.md` | 1,800 tokens 以下 |
+| Standard implementation | Bootstrap + SDD + TDD + review | 6,000 tokens 以下 |
+| Code + docs | Standard implementation + doc lifecycle + review summary | 8,000 tokens 以下 |
+| Conditional supplements | dependency / deploy / context resync / structured report | 発火時だけ追加 |
+
+個別入口文書は既存 soft 上限（`AGENTS.md` 1,200 tokens、`README.md` 110 行）へ戻す。
+topics 合算は soft 上限の 5% 以上を余白として確保する。
+
 ### 6. 機械チェックを設計境界と一致させる
 
 - worktree edit guard は比較前に `.` / `..` と symlink を解決する。
