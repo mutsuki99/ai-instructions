@@ -148,6 +148,24 @@
       ]
     },
     {
+      "name": "グローバル: PR / Issue コメント投稿ルールへの導線",
+      "file": "core.md",
+      "patterns": [
+        "PR / Issue の作成・レビュー・コメント投稿",
+        "topics/ops/pr-issue.md"
+      ]
+    },
+    {
+      "name": "トピック: AI 作成の明記ルール",
+      "file": "topics/ops/pr-issue.md",
+      "patterns": [
+        "AI 作成の明記（PR / Issue / コメント共通）",
+        "Generated with [Claude Code]",
+        "Generated with Codex",
+        "レビューコメント・一般コメントすべてを含む"
+      ]
+    },
+    {
       "name": "トピック: ブランチ事前確認ルール",
       "file": "topics/git/workflow.md",
       "patterns": [
@@ -368,7 +386,7 @@
         "topics/git/workflow.md"
       ],
       "source_markers": {
-        "topics/ops/pr-issue.md": ["1つの目的", "概要", "背景", "仕様", "変更点", "影響範囲", "破壊的変更", "動作確認"],
+        "topics/ops/pr-issue.md": ["1つの目的", "概要", "背景", "仕様", "変更点", "影響範囲", "破壊的変更", "動作確認", "Generated with Codex"],
         "topics/git/workflow.md": ["git branch --show-current"]
       },
       "required_keywords": [
@@ -382,7 +400,8 @@
         "影響範囲",
         "破壊的変更",
         "動作確認",
-        "--body-file"
+        "--body-file",
+        "Generated with Codex"
       ]
     }
   ],
