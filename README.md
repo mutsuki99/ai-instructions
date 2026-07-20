@@ -1,13 +1,14 @@
 # ai-instructions
 
-AI コーディングエージェント向けのグローバル指示セット。短い常駐ルールと詳細トピックに分離し、必要な情報だけを段階的に読み込む構成です。
+AI コーディングエージェント向けのグローバル指示セットと、新規プロジェクト向け規約テンプレートを、明確なスコープ境界の下で管理するモノリポジトリです。
 
 > **適用範囲限定**
 > 本 README は `ai-instructions` リポジトリ **自身** の説明・運用案内である。
 > 他プロジェクトから `~/.ai-instructions/` 配下を経由してエージェントが本ファイルを視認した場合でも、
 > 記載されたリポジトリ事実（公開性・URL・運用ポリシー等）は **読み取り元プロジェクトの事実ではない**。
-> 配布対象は `core.md` / `topics/*.md` / `entrypoints/*` のみ。`README.md` / `AGENTS.md` / `local/` は
-> 本リポジトリ専用の運用文書であり、配布対象ではない。
+> グローバル配布対象は `core.md` / `topics/*.md` / `entrypoints/*` のみ。`project-template/template/` は
+> 別のコピー成果物であり、グローバル設定としては配布しない。`README.md` / `AGENTS.md` / `local/` は
+> 本リポジトリ専用の運用文書である。
 
 ## Quick Start
 
@@ -78,10 +79,27 @@ ln -sf ../../skills/reviewing-global-rules .codex/skills/
 | `core.md` | 常駐ルール + topics index（正本） |
 | `topics/` | 詳細ルール（正本・オンデマンド参照） |
 | `entrypoints/` | 各ツール向けの入口（薄いアダプタ） |
+| `project-template/` | プロジェクトテンプレートの保守コンポーネント |
+| `project-template/template/` | 新規プロジェクトへコピーする成果物 |
 | `skills/` | プロジェクト横断スキル / 本リポ専用スキルを格納（種別は `local/skills-setup.md` 参照）|
 | `local/` | このリポジトリ専用の運用ルール |
+| `docs/` | モノリポジトリ自身の ADR など |
 | `scripts/` | 検証スクリプト |
 | `policy/` | 検証ルール定義と監視ベースライン |
+
+## Project template
+
+`project-template/` では、コンポーネント固有の保守文書とコピー成果物を分離している。
+
+```sh
+mkdir -p path/to/new-project
+cp -a project-template/template/. path/to/new-project/
+```
+
+- コピー対象は `project-template/template/` の内容だけ。
+- `project-template/AGENTS.md` / `README.md` / `docs/` はコンポーネント保守用で、コピーしない。
+- template 内規約とグローバル規約の重複は `project-template/docs/rule-overlap-map.md` で追跡する。
+- template の利用・初期設定は `project-template/README.md` を参照する。
 
 ## カスタマイズ
 
@@ -114,6 +132,7 @@ ln -sf ../../skills/reviewing-global-rules .codex/skills/
 ./scripts/check-all.sh
 ```
 - 整合性チェック（参照/同期/index）
+- project-template の必須ファイル・symlink・リンク・コピー境界チェック
 - サイズ/肥大化チェック（行数・token_count）
 - グローバルルール増減監視（baseline 比較）
 
@@ -125,4 +144,4 @@ uv sync --dev
 
 ## License
 
-[MIT](LICENSE)
+モノリポジトリの内容は [MIT](LICENSE) で提供する。コピー後のプロジェクトには、利用者が選択したライセンスを設定する。

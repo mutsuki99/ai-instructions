@@ -24,8 +24,21 @@
 
 ## 目的
 - グローバル指示セットを短い常駐ルールと詳細トピックに分離して保守する。
+- 新規プロジェクト向けの規約テンプレートを、グローバル指示セットとは別の成果物として保守する。
 - ルール重複と参照漏れを防ぎ、各エージェント向け入口ファイルを同期する。
 - ローカル運用ルールは `local/*.md` へ分離し、入口ファイルを短く保つ。
+
+## モノリポジトリのスコープ
+
+| スコープ | パス | 正本・用途 |
+|---|---|---|
+| グローバル AI 規約 | `core.md` / `topics/` / `entrypoints/` | 各 AI ツールへ配布する規約 |
+| プロジェクトテンプレート | `project-template/` | コンポーネント保守文書と、`project-template/template/` のコピー成果物 |
+| 本リポジトリ固有運用 | `AGENTS.md` / `README.md` / `local/` / `docs/` / `scripts/` / `policy/` | このモノリポジトリだけに適用する運用・検証 |
+
+- `project-template/template/` 内の規約はコピー先プロジェクト向けであり、グローバル AI 規約の正本ではない。
+- `project-template/template/AGENTS.md` は成果物であると同時に、探索仕様上は同ディレクトリ以下の入れ子指示として作用する。編集時はルート規約と `project-template/AGENTS.md` を併用し、成果物境界を維持する。
+- グローバル配布物から `project-template/` 固有文書を参照・import しない。重複規約は `project-template/docs/rule-overlap-map.md` で対応関係を管理する。
 
 ## 正本の考え方
 - ルールの正本は `core.md` と `topics/*.md`。同じ規定を複数ファイルに重複記載しない。
@@ -36,7 +49,7 @@
 - `core.md` / `topics/*.md` / `entrypoints/*` は **配布用グローバル設定** として扱い、
   このリポジトリ専用の運用規約を直接書かない。
 - このリポジトリ専用の運用規約は `AGENTS.md` / `README.md` / `local/*.md` に記載する。
-- グローバル設定側から、プロジェクト専用ドキュメントを参照・import しない。
+- グローバル設定側から、本リポジトリ固有文書または project-template 固有文書を参照・import しない。
 
 ## 新規条項追加時の分類指針
 - グローバル配布物に条項を追加する際は、`topics/agent/rule-scope.md` で定義される `[invariant] / [default] / [verify-first]` のいずれかに必ず分類する。

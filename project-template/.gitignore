@@ -1,0 +1,19 @@
+# セッションを跨ぐ必要のない scratch ドキュメント置き場（コミット不可）
+# 詳細は AGENTS.md「ドキュメント置き場ルール」を参照
+.superpowers/
+tmp/
+
+# 個人ローカル設定・AI / 開発ツールの作業領域（コミット不可）
+CLAUDE.local.md
+.claude/
+.serena/
+
+# ローカル環境変数・秘密情報
+.env
+.env.*
+!.env.example
+!.env.*.example
+
+# OS / エディタ
+.DS_Store
+*.swp

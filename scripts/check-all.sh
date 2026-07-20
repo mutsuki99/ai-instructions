@@ -5,6 +5,8 @@ ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 
 echo "== ルールドキュメント検証を開始します =="
 uv run python "$ROOT_DIR/scripts/check-consistency.py"
+uv run python "$ROOT_DIR/scripts/check-project-template.py"
+uv run python "$ROOT_DIR/scripts/test_project_template_checks.py"
 uv run python "$ROOT_DIR/scripts/check-size.py"
 uv run python "$ROOT_DIR/scripts/check_global_footprint.py"
 uv run python "$ROOT_DIR/scripts/test_footprint_monitoring.py"

@@ -43,10 +43,81 @@
     "scripts/check-consistency.py",
     "scripts/check-size.py",
     "scripts/check_global_footprint.py",
+    "scripts/check-project-template.py",
+    "scripts/test_project_template_checks.py",
     "scripts/update_global_footprint_baseline.py",
     "scripts/check-all.sh",
     "LICENSE"
   ],
+  "project_template_checks": {
+    "component_root": "project-template",
+    "copy_root": "project-template/template",
+    "required_files": [
+      "AGENTS.md",
+      "README.md",
+      "docs/rule-overlap-map.md",
+      "template/.gitignore",
+      "template/AGENTS.md",
+      "template/README.md",
+      "template/docs/README.md",
+      "template/docs/adr/0000-template.md",
+      "template/docs/adr/README.md",
+      "template/docs/conventions/README.md",
+      "template/docs/conventions/communication.md",
+      "template/docs/conventions/development.md",
+      "template/docs/conventions/documentation.md",
+      "template/docs/conventions/git.md",
+      "template/docs/conventions/review.md",
+      "template/docs/conventions/security.md",
+      "template/docs/conventions/supply-chain/README.md"
+    ],
+    "required_symlinks": {
+      "CLAUDE.md": "AGENTS.md",
+      "template/CLAUDE.md": "AGENTS.md"
+    },
+    "forbidden_names": [
+      ".git",
+      ".claude",
+      ".serena",
+      ".superpowers",
+      "CLAUDE.local.md",
+      "tmp"
+    ],
+    "forbidden_content_patterns": [
+      {
+        "name": "ローカル macOS パス",
+        "pattern": "/Users/"
+      },
+      {
+        "name": "ローカル Linux パス",
+        "pattern": "/home/"
+      },
+      {
+        "name": "AWS access key",
+        "pattern": "AKIA[0-9A-Z]{16}"
+      },
+      {
+        "name": "AWS ARN with account ID",
+        "pattern": "arn:aws[a-z-]*:[a-z0-9-]+:[a-z0-9-]*:[0-9]{12}:"
+      },
+      {
+        "name": "private key",
+        "pattern": "-----BEGIN [A-Z ]*PRIVATE KEY-----"
+      },
+      {
+        "name": "GitHub token",
+        "pattern": "(?:ghp_|github_pat_)[A-Za-z0-9_]{20,}"
+      },
+      {
+        "name": "Slack token",
+        "pattern": "xox[baprs]-[A-Za-z0-9-]{10,}"
+      },
+      {
+        "name": "OpenAI token",
+        "pattern": "sk-(?:proj-)?[A-Za-z0-9_-]{20,}"
+      }
+    ]
+  },
   "must_include": [
     {
       "name": "グローバル: ブランチ事前確認ルール",

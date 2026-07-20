@@ -389,6 +389,39 @@ def test_case_8_baseline_update_respects_check_root() -> None:
     print("[PASS] case 8: CHECK_ROOT 下で baseline 更新が tmp に閉じ、承認警告も表示")
 
 
+def test_case_9_project_template_is_excluded() -> None:
+    """project-template 配下が global footprint に混入しないこと。"""
+    with tempfile.TemporaryDirectory() as tmp:
+        root = Path(tmp)
+        write_minimal_tree(root)
+        template_docs = root / "project-template" / "template" / "docs"
+        template_docs.mkdir(parents=True)
+        (template_docs / "rules.md").write_text("# template rules\n", encoding="utf-8")
+
+        env = os.environ.copy()
+        env["CHECK_ROOT"] = str(root)
+        result = subprocess.run(
+            [
+                sys.executable,
+                "-c",
+                "import json; from scripts.check_global_footprint import collect_metrics; "
+                "print(json.dumps(collect_metrics()))",
+            ],
+            cwd=ROOT_DIR,
+            env=env,
+            text=True,
+            capture_output=True,
+            check=False,
+        )
+        assert result.returncode == 0, result.stderr
+        metrics = json.loads(result.stdout)
+        assert not any(
+            path.startswith("project-template/") for path in metrics["files"]
+        ), metrics["files"]
+        assert metrics["groups"]["all"]["file_count"] == 3, metrics["groups"]
+        print("[PASS] case 9: project-template は global footprint 対象外")
+
+
 def main() -> int:
     cases = [
         test_case_1_no_group_limits_backward_compat,
@@ -399,6 +432,7 @@ def main() -> int:
         test_case_6_check_size_aggregate_near_soft,
         test_case_7_group_limits_missing_threshold,
         test_case_8_baseline_update_respects_check_root,
+        test_case_9_project_template_is_excluded,
     ]
 
     failed = 0

@@ -41,6 +41,22 @@
 - ADR を採択する際は ADR 本文に「反映先ファイル」を明記し、`docs/adr/` に残ったまま正本への反映漏れが起きないようにする。
 - `topics/git/workflow.md` の参照構造を更新した際は、追加・削除された詳細ファイルに合わせて同節の同期を行う。
 
+## project-template コンポーネント
+
+- コンポーネント保守文書は `project-template/AGENTS.md` / `project-template/README.md` / `project-template/docs/` に置く。
+- 新規プロジェクトへ配布する成果物は `project-template/template/` の内容だけとし、コンポーネント保守文書をコピーしない。
+- コピーは `cp -a project-template/template/. <destination>/` 相当で行い、symlink と dotfile を保持する。
+- `project-template/template/AGENTS.md` はコピー成果物であると同時に入れ子指示として作用するため、同ディレクトリ以下の編集では成果物としての自己完結性も確認する。
+- template 内規約とグローバル規約の対応関係は `project-template/docs/rule-overlap-map.md` で管理し、意味の統廃合は別の意思決定として扱う。
+- 本コンポーネントを含むモノリポジトリ全体にはルート `LICENSE` の MIT License を適用する。コピー後のプロジェクトは `project-template/template/README.md` のライセンス欄を利用者が設定する。
+- global footprint の対象は引き続き `core.md` / `topics/**/*.md` / `entrypoints/*.md` に限定し、project-template を混入させない。
+
+### import 前履歴の調査
+
+- モノリポジトリ内の project-template の履歴は import コミットから始まり、取り込み元の個別コミット履歴は含まれない。
+- import 前の変更理由を調べる場合は、`docs/adr/2026-07-20-project-template-monorepo-import.md` に記録した provenance を基点に旧 project-template リポジトリを参照する。
+- 旧リポジトリを削除・アーカイブする場合は本運用を先に見直し、必要な履歴の保存場所と参照方法を別途決定する。
+
 ## 変更前チェック（最低限）
 - 参照パスが実在すること（`topics/**/*`, `entrypoints/*`, `local/*`）。
 - 追加したトピックが `README.md` と `core.md` の両方から辿れること。
