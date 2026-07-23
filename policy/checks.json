@@ -129,6 +129,229 @@
       }
     ]
   },
+  "cross_scope_checks": {
+    "allowed_decisions": [
+      "synchronized",
+      "no_change_needed",
+      "intentional_difference"
+    ],
+    "overlap_map": "project-template/docs/rule-overlap-map.md",
+    "relationships": [
+      {
+        "id": "quality-priority",
+        "global_globs": [
+          "core.md"
+        ],
+        "template_globs": [
+          "project-template/template/AGENTS.md",
+          "project-template/template/docs/conventions/development.md"
+        ],
+        "review": {
+          "decision": "synchronized",
+          "rationale": "トレードオフ時の品質優先順位を両スコープで同一に保つ。",
+          "digests": {
+            "global": "7123590bd1b297d449ee7f7d59c6f65db5c1800da023d7ae7a0292f46ef8069b",
+            "template": "184e843dda3671bca35ee54ad532d985598d79455e1e1cc91c126cc02036af26"
+          }
+        }
+      },
+      {
+        "id": "communication",
+        "global_globs": [
+          "topics/lang/communication.md"
+        ],
+        "template_globs": [
+          "project-template/template/AGENTS.md",
+          "project-template/template/docs/conventions/communication.md"
+        ],
+        "review": {
+          "decision": "intentional_difference",
+          "rationale": "template はコピー先向けの短縮版とし、グローバル側のエージェント運用詳細を含めない。",
+          "digests": {
+            "global": "a7d82e07a806ed8b6cd1655f18dce8dc22c751c59b0a25cea44cb82ef03c0834",
+            "template": "ce1f031ad4063530cbba101b7454837af52a209acbe214c4635ea7d9906d586f"
+          }
+        }
+      },
+      {
+        "id": "git-workflow",
+        "global_globs": [
+          "topics/git/*.md"
+        ],
+        "template_globs": [
+          "project-template/template/AGENTS.md",
+          "project-template/template/docs/conventions/git.md"
+        ],
+        "review": {
+          "decision": "intentional_difference",
+          "rationale": "安全境界は共有するが、template には導入用の簡略手順だけを置く。",
+          "digests": {
+            "global": "24ff5caf789d95cd9a5e769fc5ce1cc3d311a238c7468c7ee929323be1cf71dd",
+            "template": "331435e3ca8de3c41f8f577ccdee3590e9530ee3d92cbf2433685694413cf183"
+          }
+        }
+      },
+      {
+        "id": "sdd-tdd",
+        "global_globs": [
+          "topics/dev/sdd.md",
+          "topics/dev/tdd.md"
+        ],
+        "template_globs": [
+          "project-template/template/docs/conventions/development.md",
+          "project-template/template/docs/spec/README.md"
+        ],
+        "review": {
+          "decision": "intentional_difference",
+          "rationale": "追跡の核は共有し、template は導入プロファイル別の軽量運用を許容する。",
+          "digests": {
+            "global": "be7072b3c3c0358fae31b92a1f20f21011136d3292a1938b0f288b2e0b9fa293",
+            "template": "a747e09b7b51f373594c99a80ab9ae4a9b9b5c6a00adb258b7000c8eb09f712e"
+          }
+        }
+      },
+      {
+        "id": "doc-lifecycle",
+        "global_globs": [
+          "topics/dev/doc-lifecycle.md"
+        ],
+        "template_globs": [
+          "project-template/template/AGENTS.md",
+          "project-template/template/docs/conventions/documentation.md"
+        ],
+        "review": {
+          "decision": "intentional_difference",
+          "rationale": "3 層の意味は共有し、template 側だけがコピー先の具体的配置を定義する。",
+          "digests": {
+            "global": "12dace94daae1292bcaf6fddf8f33d2caa97304fb4b1cd6046f573da9c625de7",
+            "template": "2db08767ef4bfa6b12dce9924c17303c8d0d3ec161d251fb128a22c4cf658295"
+          }
+        }
+      },
+      {
+        "id": "review",
+        "global_globs": [
+          "topics/dev/review.md",
+          "topics/dev/review-summary.md"
+        ],
+        "template_globs": [
+          "project-template/template/docs/conventions/git.md",
+          "project-template/template/docs/conventions/review.md"
+        ],
+        "review": {
+          "decision": "intentional_difference",
+          "rationale": "人向け重大度と報告要素は共有し、template 独自の多層レビューを維持する。",
+          "digests": {
+            "global": "fc0247c15620c201017924d3e387b198ab523d57a4804bbe40028757663427bc",
+            "template": "639e18cb0ac4f48cf7d5bf399de9a5e40207c3798fae1db8f1aa2dd061a28456"
+          }
+        }
+      },
+      {
+        "id": "safety",
+        "global_globs": [
+          "topics/agent/safety.md"
+        ],
+        "template_globs": [
+          "project-template/template/docs/conventions/development.md"
+        ],
+        "review": {
+          "decision": "synchronized",
+          "rationale": "想定外時に状態変更を止め、read-only 調査へ限定する境界を共有する。",
+          "digests": {
+            "global": "d18a0e8c178170f2fd0f88a1c26b747864e31712c32a2ae4a0469632f9b56883",
+            "template": "20af25bc745f1f00f79588cdba1dffd45421f66ea7c0009dff93fb332bba2043"
+          }
+        }
+      },
+      {
+        "id": "deploy",
+        "global_globs": [
+          "topics/ops/deploy.md"
+        ],
+        "template_globs": [
+          "project-template/template/docs/operation/runbook-template.md"
+        ],
+        "review": {
+          "decision": "synchronized",
+          "rationale": "期待環境と公式 read-only コマンドの実値を照合する原則を共有する。",
+          "digests": {
+            "global": "5d16a86d9247e2f363e6408a214fa2579f08bcaa91a060b0184ffdc982b61fd3",
+            "template": "6a79c1ce986fa998c723599cc1ecaaafbe757b28e73e27056337b401d7b78011"
+          }
+        }
+      },
+      {
+        "id": "security-deps",
+        "global_globs": [
+          "topics/ops/security-deps.md"
+        ],
+        "template_globs": [
+          "project-template/template/docs/conventions/security.md",
+          "project-template/template/docs/conventions/supply-chain/*.md"
+        ],
+        "review": {
+          "decision": "intentional_difference",
+          "rationale": "72 時間の基準は共有し、template は調整可能なプレースホルダとエコシステム別手順を持つ。",
+          "digests": {
+            "global": "c593c3d7c4501f2eba13ca2eceac375067cc385ac1fdc627a315fca03999d7ca",
+            "template": "ce226f0b390b68f5019f8195687f56664549b5e675ac6b65436cdb0c9e929238"
+          }
+        }
+      }
+    ],
+    "stable_invariants": [
+      {
+        "id": "quality-priority-order",
+        "type": "ordered_markers",
+        "files": {
+          "core.md": [
+            "1. **セキュリティ**",
+            "2. **正しさ**",
+            "3. **保守性**",
+            "4. **速度**"
+          ],
+          "project-template/template/AGENTS.md": [
+            "セキュリティ ＞ 正しさ ＞ 保守性 ＞ 速度"
+          ],
+          "project-template/template/docs/conventions/development.md": [
+            "1. **セキュリティ**",
+            "2. **正しさ**",
+            "3. **保守性**",
+            "4. **速度**"
+          ]
+        }
+      },
+      {
+        "id": "human-review-severity",
+        "type": "ordered_markers",
+        "files": {
+          "topics/dev/review-summary.md": [
+            "重要度は `緊急 / 要対応 / 要検討 / 情報`"
+          ],
+          "project-template/template/docs/conventions/review.md": [
+            "| Critical / 重大 | 緊急 |",
+            "| High / 高 | 要対応 |",
+            "| Medium / 中 | 要検討 |",
+            "| Low / 低 | 情報 |"
+          ]
+        }
+      },
+      {
+        "id": "dependency-quarantine-hours",
+        "type": "ordered_markers",
+        "files": {
+          "topics/ops/security-deps.md": [
+            "公開から 72 時間",
+            "判定基準は 72 時間（UTC）"
+          ],
+          "project-template/template/docs/conventions/security.md": [
+            "例: 72h / 3 日"
+          ]
+        }
+      }
+    ]
+  },
   "must_include": [
     {
       "name": "グローバル: ブランチ事前確認ルール",

@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+import hashlib
 import json
 import os
 import subprocess
@@ -15,11 +16,59 @@ ROOT = Path(__file__).resolve().parent.parent
 CHECKER = ROOT / "scripts" / "check-project-template.py"
 
 
+def scope_digest(root: Path, patterns: list[str]) -> str:
+    digest = hashlib.sha256()
+    paths = sorted(
+        {
+            path
+            for pattern in patterns
+            for path in root.glob(pattern)
+            if path.is_file()
+        },
+        key=lambda path: path.relative_to(root).as_posix(),
+    )
+    for path in paths:
+        digest.update(path.relative_to(root).as_posix().encode())
+        digest.update(b"\0")
+        digest.update(path.read_bytes())
+        digest.update(b"\0")
+    return digest.hexdigest()
+
+
+def record_review(
+    root: Path,
+    *,
+    decision: str = "synchronized",
+    rationale: str = "fixture review",
+) -> None:
+    config_path = root / "policy" / "checks.json"
+    config = json.loads(config_path.read_text(encoding="utf-8"))
+    relationship = config["cross_scope_checks"]["relationships"][0]
+    relationship["review"] = {
+        "decision": decision,
+        "rationale": rationale,
+        "digests": {
+            scope: scope_digest(root, relationship[f"{scope}_globs"])
+            for scope in ("global", "template")
+        },
+    }
+    config_path.write_text(
+        json.dumps(config, ensure_ascii=False), encoding="utf-8"
+    )
+
+
 def write_fixture(root: Path) -> None:
     component = root / "project-template"
     template = component / "template"
     docs = template / "docs"
     docs.mkdir(parents=True)
+    (root / "core.md").write_text(
+        "1. **セキュリティ**\n"
+        "2. **正しさ**\n"
+        "3. **保守性**\n"
+        "4. **速度**\n",
+        encoding="utf-8",
+    )
     (component / "AGENTS.md").write_text("# component\n", encoding="utf-8")
     (template / "AGENTS.md").write_text("# template\n", encoding="utf-8")
     (template / "CLAUDE.md").symlink_to("AGENTS.md")
@@ -27,6 +76,20 @@ def write_fixture(root: Path) -> None:
         "# template\n\n[docs](docs/README.md)\n", encoding="utf-8"
     )
     (docs / "README.md").write_text("# docs\n", encoding="utf-8")
+    (docs / "development.md").write_text(
+        "1. **セキュリティ**\n"
+        "2. **正しさ**\n"
+        "3. **保守性**\n"
+        "4. **速度**\n",
+        encoding="utf-8",
+    )
+    (component / "docs").mkdir()
+    (component / "docs" / "rule-overlap-map.md").write_text(
+        "| ID | 領域 |\n"
+        "|---|---|\n"
+        "| `quality-priority` | 品質優先度 |\n",
+        encoding="utf-8",
+    )
 
     policy = root / "policy"
     policy.mkdir()
@@ -49,11 +112,50 @@ def write_fixture(root: Path) -> None:
                     "pattern": "-----BEGIN [A-Z ]*PRIVATE KEY-----",
                 },
             ],
-        }
+        },
+        "cross_scope_checks": {
+            "allowed_decisions": [
+                "synchronized",
+                "no_change_needed",
+                "intentional_difference",
+            ],
+            "overlap_map": "project-template/docs/rule-overlap-map.md",
+            "relationships": [
+                {
+                    "id": "quality-priority",
+                    "global_globs": ["core.md"],
+                    "template_globs": [
+                        "project-template/template/docs/development.md"
+                    ],
+                    "review": {},
+                }
+            ],
+            "stable_invariants": [
+                {
+                    "id": "quality-priority-order",
+                    "type": "ordered_markers",
+                    "files": {
+                        "core.md": [
+                            "1. **セキュリティ**",
+                            "2. **正しさ**",
+                            "3. **保守性**",
+                            "4. **速度**",
+                        ],
+                        "project-template/template/docs/development.md": [
+                            "1. **セキュリティ**",
+                            "2. **正しさ**",
+                            "3. **保守性**",
+                            "4. **速度**",
+                        ],
+                    },
+                }
+            ],
+        },
     }
     (policy / "checks.json").write_text(
         json.dumps(config, ensure_ascii=False), encoding="utf-8"
     )
+    record_review(root)
 
 
 def run_checker(root: Path) -> subprocess.CompletedProcess[str]:
@@ -148,6 +250,102 @@ def test_sensitive_content() -> None:
         assert_result(run_checker(root), succeeds=False, contains="local path")
 
 
+def test_unreviewed_one_sided_change() -> None:
+    with tempfile.TemporaryDirectory() as tmp:
+        root = Path(tmp)
+        write_fixture(root)
+        (root / "core.md").write_text(
+            (root / "core.md").read_text(encoding="utf-8") + "\nupdated\n",
+            encoding="utf-8",
+        )
+        assert_result(
+            run_checker(root),
+            succeeds=False,
+            contains="未レビューの cross-scope 変更",
+        )
+
+
+def test_synchronized_two_sided_change() -> None:
+    with tempfile.TemporaryDirectory() as tmp:
+        root = Path(tmp)
+        write_fixture(root)
+        for rel in (
+            "core.md",
+            "project-template/template/docs/development.md",
+        ):
+            path = root / rel
+            path.write_text(
+                path.read_text(encoding="utf-8") + "\nsynchronized update\n",
+                encoding="utf-8",
+            )
+        record_review(root, decision="synchronized", rationale="both scopes updated")
+        assert_result(run_checker(root), succeeds=True, contains="[OK]")
+
+
+def test_reviewed_intentional_one_sided_change() -> None:
+    with tempfile.TemporaryDirectory() as tmp:
+        root = Path(tmp)
+        write_fixture(root)
+        path = root / "core.md"
+        path.write_text(
+            path.read_text(encoding="utf-8") + "\nglobal-only detail\n",
+            encoding="utf-8",
+        )
+        record_review(
+            root,
+            decision="intentional_difference",
+            rationale="global-only execution detail",
+        )
+        assert_result(run_checker(root), succeeds=True, contains="[OK]")
+
+
+def test_stable_invariant_drift() -> None:
+    with tempfile.TemporaryDirectory() as tmp:
+        root = Path(tmp)
+        write_fixture(root)
+        path = root / "project-template" / "template" / "docs" / "development.md"
+        path.write_text(
+            "1. **速度**\n"
+            "2. **正しさ**\n"
+            "3. **保守性**\n"
+            "4. **セキュリティ**\n",
+            encoding="utf-8",
+        )
+        record_review(
+            root,
+            decision="intentional_difference",
+            rationale="fixture tries to waive a stable invariant",
+        )
+        assert_result(
+            run_checker(root),
+            succeeds=False,
+            contains="安定不変条件",
+        )
+
+
+def test_unrelated_change_is_ignored() -> None:
+    with tempfile.TemporaryDirectory() as tmp:
+        root = Path(tmp)
+        write_fixture(root)
+        (root / "unrelated.txt").write_text("changed\n", encoding="utf-8")
+        assert_result(run_checker(root), succeeds=True, contains="[OK]")
+
+
+def test_overlap_map_registration_drift() -> None:
+    with tempfile.TemporaryDirectory() as tmp:
+        root = Path(tmp)
+        write_fixture(root)
+        (root / "project-template" / "docs" / "rule-overlap-map.md").write_text(
+            "| ID | 領域 |\n|---|---|\n",
+            encoding="utf-8",
+        )
+        assert_result(
+            run_checker(root),
+            succeeds=False,
+            contains="対応表に未記載",
+        )
+
+
 def main() -> int:
     tests = [
         test_valid_fixture,
@@ -158,6 +356,12 @@ def main() -> int:
         test_escaping_markdown_link,
         test_escaping_symlink,
         test_sensitive_content,
+        test_unreviewed_one_sided_change,
+        test_synchronized_two_sided_change,
+        test_reviewed_intentional_one_sided_change,
+        test_stable_invariant_drift,
+        test_unrelated_change_is_ignored,
+        test_overlap_map_registration_drift,
     ]
     for test in tests:
         test()
