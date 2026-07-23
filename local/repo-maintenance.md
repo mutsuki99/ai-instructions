@@ -41,13 +41,36 @@
 - ADR を採択する際は ADR 本文に「反映先ファイル」を明記し、`docs/adr/README.md` の索引を更新して正本への反映漏れを防ぐ。
 - `topics/git/workflow.md` の参照構造を更新した際は、追加・削除された詳細ファイルに合わせて同節の同期を行う。
 
+### グローバル規約と template 規約の cross-scope 確認
+
+`policy/checks.json` の `cross_scope_checks.relationships` を対応関係の機械可読な正本とし、
+`project-template/docs/rule-overlap-map.md` を人向けの関係説明とする。登録されたグローバル側または
+template 側の規約を変更するときは、必ず次を同じ変更内で行う。
+
+1. relationship の反対側にある全ファイルと対応表の該当行を確認する。
+2. 反対側も変更するか、変更不要か、差分を意図的に維持するかを判断する。
+3. `review.decision` を次のいずれかにし、`rationale` と両 scope の最新 `digests` を記録する。
+   - `synchronized`: 共有する意味を両側へ反映した。
+   - `no_change_needed`: 反対側を確認したが、適用範囲の違いにより変更は不要だった。
+   - `intentional_difference`: 適用範囲に合わせて差分を意図的に維持または追加した。
+4. 対応関係自体を追加・削除・変更した場合は、`rule-overlap-map.md` の同じ ID の行も更新する。
+
+digest は relationship に登録したファイルの相対パスと内容を対象とする。未レビュー変更時の
+`scripts/check-project-template.py` のエラーに現在値を表示するため、その値を記録する。
+digest の更新は意味的な同期の証明ではなく、上記判断を再実施したことを明示する確認点である。
+全文一致や自動生成は行わず、各 scope の正本と template の自己完結性を維持する。
+
+`stable_invariants` に登録した品質優先順位、人向け重大度、依存検疫時間は限定的な内容検査を行う。
+これらは `review.decision` では免除できない。安定不変条件自体を変更する場合は、両 scope の規約、
+対応表、policy、テストを同じ変更で更新する。
+
 ## project-template コンポーネント
 
 - コンポーネント保守文書は `project-template/AGENTS.md` / `project-template/README.md` / `project-template/docs/` に置く。
 - 新規プロジェクトへ配布する成果物は `project-template/template/` の内容だけとし、コンポーネント保守文書をコピーしない。
 - コピーは `cp -a project-template/template/. <destination>/` 相当で行い、symlink と dotfile を保持する。
 - `project-template/template/AGENTS.md` はコピー成果物であると同時に入れ子指示として作用するため、同ディレクトリ以下の編集では成果物としての自己完結性も確認する。
-- template 内規約とグローバル規約の対応関係は `project-template/docs/rule-overlap-map.md` で管理し、意味の統廃合は別の意思決定として扱う。
+- template 内規約とグローバル規約の対応関係は上記 cross-scope 確認に従って管理し、意味の統廃合は別の意思決定として扱う。
 - 本コンポーネントを含むモノリポジトリ全体にはルート `LICENSE` の MIT License を適用する。コピー後のプロジェクトは `project-template/template/README.md` のライセンス欄を利用者が設定する。
 - global footprint の対象は引き続き `core.md` / `topics/**/*.md` / `entrypoints/*.md` に限定し、project-template を混入させない。
 

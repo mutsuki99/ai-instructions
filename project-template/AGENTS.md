@@ -91,3 +91,5 @@ project-template/
 - コミットメッセージ、Git ブランチ運用、PR/Issue、セキュリティ等の作業フローはモノリポジトリのルート規約に従い、ここでは再記述しない。
 - `template/AGENTS.md` はコピー先向けの成果物だが、探索仕様上は `template/` 以下の入れ子指示としても作用する。template を編集するときは、親の保守規約を維持しつつ、コピー先で自己完結する成果物として検証する。
 - template 内規約はグローバル AI 規約の正本ではない。重複・差分は `docs/rule-overlap-map.md` で追跡する。
+  登録規約を変更するときは、親リポジトリの `../local/repo-maintenance.md`
+  §「グローバル規約と template 規約の cross-scope 確認」に従う。

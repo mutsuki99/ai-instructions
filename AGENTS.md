@@ -24,7 +24,8 @@
 - リポジトリ固有事実は `local/*.md` に置き、グローバル配布物から参照・import しない。
 - `project-template/template/` はコピー先向け成果物であり、グローバル規約ではない。
 - `project-template/template/AGENTS.md` 以下を編集するときは `project-template/AGENTS.md` も適用する。
-- テンプレートとの重複は `project-template/docs/rule-overlap-map.md` で管理する。
+- テンプレートとの重複は `project-template/docs/rule-overlap-map.md` で追跡し、登録規約の変更時は
+  `local/repo-maintenance.md` §「グローバル規約と template 規約の cross-scope 確認」に従う。
 
 ## 新規条項追加時の分類指針
 
