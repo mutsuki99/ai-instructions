@@ -47,8 +47,9 @@
 `project-template/docs/rule-overlap-map.md` を人向けの関係説明とする。登録されたグローバル側または
 template 側の規約を変更するときは、必ず次を同じ変更内で行う。
 
-1. relationship の反対側にある全ファイルと対応表の該当行を確認する。
-2. 反対側も変更するか、変更不要か、差分を意図的に維持するかを判断する。
+1. relationship の `contract` と、反対側にある全ファイル、対応表の該当行を確認する。
+2. `shared_invariants` / `global_only` / `template_only` / `forbidden_transfer` に照らし、
+   反対側も変更するか、変更不要か、差分を意図的に維持するかを判断する。
 3. `review.decision` を次のいずれかにし、`rationale` と両 scope の最新 `digests` を記録する。
    - `synchronized`: 共有する意味を両側へ反映した。
    - `no_change_needed`: 反対側を確認したが、適用範囲の違いにより変更は不要だった。
@@ -59,6 +60,16 @@ digest は relationship に登録したファイルの相対パスと内容を�
 `scripts/check-project-template.py` のエラーに現在値を表示するため、その値を記録する。
 digest の更新は意味的な同期の証明ではなく、上記判断を再実施したことを明示する確認点である。
 全文一致や自動生成は行わず、各 scope の正本と template の自己完結性を維持する。
+
+`contract.mode` は `semantic_parity`（共有意味を同等に維持）または
+`scoped_adaptation`（共有原則を scope に合わせて適応）とする。`contract` は平常時の
+責務境界、`review` は変更単位の判断記録であり、どちらかで他方を代用しない。
+
+自然言語レビューでは
+`scripts/check-project-template.py --json --allow-review-pending` の relationship snapshot を使う。
+未レビュー digest をレビュー入力として扱う場合だけ
+`scripts/check-all.sh --allow-cross-scope-review-pending` を使える。通常の `check-all.sh` は
+review pending を引き続き ERROR とし、digest だけを未確認で更新する運用を許可しない。
 
 `stable_invariants` に登録した品質優先順位、人向け重大度、依存検疫時間は限定的な内容検査を行う。
 これらは `review.decision` では免除できない。安定不変条件自体を変更する場合は、両 scope の規約、

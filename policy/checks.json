@@ -135,6 +135,10 @@
       "no_change_needed",
       "intentional_difference"
     ],
+    "allowed_contract_modes": [
+      "semantic_parity",
+      "scoped_adaptation"
+    ],
     "overlap_map": "project-template/docs/rule-overlap-map.md",
     "relationships": [
       {
@@ -146,6 +150,21 @@
           "project-template/template/AGENTS.md",
           "project-template/template/docs/conventions/development.md"
         ],
+        "contract": {
+          "mode": "semantic_parity",
+          "shared_invariants": [
+            "トレードオフ時の品質優先順位をセキュリティ、正しさ、保守性、速度の順に保つ。"
+          ],
+          "global_only": [
+            "グローバル規約のカテゴリタグと常駐配置を定義する。"
+          ],
+          "template_only": [
+            "コピー先向けの常駐要約と開発規約内に同じ順位を自己完結して記載する。"
+          ],
+          "forbidden_transfer": [
+            "規約本文の全文一致、自動生成、実行時参照を要求しない。"
+          ]
+        },
         "review": {
           "decision": "synchronized",
           "rationale": "トレードオフ時の品質優先順位を両スコープで同一に保つ。",
@@ -164,6 +183,21 @@
           "project-template/template/AGENTS.md",
           "project-template/template/docs/conventions/communication.md"
         ],
+        "contract": {
+          "mode": "scoped_adaptation",
+          "shared_invariants": [
+            "技術用語を機械的に直訳せず、文脈で意味が伝わる自然な表現を選ぶ。"
+          ],
+          "global_only": [
+            "エージェントの応答言語、口調、訳注、中国語語形の混入防止を扱う。"
+          ],
+          "template_only": [
+            "コピー先の文書とコードコメント向けに短縮した表記規約と代表例を持つ。"
+          ],
+          "forbidden_transfer": [
+            "エージェント人格やツール応答固有の詳細を template の必須規約へ転記しない。"
+          ]
+        },
         "review": {
           "decision": "intentional_difference",
           "rationale": "template はコピー先向けの短縮版とし、グローバル側のエージェント運用詳細を含めない。",
@@ -182,12 +216,61 @@
           "project-template/template/AGENTS.md",
           "project-template/template/docs/conventions/git.md"
         ],
+        "contract": {
+          "mode": "scoped_adaptation",
+          "shared_invariants": [
+            "編集前のブランチ確認、worktree 内編集境界、コミット時のシェル安全を維持する。",
+            "read-only コマンドは固定 prefix から開始し、複合コマンドを分割する。"
+          ],
+          "global_only": [
+            "AI ツール固有ブランチ、承認、remote 判定、push/rebase 手順を扱う。"
+          ],
+          "template_only": [
+            "コピー先が調整するブランチ、Conventional Commits、PR の初期既定を持つ。"
+          ],
+          "forbidden_transfer": [
+            "Claude Code や Codex の固有 UI・承認機構を template の必須手順へ転記しない。"
+          ]
+        },
         "review": {
           "decision": "intentional_difference",
           "rationale": "安全境界は共有するが、template には導入用の簡略手順だけを置く。",
           "digests": {
             "global": "24ff5caf789d95cd9a5e769fc5ce1cc3d311a238c7468c7ee929323be1cf71dd",
             "template": "331435e3ca8de3c41f8f577ccdee3590e9530ee3d92cbf2433685694413cf183"
+          }
+        }
+      },
+      {
+        "id": "pr-workflow",
+        "global_globs": [
+          "topics/ops/pr-issue.md"
+        ],
+        "template_globs": [
+          "project-template/template/docs/conventions/git.md"
+        ],
+        "contract": {
+          "mode": "scoped_adaptation",
+          "shared_invariants": [
+            "PR を目的・論理単位でレビュー可能な大きさに保ち、本文に背景、変更、影響、検証結果を残す。",
+            "マージ後に不要なリモート作業ブランチを削除する。"
+          ],
+          "global_only": [
+            "AI 作成表示、投稿 URL 報告、gh を使うエージェント実行手順を扱う。"
+          ],
+          "template_only": [
+            "コピー先が仕様ソース、受け入れ基準、多層レビューを PR 本文へ接続する初期規約を持つ。"
+          ],
+          "forbidden_transfer": [
+            "AI ツール固有の投稿表示や操作方法を template の全利用者へ必須転記しない。"
+          ]
+        },
+        "review": {
+          "decision": "intentional_difference",
+          "rationale": "PR の目的単位、説明責任、検証、ブランチ整理を共有し、global だけが AI 投稿手順を持つ。",
+          "digests": {
+            "global": "58512aac0de905b2df88116920b9b12b6926101f434ccc99e4a91455e35abecc",
+            "template": "ec24cd8b2555dabe99ef48727823b9ee64d9aa0b953d716080cabf9cf9dccec5"
           }
         }
       },
@@ -201,6 +284,21 @@
           "project-template/template/docs/conventions/development.md",
           "project-template/template/docs/spec/README.md"
         ],
+        "contract": {
+          "mode": "scoped_adaptation",
+          "shared_invariants": [
+            "仕様ソース、受け入れ条件、テスト、変更箇所を追跡し、実装変更はテストで検証する。"
+          ],
+          "global_only": [
+            "Implementation Gate、Post-Change Evidence、AC/TEST ID のエージェント実行プロトコルを扱う。"
+          ],
+          "template_only": [
+            "minimal、standard、strict の導入プロファイルに応じた軽量運用を許容する。"
+          ],
+          "forbidden_transfer": [
+            "グローバルの構造化ゲート全文を template の全プロファイルへ必須転記しない。"
+          ]
+        },
         "review": {
           "decision": "intentional_difference",
           "rationale": "追跡の核は共有し、template は導入プロファイル別の軽量運用を許容する。",
@@ -219,6 +317,21 @@
           "project-template/template/AGENTS.md",
           "project-template/template/docs/conventions/documentation.md"
         ],
+        "contract": {
+          "mode": "scoped_adaptation",
+          "shared_invariants": [
+            "永続化ドキュメント、意思決定記録、一時記録の3層と層間移送の意味を共有する。"
+          ],
+          "global_only": [
+            "エージェントが文書作成前とコミット前に行う分類手順を扱う。"
+          ],
+          "template_only": [
+            "docs/spec、docs/design、docs/operation、docs/scratch などコピー先の具体的配置を定義する。"
+          ],
+          "forbidden_transfer": [
+            "template の具体的ディレクトリを全プロジェクト共通の global default として転記しない。"
+          ]
+        },
         "review": {
           "decision": "intentional_difference",
           "rationale": "3 層の意味は共有し、template 側だけがコピー先の具体的配置を定義する。",
@@ -238,6 +351,21 @@
           "project-template/template/docs/conventions/git.md",
           "project-template/template/docs/conventions/review.md"
         ],
+        "contract": {
+          "mode": "scoped_adaptation",
+          "shared_invariants": [
+            "人向け重大度と、確認内容・未確認事項・次アクションを自足的に報告する原則を共有する。"
+          ],
+          "global_only": [
+            "Review Report v1、T-1〜T-4、委譲、軸別構造化記録を扱う。"
+          ],
+          "template_only": [
+            "独立レビュー、実測、配線追跡から成る多層レビューをコピー先の既定として持つ。"
+          ],
+          "forbidden_transfer": [
+            "エージェント内部の構造化記録と委譲プロトコルを template の必須規約へ転記しない。"
+          ]
+        },
         "review": {
           "decision": "intentional_difference",
           "rationale": "人向け重大度と報告要素は共有し、template 独自の多層レビューを維持する。",
@@ -255,12 +383,62 @@
         "template_globs": [
           "project-template/template/docs/conventions/development.md"
         ],
+        "contract": {
+          "mode": "semantic_parity",
+          "shared_invariants": [
+            "想定外の状態では状態変更を止め、原因と影響を絞る read-only 調査だけを続行する。"
+          ],
+          "global_only": [
+            "認証フロー、入力ノイズ、秘匿情報などエージェント共通の安全領域を扱う。"
+          ],
+          "template_only": [
+            "コピー先の開発ガードレールとして想定外時の中断境界を記載する。"
+          ],
+          "forbidden_transfer": [
+            "関係対象外の global 安全プロトコル全文を template の開発規約へ転記しない。"
+          ]
+        },
         "review": {
           "decision": "synchronized",
           "rationale": "想定外時に状態変更を止め、read-only 調査へ限定する境界を共有する。",
           "digests": {
             "global": "d18a0e8c178170f2fd0f88a1c26b747864e31712c32a2ae4a0469632f9b56883",
             "template": "20af25bc745f1f00f79588cdba1dffd45421f66ea7c0009dff93fb332bba2043"
+          }
+        }
+      },
+      {
+        "id": "sensitive-information",
+        "global_globs": [
+          "topics/agent/safety.md"
+        ],
+        "template_globs": [
+          "project-template/template/AGENTS.md",
+          "project-template/template/docs/conventions/documentation.md",
+          "project-template/template/docs/conventions/security.md"
+        ],
+        "contract": {
+          "mode": "semantic_parity",
+          "shared_invariants": [
+            "認証情報、秘密鍵、トークン、内部限定情報、個人情報をコミット可能な成果物へ混入させない。",
+            "環境固有値が必要な例では実値ではなく相対パスまたはプレースホルダを使う。"
+          ],
+          "global_only": [
+            "AI が生成する PR、Issue、コメント、spec、plan、ADR を含む成果物全般の行動規範を扱う。"
+          ],
+          "template_only": [
+            "コピー先のコード、文書、ADR、コミット可能 scratch、環境ファイルの具体的な保存境界を定義する。"
+          ],
+          "forbidden_transfer": [
+            "global の組織固有例を template へ実値で転記せず、template の具体的配置を global default にしない。"
+          ]
+        },
+        "review": {
+          "decision": "synchronized",
+          "rationale": "コミット可能な成果物へ秘匿情報を混入させず、必要な値を抽象化する原則を共有する。",
+          "digests": {
+            "global": "d18a0e8c178170f2fd0f88a1c26b747864e31712c32a2ae4a0469632f9b56883",
+            "template": "de275c6f2a56e616c58b70baff22e26c0ad5463487f896f875ade252ed363395"
           }
         }
       },
@@ -272,6 +450,21 @@
         "template_globs": [
           "project-template/template/docs/operation/runbook-template.md"
         ],
+        "contract": {
+          "mode": "semantic_parity",
+          "shared_invariants": [
+            "状態変更前に期待する対象環境と公式 read-only コマンドで得た実値を照合する。"
+          ],
+          "global_only": [
+            "エージェントがデプロイ時に適用する中断、差分確認、完了報告を扱う。"
+          ],
+          "template_only": [
+            "コピー先が基盤別 Runbook に具体的な対象、確認、ロールバックを記入する枠を持つ。"
+          ],
+          "forbidden_transfer": [
+            "template のプレースホルダや基盤固有値を global の固定値として転記しない。"
+          ]
+        },
         "review": {
           "decision": "synchronized",
           "rationale": "期待環境と公式 read-only コマンドの実値を照合する原則を共有する。",
@@ -290,6 +483,21 @@
           "project-template/template/docs/conventions/security.md",
           "project-template/template/docs/conventions/supply-chain/*.md"
         ],
+        "contract": {
+          "mode": "scoped_adaptation",
+          "shared_invariants": [
+            "依存追加・更新の承認、公開後72時間の検疫、一次情報確認、緊急修正の例外承認を共有する。"
+          ],
+          "global_only": [
+            "複数エコシステムに共通するエージェント承認フローと実行禁止事項を扱う。"
+          ],
+          "template_only": [
+            "調整可能な検疫プレースホルダ、ロック・ハッシュ方針、エコシステム別手順を持つ。"
+          ],
+          "forbidden_transfer": [
+            "エコシステム別コマンドを全環境共通の global 手順として転記しない。"
+          ]
+        },
         "review": {
           "decision": "intentional_difference",
           "rationale": "72 時間の基準は共有し、template は調整可能なプレースホルダとエコシステム別手順を持つ。",
@@ -303,6 +511,7 @@
     "stable_invariants": [
       {
         "id": "quality-priority-order",
+        "relationship_id": "quality-priority",
         "type": "ordered_markers",
         "files": {
           "core.md": [
@@ -324,6 +533,7 @@
       },
       {
         "id": "human-review-severity",
+        "relationship_id": "review",
         "type": "ordered_markers",
         "files": {
           "topics/dev/review-summary.md": [
@@ -339,6 +549,7 @@
       },
       {
         "id": "dependency-quarantine-hours",
+        "relationship_id": "security-deps",
         "type": "ordered_markers",
         "files": {
           "topics/ops/security-deps.md": [

@@ -6,6 +6,7 @@
 この表は正本を統合するものではなく、後続の重複整理で判断材料にする保守文書である。
 対応ファイルの機械可読な正本と最新の判断記録は
 `../../policy/checks.json` の `cross_scope_checks` に置く。
+各 relationship の `contract` が平常時の意味境界、`review` が変更単位の判断記録である。
 
 ## スコープ境界
 
@@ -23,19 +24,22 @@
 
 ## 対応関係
 
-正確な対象パスは `policy/checks.json` の同じ ID を正本とし、ここでは重複させない。
+正確な対象パスと `shared_invariants` / scope 固有詳細 / 転記禁止事項は
+`policy/checks.json` の同じ ID を正本とし、ここでは重複させない。
 
-| ID | 領域 | 現状の関係 | 後続候補 |
+| ID | 領域 | 契約 mode | 現状の関係 |
 |---|---|---|---|
-| `quality-priority` | 品質優先度 | 順位は同等。スコープごとに保持 | 順位を安定不変条件として検査 |
-| `communication` | 技術用語の直訳回避 | template は短縮版 | 代表例の同期方針を検討 |
-| `git-workflow` | Git ブランチ・コミット | worktree 内編集の安全境界を共有。template は導入用に簡略化し、ツール固有の承認方法は含めない | 安全要件と推奨事項の分類を維持 |
-| `sdd-tdd` | SDD / TDD | 仕様ソース・最小項目・受け入れ基準から変更までの追跡を共有。template はプロファイル別の軽量運用を許容 | ID 運用の負担を利用実績で見直す |
-| `doc-lifecycle` | 3 層ドキュメント分類 | template は具体的な配置を定義 | 用語と層間移送だけ同期候補 |
-| `review` | レビュー | 人向け重大度とサマリ項目を共有。template は独自の多層レビューを保持し、構造化記録と委譲手順は含めない | 人向け重大度を安定不変条件として検査 |
-| `safety` | 想定外時の安全行動 | 状態変更を止め、read-only 調査で原因を絞る境界を共有 | プロジェクト固有の中断条件で詳細化 |
-| `deploy` | デプロイ対象確認 | 期待環境と公式 read-only コマンドで取得した実値の照合を共有 | 基盤別 Runbook で確認コマンドを具体化 |
-| `security-deps` | 依存検疫・サプライチェーン | template はエコシステム別手順を含む | 72 時間の基準を安定不変条件として検査 |
+| `quality-priority` | 品質優先度 | `semantic_parity` | 順位は同等。スコープごとに保持 |
+| `communication` | 技術用語の直訳回避 | `scoped_adaptation` | template は文書・コメント向け短縮版 |
+| `git-workflow` | Git ブランチ・コミット・参照系コマンド | `scoped_adaptation` | 安全境界を共有し、template は導入用に簡略化 |
+| `pr-workflow` | PR 運用 | `scoped_adaptation` | 目的単位・説明責任・検証・ブランチ整理を共有 |
+| `sdd-tdd` | SDD / TDD | `scoped_adaptation` | 追跡の核を共有し、template はプロファイル別に軽量化 |
+| `doc-lifecycle` | 3 層ドキュメント分類 | `scoped_adaptation` | 層の意味を共有し、template が具体的配置を定義 |
+| `review` | レビュー | `scoped_adaptation` | 人向け報告を共有し、各 scope が独自プロトコルを保持 |
+| `safety` | 想定外時の安全行動 | `semantic_parity` | 状態変更停止と read-only 調査の境界を共有 |
+| `sensitive-information` | 秘匿情報 | `semantic_parity` | コミット可能な成果物への混入禁止と抽象化を共有 |
+| `deploy` | デプロイ対象確認 | `semantic_parity` | 期待環境と公式 read-only 実値の照合を共有 |
+| `security-deps` | 依存検疫・サプライチェーン | `scoped_adaptation` | 72時間基準を共有し、template は具体手順を保持 |
 
 ## 意図的に同期しない領域
 

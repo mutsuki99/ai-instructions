@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+import argparse
 import hashlib
 import json
 import os
@@ -17,6 +18,12 @@ CONFIG_PATH = Path(os.environ.get("CHECK_CONFIG_PATH", ROOT / "policy" / "checks
 INLINE_LINK = re.compile(r"\]\(([^)]+)\)")
 INLINE_CODE = re.compile(r"(`+)(.+?)\1")
 OVERLAP_RULE_ID = re.compile(r"^\|\s*`([a-z0-9][a-z0-9-]*)`\s*\|", re.MULTILINE)
+CONTRACT_LIST_FIELDS = (
+    "shared_invariants",
+    "global_only",
+    "template_only",
+    "forbidden_transfer",
+)
 
 
 def load_config() -> dict:
@@ -162,12 +169,36 @@ def expand_globs(
     errors: list[str],
 ) -> list[Path]:
     paths: set[Path] = set()
+    if not isinstance(patterns, list) or not patterns:
+        errors.append(f"[{relationship_id}] {scope}_globs が空です")
+        return []
     for pattern in patterns:
+        if not isinstance(pattern, str) or not pattern:
+            errors.append(
+                f"[{relationship_id}] {scope}_globs に空または文字列以外の値があります"
+            )
+            continue
         pattern_path = Path(pattern)
         if pattern_path.is_absolute() or ".." in pattern_path.parts:
             errors.append(
                 f"[{relationship_id}] {scope}_globs はリポジトリ内の相対パスに限定します: "
                 f"{pattern}"
+            )
+            continue
+        if scope == "global" and not (
+            pattern == "core.md"
+            or pattern.startswith("topics/")
+            or pattern.startswith("entrypoints/")
+        ):
+            errors.append(
+                f"[{relationship_id}] global_globs の配布境界外です: {pattern}"
+            )
+            continue
+        if scope == "template" and not pattern.startswith(
+            "project-template/template/"
+        ):
+            errors.append(
+                f"[{relationship_id}] template_globs のコピー境界外です: {pattern}"
             )
             continue
         matches = {path for path in ROOT.glob(pattern) if path.is_file()}
@@ -215,17 +246,64 @@ def check_overlap_map(
         )
 
 
-def check_cross_scope_reviews(config: dict, errors: list[str]) -> None:
+def validate_contract(
+    relationship: dict,
+    *,
+    relationship_id: str,
+    allowed_modes: set[str],
+    errors: list[str],
+) -> None:
+    contract = relationship.get("contract")
+    if not isinstance(contract, dict):
+        errors.append(f"[{relationship_id}] contract が未定義です")
+        return
+
+    mode = contract.get("mode")
+    if mode not in allowed_modes:
+        errors.append(
+            f"[{relationship_id}] contract.mode が不正です: "
+            f"{mode or '<未設定>'}"
+        )
+
+    for field in CONTRACT_LIST_FIELDS:
+        value = contract.get(field)
+        if not isinstance(value, list):
+            errors.append(
+                f"[{relationship_id}] contract.{field} は配列で定義してください"
+            )
+            continue
+        if field in {"shared_invariants", "forbidden_transfer"} and not value:
+            errors.append(
+                f"[{relationship_id}] contract.{field} が空です"
+            )
+        if any(not isinstance(item, str) or not item.strip() for item in value):
+            errors.append(
+                f"[{relationship_id}] contract.{field} に空または文字列以外の値があります"
+            )
+
+
+def check_cross_scope_reviews(
+    config: dict,
+    errors: list[str],
+    review_pending: list[str],
+) -> tuple[set[str], list[dict]]:
     allowed_decisions = set(config.get("allowed_decisions", []))
+    allowed_contract_modes = set(config.get("allowed_contract_modes", []))
     relationships = config.get("relationships", [])
     if not allowed_decisions:
         errors.append("cross_scope_checks.allowed_decisions が未定義です")
+    if not allowed_contract_modes:
+        errors.append("cross_scope_checks.allowed_contract_modes が未定義です")
     if not isinstance(relationships, list) or not relationships:
         errors.append("cross_scope_checks.relationships が未定義です")
-        return
+        return set(), []
 
     relationship_ids: set[str] = set()
+    snapshots: list[dict] = []
     for relationship in relationships:
+        if not isinstance(relationship, dict):
+            errors.append("cross-scope relationship は object で定義してください")
+            continue
         relationship_id = relationship.get("id", "")
         if not relationship_id:
             errors.append("cross-scope relationship に id がありません")
@@ -234,6 +312,12 @@ def check_cross_scope_reviews(config: dict, errors: list[str]) -> None:
             errors.append(f"cross-scope relationship id が重複しています: {relationship_id}")
             continue
         relationship_ids.add(relationship_id)
+        validate_contract(
+            relationship,
+            relationship_id=relationship_id,
+            allowed_modes=allowed_contract_modes,
+            errors=errors,
+        )
 
         paths_by_scope = {
             scope: expand_globs(
@@ -266,20 +350,52 @@ def check_cross_scope_reviews(config: dict, errors: list[str]) -> None:
             if reviewed_digests.get(scope) != current_digests[scope]
         ]
         if changed_scopes:
-            errors.append(
+            review_pending.append(
                 f"[{relationship_id}] 未レビューの cross-scope 変更を検出: "
                 f"{', '.join(changed_scopes)}。反対側と対応表を確認し、"
                 "review の判断・理由・digests を更新してください "
                 f"(global={current_digests['global']}, "
                 f"template={current_digests['template']})"
             )
+        snapshots.append(
+            {
+                "id": relationship_id,
+                "contract": relationship.get("contract"),
+                "review": {
+                    "decision": decision,
+                    "rationale": rationale,
+                    "reviewed_digests": reviewed_digests,
+                },
+                "current_digests": current_digests,
+                "changed_scopes": changed_scopes,
+                "global_files": [
+                    path.relative_to(ROOT).as_posix()
+                    for path in paths_by_scope["global"]
+                ],
+                "template_files": [
+                    path.relative_to(ROOT).as_posix()
+                    for path in paths_by_scope["template"]
+                ],
+            }
+        )
 
     check_overlap_map(config, relationship_ids, errors)
+    return relationship_ids, snapshots
 
 
-def check_stable_invariants(config: dict, errors: list[str]) -> None:
+def check_stable_invariants(
+    config: dict,
+    relationship_ids: set[str],
+    errors: list[str],
+) -> None:
     for invariant in config.get("stable_invariants", []):
         invariant_id = invariant.get("id", "stable-invariant")
+        relationship_id = invariant.get("relationship_id")
+        if relationship_id not in relationship_ids:
+            errors.append(
+                f"[{invariant_id}] 未登録 relationship を参照しています: "
+                f"{relationship_id or '<未設定>'}"
+            )
         invariant_type = invariant.get("type")
         if invariant_type != "ordered_markers":
             errors.append(
@@ -315,7 +431,25 @@ def check_stable_invariants(config: dict, errors: list[str]) -> None:
                 cursor = position + len(marker)
 
 
+def parse_args() -> argparse.Namespace:
+    parser = argparse.ArgumentParser(
+        description="project-template と cross-scope 契約を検証する"
+    )
+    parser.add_argument(
+        "--json",
+        action="store_true",
+        help="relationship snapshot と検証結果を JSON で出力する",
+    )
+    parser.add_argument(
+        "--allow-review-pending",
+        action="store_true",
+        help="未レビュー digest のみなら警告として成功終了する",
+    )
+    return parser.parse_args()
+
+
 def main() -> int:
+    args = parse_args()
     config = load_config()
     template_config = config["project_template_checks"]
     cross_scope_config = config["cross_scope_checks"]
@@ -324,40 +458,86 @@ def main() -> int:
         "copy_root", "project-template/template"
     )
     errors: list[str] = []
+    review_pending: list[str] = []
+    relationship_snapshots: list[dict] = []
 
     if not component.is_dir():
         errors.append(f"component root が存在しません: {component.relative_to(ROOT)}")
     if not copy_root.is_dir():
         errors.append(f"copy root が存在しません: {copy_root.relative_to(ROOT)}")
-    if errors:
-        for error in errors:
-            print(f"[ERROR] {error}")
-        return 1
+    if not errors:
+        resolved_component = component.resolve()
+        resolved_copy = copy_root.resolve()
+        if (
+            not is_within(resolved_copy, resolved_component)
+            or resolved_copy == resolved_component
+        ):
+            errors.append(
+                "copy root は component root 直下の独立した成果物である必要があります"
+            )
 
-    resolved_component = component.resolve()
-    resolved_copy = copy_root.resolve()
-    if not is_within(resolved_copy, resolved_component) or resolved_copy == resolved_component:
-        errors.append("copy root は component root 直下の独立した成果物である必要があります")
+        check_required_paths(template_config, component, errors)
+        check_forbidden_names(template_config, component, errors)
+        check_symlinks(copy_root, errors)
+        check_markdown_links(copy_root, errors)
+        check_sensitive_content(template_config, component, errors)
+        relationship_ids, relationship_snapshots = check_cross_scope_reviews(
+            cross_scope_config,
+            errors,
+            review_pending,
+        )
+        check_stable_invariants(
+            cross_scope_config,
+            relationship_ids,
+            errors,
+        )
 
-    check_required_paths(template_config, component, errors)
-    check_forbidden_names(template_config, component, errors)
-    check_symlinks(copy_root, errors)
-    check_markdown_links(copy_root, errors)
-    check_sensitive_content(template_config, component, errors)
-    check_cross_scope_reviews(cross_scope_config, errors)
-    check_stable_invariants(cross_scope_config, errors)
-
-    print("=== project-template 検証 ===")
-    if errors:
-        for error in errors:
-            print(f"[ERROR] {error}")
-        print(f"結果: 失敗（ERROR {len(errors)}件）")
-        return 1
-
-    print(
-        "[OK] 必須ファイル、symlink、リンク、スコープ境界、"
-        "cross-scope review を確認しました。"
+    status = (
+        "error"
+        if errors
+        else "review_pending"
+        if review_pending
+        else "ok"
     )
+    if args.json:
+        print(
+            json.dumps(
+                {
+                    "status": status,
+                    "errors": errors,
+                    "review_pending": review_pending,
+                    "relationships": relationship_snapshots,
+                },
+                ensure_ascii=False,
+                indent=2,
+            )
+        )
+    else:
+        print("=== project-template 検証 ===")
+        for error in errors:
+            print(f"[ERROR] {error}")
+        pending_label = "WARN" if args.allow_review_pending else "ERROR"
+        for pending in review_pending:
+            print(f"[{pending_label}] {pending}")
+        if errors:
+            print(f"結果: 失敗（ERROR {len(errors)}件）")
+        elif review_pending and not args.allow_review_pending:
+            print(f"結果: 失敗（ERROR {len(review_pending)}件）")
+        elif review_pending:
+            print(
+                "結果: 成功"
+                f"（cross-scope review pending {len(review_pending)}件）"
+            )
+        else:
+            print(
+                "[OK] 必須ファイル、symlink、リンク、スコープ境界、"
+                "cross-scope review を確認しました。"
+            )
+
+    if errors:
+        return 1
+    if review_pending and not args.allow_review_pending:
+        return 1
     return 0
 
 

@@ -16,14 +16,20 @@
 ```yaml
 review_report_version: v1
 skill: reviewing-global-rules
-axis: <consistency|currency|clarity|discipline|efficiency|compatibility|footprint>
+axis: <consistency|currency|clarity|discipline|efficiency|compatibility|footprint|cross-scope>
 generated_at: <ISO 8601 with timezone>  # 例: "2026-05-19T10:00:00+09:00"
 run_status: <ok|partial|failed>          # optional: 軸サブエージェントの実行成否
 files_read: [<path>, ...]                # optional: サブエージェントが Read したファイル
 findings:
   - id: <axis>-<NNN>                     # 例: "consistency-001"。軸内で一意。
-    file: <相対パス>                     # 例: "core.md", "topics/git/workflow.md"
-    line_range: <"L<n>" | "L<n>-L<m>" | "whole">
+    file: <相対パス>                     # cross-scope 以外は必須
+    line_range: <"L<n>" | "L<n>-L<m>" | "whole">  # cross-scope 以外は必須
+    relationship_id: <登録 ID または候補 ID>      # cross-scope では必須
+    subjects:                             # cross-scope では必須
+      - scope: <global|template>
+        file: <相対パス>
+        line_range: <"L<n>" | "L<n>-L<m>" | "whole">
+    transfer_action: <sync_to_global|sync_to_template|keep_difference|remove_from_global|remove_from_template|register_relationship|split_relationship>
     severity: <blocker|high|medium|low>
     confidence: <high|medium|low>
     detection_target: <自然言語ラベル>
@@ -52,6 +58,10 @@ findings:
 - `findings[].id`: `<axis>-<NNN>` の通し番号。軸内で一意。
 - `findings[].file`: 評価対象ファイルの相対パス。`out_of_scope_marker: true` の場合は対象外パスもありえる。
 - `findings[].line_range`: 該当範囲。単一行は `L42`、範囲は `L42-L45`、ファイル全体は `whole`。
+- `findings[].relationship_id`: cross-scope 所見が属する relationship。未登録重複では候補 ID。
+- `findings[].subjects`: cross-scope の根拠となる global/template の複数箇所。
+  登録・契約不備で片側しかない場合は1件でもよい。
+- `findings[].transfer_action`: 意味の同期方向、差分維持、転記削除、登録追加、関係分割の提案。
 - `findings[].severity`: `blocker`（緊急対応）/ `high`（要対応）/ `medium`（要検討）/ `low`（情報提供）。
 - `findings[].confidence`: 検出の確信度。`high` / `medium` / `low`。
 - `findings[].detection_target`: 軸プロンプトに列挙された検出対象カテゴリ名（自由記述ラベルでよい）。
@@ -117,7 +127,7 @@ findings:
 
 メインエージェントは Phase 2 で各軸の YAML を読み取り、以下の規則で統合する:
 
-1. **マージ対象**: `file` が同一かつ `line_range` が完全一致または部分重複している所見群。`detection_target` が異なっても根本原因が同じなら統合対象。
+1. **マージ対象**: 通常軸は `file` が同一かつ `line_range` が完全一致または部分重複している所見群。cross-scope は同一 `relationship_id` かつ根本原因が同じ所見群。`detection_target` が異なっても根本原因が同じなら統合対象。
 2. **代表所見**: マージグループから 1 件を代表に選ぶ（severity が最も高いもの優先、同等なら confidence 順）。
 3. **軸横断リンク**: 代表所見の `related` フィールドに、マージで吸収された他軸の所見 ID をリストアップする。
 4. **`primary_axis` / `secondary_axes` の参照**: サブエージェントが事前に記入していれば、それを尊重して代表所見を選ぶ。
@@ -141,6 +151,9 @@ YAML として parse 不能、または `axis` / `findings` が欠落してい�
 1. 該当軸を `run_status: failed` 扱いとしてメイン側で記録
 2. 修正方針を添えて同一軸で再ディスパッチを試みる
 3. 2 回失敗したらユーザーにエスカレートする
+
+cross-scope では各所見の `relationship_id` / `subjects` / `transfer_action` も必須。
+欠落時は同じく `failed` として再ディスパッチする。
 
 ### 値域外 → `partial` + 記録のみ
 

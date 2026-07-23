@@ -58,6 +58,7 @@ Task tool (general-purpose):
     - `policy/checks.json` の `forbidden_patterns` で機械検出される文字列パターン（既出）
     - 個別文言の曖昧さ → clarity 軸の管轄
     - 配置の効率性 → efficiency 軸の管轄
+    - global と project-template 間の共有意味・転記方向 → cross-scope 軸の管轄
 
     ## 評価対象外ファイル
 

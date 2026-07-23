@@ -33,6 +33,7 @@
 | 2026-05-20 | [entrypoint / ツール非依存条項整理](2026-05-20-tool-neutral-conventions-design.md) | Accepted; partially superseded | 能力ベース fallback を強化 |
 | 2026-07-20 | [project-template モノリポジトリ取り込み](2026-07-20-project-template-monorepo-import.md) | Accepted | コンポーネント境界を維持 |
 | 2026-07-20 | [グローバルルール再設計](2026-07-20-global-rules-refactoring-design.md) | Accepted | 今回の監査と実装計画 |
+| 2026-07-23 | [cross-scope 規約レビューの意味契約](2026-07-23-cross-scope-rule-review-design.md) | Accepted | global/template の意味境界を定期レビュー |
 
 ## Maintenance
 
