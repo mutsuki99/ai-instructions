@@ -34,6 +34,9 @@
 - `README.md` と `core.md` の index 同期が完了しているか。
 - Codex App 向け短縮指示の同期が必要な変更かどうか。
 - グローバル配布物（`core.md` / `topics/**/*.md` / `entrypoints/*.md`）にプロジェクト固有事実が混入していないか（`local/scope-contamination-review.md` の D-7 チェックを実施）。
+- `reviewing-global-rules` の cross-scope 軸で、登録済み relationship の共有意味、
+  scope 固有詳細、転記禁止事項、未登録重複を確認したか。
+- project-template は global footprint に含めず、意味境界のレビューだけを別に実施したか。
 
 ## `aggregate_limits` の運用
 

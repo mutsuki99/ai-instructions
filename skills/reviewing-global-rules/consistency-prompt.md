@@ -41,6 +41,7 @@ Task tool (general-purpose):
     - 個別文言の曖昧さ → clarity 軸の管轄
     - 配置の効率性（常駐 vs オンデマンド） → efficiency 軸の管轄
     - 鮮度・古さ → currency 軸の管轄
+    - global と project-template 間の意味整合 → cross-scope 軸の管轄
 
     ## 評価対象外ファイル
 

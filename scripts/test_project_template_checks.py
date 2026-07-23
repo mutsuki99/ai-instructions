@@ -119,6 +119,10 @@ def write_fixture(root: Path) -> None:
                 "no_change_needed",
                 "intentional_difference",
             ],
+            "allowed_contract_modes": [
+                "semantic_parity",
+                "scoped_adaptation",
+            ],
             "overlap_map": "project-template/docs/rule-overlap-map.md",
             "relationships": [
                 {
@@ -127,12 +131,20 @@ def write_fixture(root: Path) -> None:
                     "template_globs": [
                         "project-template/template/docs/development.md"
                     ],
+                    "contract": {
+                        "mode": "semantic_parity",
+                        "shared_invariants": ["品質優先順位を一致させる。"],
+                        "global_only": [],
+                        "template_only": [],
+                        "forbidden_transfer": ["規約本文を機械コピーしない。"],
+                    },
                     "review": {},
                 }
             ],
             "stable_invariants": [
                 {
                     "id": "quality-priority-order",
+                    "relationship_id": "quality-priority",
                     "type": "ordered_markers",
                     "files": {
                         "core.md": [
@@ -158,12 +170,14 @@ def write_fixture(root: Path) -> None:
     record_review(root)
 
 
-def run_checker(root: Path) -> subprocess.CompletedProcess[str]:
+def run_checker(
+    root: Path, *args: str
+) -> subprocess.CompletedProcess[str]:
     env = os.environ.copy()
     env["CHECK_ROOT"] = str(root)
     env["CHECK_CONFIG_PATH"] = str(root / "policy" / "checks.json")
     return subprocess.run(
-        [sys.executable, str(CHECKER)],
+        [sys.executable, str(CHECKER), *args],
         text=True,
         capture_output=True,
         env=env,
@@ -346,6 +360,142 @@ def test_overlap_map_registration_drift() -> None:
         )
 
 
+def test_missing_contract_field() -> None:
+    with tempfile.TemporaryDirectory() as tmp:
+        root = Path(tmp)
+        write_fixture(root)
+        config_path = root / "policy" / "checks.json"
+        config = json.loads(config_path.read_text(encoding="utf-8"))
+        del config["cross_scope_checks"]["relationships"][0]["contract"][
+            "forbidden_transfer"
+        ]
+        config_path.write_text(
+            json.dumps(config, ensure_ascii=False), encoding="utf-8"
+        )
+        assert_result(
+            run_checker(root),
+            succeeds=False,
+            contains="contract.forbidden_transfer",
+        )
+
+
+def test_invalid_contract_mode() -> None:
+    with tempfile.TemporaryDirectory() as tmp:
+        root = Path(tmp)
+        write_fixture(root)
+        config_path = root / "policy" / "checks.json"
+        config = json.loads(config_path.read_text(encoding="utf-8"))
+        config["cross_scope_checks"]["relationships"][0]["contract"][
+            "mode"
+        ] = "full_copy"
+        config_path.write_text(
+            json.dumps(config, ensure_ascii=False), encoding="utf-8"
+        )
+        assert_result(
+            run_checker(root),
+            succeeds=False,
+            contains="contract.mode",
+        )
+
+
+def test_empty_scope_globs() -> None:
+    with tempfile.TemporaryDirectory() as tmp:
+        root = Path(tmp)
+        write_fixture(root)
+        config_path = root / "policy" / "checks.json"
+        config = json.loads(config_path.read_text(encoding="utf-8"))
+        config["cross_scope_checks"]["relationships"][0]["template_globs"] = []
+        config_path.write_text(
+            json.dumps(config, ensure_ascii=False), encoding="utf-8"
+        )
+        assert_result(
+            run_checker(root),
+            succeeds=False,
+            contains="template_globs が空",
+        )
+
+
+def test_scope_glob_boundary() -> None:
+    with tempfile.TemporaryDirectory() as tmp:
+        root = Path(tmp)
+        write_fixture(root)
+        config_path = root / "policy" / "checks.json"
+        config = json.loads(config_path.read_text(encoding="utf-8"))
+        config["cross_scope_checks"]["relationships"][0]["global_globs"] = [
+            "project-template/template/AGENTS.md"
+        ]
+        config_path.write_text(
+            json.dumps(config, ensure_ascii=False), encoding="utf-8"
+        )
+        assert_result(
+            run_checker(root),
+            succeeds=False,
+            contains="global_globs の配布境界外",
+        )
+
+
+def test_unknown_stable_invariant_relationship() -> None:
+    with tempfile.TemporaryDirectory() as tmp:
+        root = Path(tmp)
+        write_fixture(root)
+        config_path = root / "policy" / "checks.json"
+        config = json.loads(config_path.read_text(encoding="utf-8"))
+        config["cross_scope_checks"]["stable_invariants"][0][
+            "relationship_id"
+        ] = "missing"
+        config_path.write_text(
+            json.dumps(config, ensure_ascii=False), encoding="utf-8"
+        )
+        assert_result(
+            run_checker(root),
+            succeeds=False,
+            contains="未登録 relationship",
+        )
+
+
+def test_json_snapshot() -> None:
+    with tempfile.TemporaryDirectory() as tmp:
+        root = Path(tmp)
+        write_fixture(root)
+        result = run_checker(root, "--json")
+        assert result.returncode == 0, result.stdout + result.stderr
+        payload = json.loads(result.stdout)
+        assert payload["status"] == "ok"
+        assert payload["errors"] == []
+        assert payload["review_pending"] == []
+        relationship = payload["relationships"][0]
+        assert relationship["id"] == "quality-priority"
+        assert relationship["contract"]["mode"] == "semantic_parity"
+        assert relationship["changed_scopes"] == []
+        assert relationship["global_files"] == ["core.md"]
+
+
+def test_allow_review_pending() -> None:
+    with tempfile.TemporaryDirectory() as tmp:
+        root = Path(tmp)
+        write_fixture(root)
+        path = root / "core.md"
+        path.write_text(
+            path.read_text(encoding="utf-8") + "\nupdated\n",
+            encoding="utf-8",
+        )
+        result = run_checker(root, "--allow-review-pending")
+        assert_result(
+            result,
+            succeeds=True,
+            contains="[WARN] [quality-priority] 未レビューの cross-scope 変更",
+        )
+        json_result = run_checker(
+            root,
+            "--json",
+            "--allow-review-pending",
+        )
+        assert json_result.returncode == 0, json_result.stdout + json_result.stderr
+        payload = json.loads(json_result.stdout)
+        assert payload["status"] == "review_pending"
+        assert len(payload["review_pending"]) == 1
+
+
 def main() -> int:
     tests = [
         test_valid_fixture,
@@ -362,6 +512,13 @@ def main() -> int:
         test_stable_invariant_drift,
         test_unrelated_change_is_ignored,
         test_overlap_map_registration_drift,
+        test_missing_contract_field,
+        test_invalid_contract_mode,
+        test_empty_scope_globs,
+        test_scope_glob_boundary,
+        test_unknown_stable_invariant_relationship,
+        test_json_snapshot,
+        test_allow_review_pending,
     ]
     for test in tests:
         test()
