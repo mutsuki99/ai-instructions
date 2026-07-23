@@ -1,6 +1,6 @@
 ---
 name: generating-project-docs
-description: Use when a project lacks documentation (no AGENTS.md, minimal README only) and needs docs generated from codebase, or when existing docs need extending or refreshing
+description: Use when a project lacks documentation (no AGENTS.md, minimal README only) and needs docs generated from codebase, when existing docs need extending or refreshing, or when project-template conventions should be assessed and selectively adapted to the project
 ---
 
 # Generating Project Docs
@@ -8,6 +8,7 @@ description: Use when a project lacks documentation (no AGENTS.md, minimal READM
 コードベースを解析し、AI エージェント向け (AGENTS.md) と人間向け (README.md) のドキュメント一式を日本語で生成・拡充するスキル。
 
 4 フェーズをサブエージェントで実行し、メインエージェントがオーケストレーションとユーザー承認ゲートを担う。
+オプション有効時は Phase 1 と Phase 2 の間に template 規約評価を挟む。
 
 ## When to Use
 
@@ -45,6 +46,93 @@ digraph mode_detection {
 ```
 
 モード確定後、ユーザーに報告して承認を得てからフェーズ 1 に進む。
+
+## Optional Template Convention Adoption
+
+モード確認時に、`project-template` の規約候補も評価するかをユーザーへ確認する。
+既定は無効とし、無効時は従来の 4 フェーズを変更せず実行する。
+
+有効時は Phase 1 の後、Phase 2 の前に **Phase 1.5 Convention Assessment** を実行する。
+ユーザーが評価・提案だけを求めた場合は `assessment-only` とし、Phase 1.5 の未承認 Proposal を
+返して終了する。候補承認、Scratch 書き込み、Phase 2 以降は実行せず、mode は調査文脈としてのみ記録する。
+
+### Template source
+
+1. ユーザーが明示した `project-template/template/` 相当のルート
+2. この skill の実体ディレクトリから `../../project-template/template` として解決したパス
+
+上記の順で探索し、実在する最初のパスを使う。symlink 経由で skill を利用している場合は、
+skill ディレクトリの実体パスを解決してから相対パスを計算する。
+
+- 読み取り対象は `project-template/template/` 相当のコピー成果物だけとする
+- `project-template/AGENTS.md`、`project-template/README.md`、`project-template/docs/` 等の
+  コンポーネント保守文書は候補に含めない
+- template が見つからない場合はオプション機能だけをスキップし、通常フローは継続する
+- 生成するプロジェクト文書から template の絶対パスや `~/.ai-instructions` を参照しない
+
+template ルートからの相対パスとして、規約候補の入口には次を使う:
+
+- `AGENTS.md`: `minimal` / `standard` / `strict` の導入プロファイル判断
+- `docs/conventions/README.md`: 規約一覧と削除可否
+- `docs/conventions/*.md`: 規約本文
+- `docs/conventions/supply-chain/*.md`: 調査で確認した言語・基盤に該当するものだけ
+
+`spec/`、`design/`、`operation/`、`adr/`、`scratch/` の雛形は規約候補ではない。
+通常の構成設計で必要と判断した場合だけ参照する。
+
+### Phase 1.5 Convention Assessment
+
+`./convention-evaluator-prompt.md` を使い、Phase 1 の調査結果と template の規約候補を比較する。
+主要 conventions の全見出しと、検出した技術に該当する supply-chain の全見出しを inventory 化し、
+評価済みまたは根拠付き除外のいずれかを記録する。
+候補はファイル単位ではなく **ファイルパス + 見出し**単位で識別し、次の状態に分類する。
+
+| 状態 | 意味 | 後続処理 |
+|---|---|---|
+| `already-covered` | 既存規約が同等の意味を持つ | 重複導入しない |
+| `adopt` | そのまま意味を採用できる | プロジェクトの正本・用語・構成に合わせて導入候補にする |
+| `adapt` | 意味は有効だが固有化が必要 | 適応内容を示して導入候補にする |
+| `deferred-conflict` | 既存規約・コード・設定と矛盾する | 恒久ファイルを変更せず Scratch レポートへ送る |
+| `not-applicable` | 技術・運用上該当しない | 提案から除外する |
+
+- 単に規約が存在しないことは conflict とみなさない
+- conflict は既存規約、コード、CI、設定等の具体的なエビデンスを必須とする
+- template は候補であり、対象プロジェクトの既存規約を自動的に上書きする権威ではない
+- `security.md` と該当する `supply-chain/` は原則と実務手順の依存関係を保つ
+
+### Convention approval gate
+
+評価結果をユーザーへ提示し、`adopt` / `adapt` 候補ごとに採否を確認する。
+構造化選択肢機能が利用可能なら優先して使う。
+
+ユーザー判断後、各候補を次のいずれかへ確定する:
+
+- **approved**: writer が導入してよい
+- **deferred**: 導入希望はあるが conflict 解消まで保留
+- **rejected**: 導入しない
+- **already-covered**: 変更不要
+
+承認済み結果を `Approved Convention Decisions` として Phase 2 以降へ全文で渡す。
+`deferred` / `rejected` の条項は生成文書へ含めない。
+
+### Uncommitted conflict report
+
+`deferred-conflict` がある場合、メインエージェントが次の条件を満たすプロジェクトローカルの
+Scratch に `template-convention-conflicts.md` を出力する。
+
+1. プロジェクト規約が明示するコミット不可領域
+2. 既存の `tmp/`、`.scratch/`、`.superpowers/` のうち Git 管理対象外かつ ignore 済みの領域
+
+候補パスは `./scripts/check-scratch-path.sh <project-root> <report-path>` で検証する。
+安全な領域が見つからない場合は `.gitignore` を無断変更せず、出力先についてユーザー確認を得る。
+`docs/scratch/` はプロジェクト規約が明示的にコミット不可としていない限り使用しない。
+書き込み後も checker を再実行し、`git status --short --untracked-files=all -- <report-path>` が
+空であることを確認する。出力があれば恒久ファイルの変更へ進まず、ユーザーへ報告する。
+
+レポートには候補 ID、template 出典、矛盾のエビデンス、現時点で導入しない理由、
+推奨対応、代替案、影響ファイル、後続セッションの再開条件を含める。
+永続化ドキュメント、ADR、README、AGENTS.md からこの Scratch を参照してはならない。
+秘匿情報は記載せず、パスはプロジェクトルート相対で記載する。
 
 **破棄確認ゲート (generate モード + 既存 AGENTS.md がある場合のみ)**:
 
@@ -117,7 +205,11 @@ digraph phases {
     }
 
     subgraph cluster_ph2 {
-        label="Ph.2 Structure Design";
+        label="Ph.1.5 Assessment + Ph.2 Structure Design";
+        "Template option enabled?" [shape=diamond];
+        "Dispatch convention evaluator\n(./convention-evaluator-prompt.md)" [shape=box];
+        "CONVENTION APPROVAL" [shape=diamond style=filled fillcolor=orange];
+        "Write ignored conflict report\n(if needed)" [shape=box];
         "Dispatch designer\n(./designer-prompt.md)" [shape=box];
         "Receive structure-proposal" [shape=box];
         "USER APPROVAL" [shape=diamond style=filled fillcolor=orange];
@@ -145,7 +237,12 @@ digraph phases {
     "Write files to disk" [shape=box style=filled fillcolor=lightgreen];
 
     "Dispatch investigator\n(./investigator-prompt.md)" -> "Receive investigation-report";
-    "Receive investigation-report" -> "Dispatch designer\n(./designer-prompt.md)";
+    "Receive investigation-report" -> "Template option enabled?";
+    "Template option enabled?" -> "Dispatch convention evaluator\n(./convention-evaluator-prompt.md)" [label="yes"];
+    "Template option enabled?" -> "Dispatch designer\n(./designer-prompt.md)" [label="no"];
+    "Dispatch convention evaluator\n(./convention-evaluator-prompt.md)" -> "CONVENTION APPROVAL";
+    "CONVENTION APPROVAL" -> "Write ignored conflict report\n(if needed)";
+    "Write ignored conflict report\n(if needed)" -> "Dispatch designer\n(./designer-prompt.md)";
     "Dispatch designer\n(./designer-prompt.md)" -> "Receive structure-proposal";
     "Receive structure-proposal" -> "USER APPROVAL";
     "USER APPROVAL" -> "For each doc in approved structure" [label="approved"];
@@ -171,13 +268,19 @@ digraph phases {
 
 ## Sub-agent Dispatch Rules
 
-1. **コンテキストはテキスト貼り付け**: サブエージェントにファイルを読ませない。必要な情報は全てプロンプトに含める
-2. **モデル選択**:
+1. **read-only 調査担当**: investigator / convention evaluator / reviewer は対象プロジェクトを
+   read-only で参照してよい。ファイル作成・編集、Git 書き込み、外部状態変更は禁止する
+2. **生成担当は貼り付け入力のみ**: designer / writer に必要な情報を全てプロンプトへ貼り付ける。
+   writer には対象ファイルの既存全文も渡し、ファイルを直接読ませない
+3. **書き込みはメインエージェントのみ**: サブエージェントの出力を確認し、承認ゲート通過後に書き込む。
+   conflict report は Convention approval gate 後に限り、検証済みのコミット不可 Scratch へ書ける
+4. **モデル選択**:
    - Ph.1 調査: capable (コードベース理解に判断力が必要)
+   - Ph.1.5 規約評価: capable (規約と実態の意味比較が必要)
    - Ph.2 設計: capable (最重要フェーズ)
    - Ph.3 生成: standard (仕様が明確なら十分)
    - Ph.4 レビュー: capable (品質判断に判断力が必要)
-3. **エスカレーション**: サブエージェントが BLOCKED / NEEDS_CONTEXT を返したら、追加情報を提供して再ディスパッチ。解決しなければユーザーにエスカレーション
+5. **エスカレーション**: サブエージェントが BLOCKED / NEEDS_CONTEXT を返したら、追加情報を提供して再ディスパッチ。解決しなければユーザーにエスカレーション
 
 ## Output Conventions
 
@@ -210,6 +313,7 @@ digraph phases {
 ## Prompt Templates
 
 - `./investigator-prompt.md` -- Ph.1 調査サブエージェント
+- `./convention-evaluator-prompt.md` -- 任意の Ph.1.5 template 規約評価サブエージェント
 - `./designer-prompt.md` -- Ph.2 構造設計サブエージェント
 - `./writer-prompt.md` -- Ph.3 ドキュメント生成サブエージェント
 - `./reviewer-prompt.md` -- Ph.4 レビューサブエージェント

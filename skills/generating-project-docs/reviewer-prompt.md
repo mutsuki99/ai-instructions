@@ -17,6 +17,14 @@ Task tool (general-purpose):
     ### Approved Structure Proposal
     [全文貼り付け]
 
+    ### Approved Convention Decisions
+    [template 規約評価が無効なら「該当なし」。
+     有効なら全候補の approved / deferred / rejected / already-covered と導入先を貼り付け]
+
+    ### Convention Conflict Proposals
+    [conflict がなければ「該当なし」。
+     ある場合は conflict ID、候補 ID、矛盾エビデンス、Scratch レポートのプロジェクト相対パスを貼り付け]
+
     ### Generated Documents
     [各ファイルの内容を --- 区切りで全文貼り付け]
 
@@ -82,11 +90,23 @@ Task tool (general-purpose):
       - extend モード: 手書きルールが新 AGENTS.md にマージされているか
       - refresh モード: 手書きルールが維持されているか
 
+    #### 1f. Template 規約の追跡可能性（評価有効時のみ）
+    - [ ] approved 候補が指定された導入先へ一度だけ反映されているか
+    - [ ] already-covered 候補が重複追加されていないか
+    - [ ] deferred / rejected 候補が生成文書へ混入していないか
+    - [ ] conflict を解消するためのコード・設定・既存規約変更が生成物に含まれていないか
+    - [ ] template の文章やファイル構成を単純コピーせず、既存の正本・用語・構造へ適応しているか
+    - [ ] template のプレースホルダ、初期セットアップ説明、削除可否説明が残っていないか
+    - [ ] template の絶対パスや `~/.ai-instructions` への参照がないか
+    - [ ] security / supply-chain を導入した場合、原則と実務手順の正本関係が自己完結しているか
+
     ### 2. 一貫性
     - [ ] ドキュメント間の相互リンクが全て有効か (リンク先ファイルが存在するか)
     - [ ] 同じ概念に異なる用語を使っていないか
     - [ ] ドキュメント間で矛盾する記述がないか
     - [ ] AGENTS.md の読み取り順序で参照されている docs/ ファイルが実際に存在するか
+    - [ ] 永続化ドキュメント、ADR、README、AGENTS.md から conflict report や
+          `tmp/` / `.scratch/` / `.superpowers/` を参照していないか
 
     ### 3. 構造準拠
     - [ ] AGENTS.md が 200 行以内か (120 行目安)
@@ -186,6 +206,8 @@ Task tool (general-purpose):
     ## 判定基準
 
     - 正確性に NG がある → FAIL (事実誤認は最優先で修正)
+    - approved / deferred / rejected の取り違え、conflict 解消変更の混入がある → FAIL
+    - template の単純コピー、プレースホルダ、template 絶対パス参照がある → FAIL
     - `<!-- TODO: 要確認 -->` が残存している → FAIL (未解決の不確実性は出荷しない)
     - 構造準拠に NG がある → FAIL (行数制約違反等)
     - トークン効率で AGENTS.md の禁止コンテンツ違反がある → FAIL

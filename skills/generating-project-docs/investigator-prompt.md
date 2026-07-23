@@ -14,6 +14,7 @@ Task tool (general-purpose / Explore):
     パス: [プロジェクトルートの絶対パス]
     モード: [generate / extend / refresh]
     既存ドキュメント: [ファイル一覧、または「なし」]
+    Template 規約評価: [enabled / disabled]
     <!-- generate モード (破棄→再作成) の場合:
          リネーム済みの旧ファイル (AGENTS.original.md 等) は「なし」扱いとし、
          既存ドキュメントに含めない。コードベースのみを調査対象とする -->
@@ -32,10 +33,24 @@ Task tool (general-purpose / Explore):
     6. 設定ファイルの形式と主要パラメータを把握
     7. 既存の README.md やドキュメントを読み、意図・仕様を把握
     8. テスト構造を確認 (テストフレームワーク、ディレクトリ、カバレッジ設定)
-    9. 既存 AGENTS.md がある場合、「人間が書いたルール・制約」を特定する
+    9. extend/refresh モードで既存 AGENTS.md が調査対象に含まれる場合、
+       「人間が書いたルール・制約」を特定する
        - 判定基準: コードベースの事実記述ではなく、開発プロセスや禁止事項を定めている記述
        - 例: 「実装変更時はテスト変更を最小限にする」「コミットメッセージは日本語」
-       - generate モード (破棄→再作成) であっても、破棄確認ゲートに使用するため抽出する
+       - generate モードの破棄確認に使う抽出は、旧ファイルをリネームする前に
+         メインエージェントが実施するため、リネーム済み旧ファイルを読み直さない
+    10. Template 規約評価が enabled の場合、規約との比較に必要な現在の運用事実を収集する
+       - 既定ブランチ、ブランチ保護・命名、コミット形式
+       - 仕様・設計・ADR・一時記録の既存配置と参照方向
+       - テスト、レビュー、CI、デプロイの実行経路
+       - 依存管理ツール、ロックファイル、GitHub Actions、Docker の有無
+       - 実在する規約正本と、同等規約がすでに存在する箇所
+       推測で運用を補わず、ファイルで確認できた事実だけを記録する
+    11. Template 規約評価が enabled の場合、コミット不可 Scratch の候補を調べる
+       - AGENTS.md 等で指定された一時領域
+       - `tmp/`, `.scratch/`, `.superpowers/`
+       - 各候補が Git 管理対象か、ignore 済みか
+       この段階ではディレクトリやファイルを作成しない
 
     serena MCP が利用可能かつプロジェクトに .serena がコミットされている場合、symbolic tools を優先してください。
 
@@ -109,6 +124,38 @@ Task tool (general-purpose / Explore):
     ## Complexity Assessment
     - Scope: small / medium / large
     - Rationale: (判定根拠)
+
+    ## Project Convention Evidence (template assessment enabled only)
+
+    ### Existing canonical rule sources
+    - (相対パス): (担当する規約領域)
+
+    ### Git and collaboration
+    - Default branch: (確認できた値、または「不明」)
+    - Branch / commit / PR rules: (相対パスと事実)
+
+    ### Documentation lifecycle
+    - Persistent docs: (配置と既存規約)
+    - Decision records: (配置と既存規約)
+    - Temporary records: (配置、コミット可否、既存規約)
+    - Reference direction: (確認できた禁則や慣例)
+
+    ### Development and review
+    - Specification / TDD: (相対パスと事実)
+    - Review / verification: (相対パスと事実)
+    - Deployment safety: (相対パスと事実)
+
+    ### Supply chain
+    - Package ecosystems: (Node / Python / Ruby 等。設定ファイル付き)
+    - Lock files: (相対パス)
+    - GitHub Actions: (yes / no、相対パス)
+    - Docker: (yes / no、相対パス)
+
+    ### Uncommitted scratch candidates
+
+    | Path | Declared by project rules | Tracked | Ignored | Evidence |
+    |---|---|---|---|---|
+    | `tmp/` | yes / no | yes / no | yes / no | (規約または git の確認結果) |
 
     ## Docs Candidate Assessment
 

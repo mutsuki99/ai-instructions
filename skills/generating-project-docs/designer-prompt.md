@@ -21,18 +21,27 @@ Task tool (general-purpose):
 
     [investigator-prompt.md の出力をここに全文貼り付け]
 
+    ## Approved Convention Decisions
+
+    [無効なら「該当なし」。有効なら候補 ID、approved / deferred / rejected / already-covered、
+     導入先、適応方針を全文貼り付け]
+
     ## 設計ルール
 
     以下のルールは厳守してください。違反は却下されます。
 
     ### Anti-Template 原則
 
-    テンプレート (「全プロジェクトに必要な標準ドキュメント」) からスタートしてはならない。
-    調査レポートのみを入力とし、次の問いから出発すること:
+    ドキュメント構成をテンプレート (「全プロジェクトに必要な標準ドキュメント」) から
+    スタートしてはならない。調査レポートから次の問いに答えること:
 
     「コードを読むだけでは分からない、開発者や AI エージェントが知るべき情報は何か」
 
     この問いに答えられないトピックはドキュメント化しない。
+
+    Template 規約評価が有効な場合、approved 項目はユーザーが選択した規範要件として使ってよい。
+    template のファイル構成をコピーせず、既存の正本・文書構造へ統合する。already-covered は重複させず、
+    deferred / rejected と conflict report は提案ドキュメントへ含めない。
 
     **削除テスト**: 設計した各セクションについて以下を順に問う:
 
@@ -264,6 +273,8 @@ Task tool (general-purpose):
     - AGENTS.md + CLAUDE.md + README.md は常に提案に含める
     - docs/ 配下は 0 ファイルでも構わない (小規模プロジェクトの場合)
     - ファイル作成・編集は行わない。構造提案のみ出力する
+    - Approved Convention Decisions は approved 候補だけを既存の正本・文体・参照方向へ適応し、
+      deferred / rejected、conflict 解消作業、Scratch、template 絶対パスへの参照を含めない
     - generate モード (破棄→再作成) の場合、リネーム済みの旧ファイルの内容を
       参照・引用しない。調査レポートとコードベースのみを根拠とする
 ```
