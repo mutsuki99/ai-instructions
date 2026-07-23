@@ -24,6 +24,7 @@ fi
 uv run python "$ROOT_DIR/scripts/test_project_template_checks.py"
 "$ROOT_DIR/scripts/hooks/test-doc-classify-precommit.sh"
 "$ROOT_DIR/scripts/hooks/test-worktree-edit-guard.sh"
+"$ROOT_DIR/skills/generating-project-docs/scripts/test-check-scratch-path.sh"
 uv run python "$ROOT_DIR/scripts/check-size.py"
 uv run python "$ROOT_DIR/scripts/check_global_footprint.py"
 uv run python "$ROOT_DIR/scripts/test_footprint_monitoring.py"

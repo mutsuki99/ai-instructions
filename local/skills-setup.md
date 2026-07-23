@@ -77,7 +77,7 @@ ln -sf ../../skills/reviewing-global-rules .codex/skills/
 
 | スキル名 | 呼び出し名 | 配置 | 説明 |
 |---------|-----------|------|------|
-| generating-project-docs | `generating-project-docs` | グローバル可 | ドキュメント未整備のプロジェクトに AGENTS.md + README.md + docs/ を生成・拡充 |
+| generating-project-docs | `generating-project-docs` | グローバル可 | プロジェクト文書を生成・拡充し、任意で project-template 規約を評価・適応導入 |
 | reconstructing-commits | `reconstructing-commits` | グローバル可 | AI ツール起因の細切れコミットを目的単位へ再構成（前後の最終差分一致をハードガード） |
 | reviewing-global-rules | `reviewing-global-rules` | **本プロジェクト専用** | グローバルルール（`core.md` / `topics/**/*.md` / `entrypoints/*.md`）を 7 軸で段階レビュー。他プロジェクトでの起動禁止。 |
 

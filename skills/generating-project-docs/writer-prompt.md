@@ -25,6 +25,19 @@ Task tool (general-purpose):
     ### Approved Structure Proposal
     [全文貼り付け]
 
+    ### Current Target Document
+    [既存ファイルを更新する場合は対象ファイルの全文。
+     新規ファイルの場合は「新規」]
+
+    ### Approved Convention Decisions
+    [template 規約評価が無効なら「該当なし」。
+     有効ならこの担当ファイルに関係する候補 ID、approved / already-covered、
+     導入先、適応方針を貼り付ける。deferred / rejected は識別子と除外理由だけを貼り付ける]
+
+    ### Approved Template Excerpts
+    [approved 候補の出典パス、見出し、必要な条項だけを貼り付ける。
+     template 規約評価が無効、または担当ファイルに候補がなければ「該当なし」]
+
     ## 執筆ルール
 
     ### 言語
@@ -177,6 +190,20 @@ Task tool (general-purpose):
     - コード例は実際のプロジェクトから引用する (架空の例を書かない)
     - コマンド例はコピペで実行可能な形式にする
     - ファイルパスはプロジェクトルートからの相対パスで記載する
+
+    ### Template 規約導入ルール (評価有効時のみ)
+
+    - approved 候補だけを導入する。deferred / rejected 候補は本文へ含めない
+    - already-covered 候補は既存内容を維持し、同じ規約を重複して追加しない
+    - template の文章・ファイル構成を単純コピーしない
+    - Current Target Document の正本構造、見出し、用語、既定ブランチ、コマンドへ適応する
+    - プレースホルダ、初期セットアップ説明、削除可否の説明を最終文書へ残さない
+    - 規約と既存コード・設定・CI の conflict を解消する変更は書かない
+    - conflict report、`tmp/`、`.scratch/`、`.superpowers/` へのリンクを
+      永続化ドキュメント、ADR、README、AGENTS.md に書かない
+    - template の絶対パスや `~/.ai-instructions` を参照しない
+    - security の原則と supply-chain の実務手順を分離する場合も、
+      プロジェクト内の正本関係が自己完結するようにする
 
     ### 共通の禁止事項
 
