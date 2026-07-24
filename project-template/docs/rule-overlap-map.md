@@ -33,7 +33,7 @@
 | `communication` | 技術用語の直訳回避 | `scoped_adaptation` | template は文書・コメント向け短縮版 |
 | `git-workflow` | Git ブランチ・コミット・参照系コマンド | `scoped_adaptation` | 安全境界を共有し、template は導入用に簡略化 |
 | `pr-workflow` | PR 運用 | `scoped_adaptation` | 目的単位・説明責任・検証・ブランチ整理を共有 |
-| `sdd-tdd` | SDD / TDD | `scoped_adaptation` | 追跡の核を共有し、template はプロファイル別に軽量化 |
+| `sdd-tdd` | SDD / TDD | `scoped_adaptation` | 追跡の核を共有し、global は仕様外実装抑止を明示、template はプロファイル別に軽量化 |
 | `doc-lifecycle` | 3 層ドキュメント分類 | `scoped_adaptation` | 層の意味を共有し、template が具体的配置を定義 |
 | `review` | レビュー | `scoped_adaptation` | 人向け報告を共有し、各 scope が独自プロトコルを保持 |
 | `safety` | 想定外時の安全行動 | `semantic_parity` | 状態変更停止と read-only 調査の境界を共有 |
