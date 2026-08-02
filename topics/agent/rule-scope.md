@@ -35,6 +35,7 @@
 - `topics/ops/superpowers.md` … Superpowers (spec / plan) 運用（採用時のみ適用）
 - `topics/agent/safety.md` … 安全行動（read-only / 認証フロー / 入力ノイズ / 想定外中断 / 秘匿情報）
 - `topics/agent/tool-exec-report.md` … ツール実行の影響報告・選択質問
+- `topics/agent/monitoring-signal-precheck.md` … ポーリング/監視 arming 前のシグナル有効性チェック
 - `topics/agent/rule-scope.md`（本ファイル） … ルール適用範囲タグの定義・指示階級
 - `topics/agent/local-project-instructions.md` … ローカルプロジェクト指示の取り扱い
 - `topics/env/macos-colima.md` … macOS / colima 環境固有の挙動

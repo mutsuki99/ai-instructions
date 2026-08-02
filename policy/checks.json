@@ -26,6 +26,7 @@
     "topics/agent/safety.md",
     "topics/agent/rule-scope.md",
     "topics/agent/local-project-instructions.md",
+    "topics/agent/monitoring-signal-precheck.md",
     "topics/env/macos-colima.md",
     "entrypoints/codex-AGENTS.md",
     "entrypoints/claude-CLAUDE.md",
@@ -166,10 +167,10 @@
           ]
         },
         "review": {
-          "decision": "synchronized",
-          "rationale": "トレードオフ時の品質優先順位を両スコープで同一に保つ。",
+          "decision": "no_change_needed",
+          "rationale": "core.md への今回の変更はポーリング/監視 arming 前チェックの Always-on rules 追加であり、品質優先順位（セキュリティ＞正しさ＞保守性＞速度）の記載・順序には影響しない。template 側 (AGENTS.md / development.md) の同順位表記は変更不要と確認した。",
           "digests": {
-            "global": "7123590bd1b297d449ee7f7d59c6f65db5c1800da023d7ae7a0292f46ef8069b",
+            "global": "33a806e1ae657acb16398b1355a6d8c5662ee7e61773f57b3e1a3954567811e5",
             "template": "184e843dda3671bca35ee54ad532d985598d79455e1e1cc91c126cc02036af26"
           }
         }
