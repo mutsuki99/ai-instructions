@@ -13,6 +13,7 @@
 - ファイル編集や `git add` の前に `git branch --show-current` で現在ブランチ名を確認する。
 - 現在ブランチが `main` / `master`、または今回タスクと不一致の場合は、**作業ブランチを作成または切り替えてから着手**する。
 - 作業ブランチは `main` / `master` / ユーザー指定リリースブランチの最新コミットから作成する（作成前に `fetch` + `pull --ff-only` で同期）。 [verify-first]
+- 作業ブランチ名がタスク内容を説明しているか確認する。AI ツールの自動採番名のままなら `topics/git/branching.md` に従いリネームしてから編集・`push`・PR 作成へ進む。 [verify-first]
 - main/master へのマージは **PR 経由を推奨** とする。直接マージが必要な場合はプロジェクトのルールファイル（AGENTS.md 等）で明示すること。 [default]
 
 ### 参照構造

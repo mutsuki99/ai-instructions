@@ -221,6 +221,7 @@
           "mode": "scoped_adaptation",
           "shared_invariants": [
             "編集前のブランチ確認、worktree 内編集境界、コミット時のシェル安全を維持する。",
+            "作業ブランチ名がタスク内容を説明していることを確認し、説明できない自動生成名はリネームする。",
             "read-only コマンドは固定 prefix から開始し、複合コマンドを分割する。"
           ],
           "global_only": [
@@ -234,11 +235,11 @@
           ]
         },
         "review": {
-          "decision": "intentional_difference",
-          "rationale": "安全境界は共有するが、template には導入用の簡略手順だけを置く。",
+          "decision": "synchronized",
+          "rationale": "自動採番ブランチ名の判定を構造パターンから意味判定へ変更し、確認点を編集前・初回 push 前・PR 作成前へ拡張した共有意味を両 scope へ反映した。検出パターン例と push 済みブランチの承認手順は global のみに残した。",
           "digests": {
-            "global": "24ff5caf789d95cd9a5e769fc5ce1cc3d311a238c7468c7ee929323be1cf71dd",
-            "template": "331435e3ca8de3c41f8f577ccdee3590e9530ee3d92cbf2433685694413cf183"
+            "global": "f8d3496cc569480aa7250029649553cb77169e63ea611193c9521d7421c29587",
+            "template": "da098c5f72c068fc764fd990e38c1a5bb9bb80c2e3ba35207c1a241af7301376"
           }
         }
       },
@@ -254,7 +255,8 @@
           "mode": "scoped_adaptation",
           "shared_invariants": [
             "PR を目的・論理単位でレビュー可能な大きさに保ち、本文に背景、変更、影響、検証結果を残す。",
-            "マージ後に不要なリモート作業ブランチを削除する。"
+            "マージ後に不要なリモート作業ブランチを削除する。",
+            "PR 作成前に作業ブランチ名が PR の目的を説明していることを確認する。"
           ],
           "global_only": [
             "AI 作成表示、投稿 URL 報告、gh を使うエージェント実行手順を扱う。"
@@ -267,11 +269,11 @@
           ]
         },
         "review": {
-          "decision": "intentional_difference",
-          "rationale": "PR の目的単位、説明責任、検証、ブランチ整理を共有し、global だけが AI 投稿手順を持つ。",
+          "decision": "synchronized",
+          "rationale": "PR 作成前のブランチ名確認を共有 invariant として両 scope に追加した。gh を使う投稿手順とリネーム手順の詳細は global 側の参照に留めた。",
           "digests": {
-            "global": "58512aac0de905b2df88116920b9b12b6926101f434ccc99e4a91455e35abecc",
-            "template": "ec24cd8b2555dabe99ef48727823b9ee64d9aa0b953d716080cabf9cf9dccec5"
+            "global": "9c7fef6a46c9698528c10e0bee17f0abfc1d21370be5c8193db3caa73dd4e779",
+            "template": "f7a1f613cbadeec370ff5cfbed59ba8280c5f976c27745038dbaa7660055d840"
           }
         }
       },
@@ -368,11 +370,11 @@
           ]
         },
         "review": {
-          "decision": "intentional_difference",
-          "rationale": "人向け重大度と報告要素は共有し、template 独自の多層レビューを維持する。",
+          "decision": "no_change_needed",
+          "rationale": "template git.md の変更はブランチ命名の判定基準のみで、人向け重大度と報告要素の共有意味に影響しないため global 側の変更は不要だった。",
           "digests": {
             "global": "fc0247c15620c201017924d3e387b198ab523d57a4804bbe40028757663427bc",
-            "template": "639e18cb0ac4f48cf7d5bf399de9a5e40207c3798fae1db8f1aa2dd061a28456"
+            "template": "ea110b4e2c63329287033549c661166016ff50f8501349d1a3a6ee19bf0af369"
           }
         }
       },

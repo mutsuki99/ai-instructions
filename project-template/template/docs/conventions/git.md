@@ -5,8 +5,8 @@
 - `main`（または `master`）へ**直接 push しない**。必ず作業ブランチを切る。
 - 作業ブランチ名は **`<type>/<scope>`** 形式（例: `feat/login`, `fix/null-guard`, `docs/adr-update`）。
   `<type>` は下記コミット規約の type に準じる。
-- AI ツールが自動生成した無意味なブランチ名（例: `claude/<adj>-<noun>-<hex>`）は、
-  意味のある名前へ `git branch -m` でリネームしてから作業する。
+- AI ツールが自動生成したブランチ名は、その名前だけでタスクを説明できるか確認し、説明できなければ
+  意味のある名前へ `git branch -m` でリネームする。確認は編集開始前・初回 push 前・PR 作成前に行う。
 - 編集前に現在ブランチを確認する: `git branch --show-current`。
   `main` / `master` 上、または今回のタスクと無関係なブランチなら作業ブランチへ切り替える。
 - linked worktree で作業する場合は、`git rev-parse --show-toplevel` で現在の worktree ルートを確認し、
