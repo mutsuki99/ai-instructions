@@ -5,6 +5,7 @@
     "CLAUDE.md",
     "core.md",
     "topics/lang/communication.md",
+    "topics/lang/datetime.md",
     "topics/git/workflow.md",
     "topics/git/branching.md",
     "topics/git/write-operations.md",
@@ -168,9 +169,9 @@
         },
         "review": {
           "decision": "no_change_needed",
-          "rationale": "core.md への今回の変更はポーリング/監視 arming 前チェックの Always-on rules 追加であり、品質優先順位（セキュリティ＞正しさ＞保守性＞速度）の記載・順序には影響しない。template 側 (AGENTS.md / development.md) の同順位表記は変更不要と確認した。",
+          "rationale": "core.md への今回の変更は日時の TZ 明示条項を Always-on rules へ追加し、Personal defaults にあった macOS / colima 参照の重複行を削除したものであり、品質優先順位（セキュリティ＞正しさ＞保守性＞速度）の記載・順序には影響しない。template 側 (AGENTS.md L50 / development.md §1) の同順位表記が現行のまま維持されていることを確認した。",
           "digests": {
-            "global": "33a806e1ae657acb16398b1355a6d8c5662ee7e61773f57b3e1a3954567811e5",
+            "global": "7f697075cceb0c3b23372ab49f89481d3a3ddff51de667c5bb71b2b02544f230",
             "template": "184e843dda3671bca35ee54ad532d985598d79455e1e1cc91c126cc02036af26"
           }
         }

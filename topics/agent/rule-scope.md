@@ -20,6 +20,7 @@
 
 ## Index（トピック別詳細）
 - `topics/lang/communication.md` … 言語・性格・表記方針
+- `topics/lang/datetime.md` … 日時表記のタイムゾーン明示・既定 TZ
 - `topics/git/workflow.md` … Git 運用の入口・責務インデックス（詳細は workflow.md 冒頭の参照図）
 - `topics/git/branching.md` … ブランチ作成 / 分岐前同期 / push 前確認 / 作業完了後整理
 - `topics/git/commit-messages.md` … Conventional Commits 日本語運用 / 必須メタ情報

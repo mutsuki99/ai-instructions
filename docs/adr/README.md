@@ -36,6 +36,7 @@
 | 2026-07-23 | [cross-scope 規約レビューの意味契約](2026-07-23-cross-scope-rule-review-design.md) | Accepted | global/template の意味境界を定期レビュー |
 | 2026-07-23 | [generating-project-docs の template 規約評価](2026-07-23-generating-project-docs-template-adoption.md) | Accepted | オプトイン評価・矛盾保留・非コミット Scratch |
 | 2026-07-31 | [ポーリング/監視 arming 前のシグナル有効性チェック](2026-07-31-monitoring-signal-precheck-design.md) | Accepted | 実装済み |
+| 2026-08-13 | [日時のタイムゾーン明示の必須化](2026-08-13-timezone-explicitness-design.md) | Accepted | 実装済み |
 
 ## Maintenance
 
