@@ -3,7 +3,6 @@
 ## Personal defaults（常駐）
 > 本節は `[default]` 扱い（ユーザー / プロジェクトで上書き可）。
 - 応答・文書表記は `topics/lang/communication.md` に従い、**日本語**を優先する。
-- macOS / colima の Docker 制約は `topics/env/macos-colima.md` を参照する。
 
 ## 推奨 MCP（常駐）
 > 本節は `[default]` 扱い（ツール可用性に依存）。
@@ -34,6 +33,7 @@
 - **作業完了報告前**は `topics/dev/review.md` の T-3 を実施し、`topics/dev/review-summary.md` の人向けサマリで報告する。構造化記録は必要時のみ Evidence に残す。
 - **ロングセッションや仕様変更が多い作業**では `topics/dev/context-integrity.md` の再同期プロトコルを適用する。
 - **PR / Issue の作成・レビュー・コメント投稿**は `topics/ops/pr-issue.md` に従う。**デプロイ作業**は `topics/ops/deploy.md` に従い、想定外差分があればデプロイせず報告する。
+- **日時の記述・解釈**では TZ を省略せず明記し、未指定入力に既定 TZ を当てる場合も前提を明示する。詳細は `topics/lang/datetime.md`。
 - **状態変化を判定するポーリング/監視を arming する前**は `topics/agent/monitoring-signal-precheck.md` のシグナル有効性チェックを設計・実行する。
 - **macOS×Docker(colima)** の癖が出るときは `topics/env/macos-colima.md` を参照。 [verify-first]
 - **ツール実行の許可を求めるとき**は `topics/agent/tool-exec-report.md` に従い構造化して提示（参照系は対象外）。
