@@ -7,11 +7,12 @@
 - 通常のプロジェクト指示を置換せず、ローカル環境値や手順を補足するために read-only で読む。
 
 ## 適用手順
-- プロジェクト指示（`AGENTS.md` / `CLAUDE.md` 等）を読んだ後、プロジェクトルートまたはリポジトリルートに `CLAUDE.local.md` が存在するか確認する。
-- 存在する場合は、非公開ローカル環境指示として追加で読む。
-- 存在しない場合は続行し、内容やローカル値を推測しない。必要な値はユーザーに確認する。
-- 探索順は、現在のプロジェクトルート → 現在のリポジトリルート → 同一リポジトリの default branch worktree とする。現在の worktree に無い場合だけ `git worktree list` で次候補を確認する。
-- 同順位の候補が複数ある、default branch worktree を一意に決められない、または候補間で内容が競合する場合は結合・推測せず、候補を示してユーザーに確認する。
+- プロジェクト指示（`AGENTS.md` / `CLAUDE.md` 等）を読んだ後、最初の実質的アクション前に本節の探索を完了する。
+- Codex-managed worktree では、Git 管理外の `CLAUDE.local.md` は `.worktreeinclude` に指定されない限り Local checkout からコピーされない。現在の worktree に無いことだけで、プロジェクト全体にも存在しないと判定しない。
+- 探索順は、現在のプロジェクトルート → 現在のリポジトリルート → 同一リポジトリの primary worktree（Codex App の Local checkout）とする。現在の worktree に無い場合は、`git rev-parse --git-common-dir` と `git worktree list --porcelain` で primary worktree の候補を一意に確認する。
+- 最初に見つかった `CLAUDE.local.md` を、非公開ローカル環境指示として read-only で読む。
+- 全候補に存在しない場合は続行し、内容やローカル値を推測しない。必要な値はユーザーに確認する。
+- 同順位の候補が複数ある、primary worktree を一意に決められない、または候補間で内容が競合する場合は結合・推測せず、候補を示してユーザーに確認する。
 
 ## Codex discovery との関係
 - Codex の自動 discovery は、同階層で `AGENTS.override.md` / `AGENTS.md` / fallback 名のうち最初の 1 ファイルだけを採用する。
