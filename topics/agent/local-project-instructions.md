@@ -8,16 +8,16 @@
 
 ## 適用手順
 - プロジェクト指示（`AGENTS.md` / `CLAUDE.md` 等）を読んだ後、最初の実質的アクション前に本節の探索を完了する。
-- Codex-managed worktree では、Git 管理外の `CLAUDE.local.md` は `.worktreeinclude` に指定されない限り Local checkout からコピーされない。現在の worktree に無いことだけで、プロジェクト全体にも存在しないと判定しない。
-- 探索順は、現在のプロジェクトルート → 現在のリポジトリルート → 同一リポジトリの primary worktree（Codex App の Local checkout）とする。現在の worktree に無い場合は、`git rev-parse --git-common-dir` と `git worktree list --porcelain` で primary worktree の候補を一意に確認する。
+- worktree を作成するツールが `.worktreeinclude` をサポートする場合でも、Git 管理外の `CLAUDE.local.md` は明示されなければ元の checkout から引き継がれないことがある。現在の worktree に無いことだけで、プロジェクト全体にも存在しないと判定しない。
+- 探索順は、現在のプロジェクトルート → 現在のリポジトリルート → 同一リポジトリの primary worktree（元の checkout）とする。現在の worktree に無い場合は、`git rev-parse --git-common-dir` と `git worktree list --porcelain` で primary worktree の候補を一意に確認する。
 - 最初に見つかった `CLAUDE.local.md` を、非公開ローカル環境指示として read-only で読む。
 - 全候補に存在しない場合は続行し、内容やローカル値を推測しない。必要な値はユーザーに確認する。
 - 同順位の候補が複数ある、primary worktree を一意に決められない、または候補間で内容が競合する場合は結合・推測せず、候補を示してユーザーに確認する。
 
-## Codex discovery との関係
-- Codex の自動 discovery は、同階層で `AGENTS.override.md` / `AGENTS.md` / fallback 名のうち最初の 1 ファイルだけを採用する。
-- `CLAUDE.local.md` を fallback 名に入れても、同階層に `AGENTS.override.md` や `AGENTS.md` があれば自動では読まれない。
-- この規約では、`CLAUDE.local.md` を自動 discovery ではなく、プロジェクト指示読後の read-only 補足として扱う。
+## 自動 discovery との関係
+- プロジェクト指示の自動 discovery の候補名と優先順位はエージェントごとに異なる。`AGENTS.override.md` / `AGENTS.md` / fallback 名から 1 ファイルだけを採用する実装では、`CLAUDE.local.md` を fallback 名にしても先順位のファイルがあれば読まれない。
+- `.worktreeinclude` によるファイルの引継ぎは、その内容が自動で読まれることを保証しない。
+- この規約では、特定エージェントの自動 discovery に依存せず、`CLAUDE.local.md` をプロジェクト指示読後の read-only 補足として明示的に読む。
 
 ## 機密・永続化制約
 - `CLAUDE.local.md` の内容はローカル環境固有値（AWS profile 名、ローカルパス、内部 URL 等）を含み得る非公開情報として扱う。

@@ -72,6 +72,14 @@ def write_fixture(root: Path) -> None:
     (component / "AGENTS.md").write_text("# component\n", encoding="utf-8")
     (template / "AGENTS.md").write_text("# template\n", encoding="utf-8")
     (template / "CLAUDE.md").symlink_to("AGENTS.md")
+    (template / ".gitignore").write_text(
+        "CLAUDE.local.md\n", encoding="utf-8"
+    )
+    (template / ".worktreeinclude").write_text(
+        "# 対応ツールが作成する worktree へ引き継ぐファイル\n"
+        "CLAUDE.local.md\n",
+        encoding="utf-8",
+    )
     (template / "README.md").write_text(
         "# template\n\n[docs](docs/README.md)\n", encoding="utf-8"
     )
@@ -99,6 +107,8 @@ def write_fixture(root: Path) -> None:
             "copy_root": "project-template/template",
             "required_files": [
                 "AGENTS.md",
+                "template/.gitignore",
+                "template/.worktreeinclude",
                 "template/AGENTS.md",
                 "template/README.md",
                 "template/docs/README.md",
@@ -207,6 +217,59 @@ def test_missing_required_file() -> None:
         write_fixture(root)
         (root / "project-template" / "template" / "README.md").unlink()
         assert_result(run_checker(root), succeeds=False, contains="必須ファイル")
+
+
+def test_missing_worktreeinclude_file() -> None:
+    with tempfile.TemporaryDirectory() as tmp:
+        root = Path(tmp)
+        write_fixture(root)
+        (root / "project-template" / "template" / ".worktreeinclude").unlink()
+        assert_result(
+            run_checker(root),
+            succeeds=False,
+            contains="template/.worktreeinclude",
+        )
+
+
+def test_missing_worktreeinclude_entry() -> None:
+    with tempfile.TemporaryDirectory() as tmp:
+        root = Path(tmp)
+        write_fixture(root)
+        include = root / "project-template" / "template" / ".worktreeinclude"
+        include.write_text("# コメントのみ\n", encoding="utf-8")
+        assert_result(
+            run_checker(root),
+            succeeds=False,
+            contains="CLAUDE.local.md を必須項目",
+        )
+
+
+def test_extra_worktreeinclude_entry() -> None:
+    with tempfile.TemporaryDirectory() as tmp:
+        root = Path(tmp)
+        write_fixture(root)
+        include = root / "project-template" / "template" / ".worktreeinclude"
+        include.write_text(
+            "CLAUDE.local.md\n.env\n", encoding="utf-8"
+        )
+        assert_result(
+            run_checker(root),
+            succeeds=False,
+            contains="追加項目",
+        )
+
+
+def test_worktreeinclude_entry_not_ignored() -> None:
+    with tempfile.TemporaryDirectory() as tmp:
+        root = Path(tmp)
+        write_fixture(root)
+        gitignore = root / "project-template" / "template" / ".gitignore"
+        gitignore.write_text(".env\n", encoding="utf-8")
+        assert_result(
+            run_checker(root),
+            succeeds=False,
+            contains=".gitignore にも必要",
+        )
 
 
 def test_wrong_required_symlink() -> None:
@@ -434,6 +497,53 @@ def test_scope_glob_boundary() -> None:
         )
 
 
+def add_relationship_coverage_invariant(
+    root: Path,
+    *,
+    template_files: list[str] | None = None,
+) -> None:
+    config_path = root / "policy" / "checks.json"
+    config = json.loads(config_path.read_text(encoding="utf-8"))
+    config["cross_scope_checks"]["stable_invariants"].append(
+        {
+            "id": "quality-priority-coverage",
+            "relationship_id": "quality-priority",
+            "type": "relationship_file_coverage",
+            "files": {
+                "global": ["core.md"],
+                "template": template_files
+                or ["project-template/template/docs/development.md"],
+            },
+        }
+    )
+    config_path.write_text(
+        json.dumps(config, ensure_ascii=False), encoding="utf-8"
+    )
+
+
+def test_relationship_file_coverage() -> None:
+    with tempfile.TemporaryDirectory() as tmp:
+        root = Path(tmp)
+        write_fixture(root)
+        add_relationship_coverage_invariant(root)
+        assert_result(run_checker(root), succeeds=True, contains="[OK]")
+
+
+def test_relationship_file_coverage_drift() -> None:
+    with tempfile.TemporaryDirectory() as tmp:
+        root = Path(tmp)
+        write_fixture(root)
+        add_relationship_coverage_invariant(
+            root,
+            template_files=["project-template/template/AGENTS.md"],
+        )
+        assert_result(
+            run_checker(root),
+            succeeds=False,
+            contains="relationship coverage が不足",
+        )
+
+
 def test_unknown_stable_invariant_relationship() -> None:
     with tempfile.TemporaryDirectory() as tmp:
         root = Path(tmp)
@@ -500,6 +610,10 @@ def main() -> int:
     tests = [
         test_valid_fixture,
         test_missing_required_file,
+        test_missing_worktreeinclude_file,
+        test_missing_worktreeinclude_entry,
+        test_extra_worktreeinclude_entry,
+        test_worktreeinclude_entry_not_ignored,
         test_wrong_required_symlink,
         test_forbidden_local_path,
         test_broken_markdown_link,
@@ -516,6 +630,8 @@ def main() -> int:
         test_invalid_contract_mode,
         test_empty_scope_globs,
         test_scope_glob_boundary,
+        test_relationship_file_coverage,
+        test_relationship_file_coverage_drift,
         test_unknown_stable_invariant_relationship,
         test_json_snapshot,
         test_allow_review_pending,

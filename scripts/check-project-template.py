@@ -161,6 +161,45 @@ def check_sensitive_content(config: dict, component: Path, errors: list[str]) ->
                     )
 
 
+def active_pattern_lines(path: Path) -> list[str]:
+    return [
+        line
+        for raw in path.read_text(encoding="utf-8").splitlines()
+        if (line := raw.strip()) and not line.startswith("#")
+    ]
+
+
+def check_worktreeinclude(copy_root: Path, errors: list[str]) -> None:
+    include_path = copy_root / ".worktreeinclude"
+    gitignore_path = copy_root / ".gitignore"
+    if not include_path.is_file() or not gitignore_path.is_file():
+        return
+
+    required_entry = "CLAUDE.local.md"
+    entries = active_pattern_lines(include_path)
+    if required_entry not in entries:
+        errors.append(
+            ".worktreeinclude は CLAUDE.local.md を必須項目として含めてください"
+        )
+
+    extra_entries = [entry for entry in entries if entry != required_entry]
+    if extra_entries:
+        errors.append(
+            ".worktreeinclude のテンプレート既定値に追加項目があります: "
+            f"{', '.join(extra_entries)}"
+        )
+    if entries.count(required_entry) > 1:
+        errors.append(
+            ".worktreeinclude の CLAUDE.local.md 項目が重複しています"
+        )
+
+    ignored_entries = set(active_pattern_lines(gitignore_path))
+    if required_entry not in ignored_entries:
+        errors.append(
+            ".worktreeinclude の CLAUDE.local.md は .gitignore にも必要です"
+        )
+
+
 def expand_globs(
     patterns: list[str],
     *,
@@ -386,8 +425,12 @@ def check_cross_scope_reviews(
 def check_stable_invariants(
     config: dict,
     relationship_ids: set[str],
+    relationship_snapshots: list[dict],
     errors: list[str],
 ) -> None:
+    snapshots_by_id = {
+        snapshot["id"]: snapshot for snapshot in relationship_snapshots
+    }
     for invariant in config.get("stable_invariants", []):
         invariant_id = invariant.get("id", "stable-invariant")
         relationship_id = invariant.get("relationship_id")
@@ -397,6 +440,41 @@ def check_stable_invariants(
                 f"{relationship_id or '<未設定>'}"
             )
         invariant_type = invariant.get("type")
+        if invariant_type == "relationship_file_coverage":
+            files = invariant.get("files", {})
+            if not isinstance(files, dict):
+                errors.append(
+                    f"[{invariant_id}] relationship coverage の files が未定義です"
+                )
+                continue
+            snapshot = snapshots_by_id.get(relationship_id)
+            if snapshot is None:
+                continue
+            for scope in ("global", "template"):
+                expected = files.get(scope)
+                if not isinstance(expected, list) or not expected:
+                    errors.append(
+                        f"[{invariant_id}] relationship coverage の "
+                        f"{scope} files が未定義です"
+                    )
+                    continue
+                if any(
+                    not isinstance(path, str) or not path.strip()
+                    for path in expected
+                ):
+                    errors.append(
+                        f"[{invariant_id}] relationship coverage の "
+                        f"{scope} files に不正な値があります"
+                    )
+                    continue
+                actual = set(snapshot[f"{scope}_files"])
+                missing = sorted(set(expected) - actual)
+                if missing:
+                    errors.append(
+                        f"[{invariant_id}] relationship coverage が不足しています: "
+                        f"{scope} -> {', '.join(missing)}"
+                    )
+            continue
         if invariant_type != "ordered_markers":
             errors.append(
                 f"[{invariant_id}] 未対応の安定不変条件 type です: {invariant_type}"
@@ -481,6 +559,7 @@ def main() -> int:
         check_symlinks(copy_root, errors)
         check_markdown_links(copy_root, errors)
         check_sensitive_content(template_config, component, errors)
+        check_worktreeinclude(copy_root, errors)
         relationship_ids, relationship_snapshots = check_cross_scope_reviews(
             cross_scope_config,
             errors,
@@ -489,6 +568,7 @@ def main() -> int:
         check_stable_invariants(
             cross_scope_config,
             relationship_ids,
+            relationship_snapshots,
             errors,
         )
 

@@ -1,0 +1,3 @@
+# 対応ツールが作成する worktree へ引き継ぐ Git 管理外ファイル。
+# 追加時は .gitignore と docs/conventions/git.md を同時に確認する。
+CLAUDE.local.md

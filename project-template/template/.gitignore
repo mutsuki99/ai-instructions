@@ -6,6 +6,7 @@ tmp/
 # === AI / 開発ツールの作業領域 ===
 .serena/
 .claude/
+# .worktreeinclude の必須対象。実体は Git 管理外のまま保持する。
 CLAUDE.local.md
 
 # === ローカル環境変数・秘密情報 ===

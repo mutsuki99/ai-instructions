@@ -75,6 +75,11 @@ review pending を引き続き ERROR とし、digest だけを未確認で更新
 これらは `review.decision` では免除できない。安定不変条件自体を変更する場合は、両 scope の規約、
 対応表、policy、テストを同じ変更で更新する。
 
+relationship から監視対象ファイルが脱落すること自体を防ぐ契約には、`stable_invariants` の
+`relationship_file_coverage` を使う。`files.global` / `files.template` に必須のリポジトリ相対パスを列挙し、
+relationship の展開結果が全パスを含むことを検証する。共有規約の新規登録時は、意味の安定性が
+ファイル対応の維持に依存するか確認し、依存する場合は同じ変更で coverage invariant と回帰テストを追加する。
+
 ## project-template コンポーネント
 
 - コンポーネント保守文書は `project-template/AGENTS.md` / `project-template/README.md` / `project-template/docs/` に置く。

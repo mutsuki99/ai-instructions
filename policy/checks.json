@@ -70,6 +70,7 @@
       "README.md",
       "docs/rule-overlap-map.md",
       "template/.gitignore",
+      "template/.worktreeinclude",
       "template/AGENTS.md",
       "template/README.md",
       "template/docs/README.md",
@@ -169,10 +170,10 @@
         },
         "review": {
           "decision": "no_change_needed",
-          "rationale": "core.md への今回の変更は CLAUDE.local.md の worktree 横断探索を Always-on rules で確実に起動するものであり、品質優先順位（セキュリティ＞正しさ＞保守性＞速度）の記載・順序には影響しない。template 側 (AGENTS.md L50 / development.md §1) の同順位表記が現行のまま維持されていることを確認した。",
+          "rationale": "template AGENTS.md にエージェント非依存のローカル指示読込を追加したが、品質優先順位の記載・順序には影響しない。global と template の同順位表記が維持されていることを確認した。",
           "digests": {
             "global": "e5ac811feb9d67c5ff539a64636a0b39d9dfb1388ed2f5bc8b5fc75d6a25684a",
-            "template": "184e843dda3671bca35ee54ad532d985598d79455e1e1cc91c126cc02036af26"
+            "template": "61d1ed80a8e1d7252b609ec6eaaa7ab52d26301be619422144f7f0c7347cfc59"
           }
         }
       },
@@ -202,10 +203,10 @@
         },
         "review": {
           "decision": "intentional_difference",
-          "rationale": "template はコピー先向けの短縮版とし、グローバル側のエージェント運用詳細を含めない。",
+          "rationale": "template AGENTS.md の追加はローカル指示の取扱いに限定され、技術用語の表記規約へ影響しない。template は引き続きコピー先向けの短縮版とする。",
           "digests": {
             "global": "a7d82e07a806ed8b6cd1655f18dce8dc22c751c59b0a25cea44cb82ef03c0834",
-            "template": "ce1f031ad4063530cbba101b7454837af52a209acbe214c4635ea7d9906d586f"
+            "template": "7ceae841f846e00d4d76fac26fc1251bc02c690a0284a3a786a5c04b21bf0d69"
           }
         }
       },
@@ -236,11 +237,51 @@
           ]
         },
         "review": {
-          "decision": "synchronized",
-          "rationale": "自動採番ブランチ名の判定を構造パターンから意味判定へ変更し、確認点を編集前・初回 push 前・PR 作成前へ拡張した共有意味を両 scope へ反映した。検出パターン例と push 済みブランチの承認手順は global のみに残した。",
+          "decision": "no_change_needed",
+          "rationale": "template の Git 規約へ .worktreeinclude の運用を追加したが、登録済みのブランチ・コミット・参照系コマンドの共有 invariant は変更していない。ツール固有手順を転記していないことも確認した。",
           "digests": {
             "global": "f8d3496cc569480aa7250029649553cb77169e63ea611193c9521d7421c29587",
-            "template": "da098c5f72c068fc764fd990e38c1a5bb9bb80c2e3ba35207c1a241af7301376"
+            "template": "5f1e50032253f1a85267bf29745f826d6cc742e3d5d651a38060111baf558f70"
+          }
+        }
+      },
+      {
+        "id": "local-project-instructions",
+        "global_globs": [
+          "core.md",
+          "topics/agent/local-project-instructions.md"
+        ],
+        "template_globs": [
+          "project-template/template/.gitignore",
+          "project-template/template/.worktreeinclude",
+          "project-template/template/AGENTS.md",
+          "project-template/template/README.md",
+          "project-template/template/docs/conventions/git.md"
+        ],
+        "contract": {
+          "mode": "scoped_adaptation",
+          "shared_invariants": [
+            "通常のプロジェクト指示を読んだ後、最初の実質的アクション前に CLAUDE.local.md を明示的に探索し、通常規約を置換しない非公開の補足指示として read-only で読む。",
+            "現在の worktree に無いことだけで不在と判断せず、Git 管理外の機密性を保ち、内容やローカル固有値を推測・永続化しない。"
+          ],
+          "global_only": [
+            "Git コマンドによる primary worktree の特定、詳細な探索順序、候補競合時の確認手順を定義する。",
+            "エージェントごとに異なる自動 discovery の制約を説明する。"
+          ],
+          "template_only": [
+            "CLAUDE.local.md だけを必須既定値とする .worktreeinclude と .gitignore の対応、およびコピー先での追加判断基準を定義する。"
+          ],
+          "forbidden_transfer": [
+            "CLAUDE.local.md の実体・具体値や、環境変数・キャッシュ・生成物などの広いパターンを template へ転記しない。",
+            "特定エージェントの UI や自動 discovery 実装を template の必須手順にしない。"
+          ]
+        },
+        "review": {
+          "decision": "synchronized",
+          "rationale": "グローバル側のローカル指示読込規約を、template 側ではエージェント非依存の常駐ルールと最小許可リストとして適応した。探索の詳細手順は global に、コピー先での管理基準は template に分離した。",
+          "digests": {
+            "global": "3bafd5db9889d441f1c5a6234a6d6e2f48388825793c3929e00b913136578dcc",
+            "template": "098f2dbace58e1da483c8ee9ccd14ebd78bf2f240e5eb6510b13d538a09703ee"
           }
         }
       },
@@ -270,11 +311,11 @@
           ]
         },
         "review": {
-          "decision": "synchronized",
-          "rationale": "PR 作成前のブランチ名確認を共有 invariant として両 scope に追加した。gh を使う投稿手順とリネーム手順の詳細は global 側の参照に留めた。",
+          "decision": "no_change_needed",
+          "rationale": "template git.md の追加は .worktreeinclude の運用に限定され、PR の目的単位・説明責任・検証・ブランチ整理の共有 invariant へ影響しない。",
           "digests": {
             "global": "9c7fef6a46c9698528c10e0bee17f0abfc1d21370be5c8193db3caa73dd4e779",
-            "template": "f7a1f613cbadeec370ff5cfbed59ba8280c5f976c27745038dbaa7660055d840"
+            "template": "f0f3ab289a6d42368a53c7c131a4f653448042abe1495f3ec9449fae0408e212"
           }
         }
       },
@@ -338,10 +379,10 @@
         },
         "review": {
           "decision": "intentional_difference",
-          "rationale": "3 層の意味は共有し、template 側だけがコピー先の具体的配置を定義する。",
+          "rationale": "template AGENTS.md の追加はローカル指示の取扱いに限定され、3 層の意味やコピー先の文書配置へ影響しない。",
           "digests": {
             "global": "12dace94daae1292bcaf6fddf8f33d2caa97304fb4b1cd6046f573da9c625de7",
-            "template": "2db08767ef4bfa6b12dce9924c17303c8d0d3ec161d251fb128a22c4cf658295"
+            "template": "eb1f1a1d1d9790d4fa85a0f813fee642b6dc36803c44802f8a4e42e8e66d515a"
           }
         }
       },
@@ -372,10 +413,10 @@
         },
         "review": {
           "decision": "no_change_needed",
-          "rationale": "template git.md の変更はブランチ命名の判定基準のみで、人向け重大度と報告要素の共有意味に影響しないため global 側の変更は不要だった。",
+          "rationale": "template git.md の追加は .worktreeinclude の運用に限定され、人向け重大度と報告要素の共有意味に影響しないため global 側の変更は不要だった。",
           "digests": {
             "global": "fc0247c15620c201017924d3e387b198ab523d57a4804bbe40028757663427bc",
-            "template": "ea110b4e2c63329287033549c661166016ff50f8501349d1a3a6ee19bf0af369"
+            "template": "d6f261dd93052d9069b56587d2b676bf005b54c1ded57856ccb459c9f0ba7d23"
           }
         }
       },
@@ -439,10 +480,10 @@
         },
         "review": {
           "decision": "synchronized",
-          "rationale": "コミット可能な成果物へ秘匿情報を混入させず、必要な値を抽象化する原則を共有する。",
+          "rationale": "template AGENTS.md にローカル固有値の永続化禁止を追加し、コミット可能な成果物へ秘匿情報を混入させない共有原則と整合させた。",
           "digests": {
             "global": "d18a0e8c178170f2fd0f88a1c26b747864e31712c32a2ae4a0469632f9b56883",
-            "template": "de275c6f2a56e616c58b70baff22e26c0ad5463487f896f875ade252ed363395"
+            "template": "3f70566b7da0b7933c7330b2dadd29bee0c971a12601512dc1121111fbc042b2"
           }
         }
       },
@@ -532,6 +573,58 @@
             "2. **正しさ**",
             "3. **保守性**",
             "4. **速度**"
+          ]
+        }
+      },
+      {
+        "id": "local-project-instructions-coverage",
+        "relationship_id": "local-project-instructions",
+        "type": "relationship_file_coverage",
+        "files": {
+          "global": [
+            "core.md",
+            "topics/agent/local-project-instructions.md"
+          ],
+          "template": [
+            "project-template/template/.gitignore",
+            "project-template/template/.worktreeinclude",
+            "project-template/template/AGENTS.md",
+            "project-template/template/README.md",
+            "project-template/template/docs/conventions/git.md"
+          ]
+        }
+      },
+      {
+        "id": "local-project-instructions-markers",
+        "relationship_id": "local-project-instructions",
+        "type": "ordered_markers",
+        "files": {
+          "core.md": [
+            "CLAUDE.local.md",
+            "最初の実質的アクション前",
+            "read-only"
+          ],
+          "topics/agent/local-project-instructions.md": [
+            "最初の実質的アクション前",
+            ".worktreeinclude",
+            "primary worktree",
+            "自動 discovery",
+            "永続化制約"
+          ],
+          "project-template/template/AGENTS.md": [
+            "**ローカル指示**",
+            "最初の実質的アクション前",
+            "CLAUDE.local.md",
+            "元 checkout",
+            "read-only",
+            "推測せず",
+            "転記しない"
+          ],
+          "project-template/template/.gitignore": [
+            "CLAUDE.local.md"
+          ],
+          "project-template/template/.worktreeinclude": [
+            "CLAUDE.local.md"
           ]
         }
       },
@@ -869,7 +962,7 @@
         "^# CLAUDE\\.md",
         "プロジェクト規約（",
         "プロジェクト指示（",
-        "Codex の自動 discovery",
+        "自動 discovery",
         "fallback 名に入れても",
         "verify-first.*プロジェクト"
       ]

@@ -56,6 +56,11 @@ AI が最初に参照する正規コマンドをここに集約する。
 - **Git**: `main` へ直接 push しない。作業ブランチは `type/scope` 形式。linked worktree では現在の
   worktree 配下だけを編集する。コミットは Conventional Commits（日本語）。
   → 詳細: [docs/conventions/git.md](docs/conventions/git.md)
+- **ローカル指示**: 通常のプロジェクト指示を読んだ後、最初の実質的アクション前に
+  `CLAUDE.local.md` を探索する。現在の worktree に無い場合は同一リポジトリの元 checkout も確認し、
+  最初に見つけたものを通常のプロジェクト規約を置換しない非公開の補足指示として read-only で読む。
+  不在時は内容を推測せず、ローカル固有値をコミット可能な成果物へ転記しない。
+  → worktree への引継ぎと管理: [docs/conventions/git.md](docs/conventions/git.md)
 - **開発フロー**: 実装前に仕様を明文化（仕様先行）。バグ修正・機能追加はテスト駆動（Red→Green→Refactor）。変更時はチェックリストを通す。コードコメントは最小限にし「なぜ(WHY)」に限る（仕様・背景は `docs/` へ）。
   → 詳細: [docs/conventions/development.md](docs/conventions/development.md)
 - **レビュー**: 重要変更は多層レビュー（独立レビュー / verify / 配線追跡）を適用する。
@@ -75,8 +80,10 @@ AI が最初に参照する正規コマンドをここに集約する。
 
 1. §1 のプレースホルダを埋める。
 2. §2 の正規コマンドを埋める（未提供なら `なし` と理由を書く）。
-3. `.gitignore` をプロジェクトの技術スタックに合わせて見直す。初期値は最小限なので、必要な生成物・キャッシュ・
-   ローカル秘密情報だけを追加する。巨大な汎用 ignore を丸ごと貼らない。
+3. `.gitignore` と `.worktreeinclude` を合わせて見直す。`.gitignore` は初期値を基に、必要な生成物・キャッシュ・
+   ローカル秘密情報だけを追加する。`.worktreeinclude` の初期値は `CLAUDE.local.md` のみとし、
+   worktree に必要かつ安全に複製できる Git 管理外ファイルだけをプロジェクト判断で追加する。
+   巨大な汎用 ignore や include を丸ごと貼らない。
 4. `minimal` / `standard` / `strict` の導入プロファイル（§3）を選び、不要な層・規約を削除する。
    削除可否は各 README（規約は [docs/conventions/README.md](docs/conventions/README.md)、層は [docs/README.md](docs/README.md)）に従う。
    **削除したら、それを指す入口も同時に更新する**:
