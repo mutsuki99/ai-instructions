@@ -32,6 +32,7 @@
 | `quality-priority` | 品質優先度 | `semantic_parity` | 順位は同等。スコープごとに保持 |
 | `communication` | 技術用語の直訳回避 | `scoped_adaptation` | template は文書・コメント向け短縮版 |
 | `git-workflow` | Git ブランチ・コミット・参照系コマンド | `scoped_adaptation` | 安全境界を共有し、template は導入用に簡略化 |
+| `local-project-instructions` | 非公開ローカル指示の探索・worktree 可用性 | `scoped_adaptation` | 読込原則を共有し、global は探索詳細、template は最小許可リストを保持 |
 | `pr-workflow` | PR 運用 | `scoped_adaptation` | 目的単位・説明責任・検証・ブランチ整理を共有 |
 | `sdd-tdd` | SDD / TDD | `scoped_adaptation` | 追跡の核を共有し、global は仕様外実装抑止を明示、template はプロファイル別に軽量化 |
 | `doc-lifecycle` | 3 層ドキュメント分類 | `scoped_adaptation` | 層の意味を共有し、template が具体的配置を定義 |
@@ -44,6 +45,6 @@
 ## 意図的に同期しない領域
 
 - `core.md` / entrypoint の読み込み経路、token budget、footprint baseline、`policy/` / `scripts/` の保守機構
-- Claude Code hook、構造化質問 UI、ローカル指示ファイル探索などのツール・実行環境固有手順
+- Claude Code hook、構造化質問 UI、ローカル指示ファイルの自動 discovery 実装などのツール・実行環境固有手順
 - Canonical Context、構造化 Review Report、サブエージェント委譲などのエージェント内部プロトコル
 - template からグローバル規約への実行時リンク、共通 Markdown の自動生成、規約本文の機械コピー
