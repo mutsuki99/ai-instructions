@@ -169,9 +169,9 @@
         },
         "review": {
           "decision": "no_change_needed",
-          "rationale": "core.md への今回の変更は日時の TZ 明示条項を Always-on rules へ追加し、Personal defaults にあった macOS / colima 参照の重複行を削除したものであり、品質優先順位（セキュリティ＞正しさ＞保守性＞速度）の記載・順序には影響しない。template 側 (AGENTS.md L50 / development.md §1) の同順位表記が現行のまま維持されていることを確認した。",
+          "rationale": "core.md への今回の変更は CLAUDE.local.md の worktree 横断探索を Always-on rules で確実に起動するものであり、品質優先順位（セキュリティ＞正しさ＞保守性＞速度）の記載・順序には影響しない。template 側 (AGENTS.md L50 / development.md §1) の同順位表記が現行のまま維持されていることを確認した。",
           "digests": {
-            "global": "7f697075cceb0c3b23372ab49f89481d3a3ddff51de667c5bb71b2b02544f230",
+            "global": "e5ac811feb9d67c5ff539a64636a0b39d9dfb1388ed2f5bc8b5fc75d6a25684a",
             "template": "184e843dda3671bca35ee54ad532d985598d79455e1e1cc91c126cc02036af26"
           }
         }
@@ -651,6 +651,8 @@
         "CLAUDE.local.md",
         "非公開ローカル指示",
         "read-only",
+        "最初の実質的アクション前",
+        "現在の worktree に無いだけで不在と判定しない",
         "topics/agent/local-project-instructions.md",
         "[verify-first]"
       ]
@@ -738,6 +740,9 @@
         "AGENTS.override.md",
         "AGENTS.md",
         "fallback",
+        ".worktreeinclude",
+        "primary worktree",
+        "git rev-parse --git-common-dir",
         "git worktree list",
         "永続化文書",
         "[verify-first]"
