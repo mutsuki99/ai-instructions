@@ -170,9 +170,9 @@
         },
         "review": {
           "decision": "no_change_needed",
-          "rationale": "template AGENTS.md にエージェント非依存のローカル指示読込を追加したが、品質優先順位の記載・順序には影響しない。global と template の同順位表記が維持されていることを確認した。",
+          "rationale": "core.md の PR マージ導線追加は品質優先順位の記載・順序に影響しない。global と template の同順位表記が維持されていることを確認した。",
           "digests": {
-            "global": "e5ac811feb9d67c5ff539a64636a0b39d9dfb1388ed2f5bc8b5fc75d6a25684a",
+            "global": "1bcbf460fa17e39f39739624e25a2939a1dc3bf0594a7af302fa461cb7475f23",
             "template": "61d1ed80a8e1d7252b609ec6eaaa7ab52d26301be619422144f7f0c7347cfc59"
           }
         }
@@ -277,10 +277,10 @@
           ]
         },
         "review": {
-          "decision": "synchronized",
-          "rationale": "グローバル側のローカル指示読込規約を、template 側ではエージェント非依存の常駐ルールと最小許可リストとして適応した。探索の詳細手順は global に、コピー先での管理基準は template に分離した。",
+          "decision": "no_change_needed",
+          "rationale": "core.md の PR マージ導線追加はローカル指示の探索・機密性・永続化境界に影響しないため、template 側の変更は不要と判断した。",
           "digests": {
-            "global": "3bafd5db9889d441f1c5a6234a6d6e2f48388825793c3929e00b913136578dcc",
+            "global": "bcd8682c07e38094f1ca6dc7ea918bb1db1dca698a40543b7f1e97833fee39d8",
             "template": "098f2dbace58e1da483c8ee9ccd14ebd78bf2f240e5eb6510b13d538a09703ee"
           }
         }
@@ -312,9 +312,9 @@
         },
         "review": {
           "decision": "no_change_needed",
-          "rationale": "template git.md の追加は .worktreeinclude の運用に限定され、PR の目的単位・説明責任・検証・ブランチ整理の共有 invariant へ影響しない。",
+          "rationale": "global 側で不要なブランチを判定する read-only 確認、削除込みの承認、結果報告を具体化した。template 側は既にマージ時の削除、保護ブランチの除外、削除コマンドを定義しており、共有 invariant を満たすため本文変更は不要と判断した。",
           "digests": {
-            "global": "9c7fef6a46c9698528c10e0bee17f0abfc1d21370be5c8193db3caa73dd4e779",
+            "global": "0fd0ca33bd4b9e61e0fa3d2ab2650fc674e80d7dc95fe472b29772e8ba104c98",
             "template": "f0f3ab289a6d42368a53c7c131a4f653448042abe1495f3ec9449fae0408e212"
           }
         }
@@ -679,10 +679,10 @@
       ]
     },
     {
-      "name": "グローバル: PR / Issue コメント投稿ルールへの導線",
+      "name": "グローバル: PR / Issue 操作ルールへの導線",
       "file": "core.md",
       "patterns": [
-        "PR / Issue の作成・レビュー・コメント投稿",
+        "PR のマージ、および PR / Issue の作成・レビュー・コメント投稿",
         "topics/ops/pr-issue.md"
       ]
     },
@@ -694,6 +694,18 @@
         "Generated with [Claude Code]",
         "Generated with Codex",
         "レビューコメント・一般コメントすべてを含む"
+      ]
+    },
+    {
+      "name": "トピック: マージ後のリモートブランチ削除ルール",
+      "file": "topics/ops/pr-issue.md",
+      "patterns": [
+        "マージ後のリモートブランチ削除",
+        "一連の作業として計画",
+        "残すべき理由がないことを read-only で確認",
+        "gh pr merge --delete-branch",
+        "保持要否を判断できない場合は削除せず",
+        "リモート ref が存在しないことを確認"
       ]
     },
     {
@@ -922,7 +934,7 @@
         "topics/git/workflow.md"
       ],
       "source_markers": {
-        "topics/ops/pr-issue.md": ["1つの目的", "概要", "背景", "仕様", "変更点", "影響範囲", "破壊的変更", "動作確認", "Generated with Codex"],
+        "topics/ops/pr-issue.md": ["1つの目的", "概要", "背景", "仕様", "変更点", "影響範囲", "破壊的変更", "動作確認", "残すべき理由", "リモート ref", "Generated with Codex"],
         "topics/git/workflow.md": ["git branch --show-current"]
       },
       "required_keywords": [
@@ -936,6 +948,8 @@
         "影響範囲",
         "破壊的変更",
         "動作確認",
+        "残すべき理由",
+        "リモート ref",
         "--body-file",
         "Generated with Codex"
       ]
