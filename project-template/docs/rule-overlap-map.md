@@ -36,7 +36,7 @@
 | `pr-workflow` | PR 運用 | `scoped_adaptation` | 目的単位・説明責任・検証・ブランチ整理を共有 |
 | `sdd-tdd` | SDD / TDD | `scoped_adaptation` | 追跡の核を共有し、global は仕様外実装抑止を明示、template はプロファイル別に軽量化 |
 | `doc-lifecycle` | 3 層ドキュメント分類 | `scoped_adaptation` | 層の意味を共有し、template が具体的配置を定義 |
-| `review` | レビュー | `scoped_adaptation` | 人向け報告を共有し、各 scope が独自プロトコルを保持 |
+| `review` | レビュー | `scoped_adaptation` | 人向け報告と指摘受領時の技術的判断を共有し、各 scope が独自プロトコルを保持 |
 | `safety` | 想定外時の安全行動 | `semantic_parity` | 状態変更停止と read-only 調査の境界を共有 |
 | `sensitive-information` | 秘匿情報 | `semantic_parity` | コミット可能な成果物への混入禁止と抽象化を共有 |
 | `deploy` | デプロイ対象確認 | `semantic_parity` | 期待環境と公式 read-only 実値の照合を共有 |

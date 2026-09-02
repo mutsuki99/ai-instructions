@@ -3,47 +3,55 @@
   "files": {
     "core.md": {
       "lines": 52,
-      "token_count": 1443
+      "token_count": 1421
     },
     "topics/agent/local-project-instructions.md": {
-      "lines": 23,
-      "token_count": 557
+      "lines": 25,
+      "token_count": 792
+    },
+    "topics/agent/monitoring-signal-precheck.md": {
+      "lines": 44,
+      "token_count": 1168
     },
     "topics/agent/rule-scope.md": {
-      "lines": 81,
-      "token_count": 1762
+      "lines": 84,
+      "token_count": 1854
     },
     "topics/agent/safety.md": {
-      "lines": 118,
-      "token_count": 1776
+      "lines": 119,
+      "token_count": 1885
     },
     "topics/agent/tool-exec-report.md": {
       "lines": 118,
       "token_count": 1654
     },
     "topics/dev/context-integrity.md": {
-      "lines": 48,
-      "token_count": 792
+      "lines": 36,
+      "token_count": 411
     },
     "topics/dev/doc-lifecycle.md": {
       "lines": 67,
-      "token_count": 1731
+      "token_count": 1652
     },
     "topics/dev/review-report.md": {
-      "lines": 49,
-      "token_count": 716
+      "lines": 38,
+      "token_count": 434
+    },
+    "topics/dev/review-summary.md": {
+      "lines": 18,
+      "token_count": 231
     },
     "topics/dev/review.md": {
-      "lines": 89,
-      "token_count": 2228
+      "lines": 52,
+      "token_count": 1140
     },
     "topics/dev/scope-contamination-heuristics.md": {
-      "lines": 41,
-      "token_count": 848
+      "lines": 40,
+      "token_count": 787
     },
     "topics/dev/sdd.md": {
-      "lines": 93,
-      "token_count": 1136
+      "lines": 63,
+      "token_count": 894
     },
     "topics/dev/tdd.md": {
       "lines": 42,
@@ -54,8 +62,8 @@
       "token_count": 640
     },
     "topics/git/branching.md": {
-      "lines": 73,
-      "token_count": 1650
+      "lines": 82,
+      "token_count": 1996
     },
     "topics/git/commit-messages.md": {
       "lines": 55,
@@ -66,71 +74,75 @@
       "token_count": 438
     },
     "topics/git/workflow.md": {
-      "lines": 29,
-      "token_count": 584
+      "lines": 30,
+      "token_count": 651
     },
     "topics/git/write-operations.md": {
       "lines": 24,
-      "token_count": 566
+      "token_count": 562
     },
     "topics/lang/communication.md": {
-      "lines": 62,
-      "token_count": 1119
+      "lines": 31,
+      "token_count": 880
+    },
+    "topics/lang/datetime.md": {
+      "lines": 53,
+      "token_count": 1017
     },
     "topics/ops/deploy.md": {
-      "lines": 40,
-      "token_count": 655
+      "lines": 42,
+      "token_count": 735
     },
     "topics/ops/pr-issue.md": {
-      "lines": 102,
-      "token_count": 1105
+      "lines": 120,
+      "token_count": 1834
     },
     "topics/ops/security-deps.md": {
-      "lines": 68,
-      "token_count": 1206
+      "lines": 67,
+      "token_count": 1238
     },
     "topics/ops/superpowers.md": {
       "lines": 24,
-      "token_count": 549
+      "token_count": 497
     },
     "entrypoints/claude-CLAUDE.md": {
       "lines": 12,
-      "token_count": 186
+      "token_count": 181
     },
     "entrypoints/codex-AGENTS.md": {
       "lines": 13,
       "token_count": 369
     },
     "entrypoints/codex-app-commit-instructions.md": {
-      "lines": 45,
-      "token_count": 1043
+      "lines": 26,
+      "token_count": 585
     },
     "entrypoints/codex-app-pr-instructions.md": {
-      "lines": 65,
-      "token_count": 744
+      "lines": 35,
+      "token_count": 650
     }
   },
   "groups": {
     "core": {
       "file_count": 1,
       "lines": 52,
-      "token_count": 1443
+      "token_count": 1421
     },
     "topics": {
-      "file_count": 22,
-      "lines": 1308,
-      "token_count": 23310
+      "file_count": 25,
+      "lines": 1336,
+      "token_count": 24988
     },
     "entrypoints": {
       "file_count": 4,
-      "lines": 135,
-      "token_count": 2342
+      "lines": 86,
+      "token_count": 1785
     },
     "all": {
-      "file_count": 27,
-      "lines": 1495,
-      "token_count": 27095
+      "file_count": 30,
+      "lines": 1474,
+      "token_count": 28194
     }
   },
-  "generated_at": "2026-06-08T09:04:36.930219+00:00"
+  "generated_at": "2026-09-02T08:19:51.949683+00:00"
 }

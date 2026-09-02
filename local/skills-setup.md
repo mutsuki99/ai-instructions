@@ -18,6 +18,7 @@
 mkdir -p ~/.claude/skills
 ln -sf ~/.ai-instructions/skills/generating-project-docs ~/.claude/skills/
 ln -sf ~/.ai-instructions/skills/reconstructing-commits ~/.claude/skills/
+ln -sf ~/.ai-instructions/skills/pr-review-loop ~/.claude/skills/
 ```
 
 Claude Code は `~/.claude/skills/` 配下の各ディレクトリの `SKILL.md` を自動発見する。
@@ -39,7 +40,11 @@ ln -sf ~/.ai-instructions/skills/generating-project-docs .claude/skills/
 mkdir -p ~/.codex/skills
 ln -sf ~/.ai-instructions/skills/generating-project-docs ~/.codex/skills/
 ln -sf ~/.ai-instructions/skills/reconstructing-commits ~/.codex/skills/
+ln -sf ~/.ai-instructions/skills/pr-review-loop ~/.codex/skills/
 ```
+
+`pr-review-loop` は 2 つのエージェントが役割を分担して使うため、Claude Code と Codex CLI の
+**両方**へ配置する。
 
 Codex CLI は `~/.codex/skills/` 配下のスキルを自動認識する。
 
@@ -79,6 +84,7 @@ ln -sf ../../skills/reviewing-global-rules .codex/skills/
 |---------|-----------|------|------|
 | generating-project-docs | `generating-project-docs` | グローバル可 | プロジェクト文書を生成・拡充し、任意で project-template 規約を評価・適応導入 |
 | reconstructing-commits | `reconstructing-commits` | グローバル可 | AI ツール起因の細切れコミットを目的単位へ再構成（前後の最終差分一致をハードガード） |
+| pr-review-loop | `pr-review-loop` | グローバル可 | 2 つの AI エージェントが PR 上でレビューと対応を往復し、reviewer 役が Green と判定するまで自走。役割はツール非固定 |
 | reviewing-global-rules | `reviewing-global-rules` | **本プロジェクト専用** | グローバルルール（`core.md` / `topics/**/*.md` / `entrypoints/*.md`）を 7 軸で段階レビュー。他プロジェクトでの起動禁止。 |
 
 ## スキルの呼び出し方
@@ -101,5 +107,5 @@ AGENTS.md やユーザー指示でスキル名を参照し、エージェント�
    - `description` は "Use when..." で始め、トリガー条件のみ記載 (ワークフロー要約は書かない)
 2. 必要に応じてサブエージェントプロンプト等の補助ファイルを同ディレクトリに配置
 3. シンボリックリンクを各ツールのスキルディレクトリに作成
-4. `README.md` の「スキル一覧」テーブルを更新
-5. この `local/skills-setup.md` の「スキル一覧」テーブルも更新
+4. この `local/skills-setup.md` の「スキル一覧」テーブルと配置コマンドを更新
+   （`README.md` §Skills は本ファイルへ委譲しているため、個別スキルの追記は不要）

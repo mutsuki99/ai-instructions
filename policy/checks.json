@@ -170,9 +170,9 @@
         },
         "review": {
           "decision": "no_change_needed",
-          "rationale": "core.md の PR マージ導線追加は品質優先順位の記載・順序に影響しない。global と template の同順位表記が維持されていることを確認した。",
+          "rationale": "core.md のレビュー導線統合（T-1〜T-4 を 1 条項へ集約）は品質優先順位の記載・順序に影響しない。template AGENTS.md / development.md の同順位表記が維持されていることを確認した。",
           "digests": {
-            "global": "1bcbf460fa17e39f39739624e25a2939a1dc3bf0594a7af302fa461cb7475f23",
+            "global": "ed8db2fa9bd38c28c4a48bdb9080ca70abfb4305fc8de89562b0a559d7f3c9e5",
             "template": "61d1ed80a8e1d7252b609ec6eaaa7ab52d26301be619422144f7f0c7347cfc59"
           }
         }
@@ -278,9 +278,9 @@
         },
         "review": {
           "decision": "no_change_needed",
-          "rationale": "core.md の PR マージ導線追加はローカル指示の探索・機密性・永続化境界に影響しないため、template 側の変更は不要と判断した。",
+          "rationale": "core.md のレビュー導線統合はローカル指示の探索・機密性・永続化境界に影響しないため、template 側の .worktreeinclude / .gitignore 既定を含め変更は不要と判断した。",
           "digests": {
-            "global": "bcd8682c07e38094f1ca6dc7ea918bb1db1dca698a40543b7f1e97833fee39d8",
+            "global": "f0212f1c0e6b51531ab1b79f6933b2ab2d7e857c5f9b0b56cc358cea16a6379f",
             "template": "098f2dbace58e1da483c8ee9ccd14ebd78bf2f240e5eb6510b13d538a09703ee"
           }
         }
@@ -312,9 +312,9 @@
         },
         "review": {
           "decision": "no_change_needed",
-          "rationale": "global 側で不要なブランチを判定する read-only 確認、削除込みの承認、結果報告を具体化した。template 側は既にマージ時の削除、保護ブランチの除外、削除コマンドを定義しており、共有 invariant を満たすため本文変更は不要と判断した。",
+          "rationale": "global の pr-issue.md へ PR レビュー時の T-4 適用導線を追加した。これは global_only のエージェント実行手順であり、template git.md は既に重要変更へ review.md の多層レビューを適用する導線を持つため、共有 invariant は満たされており template 本文の変更は不要と判断した。",
           "digests": {
-            "global": "0fd0ca33bd4b9e61e0fa3d2ab2650fc674e80d7dc95fe472b29772e8ba104c98",
+            "global": "3f2db05768001f5a4a46b91c6aea5ba03117a90ecf6338447cec48b15335889e",
             "template": "f0f3ab289a6d42368a53c7c131a4f653448042abe1495f3ec9449fae0408e212"
           }
         }
@@ -399,10 +399,12 @@
         "contract": {
           "mode": "scoped_adaptation",
           "shared_invariants": [
-            "人向け重大度と、確認内容・未確認事項・次アクションを自足的に報告する原則を共有する。"
+            "人向け重大度と、確認内容・未確認事項・次アクションを自足的に報告する原則を共有する。",
+            "指摘への対応可否を技術的根拠で判断し、形式的な同意で済ませない。"
           ],
           "global_only": [
-            "Review Report v1、T-1〜T-4、委譲、軸別構造化記録を扱う。"
+            "Review Report v1、T-1〜T-4、委譲、軸別構造化記録を扱う。",
+            "共通観点の必要十分性（C-6）と指摘範囲の限定を扱う。"
           ],
           "template_only": [
             "独立レビュー、実測、配線追跡から成る多層レビューをコピー先の既定として持つ。"
@@ -412,10 +414,10 @@
           ]
         },
         "review": {
-          "decision": "no_change_needed",
-          "rationale": "template git.md の追加は .worktreeinclude の運用に限定され、人向け重大度と報告要素の共有意味に影響しないため global 側の変更は不要だった。",
+          "decision": "synchronized",
+          "rationale": "global へ観点 C-6（必要十分性）、原則 6（指摘の範囲）、原則 7（指摘の受領）を追加し、T-4 の発火条件へ PR レビューを明記した。原則 7 は template review.md の「指摘への対応可否は技術的根拠で判断し、形式的な同意で済ませない」と同じ意味であり、両 scope に揃ったため shared_invariants へ登録した。C-6 と指摘範囲の限定は現時点では global_only とし、template 側の観点表への展開は別判断とする。",
           "digests": {
-            "global": "fc0247c15620c201017924d3e387b198ab523d57a4804bbe40028757663427bc",
+            "global": "f6fba0f098fe33023c01cfc0d3cbdce692c0fb154d1dcb013053e87d2f1cfd8f",
             "template": "d6f261dd93052d9069b56587d2b676bf005b54c1ded57856ccb459c9f0ba7d23"
           }
         }
