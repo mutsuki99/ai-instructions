@@ -12,7 +12,7 @@ trigger: T-1 | T-2 | T-3 | T-4
 scope: changed_only | comprehensive
 target_kind: code | docs | mixed | other
 perspectives_applied:
-  - C-1, C-2, C-3, C-4, C-5
+  - C-1, C-2, C-3, C-4, C-5, C-6
   - D-1, D-2, D-3, D-4, D-5, D-6, D-7  # ドキュメント対象時のみ
 delegation:
   - task: <作業内容>

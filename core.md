@@ -29,8 +29,7 @@
 - **実装変更**は `topics/dev/sdd.md` → `topics/dev/tdd.md` の順で原則適用。バグ修正は再現テストから開始する。
 - **ドキュメント作成前**は `topics/dev/doc-lifecycle.md` の 3 層分類を判断する。 [default]
 - **ドキュメント系拡張子（.md / .rst 等）を含む `git add` / `git commit` の前**は `topics/dev/doc-lifecycle.md` §4 コミット前チェックリスト を必ず適用する。
-- **コード変更時**は `topics/dev/review.md` の T-1 を適用し、関連ドキュメントの整備漏れを確認する。ドキュメント整備時は T-2 を適用する。
-- **作業完了報告前**は `topics/dev/review.md` の T-3 を実施し、`topics/dev/review-summary.md` の人向けサマリで報告する。構造化記録は必要時のみ Evidence に残す。
+- **レビュー**は `topics/dev/review.md` のトリガーで範囲を決める（コード変更 T-1 / 文書変更 T-2 / 完了報告前 T-3 / 他者成果・PR レビュー T-4）。報告は `topics/dev/review-summary.md`、構造化記録は必要時のみ Evidence に残す。
 - **ロングセッションや仕様変更が多い作業**では `topics/dev/context-integrity.md` の再同期プロトコルを適用する。
 - **PR のマージ、および PR / Issue の作成・レビュー・コメント投稿**は `topics/ops/pr-issue.md` に従う。**デプロイ作業**は `topics/ops/deploy.md` に従い、想定外差分があればデプロイせず報告する。
 - **日時の記述・解釈**では TZ を省略せず明記し、未指定入力に既定 TZ を当てる場合も前提を明示する。詳細は `topics/lang/datetime.md`。
