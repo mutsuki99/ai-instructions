@@ -5,7 +5,9 @@
 
 ## 方針
 
-- **現在の姿のみ**を書く（経緯・変更履歴は書かない。理由は ADR、履歴は Git が担う）。
+- **採用される現在の姿**を書く（経緯・変更履歴は書かない。理由は ADR、履歴は Git が担う）。
+  明示的な変更単位の評価は [`../conventions/documentation.md`](../conventions/documentation.md) と
+  [`../conventions/review.md`](../conventions/review.md) に従う。
 - 各仕様には目的・非対象・制約・未確定事項と、**受け入れ基準（完了の定義）**を含める。
 - `standard` / `strict` では受け入れ基準に安定した ID（例: `AC-001`）を付け、テストや PR から
   参照できるようにする。`minimal` では、対応関係が明瞭なら ID を省略してよい。

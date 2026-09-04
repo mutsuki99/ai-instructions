@@ -5,8 +5,9 @@
 
 ## 方針
 
-- **現在の設計のみ**を書く。設計に至った**理由・代替案は [`../adr/`](../adr/)** へ切り出す。
-- 図やインタフェース仕様は、現行構成と一致させて維持する（古くなったら更新）。
+- **採用される現在の設計**を書く。設計に至った**理由・代替案は [`../adr/`](../adr/)** へ切り出す。
+- 図やインタフェース仕様は、採用される構成と一致させて維持する。明示的な変更単位の評価は
+  [`../conventions/documentation.md`](../conventions/documentation.md) と [`../conventions/review.md`](../conventions/review.md) に従う。
 - `docs/scratch/` を参照しない（[../conventions/documentation.md](../conventions/documentation.md) §3）。
 
 ## 置くもの（例）
