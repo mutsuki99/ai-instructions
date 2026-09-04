@@ -345,11 +345,11 @@
           ]
         },
         "review": {
-          "decision": "intentional_difference",
-          "rationale": "追跡の核は共有し、global は YAGNI / KISS による仕様外実装の抑止を AI 実行規律として明示し、template は導入プロファイル別の軽量運用を維持する。",
+          "decision": "no_change_needed",
+          "rationale": "template の spec README で明示的な変更単位の文書評価への参照を明確化したが、仕様ソース、受け入れ条件、テスト、変更箇所の追跡という SDD / TDD 契約は変更していない。global の追跡原則と引き続き一致する。",
           "digests": {
             "global": "c0da999769476e1c5045a3535d2b0034a3deceefaca05e89103a90f577dafc27",
-            "template": "a747e09b7b51f373594c99a80ab9ae4a9b9b5c6a00adb258b7000c8eb09f712e"
+            "template": "6d81b92e4cef20f132692ad0abb47f348577ad1c9602fddc5ae2fa4f3af35689"
           }
         }
       },
@@ -360,12 +360,17 @@
         ],
         "template_globs": [
           "project-template/template/AGENTS.md",
-          "project-template/template/docs/conventions/documentation.md"
+          "project-template/template/docs/conventions/documentation.md",
+          "project-template/template/docs/design/README.md",
+          "project-template/template/docs/operation/README.md",
+          "project-template/template/docs/spec/README.md"
         ],
         "contract": {
           "mode": "scoped_adaptation",
           "shared_invariants": [
-            "永続化ドキュメント、意思決定記録、一時記録の3層と層間移送の意味を共有する。"
+            "永続化ドキュメント、意思決定記録、一時記録の3層と層間移送の意味を共有する。",
+            "Liveドキュメントは採用される現在状態だけを示し、実装ステータス、進捗、作業履歴を進行管理先または別層へ分離する。",
+            "完了条件と最終再確認を持つ明示的な変更単位は、単一 PR に限定せず同じ文書更新単位として扱える。"
           ],
           "global_only": [
             "エージェントが文書作成前とコミット前に行う分類手順を扱う。"
@@ -378,11 +383,11 @@
           ]
         },
         "review": {
-          "decision": "intentional_difference",
-          "rationale": "template AGENTS.md の追加はローカル指示の取扱いに限定され、3 層の意味やコピー先の文書配置へ影響しない。",
+          "decision": "synchronized",
+          "rationale": "global と template の永続化ドキュメント規約に Liveドキュメントの内容境界を反映し、実装ステータス、Issue / PR の進捗、作業履歴を現在状態から分離した。changelog / release notes は非 Live の永続化ドキュメントとして 3 層内に位置付けた。文書更新の評価単位は、完了条件と最終再確認を持つ Issue / epic / release / migration 等を含む明示的な変更単位とした。template の具体的配置は global へ転記していない。",
           "digests": {
-            "global": "12dace94daae1292bcaf6fddf8f33d2caa97304fb4b1cd6046f573da9c625de7",
-            "template": "eb1f1a1d1d9790d4fa85a0f813fee642b6dc36803c44802f8a4e42e8e66d515a"
+            "global": "f943f5af29c1da364cc3d6e9b7cf374343d85b6e6fdbcef72e47dc280d385004",
+            "template": "83728f2ffa83837cd2aa5fa39bc60a46a9463fd66ac3dfec03f0a34f78267737"
           }
         }
       },
@@ -400,7 +405,9 @@
           "mode": "scoped_adaptation",
           "shared_invariants": [
             "人向け重大度と、確認内容・未確認事項・次アクションを自足的に報告する原則を共有する。",
-            "指摘への対応可否を技術的根拠で判断し、形式的な同意で済ませない。"
+            "指摘への対応可否を技術的根拠で判断し、形式的な同意で済ませない。",
+            "as-built は Liveドキュメントの不要情報を先に分離し、残った主張を状態に応じた証拠で判定する。",
+            "完了条件と最終再確認を持つ明示的な変更単位では、期間の長さだけで blocking にせず最終状態を評価する。"
           ],
           "global_only": [
             "Review Report v1、T-1〜T-4、委譲、軸別構造化記録を扱う。",
@@ -415,10 +422,10 @@
         },
         "review": {
           "decision": "synchronized",
-          "rationale": "global へ観点 C-6（必要十分性）、原則 6（指摘の範囲）、原則 7（指摘の受領）を追加し、T-4 の発火条件へ PR レビューを明記した。原則 7 は template review.md の「指摘への対応可否は技術的根拠で判断し、形式的な同意で済ませない」と同じ意味であり、両 scope に揃ったため shared_invariants へ登録した。C-6 と指摘範囲の限定は現時点では global_only とし、template 側の観点表への展開は別判断とする。",
+          "rationale": "global と template のレビュー規約を、Liveドキュメントの不要情報の分離、残った現在状態の証拠判定という二段階に同期した。評価単位は stacked PR 限定から明示的な Issue / epic / release / migration 等へ拡張し、完了条件、対応実装の存在、最終再確認を必須とした。global は T-1〜T-4 等、template は多層レビューを維持した。",
           "digests": {
-            "global": "f6fba0f098fe33023c01cfc0d3cbdce692c0fb154d1dcb013053e87d2f1cfd8f",
-            "template": "d6f261dd93052d9069b56587d2b676bf005b54c1ded57856ccb459c9f0ba7d23"
+            "global": "8f8ba7a786e1a9e463c54528219e27412332d283df51fb66c8d3efe013a7943f",
+            "template": "705c18d80430e3dc1ea056b4ab4ae461b4f5edda0884172a6b0f1da4ad7a3966"
           }
         }
       },
@@ -481,11 +488,11 @@
           ]
         },
         "review": {
-          "decision": "synchronized",
-          "rationale": "template AGENTS.md にローカル固有値の永続化禁止を追加し、コミット可能な成果物へ秘匿情報を混入させない共有原則と整合させた。",
+          "decision": "no_change_needed",
+          "rationale": "template documentation.md の変更は Liveドキュメントの内容境界と as-built の評価単位の明確化に限定され、秘匿情報の定義、永続化禁止、環境固有値の抽象化は変更していない。global 側の安全規約と一致することを再確認した。",
           "digests": {
             "global": "d18a0e8c178170f2fd0f88a1c26b747864e31712c32a2ae4a0469632f9b56883",
-            "template": "3f70566b7da0b7933c7330b2dadd29bee0c971a12601512dc1121111fbc042b2"
+            "template": "4a38718c6785a1d82eff5ee1d4e627b1bb4dd7ca9cd7a77d53db5806a89ede3b"
           }
         }
       },
@@ -593,6 +600,23 @@
             "project-template/template/AGENTS.md",
             "project-template/template/README.md",
             "project-template/template/docs/conventions/git.md"
+          ]
+        }
+      },
+      {
+        "id": "doc-lifecycle-file-coverage",
+        "relationship_id": "doc-lifecycle",
+        "type": "relationship_file_coverage",
+        "files": {
+          "global": [
+            "topics/dev/doc-lifecycle.md"
+          ],
+          "template": [
+            "project-template/template/AGENTS.md",
+            "project-template/template/docs/conventions/documentation.md",
+            "project-template/template/docs/design/README.md",
+            "project-template/template/docs/operation/README.md",
+            "project-template/template/docs/spec/README.md"
           ]
         }
       },
