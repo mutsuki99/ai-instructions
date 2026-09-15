@@ -27,6 +27,7 @@
     "topics/agent/safety.md",
     "topics/agent/rule-scope.md",
     "topics/agent/local-project-instructions.md",
+    "topics/agent/doc-lookup.md",
     "topics/agent/monitoring-signal-precheck.md",
     "topics/env/macos-colima.md",
     "entrypoints/codex-AGENTS.md",
@@ -170,9 +171,9 @@
         },
         "review": {
           "decision": "no_change_needed",
-          "rationale": "core.md のレビュー導線統合（T-1〜T-4 を 1 条項へ集約）は品質優先順位の記載・順序に影響しない。template AGENTS.md / development.md の同順位表記が維持されていることを確認した。",
+          "rationale": "core.md への doc-lookup 条項追加（ドキュメント参照ツールの運用）は品質優先順位の記載・順序に影響しない。template AGENTS.md / development.md の同順位表記が維持されていることを確認した。ツール可用性に依存する `[default]` 条項であり、template の必須規約へは転記しない。",
           "digests": {
-            "global": "ed8db2fa9bd38c28c4a48bdb9080ca70abfb4305fc8de89562b0a559d7f3c9e5",
+            "global": "d2c87233a1bbe329ee90dc71597f7c79f213799af3d5e3c808190ede646ec8b0",
             "template": "61d1ed80a8e1d7252b609ec6eaaa7ab52d26301be619422144f7f0c7347cfc59"
           }
         }
@@ -278,9 +279,9 @@
         },
         "review": {
           "decision": "no_change_needed",
-          "rationale": "core.md のレビュー導線統合はローカル指示の探索・機密性・永続化境界に影響しないため、template 側の .worktreeinclude / .gitignore 既定を含め変更は不要と判断した。",
+          "rationale": "core.md への doc-lookup 条項追加はローカル指示の探索・機密性・永続化境界に影響しないため、template 側の .worktreeinclude / .gitignore 既定を含め変更は不要と判断した。topics/agent/local-project-instructions.md は未変更。",
           "digests": {
-            "global": "f0212f1c0e6b51531ab1b79f6933b2ab2d7e857c5f9b0b56cc358cea16a6379f",
+            "global": "45f674b7ef286b2276eab941d7bc9c38aea7208ce6416f5c5479a29a58412b35",
             "template": "098f2dbace58e1da483c8ee9ccd14ebd78bf2f240e5eb6510b13d538a09703ee"
           }
         }
