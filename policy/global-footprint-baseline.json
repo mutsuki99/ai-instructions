@@ -2,8 +2,12 @@
   "model": "gpt-5",
   "files": {
     "core.md": {
-      "lines": 52,
-      "token_count": 1421
+      "lines": 53,
+      "token_count": 1490
+    },
+    "topics/agent/doc-lookup.md": {
+      "lines": 67,
+      "token_count": 1211
     },
     "topics/agent/local-project-instructions.md": {
       "lines": 25,
@@ -14,8 +18,8 @@
       "token_count": 1168
     },
     "topics/agent/rule-scope.md": {
-      "lines": 84,
-      "token_count": 1854
+      "lines": 85,
+      "token_count": 1890
     },
     "topics/agent/safety.md": {
       "lines": 119,
@@ -110,8 +114,8 @@
       "token_count": 181
     },
     "entrypoints/codex-AGENTS.md": {
-      "lines": 13,
-      "token_count": 369
+      "lines": 14,
+      "token_count": 425
     },
     "entrypoints/codex-app-commit-instructions.md": {
       "lines": 26,
@@ -125,24 +129,24 @@
   "groups": {
     "core": {
       "file_count": 1,
-      "lines": 52,
-      "token_count": 1421
+      "lines": 53,
+      "token_count": 1490
     },
     "topics": {
-      "file_count": 25,
-      "lines": 1371,
-      "token_count": 26097
+      "file_count": 26,
+      "lines": 1439,
+      "token_count": 27344
     },
     "entrypoints": {
       "file_count": 4,
-      "lines": 86,
-      "token_count": 1785
+      "lines": 87,
+      "token_count": 1841
     },
     "all": {
-      "file_count": 30,
-      "lines": 1509,
-      "token_count": 29303
+      "file_count": 31,
+      "lines": 1579,
+      "token_count": 30675
     }
   },
-  "generated_at": "2026-09-04T13:21:37.529140+00:00"
+  "generated_at": "2026-09-15T08:52:22.600574+00:00"
 }
