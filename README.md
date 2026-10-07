@@ -25,6 +25,8 @@ mkdir -p ~/.codex
 ln -sf ~/.ai-instructions/entrypoints/codex-AGENTS.md ~/.codex/AGENTS.md
 ```
 
+`core.md` を読むグローバルエントリポイントは、`~/.ai-instructions/spot-rules.md` があれば追加で読み込みます。このファイルはリポジトリルートの Git 除外対象です。
+
 Codex App には次の短縮指示を手動で設定します。
 
 - `entrypoints/codex-app-commit-instructions.md`

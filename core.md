@@ -23,6 +23,7 @@
 - 依存追加（npm / cargo / pip 等）は原則禁止。必要時は `topics/ops/security-deps.md` の承認フローに従う。
 - 編集前に `git branch --show-current` を確認し、`main` / `master` または今回タスクと不一致なら作業ブランチへ切替。`topics/git/workflow.md` / `topics/git/branching.md` に従う。 [verify-first]
 - `CLAUDE.local.md` はプロジェクト指示読後・最初の実質的アクション前に `topics/agent/local-project-instructions.md` で探索し非公開ローカル指示として read-only で読む。現在の worktree に無いだけで不在と判定しない。 [verify-first]
+- `~/.ai-instructions/spot-rules.md` があれば読み込む。
 - Git 書き込みは `topics/git/workflow.md` の承認フローに従う。push/rebase は承認前提。
 - `git commit` 実行前に `topics/git/commit-messages.md` を再確認し本文必須項目を満たす。
 - git/gh/aws の read-only 操作は `topics/git/prefix-rules.md` に従う。

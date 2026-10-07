@@ -173,9 +173,9 @@
         },
         "review": {
           "decision": "no_change_needed",
-          "rationale": "core の日本語既定言語の明確化は品質優先順位に影響しないことを確認。global/template とも品質順位は不変。",
+          "rationale": "core.md の日本語既定言語の明確化と個人用スポットルールの任意読込を確認。品質順位は不変で、template 側の同順位も確認して変更不要と判断。",
           "digests": {
-            "global": "da394a37a653339a5495d7716d4308801aebaf212cbe77cd52c2d49f58956f67",
+            "global": "119a7b4e9b810c89b2107e174e4902235e63c1680e3eb8962ae91fa048894bc3",
             "template": "61d1ed80a8e1d7252b609ec6eaaa7ab52d26301be619422144f7f0c7347cfc59"
           }
         }
@@ -281,9 +281,9 @@
         },
         "review": {
           "decision": "no_change_needed",
-          "rationale": "core の日本語既定言語変更はローカル指示探索規約に影響しないことを確認。global と template の探索タイミング、primary 不在確認、read-only、秘匿/推測禁止は維持。",
+          "rationale": "core.md の日本語既定言語と個人用スポットルール読込は CLAUDE.local.md の探索契約に影響しない。詳細topicとtemplateの関連ファイルを確認し、探索タイミング・primary不在確認・read-only・秘匿/推測禁止の変更は不要と判断。",
           "digests": {
-            "global": "86fd752921155ec5ad5df2b62e6833cff829fe6fbe9a2e01965a65d1d939cec3",
+            "global": "516873564f4fbdb681ec14ddb79dd2590b500de2384d6bbe3748c9ee51cdd908",
             "template": "098f2dbace58e1da483c8ee9ccd14ebd78bf2f240e5eb6510b13d538a09703ee"
           }
         }
@@ -1230,6 +1230,14 @@
     "topics_dir": "topics",
     "readme_file": "README.md",
     "core_file": "core.md"
+  },
+  "spot_rules_contract": {
+    "core_file": "core.md",
+    "core_marker": "~/.ai-instructions/spot-rules.md",
+    "readme_file": "README.md",
+    "readme_marker": "~/.ai-instructions/spot-rules.md",
+    "gitignore_file": ".gitignore",
+    "gitignore_pattern": "/spot-rules.md"
   },
   "size_limits": [
     {

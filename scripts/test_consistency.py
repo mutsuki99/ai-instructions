@@ -76,6 +76,33 @@ def run_sync(root: Path, entrypoint_text: str) -> list[str]:
     return result.errors
 
 
+def run_spot_rules(
+    root: Path,
+    *,
+    core_text: str,
+    ignore_text: str = "/spot-rules.md\n",
+) -> list[str]:
+    checker.ROOT = root
+    (root / "core.md").write_text(core_text, encoding="utf-8")
+    (root / "README.md").write_text("~/.ai-instructions/spot-rules.md\n", encoding="utf-8")
+    (root / ".gitignore").write_text(ignore_text, encoding="utf-8")
+    result = checker.CheckResult()
+    checker.check_spot_rules_contract(
+        {
+            "spot_rules_contract": {
+                "core_file": "core.md",
+                "core_marker": "~/.ai-instructions/spot-rules.md",
+                "readme_file": "README.md",
+                "readme_marker": "~/.ai-instructions/spot-rules.md",
+                "gitignore_file": ".gitignore",
+                "gitignore_pattern": "/spot-rules.md",
+            }
+        },
+        result,
+    )
+    return result.errors
+
+
 def main() -> int:
     valid = make_root()
     errors = run_structure(valid, ["topics/dev/sample.md"])
@@ -101,6 +128,26 @@ def main() -> int:
     errors = run_sync(missing_marker, "required-keyword\n")
     assert any("source marker が不足" in error for error in errors), errors
     print("[PASS] missing source marker is rejected")
+
+    valid_spot = Path(tempfile.mkdtemp(prefix="consistency-spot-rules-test-"))
+    valid_text = "`~/.ai-instructions/spot-rules.md` があれば読み込む。\n"
+    errors = run_spot_rules(valid_spot, core_text=valid_text)
+    assert not errors, errors
+    print("[PASS] optional spot-rules loader")
+
+    missing_loader = Path(tempfile.mkdtemp(prefix="consistency-spot-rules-test-"))
+    errors = run_spot_rules(missing_loader, core_text="通常のcore\n")
+    assert any("core に任意ファイルの参照がありません" in error for error in errors), errors
+    print("[PASS] missing spot-rules loader is rejected")
+
+    wrong_ignore = Path(tempfile.mkdtemp(prefix="consistency-spot-rules-test-"))
+    errors = run_spot_rules(
+        wrong_ignore,
+        core_text=valid_text,
+        ignore_text="spot-rules.md\n",
+    )
+    assert any("ルート限定 ignore 規則" in error for error in errors), errors
+    print("[PASS] root-only ignore rule is enforced")
     return 0
 
 

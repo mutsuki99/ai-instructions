@@ -13,6 +13,7 @@ scripts/__pycache__/
 .venv/
 .superpowers/
 CLAUDE.local.md
+/spot-rules.md
 
 # グローバル ~/.gitignore で .agents が ignore されているのを本リポジトリで上書き
 !.agents/

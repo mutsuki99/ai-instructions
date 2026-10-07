@@ -239,6 +239,39 @@ def check_topic_indexes(config: dict, result: CheckResult) -> None:
             result.error(f"{label} に実在しない topics サブディレクトリ記載があります: {', '.join(extra)}")
 
 
+def check_spot_rules_contract(config: dict, result: CheckResult) -> None:
+    """core.md の任意スポットルール読込と ignore を検査する。"""
+    contract = config.get("spot_rules_contract")
+    if not contract:
+        return
+
+    core_rel = contract["core_file"]
+    core_file = ROOT / core_rel
+    if not core_file.is_file():
+        result.error(f"[spot_rules] core ファイルが存在しません: {core_rel}")
+        return
+
+    core_text = read_text(core_file)
+    core_marker = contract["core_marker"]
+    if core_marker not in core_text:
+        result.error(f"[spot_rules] core に任意ファイルの参照がありません: {core_marker}")
+
+    readme_rel = contract["readme_file"]
+    readme_file = ROOT / readme_rel
+    if not readme_file.is_file():
+        result.error(f"[spot_rules] README が存在しません: {readme_rel}")
+    elif contract["readme_marker"] not in read_text(readme_file):
+        result.error(f"[spot_rules] README に任意ファイルの説明がありません: {contract['readme_marker']}")
+
+    ignore_rel = contract["gitignore_file"]
+    ignore_file = ROOT / ignore_rel
+    ignore_pattern = contract["gitignore_pattern"]
+    if not ignore_file.is_file():
+        result.error(f"[spot_rules] ignore ファイルが存在しません: {ignore_rel}")
+    elif ignore_pattern not in read_text(ignore_file).splitlines():
+        result.error(f"[spot_rules] ルート限定 ignore 規則がありません: {ignore_pattern}")
+
+
 def print_result(result: CheckResult) -> int:
     print("=== 整合性チェック ===")
 
@@ -270,6 +303,7 @@ def main() -> int:
     check_forbidden_patterns(config, result)
     check_reference_paths(config, result)
     check_topic_indexes(config, result)
+    check_spot_rules_contract(config, result)
 
     return print_result(result)
 
