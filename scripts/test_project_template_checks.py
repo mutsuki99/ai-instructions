@@ -563,6 +563,45 @@ def test_unknown_stable_invariant_relationship() -> None:
         )
 
 
+def test_sdd_protocol_coverage_survives_review_update() -> None:
+    """SDD 詳細が監視から脱落した場合、digest 更新でも免除されない。"""
+    production = json.loads((ROOT / "policy" / "checks.json").read_text())
+    relations = production["cross_scope_checks"]["relationships"]
+    invariants = production["cross_scope_checks"]["stable_invariants"]
+    source = next(item for item in relations if item["id"] == "sdd-tdd")
+    coverage = next(
+        item for item in invariants if item["id"] == "sdd-protocol-coverage"
+    )
+    for omitted in (None, "topics/dev/sdd-tier.md", "topics/dev/sdd-artifacts.md"):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            write_fixture(root)
+            path = root / "policy" / "checks.json"
+            config = json.loads(path.read_text())
+            relation = json.loads(json.dumps(source))
+            for scope in ("global", "template"):
+                for filename in coverage["files"][scope]:
+                    target = root / filename
+                    target.parent.mkdir(parents=True, exist_ok=True)
+                    target.write_text("# SDD fixture\n")
+            if omitted:
+                relation["global_globs"].remove(omitted)
+            relation["review"]["digests"] = {
+                scope: scope_digest(root, relation[f"{scope}_globs"])
+                for scope in ("global", "template")
+            }
+            config["cross_scope_checks"]["relationships"].append(relation)
+            config["cross_scope_checks"]["stable_invariants"].append(coverage)
+            path.write_text(json.dumps(config, ensure_ascii=False))
+            overlap = root / "project-template" / "docs" / "rule-overlap-map.md"
+            overlap.write_text(overlap.read_text() + "| `sdd-tdd` | SDD |\n")
+            assert_result(
+                run_checker(root),
+                succeeds=omitted is None,
+                contains="relationship coverage が不足" if omitted else "[OK]",
+            )
+
+
 def test_json_snapshot() -> None:
     with tempfile.TemporaryDirectory() as tmp:
         root = Path(tmp)
@@ -632,6 +671,7 @@ def main() -> int:
         test_scope_glob_boundary,
         test_relationship_file_coverage,
         test_relationship_file_coverage_drift,
+        test_sdd_protocol_coverage_survives_review_update,
         test_unknown_stable_invariant_relationship,
         test_json_snapshot,
         test_allow_review_pending,

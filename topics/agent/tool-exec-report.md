@@ -1,118 +1,26 @@
 # ツール実行時の影響報告
 
-> 本ファイルの全節は `[invariant]` 扱い（報告形式規約）。
-
-## 目的
-AI がツール実行の許可を求める際に、ユーザーが安全性を判断できる情報を
-構造化して提示する。数値スコアではなく **事実ベース** の報告とし、
-最終判断はユーザーに委ねる。
+> 全節 `[invariant]`。許可要求では事実を日本語で示し、最終判断をユーザーへ委ねる。
 
 ## 適用範囲
-- **すべてのツール実行**（Bash、MCP ツール、ファイル操作等）のうち、
-  **書き込み・削除・外部通信**を伴うもの
-- 特に `aws` / `gh` / `curl` / `docker` 等のリモート操作
-  （MCP 経由の `call_aws`、GitHub MCP の `create_pull_request` 等も含む）
-- ファイル削除・上書き操作
-- **破壊的 Git 操作**（未マージブランチの強制削除 `git branch -D`、
-  `git reset --hard`、`git push --force` 等）
-- 依存追加（`security-deps.md` の承認フローと併用）
+Bash/MCP/ファイル操作等の書き込み・削除・外部通信が対象。リモート操作（aws/gh/curl/dockerやMCP）、上書き、破壊的Git（branch -D、reset --hard、push --force等）、依存追加を含む。
 
-### 対象外
-- `prefix-rules.md` 記載の参照系コマンド（`git status`, `aws describe-*`,
-  `gh pr view` 等の read-only 操作）
-- ローカル読み取り専用のファイル操作（Read / Glob / Grep）
-- MCP ツールのうち参照のみのもの（`find_symbol`, `list_dir`,
-  `issue_read`, `search` 等）
+`topics/git/prefix-rules.md` の参照系、Read/Glob/Grep、参照だけのMCPは対象外。これは許可要求時の追加報告であり、Git/依存等の承認フローを置換しない。
 
 ## 共通報告項目
+| 項目 | 示す事実 |
+|---|---|
+| 操作種別 | 参照 / 書き込み / 削除 / 実行 |
+| 影響範囲 | ローカル / リモート、対象 |
+| 認証情報 | profile / token / なし |
+| 不可逆性 | 取消可能 / 不可逆と理由 |
+| 外部送信 | 有無と送信先 |
 
-許可を求める際、以下を日本語で簡潔に提示する。
+awsはサービス/操作、対象ARN/リソース、profile（省略時default）、region、課金影響（なし/軽微/要確認）、主要IAM権限も示す。ghは操作、owner/repo、公開範囲、通知/公開内容への対外影響も示す。
 
-| 項目 | 内容 |
-|------|------|
-| **操作種別** | 参照 / 書き込み / 削除 / 実行 |
-| **影響範囲** | ローカルのみ / リモート（対象を明記） |
-| **認証情報** | 使用する profile / token / なし |
-| **不可逆性** | 取り消し可能 / 不可逆（理由を補足） |
-| **外部送信** | データが外部に送られるか（送信先を明記） |
+例: `aws s3 cp ./backup.sql s3://example-bucket/backup.sql --profile <profile> --region <region>` なら「S3書込、対象bucket/key、使用profile、既存上書き（versioningで復元可否）、S3への送信、PUT/保存課金、s3:PutObject」を確認済み事実で報告する。`gh pr create` なら「PR作成、repo/公開範囲、認証、closeで取消、本文/diffをGitHub送信、通知」を示す。curl等も操作・対象・認証・不可逆性・送信を同様に記録する。
 
-## aws コマンド追加項目
-
-| 項目 | 内容 |
-|------|------|
-| **サービス/操作** | 例: `s3 cp`, `iam create-role`, `lambda update-function-code` |
-| **対象リソース** | ARN またはリソース名 |
-| **プロファイル** | `--profile` の値（省略時はデフォルト） |
-| **リージョン** | `--region` の値 |
-| **課金影響** | なし / 軽微 / 要確認（リソース作成・データ転送等） |
-| **IAM 権限** | 必要な主要アクション（例: `s3:PutObject`） |
-
-## gh コマンド追加項目
-
-| 項目 | 内容 |
-|------|------|
-| **操作** | 例: `pr create`, `issue comment`, `release create` |
-| **リポジトリ** | owner/repo |
-| **公開範囲** | public / private |
-| **対外的影響** | 他ユーザーへの通知有無・公開コンテンツの変更有無 |
-
-## 報告例
-
-### aws 書き込みコマンド
-```
-aws s3 cp ./backup.sql s3://my-bucket/backup.sql --profile prod --region ap-northeast-1
-
-操作種別:   書き込み（S3 オブジェクト作成）
-影響範囲:   リモート（s3://my-bucket/backup.sql）
-認証情報:   profile=prod
-不可逆性:   上書き（既存オブジェクトがあれば置換、バージョニング有効なら復元可）
-外部送信:   ローカルファイル → S3（AWS 内）
-課金影響:   軽微（PUT リクエスト + ストレージ）
-IAM 権限:   s3:PutObject
-```
-
-### gh 書き込みコマンド
-```
-gh pr create --title "fix: ..." --base main
-
-操作種別:   書き込み（PR 作成）
-影響範囲:   リモート（owner/repo）
-認証情報:   gh auth 済みトークン
-不可逆性:   取り消し可能（PR クローズ）
-外部送信:   コミット差分・タイトル・本文 → GitHub
-公開範囲:   public（リポジトリの公開設定に準ずる）
-対外的影響: ウォッチャーに通知あり
-```
-
-### curl / 外部通信
-```
-curl -X POST https://api.example.com/webhook -d '{"event":"deploy"}'
-
-操作種別:   実行（外部 API 呼び出し）
-影響範囲:   リモート（api.example.com）
-認証情報:   なし（ヘッダーに token 等が含まれる場合は明記）
-不可逆性:   不可逆（送信済みリクエストは取り消し不可）
-外部送信:   JSON ペイロード → api.example.com
-```
-
-## 運用上の注意
-- **リスクを数値（%）で表現しない。** 正確な定量評価は不可能であり、
-  誤った安心感を与える。
-- 判断材料として事実を提示し、推測を混ぜない。
-  不明な項目がある場合は「不明（理由）」と明記する。
-- 既存の承認フロー（`topics/git/write-operations.md`, `topics/ops/security-deps.md`）と
-  矛盾しない。それらのフローにこの報告を追加で付与する形とする。
+リスクを数値/百分率で表現しない。推測は混ぜず、不明は理由付きで明示する。依存追加は `topics/ops/security-deps.md`、Gitは `topics/git/write-operations.md` と併用する。
 
 ## ユーザーへの選択・判断要求
-
-ユーザーに選択肢の提示や判断を求める場合は、**利用ツールが提供する構造化質問 UI** を優先する。自由文回答を要求して曖昧にしない。
-
-### 各ツールでの対応例
-- Claude Code: `AskUserQuestion` ツール（チップ UI で選択肢を提示）
-- Codex CLI / Codex App: 同等の選択肢提示機能があればそれを優先する
-- 上記が利用不可な環境: 番号付き選択肢をテキスト出力し、ユーザーが番号で回答できる形にする
-
-### ルール
-- 二者択一・小数の選択肢で済むものは、自由文ではなく構造化 UI で提示する。
-- 「Other」相当の自由入力経路は常に残す（ユーザーの想定外回答を取りこぼさない）。
-- 「とりあえず進める」「任せる」のような承認待ち状態でも、構造化選択肢として扱う方が後追いしやすい。
+利用可能な構造化質問UIを優先する（Claude Code: AskUserQuestion、Codex CLI/App: 同等機能）。二択/少数選択は自由文で曖昧にせず、「任せる」等の承認待ちも選択肢で扱うと追跡しやすい。想定外の自由入力経路（Other相当）は常に残す。UIがなければ番号付き選択肢を示し番号で回答できるようにする。

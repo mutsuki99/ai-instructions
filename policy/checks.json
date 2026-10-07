@@ -12,6 +12,8 @@
     "topics/git/commit-messages.md",
     "topics/git/prefix-rules.md",
     "topics/dev/sdd.md",
+    "topics/dev/sdd-tier.md",
+    "topics/dev/sdd-artifacts.md",
     "topics/dev/tdd.md",
     "topics/dev/context-integrity.md",
     "topics/dev/review.md",
@@ -171,9 +173,9 @@
         },
         "review": {
           "decision": "no_change_needed",
-          "rationale": "core.md への doc-lookup 条項追加（ドキュメント参照ツールの運用）は品質優先順位の記載・順序に影響しない。template AGENTS.md / development.md の同順位表記が維持されていることを確認した。ツール可用性に依存する `[default]` 条項であり、template の必須規約へは転記しない。",
+          "rationale": "短縮後も両scopeの品質順位（セキュリティ、正しさ、保守性、速度）を確認。変更は導線/説明のみでtemplate変更不要。",
           "digests": {
-            "global": "d2c87233a1bbe329ee90dc71597f7c79f213799af3d5e3c808190ede646ec8b0",
+            "global": "b0facff0c5daf1a32c8dda1d807977f3843b9468e65b78e6a161f4bb23b0be5d",
             "template": "61d1ed80a8e1d7252b609ec6eaaa7ab52d26301be619422144f7f0c7347cfc59"
           }
         }
@@ -204,9 +206,9 @@
         },
         "review": {
           "decision": "intentional_difference",
-          "rationale": "template AGENTS.md の追加はローカル指示の取扱いに限定され、技術用語の表記規約へ影響しない。template は引き続きコピー先向けの短縮版とする。",
+          "rationale": "両scopeの自然な訳語選択順と文脈の意味を確認。globalの応答/口調/訳注/語形検査とtemplateの文書・コメント用短縮規約の責務差を維持。",
           "digests": {
-            "global": "a7d82e07a806ed8b6cd1655f18dce8dc22c751c59b0a25cea44cb82ef03c0834",
+            "global": "0a29b6e04ecf9020427c43c4d0cb4c4d61ff6d880745bde6c89169b7fc7aff0c",
             "template": "7ceae841f846e00d4d76fac26fc1251bc02c690a0284a3a786a5c04b21bf0d69"
           }
         }
@@ -239,9 +241,9 @@
         },
         "review": {
           "decision": "no_change_needed",
-          "rationale": "template の Git 規約へ .worktreeinclude の運用を追加したが、登録済みのブランチ・コミット・参照系コマンドの共有 invariant は変更していない。ツール固有手順を転記していないことも確認した。",
+          "rationale": "全git topicとtemplateを確認。ブランチ確認・意味による命名・worktree境界・固定prefix・シェル安全は不変。承認/remote/push固有規律は転記せずtemplate変更不要。",
           "digests": {
-            "global": "f8d3496cc569480aa7250029649553cb77169e63ea611193c9521d7421c29587",
+            "global": "cdceb01dc948e0434a8bb4785cd8fac30b8456eb5994fe5fdee9cf3a2114d31d",
             "template": "5f1e50032253f1a85267bf29745f826d6cc742e3d5d651a38060111baf558f70"
           }
         }
@@ -279,9 +281,9 @@
         },
         "review": {
           "decision": "no_change_needed",
-          "rationale": "core.md への doc-lookup 条項追加はローカル指示の探索・機密性・永続化境界に影響しないため、template 側の .worktreeinclude / .gitignore 既定を含め変更は不要と判断した。topics/agent/local-project-instructions.md は未変更。",
+          "rationale": "coreと詳細topic、templateのAGENTS/README/git/ignore/includeを確認。指示読後・最初の実質的アクション前の探索、primary不在確認、read-only、秘匿/推測禁止は維持。",
           "digests": {
-            "global": "45f674b7ef286b2276eab941d7bc9c38aea7208ce6416f5c5479a29a58412b35",
+            "global": "0a0aa9e726edbb9702ce273925006359f6614e4d42b8aac050cc7813f316fba5",
             "template": "098f2dbace58e1da483c8ee9ccd14ebd78bf2f240e5eb6510b13d538a09703ee"
           }
         }
@@ -313,9 +315,9 @@
         },
         "review": {
           "decision": "no_change_needed",
-          "rationale": "global の pr-issue.md へ PR レビュー時の T-4 適用導線を追加した。これは global_only のエージェント実行手順であり、template git.md は既に重要変更へ review.md の多層レビューを適用する導線を持つため、共有 invariant は満たされており template 本文の変更は不要と判断した。",
+          "rationale": "両scopeの目的単位・背景/仕様/変更/影響/検証・ブランチ名・マージ後整理を確認。本文template順序とAI表示・URL報告を維持し反対側変更不要。",
           "digests": {
-            "global": "3f2db05768001f5a4a46b91c6aea5ba03117a90ecf6338447cec48b15335889e",
+            "global": "f36c787713fc90adda787680b7687308faa2650231e50f82f5c7b87b7bb592eb",
             "template": "f0f3ab289a6d42368a53c7c131a4f653448042abe1495f3ec9449fae0408e212"
           }
         }
@@ -324,6 +326,8 @@
         "id": "sdd-tdd",
         "global_globs": [
           "topics/dev/sdd.md",
+          "topics/dev/sdd-tier.md",
+          "topics/dev/sdd-artifacts.md",
           "topics/dev/tdd.md"
         ],
         "template_globs": [
@@ -336,7 +340,8 @@
             "仕様ソース、受け入れ条件、テスト、変更箇所を追跡し、実装変更はテストで検証する。"
           ],
           "global_only": [
-            "Implementation Gate、Post-Change Evidence、AC/TEST ID、および YAGNI / KISS による仕様外実装抑止のエージェント実行プロトコルを扱う。"
+            "Implementation Gate、Post-Change Evidence、AC/TEST ID、および YAGNI / KISS による仕様外実装抑止のエージェント実行プロトコルを扱う。",
+            "対応難易度 Tier の判定・通知、作業用成果物の配置、段階承認と引き継ぎを AI 実行規律として扱う。"
           ],
           "template_only": [
             "minimal、standard、strict の導入プロファイルに応じた軽量運用を許容する。"
@@ -346,10 +351,10 @@
           ]
         },
         "review": {
-          "decision": "no_change_needed",
-          "rationale": "template の spec README で明示的な変更単位の文書評価への参照を明確化したが、仕様ソース、受け入れ条件、テスト、変更箇所の追跡という SDD / TDD 契約は変更していない。global の追跡原則と引き続き一致する。",
+          "decision": "intentional_difference",
+          "rationale": "global4ファイルとtemplate development/specを確認。仕様/AC/検証/変更追跡とテスト先行を維持。globalのTier・通知・成果物・各承認/スキップ・限定保留とtemplateの導入プロファイルの差を保ち、coverage invariantも維持。",
           "digests": {
-            "global": "c0da999769476e1c5045a3535d2b0034a3deceefaca05e89103a90f577dafc27",
+            "global": "8f280af3cb0aba05cc8f1e85e7069527e0cbc0925f02b9a8606b1c03249be1d5",
             "template": "6d81b92e4cef20f132692ad0abb47f348577ad1c9602fddc5ae2fa4f3af35689"
           }
         }
@@ -384,10 +389,10 @@
           ]
         },
         "review": {
-          "decision": "synchronized",
-          "rationale": "global と template の永続化ドキュメント規約に Liveドキュメントの内容境界を反映し、実装ステータス、Issue / PR の進捗、作業履歴を現在状態から分離した。changelog / release notes は非 Live の永続化ドキュメントとして 3 層内に位置付けた。文書更新の評価単位は、完了条件と最終再確認を持つ Issue / epic / release / migration 等を含む明示的な変更単位とした。template の具体的配置は global へ転記していない。",
+          "decision": "intentional_difference",
+          "rationale": "両scopeの三層・双方向移送・Live内容境界・非Live履歴・コミット前分類を確認。globalのSDD tmp既定とtemplate固有のdocs/共有scratch配置は上位規約で調整する差として維持。",
           "digests": {
-            "global": "f943f5af29c1da364cc3d6e9b7cf374343d85b6e6fdbcef72e47dc280d385004",
+            "global": "8723a2c98ad30bc3c99e57dd8b5ec87f13ca693e3b98f21140a8cbd04619cece",
             "template": "83728f2ffa83837cd2aa5fa39bc60a46a9463fd66ac3dfec03f0a34f78267737"
           }
         }
@@ -422,10 +427,10 @@
           ]
         },
         "review": {
-          "decision": "synchronized",
-          "rationale": "global と template のレビュー規約を、Liveドキュメントの不要情報の分離、残った現在状態の証拠判定という二段階に同期した。評価単位は stacked PR 限定から明示的な Issue / epic / release / migration 等へ拡張し、完了条件、対応実装の存在、最終再確認を必須とした。global は T-1〜T-4 等、template は多層レビューを維持した。",
+          "decision": "intentional_difference",
+          "rationale": "両scopeで人向け重大度・指摘受領・配置から真偽への順序・四状態の証拠・明示変更単位の条件を確認。globalのトリガー/委譲/構造化記録とtemplateの独立/実測/配線レビューは別責務として維持。",
           "digests": {
-            "global": "8f8ba7a786e1a9e463c54528219e27412332d283df51fb66c8d3efe013a7943f",
+            "global": "8fd9080f56d3639b90cab57660a9c6031706a4a18374b6fd9fab0f8cc2604de7",
             "template": "705c18d80430e3dc1ea056b4ab4ae461b4f5edda0884172a6b0f1da4ad7a3966"
           }
         }
@@ -454,10 +459,10 @@
           ]
         },
         "review": {
-          "decision": "synchronized",
-          "rationale": "想定外時に状態変更を止め、read-only 調査へ限定する境界を共有する。",
+          "decision": "no_change_needed",
+          "rationale": "globalとtemplateの想定外時の状態変更停止・read-only追加調査・指示後再開を確認。入力ノイズ断片のエコー禁止も旧globalの意味を復元して維持。",
           "digests": {
-            "global": "d18a0e8c178170f2fd0f88a1c26b747864e31712c32a2ae4a0469632f9b56883",
+            "global": "a53b603f081a4ce053048fc0ce4da9a38315ceda39be4927c48e33cb12fa131c",
             "template": "20af25bc745f1f00f79588cdba1dffd45421f66ea7c0009dff93fb332bba2043"
           }
         }
@@ -490,9 +495,9 @@
         },
         "review": {
           "decision": "no_change_needed",
-          "rationale": "template documentation.md の変更は Liveドキュメントの内容境界と as-built の評価単位の明確化に限定され、秘匿情報の定義、永続化禁止、環境固有値の抽象化は変更していない。global 側の安全規約と一致することを再確認した。",
+          "rationale": "globalのAI生成/編集成果物全般とtemplateのコード/文書/ADR等の機密境界を照合。内部情報の混入禁止と相対パス/placeholder化を保持し具体配置を転記しない。",
           "digests": {
-            "global": "d18a0e8c178170f2fd0f88a1c26b747864e31712c32a2ae4a0469632f9b56883",
+            "global": "a53b603f081a4ce053048fc0ce4da9a38315ceda39be4927c48e33cb12fa131c",
             "template": "4a38718c6785a1d82eff5ee1d4e627b1bb4dd7ca9cd7a77d53db5806a89ede3b"
           }
         }
@@ -682,6 +687,23 @@
           ],
           "project-template/template/docs/conventions/security.md": [
             "例: 72h / 3 日"
+          ]
+        }
+      },
+      {
+        "id": "sdd-protocol-coverage",
+        "relationship_id": "sdd-tdd",
+        "type": "relationship_file_coverage",
+        "files": {
+          "global": [
+            "topics/dev/sdd.md",
+            "topics/dev/sdd-tier.md",
+            "topics/dev/sdd-artifacts.md",
+            "topics/dev/tdd.md"
+          ],
+          "template": [
+            "project-template/template/docs/conventions/development.md",
+            "project-template/template/docs/spec/README.md"
           ]
         }
       }
@@ -910,7 +932,9 @@
       "patterns": [
         "公開",
         ".superpowers/",
-        "docs/adr/"
+        "docs/adr/",
+        "tmp/<task_name>/",
+        "topics/dev/sdd-artifacts.md"
       ]
     },
     {
@@ -919,6 +943,58 @@
       "patterns": [
         "local/superpowers-policy.md",
         "新規条項追加時の分類指針"
+      ]
+    },
+    {
+      "name": "SDD: 詳細規約の必読導線",
+      "file": "topics/dev/sdd.md",
+      "patterns": [
+        "topics/dev/sdd-tier.md",
+        "topics/dev/sdd-artifacts.md",
+        "ユーザー承認",
+        "Implementation Gate",
+        "Post-Change Evidence"
+      ]
+    },
+    {
+      "name": "SDD: Tier と限定保留",
+      "file": "topics/dev/sdd-tier.md",
+      "patterns": [
+        "対応難易度 Tier:",
+        "Touch Points",
+        "Contract Changes",
+        "Uncertainty",
+        "Dependencies",
+        "後方互換",
+        "未判定",
+        "最大値・平均",
+        "実行リスク・検証は別管理",
+        "初回調査後・仕様作成前",
+        "各成果物の承認依頼"
+      ]
+    },
+    {
+      "name": "SDD: 作業成果物と段階承認",
+      "file": "topics/dev/sdd-artifacts.md",
+      "patterns": [
+        "<active-checkout-root>/tmp/<task_name>/",
+        "requirements.md",
+        "design-spec.md",
+        "implementation-plan.md",
+        "tasks.md",
+        "明示的なスキップ指示がない限り必須",
+        "次のファイルを下書きも含め作成しない",
+        "一件終了するたび次へ進む前に",
+        "200",
+        "400"
+      ]
+    },
+    {
+      "name": "SDD: 常駐導線",
+      "file": "core.md",
+      "patterns": [
+        "対応難易度 Tier",
+        "topics/dev/sdd.md"
       ]
     }
   ],
@@ -933,10 +1009,25 @@
         "topics/git/commit-messages.md"
       ],
       "source_markers": {
-        "topics/git/workflow.md": ["git branch --show-current"],
-        "topics/git/branching.md": ["git fetch", "git pull --ff-only", "rebase"],
-        "topics/git/write-operations.md": ["git add", "承認"],
-        "topics/git/commit-messages.md": ["Conventional Commits", "Breaking:", "Tests:", "Co-authored-by:", "<<'"]
+        "topics/git/workflow.md": [
+          "git branch --show-current"
+        ],
+        "topics/git/branching.md": [
+          "git fetch",
+          "git pull --ff-only",
+          "rebase"
+        ],
+        "topics/git/write-operations.md": [
+          "git add",
+          "承認"
+        ],
+        "topics/git/commit-messages.md": [
+          "Conventional Commits",
+          "Breaking:",
+          "Tests:",
+          "Co-authored-by:",
+          "<<'"
+        ]
       },
       "required_keywords": [
         "git branch --show-current",
@@ -961,8 +1052,22 @@
         "topics/git/workflow.md"
       ],
       "source_markers": {
-        "topics/ops/pr-issue.md": ["1つの目的", "概要", "背景", "仕様", "変更点", "影響範囲", "破壊的変更", "動作確認", "残すべき理由", "リモート ref", "Generated with Codex"],
-        "topics/git/workflow.md": ["git branch --show-current"]
+        "topics/ops/pr-issue.md": [
+          "1つの目的",
+          "概要",
+          "背景",
+          "仕様",
+          "変更点",
+          "影響範囲",
+          "破壊的変更",
+          "動作確認",
+          "残すべき理由",
+          "リモート ref",
+          "Generated with Codex"
+        ],
+        "topics/git/workflow.md": [
+          "git branch --show-current"
+        ]
       },
       "required_keywords": [
         "git branch --show-current",
@@ -1130,62 +1235,122 @@
     {
       "name": "README",
       "glob": "README.md",
-      "soft": { "lines": 110, "token_count": 1800 },
-      "hard": { "lines": 180, "token_count": 2600 }
+      "soft": {
+        "lines": 110,
+        "token_count": 1800
+      },
+      "hard": {
+        "lines": 180,
+        "token_count": 2600
+      }
     },
     {
       "name": "AGENTS",
       "glob": "AGENTS.md",
-      "soft": { "lines": 90, "token_count": 1200 },
-      "hard": { "lines": 160, "token_count": 1800 }
+      "soft": {
+        "lines": 90,
+        "token_count": 1200
+      },
+      "hard": {
+        "lines": 160,
+        "token_count": 1800
+      }
     },
     {
       "name": "Core",
       "glob": "core.md",
-      "soft": { "lines": 90, "token_count": 1450 },
-      "hard": { "lines": 150, "token_count": 2000 }
+      "soft": {
+        "lines": 90,
+        "token_count": 1450
+      },
+      "hard": {
+        "lines": 150,
+        "token_count": 2000
+      }
     },
     {
       "name": "CLAUDE.local",
       "glob": "CLAUDE.local.md",
-      "soft": { "lines": 40, "token_count": 600 },
-      "hard": { "lines": 80, "token_count": 1000 }
+      "soft": {
+        "lines": 40,
+        "token_count": 600
+      },
+      "hard": {
+        "lines": 80,
+        "token_count": 1000
+      }
     },
     {
       "name": "Entrypoints",
       "glob": "entrypoints/*.md",
-      "soft": { "lines": 80, "token_count": 900 },
-      "hard": { "lines": 140, "token_count": 1300 }
+      "soft": {
+        "lines": 80,
+        "token_count": 900
+      },
+      "hard": {
+        "lines": 140,
+        "token_count": 1300
+      }
     },
     {
       "name": "Topics-review",
       "glob": "topics/dev/review.md",
-      "soft": { "lines": 140, "token_count": 2300 },
-      "hard": { "lines": 220, "token_count": 3200 }
+      "soft": {
+        "lines": 140,
+        "token_count": 2300
+      },
+      "hard": {
+        "lines": 220,
+        "token_count": 3200
+      }
     },
     {
       "name": "Topics",
       "glob": "topics/**/*.md",
-      "soft": { "lines": 120, "token_count": 2000 },
-      "hard": { "lines": 220, "token_count": 3200 }
+      "soft": {
+        "lines": 120,
+        "token_count": 2000
+      },
+      "hard": {
+        "lines": 220,
+        "token_count": 3200
+      }
     },
     {
       "name": "Skill definitions",
       "glob": "skills/**/SKILL.md",
-      "soft": { "lines": 320, "token_count": 6000 },
-      "hard": { "lines": 450, "token_count": 8000 }
+      "soft": {
+        "lines": 320,
+        "token_count": 6000
+      },
+      "hard": {
+        "lines": 450,
+        "token_count": 8000
+      }
     },
     {
       "name": "Skill prompts",
       "glob": "skills/**/*-prompt.md",
-      "soft": { "lines": 280, "token_count": 4000 },
-      "hard": { "lines": 360, "token_count": 5500 }
+      "soft": {
+        "lines": 280,
+        "token_count": 4000
+      },
+      "hard": {
+        "lines": 360,
+        "token_count": 5500
+      }
     },
     {
       "name": "Skill references",
       "glob": "skills/**/*.md",
-      "soft": { "lines": 240, "token_count": 4000 },
-      "hard": { "lines": 340, "token_count": 5500 }
+      "soft": {
+        "lines": 240,
+        "token_count": 4000
+      },
+      "hard": {
+        "lines": 340,
+        "token_count": 5500
+      }
     }
   ],
   "aggregate_limits": [
@@ -1195,8 +1360,12 @@
         "core.md",
         "entrypoints/codex-AGENTS.md"
       ],
-      "soft": { "token_count": 1800 },
-      "hard": { "token_count": 2200 }
+      "soft": {
+        "token_count": 1800
+      },
+      "hard": {
+        "token_count": 2200
+      }
     },
     {
       "name": "標準実装セット",
@@ -1204,11 +1373,17 @@
         "core.md",
         "entrypoints/codex-AGENTS.md",
         "topics/dev/sdd.md",
+        "topics/dev/sdd-tier.md",
+        "topics/dev/sdd-artifacts.md",
         "topics/dev/tdd.md",
         "topics/dev/review.md"
       ],
-      "soft": { "token_count": 6000 },
-      "hard": { "token_count": 7500 }
+      "soft": {
+        "token_count": 6000
+      },
+      "hard": {
+        "token_count": 7500
+      }
     },
     {
       "name": "コード・文書変更セット",
@@ -1216,39 +1391,61 @@
         "core.md",
         "entrypoints/codex-AGENTS.md",
         "topics/dev/sdd.md",
+        "topics/dev/sdd-tier.md",
+        "topics/dev/sdd-artifacts.md",
         "topics/dev/tdd.md",
         "topics/dev/review.md",
         "topics/dev/review-summary.md",
         "topics/dev/doc-lifecycle.md"
       ],
-      "soft": { "token_count": 8000 },
-      "hard": { "token_count": 10000 }
+      "soft": {
+        "token_count": 8000
+      },
+      "hard": {
+        "token_count": 10000
+      }
     }
   ],
   "group_limits": [
     {
       "name": "core 合算",
       "group": "core",
-      "soft": { "token_count": 1600 },
-      "hard": { "token_count": 2000 }
+      "soft": {
+        "token_count": 1600
+      },
+      "hard": {
+        "token_count": 2000
+      }
     },
     {
       "name": "topics 合算",
       "group": "topics",
-      "soft": { "token_count": 25000 },
-      "hard": { "token_count": 30000 }
+      "soft": {
+        "token_count": 25000
+      },
+      "hard": {
+        "token_count": 30000
+      }
     },
     {
       "name": "entrypoints 合算",
       "group": "entrypoints",
-      "soft": { "token_count": 2800 },
-      "hard": { "token_count": 3500 }
+      "soft": {
+        "token_count": 2800
+      },
+      "hard": {
+        "token_count": 3500
+      }
     },
     {
       "name": "グローバルルール全体合算",
       "group": "all",
-      "soft": { "token_count": 30000 },
-      "hard": { "token_count": 35000 }
+      "soft": {
+        "token_count": 30000
+      },
+      "hard": {
+        "token_count": 35000
+      }
     }
   ]
 }

@@ -2,12 +2,12 @@
   "model": "gpt-5",
   "files": {
     "core.md": {
-      "lines": 53,
-      "token_count": 1490
+      "lines": 52,
+      "token_count": 1117
     },
     "topics/agent/doc-lookup.md": {
-      "lines": 67,
-      "token_count": 1211
+      "lines": 26,
+      "token_count": 653
     },
     "topics/agent/local-project-instructions.md": {
       "lines": 25,
@@ -18,56 +18,64 @@
       "token_count": 1168
     },
     "topics/agent/rule-scope.md": {
-      "lines": 85,
-      "token_count": 1890
+      "lines": 58,
+      "token_count": 1329
     },
     "topics/agent/safety.md": {
-      "lines": 119,
-      "token_count": 1885
+      "lines": 33,
+      "token_count": 1013
     },
     "topics/agent/tool-exec-report.md": {
-      "lines": 118,
-      "token_count": 1654
+      "lines": 26,
+      "token_count": 695
     },
     "topics/dev/context-integrity.md": {
       "lines": 36,
-      "token_count": 411
+      "token_count": 454
     },
     "topics/dev/doc-lifecycle.md": {
-      "lines": 77,
-      "token_count": 1997
+      "lines": 54,
+      "token_count": 1160
     },
     "topics/dev/review-report.md": {
       "lines": 38,
       "token_count": 434
     },
     "topics/dev/review-summary.md": {
-      "lines": 18,
-      "token_count": 231
+      "lines": 16,
+      "token_count": 187
     },
     "topics/dev/review.md": {
-      "lines": 77,
-      "token_count": 1904
+      "lines": 49,
+      "token_count": 1239
     },
     "topics/dev/scope-contamination-heuristics.md": {
       "lines": 40,
       "token_count": 787
     },
+    "topics/dev/sdd-artifacts.md": {
+      "lines": 32,
+      "token_count": 1225
+    },
+    "topics/dev/sdd-tier.md": {
+      "lines": 38,
+      "token_count": 1340
+    },
     "topics/dev/sdd.md": {
-      "lines": 63,
-      "token_count": 894
+      "lines": 47,
+      "token_count": 699
     },
     "topics/dev/tdd.md": {
-      "lines": 42,
-      "token_count": 753
+      "lines": 20,
+      "token_count": 435
     },
     "topics/env/macos-colima.md": {
       "lines": 38,
       "token_count": 640
     },
     "topics/git/branching.md": {
-      "lines": 82,
-      "token_count": 1996
+      "lines": 46,
+      "token_count": 932
     },
     "topics/git/commit-messages.md": {
       "lines": 55,
@@ -86,20 +94,20 @@
       "token_count": 562
     },
     "topics/lang/communication.md": {
-      "lines": 31,
-      "token_count": 880
+      "lines": 19,
+      "token_count": 603
     },
     "topics/lang/datetime.md": {
-      "lines": 53,
-      "token_count": 1017
+      "lines": 16,
+      "token_count": 523
     },
     "topics/ops/deploy.md": {
       "lines": 42,
       "token_count": 735
     },
     "topics/ops/pr-issue.md": {
-      "lines": 120,
-      "token_count": 1834
+      "lines": 76,
+      "token_count": 1040
     },
     "topics/ops/security-deps.md": {
       "lines": 67,
@@ -107,15 +115,15 @@
     },
     "topics/ops/superpowers.md": {
       "lines": 24,
-      "token_count": 497
+      "token_count": 536
     },
     "entrypoints/claude-CLAUDE.md": {
       "lines": 12,
       "token_count": 181
     },
     "entrypoints/codex-AGENTS.md": {
-      "lines": 14,
-      "token_count": 425
+      "lines": 12,
+      "token_count": 268
     },
     "entrypoints/codex-app-commit-instructions.md": {
       "lines": 26,
@@ -129,24 +137,24 @@
   "groups": {
     "core": {
       "file_count": 1,
-      "lines": 53,
-      "token_count": 1490
+      "lines": 52,
+      "token_count": 1117
     },
     "topics": {
-      "file_count": 26,
-      "lines": 1439,
-      "token_count": 27344
+      "file_count": 28,
+      "lines": 1043,
+      "token_count": 22353
     },
     "entrypoints": {
       "file_count": 4,
-      "lines": 87,
-      "token_count": 1841
+      "lines": 85,
+      "token_count": 1684
     },
     "all": {
-      "file_count": 31,
-      "lines": 1579,
-      "token_count": 30675
+      "file_count": 33,
+      "lines": 1180,
+      "token_count": 25154
     }
   },
-  "generated_at": "2026-09-15T08:52:22.600574+00:00"
+  "generated_at": "2026-10-07T09:26:01.635580+00:00"
 }
