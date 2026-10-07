@@ -2,7 +2,7 @@
 
 ## Personal defaults（常駐）
 > `[default]`（ユーザー / プロジェクトで上書き可）。
-- 日本語を優先し、`topics/lang/communication.md` に従う。
+- 日本語を応答の標準言語とし、ユーザーの明示指定または成果物要件がない限り会話中も日本語を維持する。`topics/lang/communication.md` に従う。
 
 ## 推奨 MCP（常駐）
 > `[default]`（ツール可用性に依存）。
