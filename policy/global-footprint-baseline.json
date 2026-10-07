@@ -3,7 +3,7 @@
   "files": {
     "core.md": {
       "lines": 52,
-      "token_count": 1117
+      "token_count": 1150
     },
     "topics/agent/doc-lookup.md": {
       "lines": 26,
@@ -94,8 +94,8 @@
       "token_count": 562
     },
     "topics/lang/communication.md": {
-      "lines": 19,
-      "token_count": 603
+      "lines": 20,
+      "token_count": 679
     },
     "topics/lang/datetime.md": {
       "lines": 16,
@@ -123,7 +123,7 @@
     },
     "entrypoints/codex-AGENTS.md": {
       "lines": 12,
-      "token_count": 268
+      "token_count": 291
     },
     "entrypoints/codex-app-commit-instructions.md": {
       "lines": 26,
@@ -138,23 +138,23 @@
     "core": {
       "file_count": 1,
       "lines": 52,
-      "token_count": 1117
+      "token_count": 1150
     },
     "topics": {
       "file_count": 28,
-      "lines": 1043,
-      "token_count": 22353
+      "lines": 1044,
+      "token_count": 22429
     },
     "entrypoints": {
       "file_count": 4,
       "lines": 85,
-      "token_count": 1684
+      "token_count": 1707
     },
     "all": {
       "file_count": 33,
-      "lines": 1180,
-      "token_count": 25154
+      "lines": 1181,
+      "token_count": 25286
     }
   },
-  "generated_at": "2026-10-07T09:26:01.635580+00:00"
+  "generated_at": "2026-10-07T11:21:59.283644+00:00"
 }
