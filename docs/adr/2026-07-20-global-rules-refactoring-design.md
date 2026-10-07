@@ -45,7 +45,7 @@ Codex App 用の貼り付け型 entrypoint は本文を持てるが、正本の 
 
 Canonical Context の正本は `context-integrity.md` とする。完全 Snapshot は作業開始、仕様変更、
 コンテキスト圧縮後の再同期時だけ作成する。通常ターンは delta / unresolved の更新だけでよい。
-`sdd.md` は実装ゲートと traceability に集中し、毎ターン全文再掲を要求しない。
+`sdd.md` は実装ゲートと traceability の入口とし、Tier・成果物の詳細topicへ導く。完全状態の毎ターン再掲は要求しない。
 
 ### 5. 常駐量と条件付き読込量を別々に減らす
 
@@ -59,7 +59,7 @@ baseline は全差分と意図を提示し、ユーザーの明示承認を得�
 | クラス | 内容 | 目標 |
 |---|---|---|
 | Bootstrap | tool entrypoint + `core.md` | 1,800 tokens 以下 |
-| Standard implementation | Bootstrap + SDD + TDD + review | 6,000 tokens 以下 |
+| Standard implementation | Bootstrap + SDD（入口・Tier・成果物）+ TDD + review | 6,000 tokens 以下 |
 | Code + docs | Standard implementation + doc lifecycle + review summary | 8,000 tokens 以下 |
 | Conditional supplements | dependency / deploy / context resync / structured report | 発火時だけ追加 |
 

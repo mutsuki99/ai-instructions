@@ -1,67 +1,26 @@
 # ドキュメント参照ツールの運用
 
-> 本ファイルは `[default]` 扱い（ツール可用性に依存）。ただし §「禁止事項」のみ `[invariant]`。
-> 特定ツール名（Context7 / `ctx7` 等）は実装例であり、同等の最新ドキュメント取得手段があれば置換可能。
+> `[default]`（可用性依存）。禁止事項は `[invariant]`。Context7/ctx7等は例であり、同等の最新文書取得手段へ置換可。
 
 ## 1. 適用トリガー
+ライブラリ/フレームワーク/SDK/API/CLI/クラウドの仕様（signature・設定/default・移行/破壊変更・固有挙動debug・setup/使い方）は最新文書を取得し、訓練データで断定しない。React/Next.js/Django等も例外でない。
 
-ライブラリ / フレームワーク / SDK / API / CLI ツール / クラウドサービスの仕様を扱うときは、
-訓練データで断定せず最新ドキュメントを取得する。React / Next.js / Django 等の著名なものも例外としない。
-
-対象となる質問の例:
-- API シグネチャ・設定オプション・デフォルト値
-- バージョン間の移行手順・破壊的変更
-- ライブラリ固有の挙動に起因するデバッグ
-- セットアップ手順・CLI の使い方
-
-### 適用しない範囲
-リファクタリング / スクリプトの新規記述 / 業務ロジックのデバッグ / コードレビュー /
-一般的なプログラミング概念。これらは外部ドキュメント取得の対象外とする。
+リファクタリング・新規script・業務logic debug・コードレビュー・一般的プログラミング概念は対象外。
 
 ## 2. 取得手段の優先順位
+利用可能な順に context7 MCP → 文書取得skill（find-docs等）→ ctx7 CLI → web検索を選ぶ。ライブラリ文書は1〜3をwebより優先する。
 
-利用可能なものを上から選ぶ。
+## 3. ctx7 CLI の手順
+1. `npx ctx7@latest library <name> "<質問>"` でID解決。名前は公式表記（句読点含む。Next.js/Customer.io/Three.js等）。
+2. 名前一致・説明関連・snippet数・信頼度（High/Medium優先）・benchmark（高い順）から最適ID `/org/project` を選ぶ。不適なら別名/質問の言換えで再試行。
+3. `npx ctx7@latest docs <libraryId> "<質問>"` で取得し根拠に回答。
 
-1. `context7` MCP（接続済みの場合）
-2. ドキュメント取得用 skill（Claude Code の `find-docs` 等、提供されている場合）
-3. `ctx7` CLI（下記 §3）
-4. web 検索（上記がいずれも使えない場合のみ）
-
-ライブラリドキュメントに関しては、web 検索より上記 1〜3 を優先する。
-
-## 3. `ctx7` CLI の手順
-
-1. ライブラリ ID を解決する: `npx ctx7@latest library <name> "<調べたいこと>"`
-   - 名前は公式表記（句読点含む）で渡す。例: `Next.js`（`nextjs` ではない） / `Customer.io` / `Three.js`
-2. 候補から最適な ID（`/org/project` 形式）を選ぶ。判断軸は
-   名前の完全一致 / 説明の関連度 / コードスニペット数 / ソースの信頼度（High・Medium を優先） /
-   ベンチマークスコア（高いほど良い）。
-   結果が妥当でない場合は別名や質問の言い換えで再試行する。
-3. ドキュメントを取得する: `npx ctx7@latest docs <libraryId> "<調べたいこと>"`
-4. 取得したドキュメントを根拠に回答する。
-
-### 呼び出し規約
-- ユーザーが `/org/project` 形式の ID を直接提示した場合を除き、必ず `library` を先に呼ぶ。
-- クエリは具体的・詳細に書く。単語 1 個の曖昧なクエリより精度が上がる。
-- 1 クエリ 1 概念に絞る。複数トピックを混ぜると各トピックの結果が浅くなる。
-  ただし「概念 A と B の相互作用」を問う場合は 1 クエリで扱う。
-- 質問が複数概念にまたがるなら、概念ごとに `docs` を分けて実行する。
-- 1 つの質問に対する実行は **3 コマンドまで**。
-- バージョン指定は `library` 出力の `/org/project/version` を使う。例: `/vercel/next.js/v14.3.0`
+- ユーザーが `/org/project` 形式のIDを直接提示した場合以外はlibraryを先に呼ぶ。
+- 具体的詳細な質問にし1query1概念（概念間相互作用は一つとして可）。複数概念はdocsを分ける。
+- 1質問は3コマンドまで。version指定はlibrary出力の `/org/project/version` を使う。
 
 ## 4. 禁止事項 `[invariant]`
-
-- クエリに API キー / パスワード / 資格情報などの秘匿情報を含めない。
-- quota エラー等で取得に失敗したとき、訓練データへ黙って fallback しない。
-  失敗した事実をユーザーに伝え、`npx ctx7@latest login` または `CONTEXT7_API_KEY` の設定を案内する。
+queryにAPIキー/password/credential等を含めない。quota等の取得失敗で訓練データへ黙ってfallbackせず、失敗を伝え `npx ctx7@latest login` または `CONTEXT7_API_KEY` 設定を案内する。
 
 ## 5. ツール固有の注意
-
-- **Codex CLI / Codex App**: `ctx7` CLI はデフォルトサンドボックス外で実行する。
-  DNS / ネットワーク系エラー（`ENOTFOUND`、名前解決失敗、`fetch failed` 等）で失敗した場合は、
-  サンドボックス内でのリトライを繰り返さず、サンドボックス外で再実行する。
-- 未接続・未対応のツールに依存する手順は省略する（`core.md` §推奨 MCP と同方針）。
-
-## 関連
-- `core.md` §推奨 MCP — MCP 選択の既定方針
-- `topics/agent/safety.md` — 秘匿情報の取り扱い
+Codex CLI/Appのctx7はサンドボックス外で実行。ENOTFOUND/名前解決/fetch failed等は内側で再試行を繰り返さず外で再実行する。未接続/未対応ツールに依存する手順は省略（`core.md`）。秘匿情報は `topics/agent/safety.md` に従う。

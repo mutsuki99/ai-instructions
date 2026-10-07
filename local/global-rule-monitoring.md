@@ -44,9 +44,10 @@
 
 - セット定義（`files`）の変更は本ファイルでの意図記録と `policy/checks.json` の同時編集を必須とする。
 - **Bootstrap 最大セット**: 最大の tool entrypoint と `core.md`。常駐量を表す。
-- **標準実装セット**: Bootstrap + SDD + TDD + review。通常のコード変更で同時参照する範囲。
+- **標準実装セット**: Bootstrap + SDD（入口・Tier・成果物）+ TDD + review。通常のコード変更で同時参照する範囲。
 - **コード・文書変更セット**: 標準実装 + doc lifecycle + review summary。
 - dependency / deploy / context resync / structured report は発火時だけ読む補助topicとし、個別上限とtopics合算で監視する。
+- SDD 詳細二topicを標準実装とコード・文書変更の両セットへ含める。入口の必読導線があるため、同時参照量の監視から除外しない。
 - セット変更時は `docs/adr/2026-07-20-global-rules-refactoring-design.md` の読み込みクラスと同期する。
 
 ## `policy/global-footprint-baseline.json` の `model` フィールド運用
