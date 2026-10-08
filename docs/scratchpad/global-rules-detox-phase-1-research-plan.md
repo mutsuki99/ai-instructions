@@ -1,6 +1,6 @@
 # グローバルルール・デトックス：フェーズ1調査計画
 
-状態: 調査計画はユーザー合意済み。計画に沿う静的調査を実施し、[基準値](global-rules-detox-phase-1-baseline.json)と[調査結果](global-rules-detox-phase-1-findings.md)を保存した。維持する保護と成功条件の合意、常駐内容の確定は未実施。
+状態: 計画に沿う静的調査を実施し、[基準値](global-rules-detox-phase-1-baseline.json)と[調査結果](global-rules-detox-phase-1-findings.md)を保存した。2026-10-08（Asia/Tokyo）にユーザーが調査結果を承認し、保護・成功条件の合意をもってフェーズ1は完了。常駐内容の確定と保留事項の解消は後続フェーズで扱う。
 
 位置づけ: [合意済みのフェーズ分離](global-rules-detox-phases.md)における「失えない保護と成功条件の合意」のための調査計画。
 
