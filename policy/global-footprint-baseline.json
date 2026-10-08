@@ -2,8 +2,8 @@
   "model": "gpt-5",
   "files": {
     "core.md": {
-      "lines": 52,
-      "token_count": 1150
+      "lines": 53,
+      "token_count": 1170
     },
     "topics/agent/doc-lookup.md": {
       "lines": 26,
@@ -137,8 +137,8 @@
   "groups": {
     "core": {
       "file_count": 1,
-      "lines": 52,
-      "token_count": 1150
+      "lines": 53,
+      "token_count": 1170
     },
     "topics": {
       "file_count": 28,
@@ -152,9 +152,9 @@
     },
     "all": {
       "file_count": 33,
-      "lines": 1181,
-      "token_count": 25286
+      "lines": 1182,
+      "token_count": 25306
     }
   },
-  "generated_at": "2026-10-07T11:21:59.283644+00:00"
+  "generated_at": "2026-10-08T01:52:33.977867+00:00"
 }
