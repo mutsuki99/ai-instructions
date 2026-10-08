@@ -22,7 +22,7 @@
 - `scripts/check-all.sh` の forbidden_patterns チェックと `.githooks/pre-commit` が検出を支援する。
 
 ## マージポリシー（ローカル例外）
-- このリポジトリでは main への直接マージを許可する（単独メンテナーのため PR レビューが不要）。
+- このリポジトリでは main への直接マージは `--no-ff` に限り許可する（単独メンテナーのため PR レビューは不要）。fast-forward マージは禁止する。
 
 ## 編集時の基本フロー
 1. `README.md` で全体構成を確認する。
