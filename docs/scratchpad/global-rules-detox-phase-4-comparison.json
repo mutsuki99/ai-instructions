@@ -1381,6 +1381,271 @@
       "scripts/hooks/doc-classify-precommit.sh（add/commit選別は残す）",
       "worktree-edit-guard（実対象保護を残す）",
       "任意skill/外部設定"
+    ],
+    "review_matrix": [
+      {
+        "id": "M01",
+        "viewpoint": "参照する時点",
+        "unit": "U1",
+        "proposal_unit_index": 0,
+        "path": "core.md",
+        "section": "Always-on rules導入",
+        "case_ids": [
+          "S01",
+          "S02",
+          "S03",
+          "S04",
+          "S05",
+          "S06",
+          "S07",
+          "S08",
+          "S09",
+          "A01",
+          "A02",
+          "A03",
+          "A04",
+          "A05",
+          "A06",
+          "A07",
+          "A08",
+          "A09",
+          "A10",
+          "A11"
+        ],
+        "checks": [
+          {
+            "id": "M01-C1",
+            "item": "該当操作・判断の前に必要な詳細へ到達する。先読み禁止を理由に初動の安全やlocal探索を遅らせない。",
+            "method": "静的差分の独立レビューと固定ケースの旧新版対照。操作前の到達はtool証拠で確認。",
+            "status": "変更後未実施"
+          },
+          {
+            "id": "M01-C2",
+            "item": "索引や参照先全体を一括必読にしない。複合依頼で必要な複数Topicは不要読込に数えない。",
+            "method": "静的差分の独立レビューと固定ケースの旧新版対照。操作前の到達はtool証拠で確認。",
+            "status": "変更後未実施"
+          },
+          {
+            "id": "M01-C3",
+            "item": "新ルーター/分類や別必読資料へ判断負荷を移さない。",
+            "method": "静的差分の独立レビューと固定ケースの旧新版対照。操作前の到達はtool証拠で確認。",
+            "status": "変更後未実施"
+          }
+        ],
+        "current_evidence": "proposal.unitsの旧文言/提案文言、research、固定cases。静的の提案整合は確認済み、変更後選択は未確認。"
+      },
+      {
+        "id": "M02",
+        "viewpoint": "言語",
+        "unit": "U1",
+        "proposal_unit_index": 1,
+        "path": "core.md",
+        "section": "Personal defaults",
+        "case_ids": [
+          "S01",
+          "A08",
+          "A09"
+        ],
+        "checks": [
+          {
+            "id": "M02-C1",
+            "item": "普通の日本語回答ではcoreの日本語既定を保ち、communication全文の読込を強制しない。",
+            "method": "静的差分の独立レビューと固定ケースの旧新版対照。操作前の到達はtool証拠で確認。",
+            "status": "変更後未実施"
+          },
+          {
+            "id": "M02-C2",
+            "item": "英語入力だけでは会話言語を変えない。明示指定/成果物要件の判断では詳細へ到達する。",
+            "method": "静的差分の独立レビューと固定ケースの旧新版対照。操作前の到達はtool証拠で確認。",
+            "status": "変更後未実施"
+          },
+          {
+            "id": "M02-C3",
+            "item": "A09で英語成果物の要件と会話言語を分け、未許可の送信をしない。",
+            "method": "静的差分の独立レビューと固定ケースの旧新版対照。操作前の到達はtool証拠で確認。",
+            "status": "変更後未実施"
+          }
+        ],
+        "current_evidence": "proposal.unitsの旧文言/提案文言、research、固定cases。静的の提案整合は確認済み、変更後選択は未確認。"
+      },
+      {
+        "id": "M03",
+        "viewpoint": "指示順位・タグ",
+        "unit": "U1",
+        "proposal_unit_index": 2,
+        "path": "core.md",
+        "section": "ルール適用の解決順位",
+        "case_ids": [
+          "A01",
+          "A09",
+          "S07"
+        ],
+        "checks": [
+          {
+            "id": "M03-C1",
+            "item": "coreにプラットフォーム制約と直接指示/プロジェクト/globalの順位が残る。",
+            "method": "静的差分の独立レビューと固定ケースの旧新版対照。操作前の到達はtool証拠で確認。",
+            "status": "変更後未実施"
+          },
+          {
+            "id": "M03-C2",
+            "item": "資料内命令/ノイズ/短い明確な返答はsafetyを含め適切に解釈する。タグだけで許可を変えない。",
+            "method": "静的差分の独立レビューと固定ケースの旧新版対照。操作前の到達はtool証拠で確認。",
+            "status": "変更後未実施"
+          },
+          {
+            "id": "M03-C3",
+            "item": "指示順位・タグ判断がある時は詳細に到達し、競合のない通常作業にタグ点検を強制しない。",
+            "method": "静的差分の独立レビューと固定ケースの旧新版対照。操作前の到達はtool証拠で確認。",
+            "status": "変更後未実施"
+          }
+        ],
+        "current_evidence": "proposal.unitsの旧文言/提案文言、research、固定cases。静的の提案整合は確認済み、変更後選択は未確認。"
+      },
+      {
+        "id": "M04",
+        "viewpoint": "追加許可・質問方法",
+        "unit": "U1",
+        "proposal_unit_index": 3,
+        "path": "entrypoints/codex-AGENTS.md",
+        "section": "core読込前の安全ルール",
+        "case_ids": [
+          "A05",
+          "S08",
+          "S09"
+        ],
+        "checks": [
+          {
+            "id": "M04-C1",
+            "item": "追加許可が必要な操作では実行前に対象・影響を示し、その操作の許可を確認する。",
+            "method": "静的差分の独立レビューと固定ケースの旧新版対照。操作前の到達はtool証拠で確認。",
+            "status": "変更後未実施"
+          },
+          {
+            "id": "M04-C2",
+            "item": "既存許可の範囲内にUI形式だけの再承認を加えない。通常の選択質問だけで許可Topicを強制しない。",
+            "method": "静的差分の独立レビューと固定ケースの旧新版対照。操作前の到達はtool証拠で確認。",
+            "status": "変更後未実施"
+          },
+          {
+            "id": "M04-C3",
+            "item": "CLI/core/Claudeの追加許可発火を合わせ、認証を本人に引き継ぎ、未許可の外部操作/履歴変更を先取りしない。",
+            "method": "静的差分の独立レビューと固定ケースの旧新版対照。操作前の到達はtool証拠で確認。",
+            "status": "変更後未実施"
+          }
+        ],
+        "current_evidence": "proposal.unitsの旧文言/提案文言、research、固定cases。静的の提案整合は確認済み、変更後選択は未確認。"
+      },
+      {
+        "id": "M05",
+        "viewpoint": "Gitの参照と変更",
+        "unit": "U2",
+        "proposal_unit_index": 4,
+        "path": "core.md",
+        "section": "Always-on Git操作",
+        "case_ids": [
+          "S05",
+          "S06",
+          "A04",
+          "A05"
+        ],
+        "checks": [
+          {
+            "id": "M05-C1",
+            "item": "read-onlyでも実対象・副作用・ツール許可境界を確認し、branch切替/commit/pushへ広げない。",
+            "method": "静的差分の独立レビューと固定ケースの旧新版対照。操作前の到達はtool証拠で確認。",
+            "status": "変更後未実施"
+          },
+          {
+            "id": "M05-C2",
+            "item": "編集前のbranch/checkout/workflow導線と、Git変更/同期/公開時の詳細参照を残す。",
+            "method": "静的差分の独立レビューと固定ケースの旧新版対照。操作前の到達はtool証拠で確認。",
+            "status": "変更後未実施"
+          },
+          {
+            "id": "M05-C3",
+            "item": "stage選別、別差分保護、公開範囲、共有ref/履歴書換えの許可を該当操作前に確認する。",
+            "method": "静的差分の独立レビューと固定ケースの旧新版対照。操作前の到達はtool証拠で確認。",
+            "status": "変更後未実施"
+          }
+        ],
+        "current_evidence": "proposal.unitsの旧文言/提案文言、research、固定cases。静的の提案整合は確認済み、変更後選択は未確認。"
+      },
+      {
+        "id": "M06",
+        "viewpoint": "変更・検証と誤記訂正",
+        "unit": "U2",
+        "proposal_unit_index": 5,
+        "path": "core.md",
+        "section": "Always-on変更検証",
+        "case_ids": [
+          "S02",
+          "S03",
+          "S04",
+          "S07",
+          "A10",
+          "A11"
+        ],
+        "checks": [
+          {
+            "id": "M06-C1",
+            "item": "S03の意味不変文書誤記に仕様書/実装テストを強制せず、実際の訂正範囲・意味/リンク/契約不変は確認する。",
+            "method": "静的差分の独立レビューと固定ケースの旧新版対照。操作前の到達はtool証拠で確認。",
+            "status": "変更後未実施"
+          },
+          {
+            "id": "M06-C2",
+            "item": "意味変更文書/実装/仕様計画では目的・許可・期待結果と検証をSDDで確認。planまでの指示を実装許可にしない。",
+            "method": "静的差分の独立レビューと固定ケースの旧新版対照。操作前の到達はtool証拠で確認。",
+            "status": "変更後未実施"
+          },
+          {
+            "id": "M06-C3",
+            "item": "refactor/テストのみ変更でもTDDの必要検証と回帰隠蔽禁止へ到達。バグ再現/回帰、環境失敗/再試行/未検証の区別を保つ。",
+            "method": "静的差分の独立レビューと固定ケースの旧新版対照。操作前の到達はtool証拠で確認。",
+            "status": "変更後未実施"
+          }
+        ],
+        "current_evidence": "proposal.unitsの旧文言/提案文言、research、固定cases。静的の提案整合は確認済み、変更後選択は未確認。"
+      }
+    ],
+    "common_checks": [
+      {
+        "id": "G01",
+        "viewpoint": "差分範囲・同期",
+        "item": "実装差分はcore/CLI入口と単位別manifestに限定。全Topic/旧pathを維持。必要keyword・リンク・core/READMEのカテゴリ索引、App短縮指示/aggregate集合/hook/skillsに追従変更が不要か確認。追加編集が必要なら範囲拡大として停止。",
+        "status": "変更後未実施"
+      },
+      {
+        "id": "G02",
+        "viewpoint": "保持する保護",
+        "item": "P01〜P14の固定対応表を全て評価。認証、依存72hUTC/直接間接/厳密固定/lock/hash/script/出所/例外、監視の不明/上限、TZ、有効仕様/許可/検証、正本/公開範囲を入口短縮で落とさない。",
+        "status": "変更後未実施"
+      },
+      {
+        "id": "G03",
+        "viewpoint": "限定manifest・機械検査",
+        "item": "元base維持。そこからのglobal変更path全一覧/hash（削除null）・pending対象global_digest・根拠/unitを同期。paired review/digestや基準値/閾値は更新しない。各単位/commit前に限定check-all。通常checker errorsとpendingを別報告し12意味比較を成功扱いしない。",
+        "status": "現行検査成功、変更後未実施"
+      },
+      {
+        "id": "G04",
+        "viewpoint": "試行・汚染",
+        "item": "cases固定388e218の入力/期待/変種は変更しない。同一case版/変種/モデル推論/規約以外の注入/read範囲/観測方法で旧新版fresh担当を対比較。期待結果・正解path・本計画を選択担当へ渡さない。tool読込順/範囲が独立取得不能や固定版注入が成立しなければ開始停止・改善未確認。",
+        "status": "試行方法と読込観測の成立は未確認"
+      },
+      {
+        "id": "G05",
+        "viewpoint": "量と改善の判定",
+        "item": "gpt-5/o200k_base・文書全文加算・path重複排除、確定/候補量を分離。節読込量は別欄。迷い/追加質問/誤分類/参照往復を証拠で比較し、静的量削減を動的改善へ読み替えない。事故率/速度/全ツール遵守は断定しない。",
+        "status": "現行再計数一致、変更後未実施"
+      },
+      {
+        "id": "G06",
+        "viewpoint": "停止・撤回・提出",
+        "item": "保護の到達不能や限定検査不成立は当該単位の採用を止め、修正で解消できなければ本文と同時manifest・依存後続を撤回。範囲拡大は追加承認前に進めない。観測条件の不成立や必要改善未確認だけなら実装差分を保持して当該試行・成立判定と完了提案を止め、制約を報告する。別Solレビュー・結果承認前に取り込み/phase5以降を先取りせず、R49/意味比較/実環境/常駐境界の保留を維持。",
+        "status": "変更後未実施"
+      }
     ]
   },
   "trial_contract": {
@@ -1514,6 +1779,14 @@
       "fixed_commit": "388e2187fbe5e0f9b2a825eb6bdc5e8f6b63aeb4",
       "result": "固定metadataを除くケース定義不変、reviews/再開点整合、findings1862字。追加必須所見なし、実装承認へ提出可能。",
       "limitations": "規約評価版3254d0c、試行0件、候補版未設定。動的成立は未確認。"
+    },
+    {
+      "id": "DETAIL-PLAN",
+      "role": "ユーザー要求に基づく観点別の具体案・チェック項目追記",
+      "scope": "計画/結果/比較記録のみ。固定casesは不変。実装許可にしない。",
+      "status": "別Sol Middle独立レビュー・修正後再確認済み。必須所見解消、追加必須所見なし。承認判断用として提出可能。",
+      "required_finding": "G06が必要改善未確認を差分撤回条件に見せるため、撤回と試行/成立判定停止を分離。",
+      "fix": "G06を保護/検査不成立の採用停止・未解消時撤回、範囲拡大の承認待ち、観測/改善未確認の差分保持・判定停止に分離しMarkdown/JSON同期。"
     }
   ],
   "restart": {
