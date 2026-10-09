@@ -10,7 +10,6 @@
     "topics/git/branching.md",
     "topics/git/write-operations.md",
     "topics/git/commit-messages.md",
-    "topics/git/prefix-rules.md",
     "topics/dev/sdd.md",
     "topics/dev/tdd.md",
     "topics/dev/context-integrity.md",
@@ -225,7 +224,8 @@
             "read-only コマンドは固定 prefix から開始し、複合コマンドを分割する。"
           ],
           "global_only": [
-            "AI ツール固有ブランチ、承認、remote 判定、push/rebase 手順を扱う。"
+            "対象checkout・branch・remote・差分と操作の許可境界を確認する。",
+            "自己作成・未共有ローカルbranchの初回renameだけを確認条件下で既定許可する。"
           ],
           "template_only": [
             "コピー先が調整するブランチ、Conventional Commits、PR の初期既定を持つ。"
@@ -707,7 +707,7 @@
       "file": "core.md",
       "patterns": [
         "git branch --show-current",
-        "main` / `master` または今回タスクと不一致"
+        "今回の許可・プロジェクト方針"
       ]
     },
     {
@@ -753,17 +753,17 @@
       "name": "トピック: ブランチ事前確認ルール",
       "file": "topics/git/workflow.md",
       "patterns": [
-        "今回タスクと無関係なトピックブランチ",
-        "作業ブランチを作成または切り替えてから着手"
+        "git branch --show-current",
+        "worktree"
       ]
     },
     {
-      "name": "トピック: マージ済みブランチ整理ルール",
+      "name": "トピック: 初回renameと共有refの保護",
       "file": "topics/git/branching.md",
       "patterns": [
-        "作業完了後のブランチ整理",
-        "git branch --merged main",
-        "git branch -d <branch>"
+        "初回rename",
+        "共有",
+        "削除"
       ]
     },
     {
@@ -829,7 +829,7 @@
       "file": "entrypoints/codex-app-commit-instructions.md",
       "patterns": [
         "git branch --show-current",
-        "main` / `master` または今回タスクと不一致"
+        "許可範囲とプロジェクト方針"
       ]
     },
     {
@@ -837,7 +837,7 @@
       "file": "entrypoints/codex-app-pr-instructions.md",
       "patterns": [
         "git branch --show-current",
-        "main` / `master` または今回タスクと不一致"
+        "許可範囲とプロジェクト方針"
       ]
     },
     {
@@ -972,9 +972,9 @@
           "git branch --show-current"
         ],
         "topics/git/branching.md": [
-          "git fetch",
-          "git pull --ff-only",
-          "rebase"
+          "初回",
+          "共有",
+          "remote"
         ],
         "topics/git/write-operations.md": [
           "git add",
@@ -990,8 +990,6 @@
       },
       "required_keywords": [
         "git branch --show-current",
-        "fetch",
-        "pull --ff-only",
         "git add",
         "Conventional Commits",
         "Breaking:",
@@ -1000,7 +998,10 @@
         "<<'",
         "doc-lifecycle.md",
         "タスク外差分",
-        "明示保存"
+        "明示保存",
+        "初回",
+        "共有",
+        "remote"
       ]
     },
     {

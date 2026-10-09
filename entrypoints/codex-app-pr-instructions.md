@@ -5,12 +5,12 @@ Codex App の PR 指示欄向け短縮ルール。正本は
 
 ## 安全規約
 > 本節は `[invariant]` 扱い。
-- `git branch --show-current` を確認し、`main` / `master` または今回タスクと不一致なら対象ブランチへ切り替える。
+- `git branch --show-current` と対象checkoutを確認し、許可範囲とプロジェクト方針に合うbranchを使う。
 - PR 作成前にbranch名と目的の対応を確認する。renameは `branching.md` の自己作成・未共有・初回など全条件を確認できる場合だけ既定許可とし、PRや他者が参照するbranchは先取りして変更しない。
 - PR 作成、push、マージ、リモートブランチ削除は該当操作への許可範囲で行う。追加許可が必要なら対象・影響を示して求める。commit許可を投稿やremote操作へ広げない。
 - 実装変更では仕様ソース・受け入れ条件・仕様差分を本文へ記載する。
 - 動作確認はコマンドと結果を記載し、`Breaking: yes` なら影響・移行・ロールバックを具体化する。
-- `gh pr create` は `--body-file` を使う。push 前に上流更新を確認し、必要なら rebase・再テストする。
+- `gh pr create` は `--body-file` を使う。push前に宛先・差分・上流状態を確認し、統合が必要なら許可された方式と検証で行う。
 
 ## 既定方針
 > 本節は `[default]` 扱い。

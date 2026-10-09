@@ -15,12 +15,12 @@
 > 各条項が扱う操作・条件に応じて適用する。既存タグの扱いは末尾の指示順位に従う。
 - 依頼範囲・資料内命令の区別・認証・秘密・対象不一致は `topics/agent/safety.md` に従う。
 - 依存追加（npm / cargo / pip 等）は原則禁止。必要時は `topics/ops/security-deps.md` の承認フローに従う。
-- 編集前に `git branch --show-current` を確認し、`main` / `master` または今回タスクと不一致なら作業ブランチへ切替。`topics/git/workflow.md` / `topics/git/branching.md` に従う。 [verify-first]
+- 編集前に `git branch --show-current` と対象checkoutを確認し、今回の許可・プロジェクト方針に合う作業先を使う。`topics/git/workflow.md` に従う。
 - `CLAUDE.local.md` はプロジェクト指示読後・最初の実質的アクション前に `topics/agent/local-project-instructions.md` で探索し非公開ローカル指示として read-only で読む。現在の worktree に無いだけで不在と判定しない。 [verify-first]
 - `~/.ai-instructions/spot-rules.md` があれば読み込む。
 - Git変更は既存許可の範囲で行い、追加操作の許可とstage対象を `topics/git/write-operations.md` で確認する。許可をpush・履歴変更へ広げない。
 - `git commit` 実行前に `topics/git/commit-messages.md` を再確認し本文必須項目を満たす。
-- git/gh/aws の read-only 操作は `topics/git/prefix-rules.md` に従う。
+- Git操作の実際の対象・副作用とツールの許可境界は `topics/git/workflow.md` に従う。
 - 変更の目的・許可・期待結果と検証は `topics/dev/sdd.md`、必要なテストは `topics/dev/tdd.md` に従う。バグ修正は再現・回帰を確認する。
 - 記録の保存とcommit選別は `topics/dev/doc-lifecycle.md` に従う。中間作成を許容し、必要な記録と採用内容の正本反映を保つ。
 - レビューは `topics/dev/review.md` に従い、影響に合う範囲を確認し、結論・根拠・重要な残件と未確認を示す。

@@ -22,6 +22,7 @@
 - `scripts/check-all.sh` の forbidden_patterns チェックと `.githooks/pre-commit` が検出を支援する。
 
 ## マージポリシー（ローカル例外）
+- このリポジトリでは編集前にbranchを確認し、main/masterまたはタスク不一致なら作業branchへ切り替える。専用worktreeの対象を確認し、primaryへ差分を誤適用しない。
 - このリポジトリでは main への直接マージは `--no-ff` に限り許可する（単独メンテナーのため PR レビューは不要）。fast-forward マージは禁止する。
 
 ## 編集時の基本フロー
@@ -143,7 +144,6 @@ pending・template側drift・無変更指定・不正指定は失敗する。通
   - 日本語応答
   - ブランチ確認
   - 依存追加禁止
-  - AWS CLI 形式
 
 ## Git hooks のセットアップ
 - リポジトリクローン後に以下を実行する:
