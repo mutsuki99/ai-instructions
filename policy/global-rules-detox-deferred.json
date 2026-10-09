@@ -1,12 +1,12 @@
 {
   "base_revision": "d6a4ac909c965d4c010fbbc3172540a9e3131a58",
-  "unit": "phase4-U1",
-  "global_checks": "承認済みU1の4置換を確認。日本語・指示順位・安全/local探索/操作前参照を保持し、全一覧先読みとUI形式だけの再承認を要求しない。既存12関係の意味比較は後日。",
+  "unit": "phase4-U2",
+  "global_checks": "承認U1/U2の6置換を確認。初動/日本語/指示順位/実対象副作用と既存許可、Git変更時の詳細、意味変更SDDとrefactor/テスト変更TDD、意味不変文書誤字の確認を保持。全Topic/旧path/具体依存・環境保護は未変更。既存12関係の意味比較とG04観測は未確認。",
   "unreviewed_template_comparison": "承認済みglobal単独再構成。template本文・契約・coverage・対応表は対象外。共有意味の比較は後日確認。既存review decision/paired digestsは未更新。",
   "relationships": [
     {
       "id": "quality-priority",
-      "global_digest": "b318fed6585a1037e0ea397397acdc8edc724c31229c0d110cfa115526f1532e"
+      "global_digest": "6058abe982d91e4ccbda868697bdc424c67cdf34d87db6a5e8a0dd5707cd2da3"
     },
     {
       "id": "communication",
@@ -18,7 +18,7 @@
     },
     {
       "id": "local-project-instructions",
-      "global_digest": "2d8ab9a5551ec5ab4b630b904fdf78197e920f855e54849f4383dbb93e619066"
+      "global_digest": "260fb02942102ed7b987f6f33d8400bcd7121b97d13433b4dc780dbaa8870313"
     },
     {
       "id": "pr-workflow",
@@ -54,7 +54,7 @@
     }
   ],
   "global_files": {
-    "core.md": "77b046c2a76983d54d91d6e6169f333ddf0bf3cb622a048b6110337527c6e47b",
+    "core.md": "8f80e8708c988de86b3e5fd1d502fa18bce5db8a33edd0b66220fdc3c316f68e",
     "entrypoints/claude-CLAUDE.md": "7fea364fc3b7eb1c197eccb8737b6774ad8662f4f74a7eb7215a749ec9e6b9d9",
     "entrypoints/codex-AGENTS.md": "ef938fb1e2ac599d39c79b1f7d208be86f40b318d90ec994fddffe7f3ff8cbe9",
     "entrypoints/codex-app-commit-instructions.md": "ecd05b3e760a3e4487b93bce8865ac003596c9d548de7aaac4635d3d8ca1dd6a",

@@ -1688,10 +1688,17 @@
       "result": "uv既定cacheへのwrite不可、exit2",
       "retry": "既存Python環境をUV_NO_SYNC=1で読取利用しcacheをworktree内tmpへ変更",
       "result_after_retry": "exit0。検査範囲・機能を変更せず依存追加なし。"
+    },
+    {
+      "operation": "U2実装担当の同期前check-all",
+      "result": "manifestのcore hash/global_digest不一致でexit1",
+      "reason": "親所有のmanifest同期前に単体実装担当が検査。規約保護/回帰の失敗ではない。",
+      "retry": "親が元baseを保持して全globalhash/digestを同期し限定check-all。",
+      "result_after_retry": "親側のmanifest同期後、限定check-all exit0。元base/意味比較保留は維持。"
     }
   ],
   "acceptance": {
-    "arrival": "未確認",
+    "arrival": "未確認（固定20ケース/変種の選択試行はG04条件未成立により0件）",
     "unnecessary_read_improvement": "改善未確認（G04独立読込履歴/固定注入条件未成立、試行0件）",
     "judgement_load_improvement": "改善未確認（同上）",
     "static_new_amount": "未実施",
@@ -1743,6 +1750,18 @@
       "schema": "JSON parse成功、20件ID一意、P01〜P14対応あり。網羅性は別担当の意味レビュー。",
       "public_scope": "ローカルの具体絶対パス/credential/内部URLなし、placeholderを使用。",
       "change_scope": "新3成果物のみ。global/policy/検査/hook/skills/索引/配布物は未編集。"
+    },
+    "implementation_checks": {
+      "U1": {
+        "limited_check_all_exit": 0,
+        "independent_review": "必須所見なし",
+        "approved_replacements": 4
+      },
+      "U2": {
+        "limited_check_all_exit": 0,
+        "independent_review": "必須所見なし。本人readが漏れたprimaryローカル指示を補完確認、結果に影響なし。",
+        "approved_replacements": 2
+      }
     }
   },
   "reviews": [
@@ -1790,10 +1809,10 @@
     }
   ],
   "restart": {
-    "current_commit": "c7f4a3f5f56efda66e85bbe968a910df7ae49d27",
+    "current_commit": "c4bfcc2e25ee49e4771e1d39933d0c63406f2bce",
     "approval": "U1/U2・詳細チェックの実装承認済み。最終結果の承認は未受領。",
-    "last_adopted_unit": "U1（静的独立レビュー/限定検査成功。選択成立は未確認）",
-    "next": "U1 commit後にU2を別担当へ単体実装委譲。",
+    "last_adopted_unit": "U2（U1と合わせ6置換の静的独立レビュー/限定検査成功、選択成立は未確認）",
+    "next": "U2 commit後、静的計測統合・別Sol最終レビュー、G04制約と残件を記録して結果提出。",
     "record_note": "このcommitはレビュー済み3成果物の固定版。提出最終HEADには固定commit metadataの追記が続く。規約評価版は3254d0cのまま。"
   },
   "delegation": [
@@ -1886,6 +1905,16 @@
       "implementation_model": "gpt-6-luna/high",
       "reviewer": "u1_review / gpt-6-luna high",
       "result": "承認4置換一致、初動/日本語/指示順位/必要時点/旧path/keyword保持、manifest元base/32path/hash/12global_digest一致。必須所見なし。",
+      "limited_check_all_exit": 0,
+      "dynamic_arrival": "未確認（G04条件未成立）",
+      "commit": "c4bfcc2e25ee49e4771e1d39933d0c63406f2bce"
+    },
+    {
+      "unit": "U2",
+      "base_revision": "c4bfcc2e25ee49e4771e1d39933d0c63406f2bce",
+      "implementation_model": "gpt-6-luna/high",
+      "reviewer": "u2_review / gpt-6-luna high",
+      "result": "承認2置換一致、readonly対象/副作用/許可・編集前workflow・実装/契約SDD・refactor/テスト変更TDD・誤記訂正省略・回帰隠蔽禁止への静的導線保持。全32globalhash/12digest一致、必須所見なし。",
       "limited_check_all_exit": 0,
       "dynamic_arrival": "未確認（G04条件未成立）",
       "commit": null

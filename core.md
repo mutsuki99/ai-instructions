@@ -20,8 +20,8 @@
 - `~/.ai-instructions/spot-rules.md` があれば読み込む。
 - Git変更は既存許可の範囲で行い、追加操作の許可とstage対象を `topics/git/write-operations.md` で確認する。許可をpush・履歴変更へ広げない。
 - `git commit` 実行前に `topics/git/commit-messages.md` を確認し、目的・影響・検証の説明をプロジェクトの表記方針に合わせる。
-- Git操作の実際の対象・副作用とツールの許可境界は `topics/git/workflow.md` に従う。
-- 変更の目的・許可・期待結果と検証は `topics/dev/sdd.md`、必要なテストは `topics/dev/tdd.md` に従う。バグ修正は再現・回帰を確認する。
+- コマンドの実対象・副作用を確認し、ツールの許可境界を守る。Gitの変更・同期・公開を行う場合は `topics/git/workflow.md` に従う。
+- 実装・契約の変更、または仕様・計画の作成では、目的・許可・期待結果と検証を `topics/dev/sdd.md` で確認する。実装・テストの変更で検証方法を決める場合は `topics/dev/tdd.md` に従い、バグ修正は再現・回帰を確認する。意味不変の文書誤記訂正には仕様書や実装テストを強制しない。
 - 記録の保存とcommit選別は `topics/dev/doc-lifecycle.md` に従う。中間作成を許容し、必要な記録と採用内容の正本反映を保つ。
 - レビューは `topics/dev/review.md` に従い、影響に合う範囲を確認し、結論・根拠・重要な残件と未確認を示す。
 - 再開・要約・仕様変更で必要な前提が失われた可能性がある場合は、`topics/dev/context-integrity.md` で有効な目的・許可・検証状態を復元する。
