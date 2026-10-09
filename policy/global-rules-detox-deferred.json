@@ -1,7 +1,7 @@
 {
   "base_revision": "d6a4ac909c965d4c010fbbc3172540a9e3131a58",
-  "unit": "群1共通原則・群2-A SDD統合",
-  "global_checks": "SDD目的/許可/検証/再開統合とTier/成果物2文書削除。参照・global coverage・aggregate・回帰同期。S02S03S04S07A02静的受入、独立指摘の仕様外追加は事前合意後実装へ修正。template意味比較9関係保留。",
+  "unit": "group2-B",
+  "global_checks": "TDDの影響に合う検証・再現回帰・隠蔽禁止・未検証開示を確認。独立レビューとcheck-allで検証。",
   "unreviewed_template_comparison": "承認済みglobal単独再構成。template本文・契約・coverage・対応表は対象外。共有意味の比較は後日確認。既存review decision/paired digestsは未更新。",
   "relationships": [
     {
@@ -18,7 +18,7 @@
     },
     {
       "id": "sdd-tdd",
-      "global_digest": "b20fde7bd8cd42c0830ec5611c27cc53dca50dbefde39780ebb139b8efc232f4"
+      "global_digest": "d74ddac9354462d68f4cae514d16f488a9ecf8bef7607509698eca8079a589d1"
     },
     {
       "id": "doc-lifecycle",
@@ -57,7 +57,7 @@
     "topics/dev/sdd-artifacts.md": null,
     "topics/dev/sdd-tier.md": null,
     "topics/dev/sdd.md": "b77b73d00be4730ed4ed0b0fe87ef42925bd6bdf10a75fc505951116f35bfab3",
-    "topics/dev/tdd.md": "d467bbf01ce6be0e1d9d2d1b5975733bcb3423b0af48b10c2538b54fb851c0fb",
+    "topics/dev/tdd.md": "114e247bef003fe43bbefbeb79aadd903c264b815bddb057753985c8386e2639",
     "topics/git/branching.md": "53600dd164bf73c410788f49c25683b1fe8ba4f040721065c96cb3bb76a09f09",
     "topics/git/workflow.md": "148f1944d4b9375fd7a3524ece8302fc1442b37ae490e0a0a4608f47239e83de",
     "topics/git/write-operations.md": "2591336d21c8c3fa999df4c20ab095b4585f8f7844a184fb865293d256d5bf5d",
