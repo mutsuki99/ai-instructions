@@ -30,7 +30,7 @@
 - 変更の目的・許可・期待結果と検証は `topics/dev/sdd.md`、必要なテストは `topics/dev/tdd.md` に従う。バグ修正は再現・回帰を確認する。
 - 記録の保存とcommit選別は `topics/dev/doc-lifecycle.md` に従う。中間作成を許容し、必要な記録と採用内容の正本反映を保つ。
 - レビューは `topics/dev/review.md` のT-1〜T-4で範囲を決め、報告は `topics/dev/review-summary.md`。構造化Evidenceは必要時のみ。
-- 長い作業・仕様変更が多い場合は `topics/dev/context-integrity.md` で再同期する。
+- 再開・要約・仕様変更で必要な前提が失われた可能性がある場合は、`topics/dev/context-integrity.md` で有効な目的・許可・検証状態を復元する。
 - PR のマージ、および PR / Issue の作成・レビュー・コメント投稿は `topics/ops/pr-issue.md`、デプロイは `topics/ops/deploy.md` に従い、想定外差分があればデプロイせず報告する。
 - 日時表記・解釈はTZを明示し、未指定入力への既定TZの前提も示す。`topics/lang/datetime.md` に従う。
 - 状態判定の監視を開始する前に `topics/agent/monitoring-signal-precheck.md` で可視性・判別性・停止境界と結果報告を確認する。

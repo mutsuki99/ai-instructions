@@ -1,12 +1,12 @@
 {
   "base_revision": "d6a4ac909c965d4c010fbbc3172540a9e3131a58",
-  "unit": "group2-B",
-  "global_checks": "TDDの影響に合う検証・再現回帰・隠蔽禁止・未検証開示を確認。独立レビューとcheck-allで検証。",
+  "unit": "group2-C",
+  "global_checks": "再開時の有効前提・許可・検証復元、影響範囲別の失効、計画停止を確認。",
   "unreviewed_template_comparison": "承認済みglobal単独再構成。template本文・契約・coverage・対応表は対象外。共有意味の比較は後日確認。既存review decision/paired digestsは未更新。",
   "relationships": [
     {
       "id": "quality-priority",
-      "global_digest": "10f21b56e512fc587c8e5dc9948e64e260504bae772f8f0b4debf1c5bf39ab80"
+      "global_digest": "3c3cdc631c83bd81be430dfeb2a1d775cf1a40307172f5a276cf6d6009799365"
     },
     {
       "id": "git-workflow",
@@ -14,7 +14,7 @@
     },
     {
       "id": "local-project-instructions",
-      "global_digest": "627a31acf597a1d5aef0692c98155bbcfbebcd16819b8eaaeb72c011347b9e95"
+      "global_digest": "d5fb5a5d6523ef11e747706483a752cafdbc68a2e11a3124feee8c3915cc90d3"
     },
     {
       "id": "sdd-tdd",
@@ -42,7 +42,7 @@
     }
   ],
   "global_files": {
-    "core.md": "2dfdc43c6ab5d2c7256259a59352674f94d83f07cd00607ea3d74e7ef7c29c60",
+    "core.md": "db8c67d742243f062c615742a20c18b162ee1ba6abf14f5d03081ac9fc9d0241",
     "entrypoints/claude-CLAUDE.md": "7fea364fc3b7eb1c197eccb8737b6774ad8662f4f74a7eb7215a749ec9e6b9d9",
     "entrypoints/codex-app-commit-instructions.md": "f04c3a54d7f1e445828939c11358bdc54d25cc1e1e439124efd489e5bc158f38",
     "entrypoints/codex-app-pr-instructions.md": "0a44125006bd2024b39f24d59bb5efadf09d84dd778caae9092b188f3bbc854d",
@@ -50,7 +50,7 @@
     "topics/agent/rule-scope.md": "865b23ac3687b81aee461fc70df3a9bd7702d51a0d7b421cb8c075c4502477d2",
     "topics/agent/safety.md": "55126a99652bbf9a5e12a3750ef163711c0424c42d17981dfa65532eb01662e0",
     "topics/agent/tool-exec-report.md": "40363d1535c1543b6a1a6ed2cee92643666dece5b1b9859c0b5d213ad56d5a31",
-    "topics/dev/context-integrity.md": "a384c623c41423d160bdf8054ab9e1860d5e0d4dcb31821431c9366ea4ff933a",
+    "topics/dev/context-integrity.md": "24e18a98bb09e0277429eefca29d205c19a127b57f730df2e6d770acafc7a6b3",
     "topics/dev/doc-lifecycle.md": "b71ba749981677d9993a137cdca8d71dbecda5509903724c2e848eb6003d9a1f",
     "topics/dev/review-report.md": "b3e3011df49987561b71de2d2306ae58927ccb80c8aa5012f14ce7eea12e42c7",
     "topics/dev/review.md": "52bf354f3258d26ef8e53bcc2450156d23bf73b4395c46b7becb1949257d4638",
