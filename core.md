@@ -34,7 +34,7 @@
 - PR のマージ、および PR / Issue の作成・レビュー・コメント投稿は `topics/ops/pr-issue.md`、デプロイは `topics/ops/deploy.md` に従い、想定外差分があればデプロイせず報告する。
 - 日時表記・解釈はTZを明示し、未指定入力への既定TZの前提も示す。`topics/lang/datetime.md` に従う。
 - 状態判定の監視を開始する前に `topics/agent/monitoring-signal-precheck.md` で可視性・判別性・停止境界と結果報告を確認する。
-- ライブラリ/API/CLI等の仕様は `topics/agent/doc-lookup.md` で最新文書を取得し、訓練データで断定しない。 [default]
+- 仕様に依存する判断は `topics/agent/doc-lookup.md` に従い、対象版に合う一次情報を確認し、確認不能を断定しない。
 - macOS×Docker(colima)固有挙動は `topics/env/macos-colima.md` を確認する。 [verify-first]
 - 追加許可が必要な操作は `topics/agent/tool-exec-report.md` に従い、判断に必要な影響を示す。許可済み操作に形式だけの再承認を求めない。
 

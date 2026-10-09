@@ -8,5 +8,5 @@
 - 編集前に `git branch --show-current` を確認し、main/master またはタスク不一致なら作業ブランチへ切替。
 - 依存追加（npm/cargo/pip等）は原則禁止。
 - AWS CLI は `aws <service> <operation>` から始め、`--profile`/`--region` は末尾。先頭環境変数は禁止。
-- ライブラリ/API/CLI等の仕様は `~/.ai-instructions/topics/agent/doc-lookup.md` に従う。`ctx7` CLI はサンドボックス外。 [default]
+- 仕様に依存する判断は `~/.ai-instructions/topics/agent/doc-lookup.md` に従い、対象版に合う根拠を確認する。
 - 選択・判断要求は利用可能な構造化質問UIを優先（`~/.ai-instructions/topics/agent/tool-exec-report.md`）。

@@ -675,8 +675,8 @@
         "type": "ordered_markers",
         "files": {
           "topics/ops/security-deps.md": [
-            "公開から 72 時間",
-            "判定基準は 72 時間（UTC）"
+            "公開から72時間以上（UTC）",
+            "lockfileの更新差分"
           ],
           "project-template/template/docs/conventions/security.md": [
             "例: 72h / 3 日"

@@ -1,12 +1,12 @@
 {
   "base_revision": "d6a4ac909c965d4c010fbbc3172540a9e3131a58",
-  "unit": "group3-B",
-  "global_checks": "正本反映・証拠段階・汎用scope、専用plugin重複のlocal自足化を確認。",
+  "unit": "group4",
+  "global_checks": "対象版根拠と依存72hUTC・固定・lock更新差分・hash固定検証・script・出所・承認を維持。",
   "unreviewed_template_comparison": "承認済みglobal単独再構成。template本文・契約・coverage・対応表は対象外。共有意味の比較は後日確認。既存review decision/paired digestsは未更新。",
   "relationships": [
     {
       "id": "quality-priority",
-      "global_digest": "3b2bf9eba928cc3a7d14f5b19c9396dd1ef96e9397840e470b35fa93d3ed3577"
+      "global_digest": "c0577cf065f0405f3011a649d4cefb672391508cefa14af1dbe4f0582d291ba5"
     },
     {
       "id": "git-workflow",
@@ -14,7 +14,7 @@
     },
     {
       "id": "local-project-instructions",
-      "global_digest": "6df95a87debd1bbbb01d4f5a6ae355f07a996e5e1313b452b870d2128b8698cb"
+      "global_digest": "6479c85eb9b5a8f5390b9c6dc1470dfebe3c60b2c6cc98783bc1e68ad561be30"
     },
     {
       "id": "pr-workflow",
@@ -42,14 +42,16 @@
     },
     {
       "id": "security-deps",
-      "global_digest": "e555d5376564d6813bf296c733f34f876fefc03e8fec12d59f913487a6f3cd1f"
+      "global_digest": "fb05eb3a1d674f497080c233d34c882be39cb0f08ddbc4792d2124595960d350"
     }
   ],
   "global_files": {
-    "core.md": "b053a2dceff4d9a8448160e862b8911252b21bbfd7efddaf8c7d5cdcf8715d97",
+    "core.md": "d2348b7ea70ded3ad2c6a6d9983674b44caec8bad43e263933458ae85218d69f",
     "entrypoints/claude-CLAUDE.md": "7fea364fc3b7eb1c197eccb8737b6774ad8662f4f74a7eb7215a749ec9e6b9d9",
+    "entrypoints/codex-AGENTS.md": "a0d2b79bed1430768a46174d99724e1efd1adb4dcf65ac76ad940290ce2a4ac8",
     "entrypoints/codex-app-commit-instructions.md": "f04c3a54d7f1e445828939c11358bdc54d25cc1e1e439124efd489e5bc158f38",
     "entrypoints/codex-app-pr-instructions.md": "0a44125006bd2024b39f24d59bb5efadf09d84dd778caae9092b188f3bbc854d",
+    "topics/agent/doc-lookup.md": "d9ebd2a698c9b2dffd37e8ecda03ff7b65e4e046dd513006c55640f73c76b2bc",
     "topics/agent/monitoring-signal-precheck.md": "cb07e0f671a1d3ffab8a2850969d433d6c07fab988f7060673673669c6fc4255",
     "topics/agent/rule-scope.md": "865b23ac3687b81aee461fc70df3a9bd7702d51a0d7b421cb8c075c4502477d2",
     "topics/agent/safety.md": "55126a99652bbf9a5e12a3750ef163711c0424c42d17981dfa65532eb01662e0",
@@ -69,7 +71,7 @@
     "topics/git/write-operations.md": "2591336d21c8c3fa999df4c20ab095b4585f8f7844a184fb865293d256d5bf5d",
     "topics/lang/datetime.md": "d3da2d9484550229fda680daf0c7c67d1e490d88a5c17ee2e1023c136263a9f2",
     "topics/ops/pr-issue.md": "4eb4af2108ca68e51b560c8113bb2edbb5de02c94ccc960d255f6c11f5fe1713",
-    "topics/ops/security-deps.md": "0493f247b7ce3bede0333c29cc57ad814f064c969df998577295e55f938d9169",
+    "topics/ops/security-deps.md": "80ea3e7c2cb1dbc016aca54bffa5d34a0ae71b2167793a09671dbfc81924b4e5",
     "topics/ops/superpowers.md": null
   }
 }
