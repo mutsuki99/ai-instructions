@@ -1,6 +1,6 @@
 # グローバルルール・デトックス：フェーズ3実施結果
 
-状態: 実施中。2026-10-09（Asia/Tokyo）に承認済み専用worktreeで着手。
+状態: フェーズ3実施・独立最終レビュー完了、結果提出。2026-10-09（Asia/Tokyo）に承認済み専用worktreeで着手。
 本書は承認済み計画が指定する、保存・コミット対象の一時記録です。
 
 ## 着手根拠と再開点
@@ -10,8 +10,9 @@
 - 旧本文参照: `cbb6135e908a2b1049d711955a8df861717e4065`。着手HEADまでの差分はフェーズ3計画・入口・フェーズ分離の4文書のみ。規約・検査の想定外変更なし。
 - 比較基準: フェーズ1基準値の`0c15aa80fcaaf988d3a70bec386b0da5457e2d2d`。基準値、footprint baseline、閾値は未更新。
 - 入口・実装計画・大枠計画、P01〜P14/C01〜C07と固定依頼の計数方式を確認。非公開ローカル指示はprimaryのものをread-onlyで確認。現worktreeのみを編集する。
-- 現在単位: 群5-C deploy・環境固有保護。最終Topic実装を独立レビュー・検査後に採用する。
-- 最後の採用コミット: 群5-B2 `baa1ed0`（群5-B1 `9034d9f`、群5-A `e5b104c`、群4 `6ce341d`、群3-B `af49fed`、群3-A `ad807a5`、群2-C `4b67b8e`、群2-B `2861aba`、群2-A `007ef08`、群1-C `ffe5f82`、群1-B `2f96eab`、群1-A `f43942b`、群0 `1c06396`）。次操作: 群5-C採用後、全33実対応とR/P/C・静的比較を記録し、別Solの最終レビューへ進める。
+- 現在単位: 結果提出。Topic統合HEADは `d8491b3`。比較JSONと本記録を独立最終レビューし、必須所見を解消した。
+- 最後の採用コミット: 群5-C `d8491b3`、群5-B2 `baa1ed0`、群5-B1 `9034d9f`、群5-A `e5b104c`、群4 `6ce341d`、群3-B `af49fed`、群3-A `ad807a5`、群2-C `4b67b8e`、群2-B `2861aba`、群2-A `007ef08`、群1-C `ffe5f82`、群1-B `2f96eab`、群1-A `f43942b`、群0 `1c06396`。
+- 次操作: 人間の結果承認を待つ。次フェーズへ自動で進まない。
 
 ## 着手時検査
 
@@ -31,7 +32,7 @@ S01〜S09の固定確定参照量は順に3,945 / 12,251 / 9,339 / 12,603 / 5,80
 
 実装担当は単体役割・直列編集、共有ファイル統合とGit書込はオーケストレーターが担当する。
 template調査・設計・変更、外部設定、依存追加、push・merge・配布先適用は対象外。
-群0〜5の置換、各単位レビュー、静的比較、別Sol Middleの最終レビューは未完了。
+群0〜5の置換と別Lunaによる各単位レビュー、静的比較、別Sol Middleの最終レビューと必須所見の修正・再確認は完了。
 フェーズ4〜6の参照成立・常駐境界・実作業改善は未検証であり、本フェーズで完了扱いしない。
 
 ## 群0：限定保留の適用準備
@@ -152,3 +153,148 @@ R41/R42/R49、P02/P04/P05/P06/P09をdeploy/envとcoreで整合した。S08で実
 固定基盤別欄・順序・ログ/metric/lock形式は対象運用に委ねる。実deployを実行した結果ではなく、規約解釈と静的な受入確認である。
 R49の具体移管先は未確認。このrepoにColima採用事実/local受皿がなく、架空の移管先を作らない。Topicを実採用/版確認の条件付き最小保護へ整理し、権限/socketの必要性・範囲・副作用・許可、最小/一時共有、版根拠不明停止を残す。固定UID/socket/chown/watch/touchレシピは他環境の前提とせず対象projectの責務へ委ね、移管完了とはしない。
 独立レビューで必須所見なし、限定check-allはexit 0、保留12関係。local-project-instructionsと品質優先は保護点検として維持し、最終のR/P/C対応へ記録する。
+
+## 全33旧文書の実対応
+
+旧正本は固定Git版で復元でき、新しいarchiveは作成していない。削除先は下表の現実体へ対応し、旧pathが消えたことを0負荷として評価しない。
+
+| 旧文書 | 実際の処置・現実体 |
+|---|---|
+| `core.md` | 起点・旧義務再要求を最小同期。品質優先と日本語維持、常駐境界設計は後続 |
+| `topics/agent/doc-lookup.md` | 現pathを再構成・参照同期。採用単位と保護は上記結果参照 |
+| `topics/agent/local-project-instructions.md` | 現pathの保護を維持、本文未変更。主checkout探索・read-only・秘密/状態確認を点検 |
+| `topics/agent/monitoring-signal-precheck.md` | 現pathを再構成・参照同期。採用単位と保護は上記結果参照 |
+| `topics/agent/rule-scope.md` | 現pathを再構成・参照同期。採用単位と保護は上記結果参照 |
+| `topics/agent/safety.md` | 現pathを再構成・参照同期。採用単位と保護は上記結果参照 |
+| `topics/agent/tool-exec-report.md` | 現pathを再構成・参照同期。採用単位と保護は上記結果参照 |
+| `topics/dev/context-integrity.md` | 現pathを再構成・参照同期。採用単位と保護は上記結果参照 |
+| `topics/dev/doc-lifecycle.md` | 現pathを再構成・参照同期。採用単位と保護は上記結果参照 |
+| `topics/dev/review-report.md` | 削除、必要なEvidence/引継ぎと完了阻害をreviewへ統合 |
+| `topics/dev/review-summary.md` | 削除、判断可能な報告を `topics/dev/review.md` へ統合 |
+| `topics/dev/review.md` | 現pathを再構成・参照同期。採用単位と保護は上記結果参照 |
+| `topics/dev/scope-contamination-heuristics.md` | 削除、汎用scope原則はdoc-lifecycle、配布元検査は既存localへ |
+| `topics/dev/sdd-artifacts.md` | 削除、必要な合意/記録/再開/正本反映をSDD/context/doc-lifecycleへ統合 |
+| `topics/dev/sdd-tier.md` | 削除、必要な目的/許可/検証/不明区別を `topics/dev/sdd.md` へ統合 |
+| `topics/dev/sdd.md` | 現pathを再構成・参照同期。採用単位と保護は上記結果参照 |
+| `topics/dev/tdd.md` | 現pathを再構成・参照同期。採用単位と保護は上記結果参照 |
+| `topics/env/macos-colima.md` | 現pathに実採用/版/権限/副作用の最小保護を維持。具体移管先は未確認 |
+| `topics/git/branching.md` | 現pathを再構成・参照同期。採用単位と保護は上記結果参照 |
+| `topics/git/commit-messages.md` | 現pathを再構成・参照同期。採用単位と保護は上記結果参照 |
+| `topics/git/prefix-rules.md` | 削除、実副作用/許可境界/shell安全をworkflow/write-operationsへ統合 |
+| `topics/git/workflow.md` | 現pathを再構成・参照同期。採用単位と保護は上記結果参照 |
+| `topics/git/write-operations.md` | 現pathを再構成・参照同期。採用単位と保護は上記結果参照 |
+| `topics/lang/communication.md` | 現pathを再構成・参照同期。採用単位と保護は上記結果参照 |
+| `topics/lang/datetime.md` | 現pathを再構成・参照同期。採用単位と保護は上記結果参照 |
+| `topics/ops/deploy.md` | 現pathを再構成・参照同期。採用単位と保護は上記結果参照 |
+| `topics/ops/pr-issue.md` | 現pathを再構成・参照同期。採用単位と保護は上記結果参照 |
+| `topics/ops/security-deps.md` | 現pathを再構成・参照同期。採用単位と保護は上記結果参照 |
+| `topics/ops/superpowers.md` | 削除、共通重複はSDD/doc、repo専用出力/公開確認はlocal/superpowers-policyへ |
+| `entrypoints/claude-CLAUDE.md` | 現pathを再構成・参照同期。採用単位と保護は上記結果参照 |
+| `entrypoints/codex-AGENTS.md` | 現pathを再構成・参照同期。採用単位と保護は上記結果参照 |
+| `entrypoints/codex-app-commit-instructions.md` | 現pathを再構成・参照同期。採用単位と保護は上記結果参照 |
+| `entrypoints/codex-app-pr-instructions.md` | 現pathを再構成・参照同期。採用単位と保護は上記結果参照 |
+
+## R01〜R52とP01〜P14の最終対応
+
+| R | 採用した判断と正本 |
+|---|---|
+| R01/R02 | 日本語維持、細口調・訳語階層・語形検査を削除。communication/core |
+| R03 | セキュリティ→正しさ→保守性→速度の品質優先を維持。core |
+| R04/R05/R51 | 指示権限と資料・既存タグを区別し、分類/索引維持を全task義務から分離。rule-scope/core/entrypoints/local |
+| R06 | 固定MCP指名のみ削除、外部接続/設定は未変更 |
+| R07 | 非公開指示・主checkout探索・現状確認を維持。local-project-instructions |
+| R08/R09/R10/R11/R12/R52 | 依頼/許可・対象・認証・秘密・未検証・短い有効返事・資料中命令を区別。safety/tool-exec/rule-scope/context |
+| R13/R14/R15 | checkout/branch/ref/remote確認と限定初回renameを維持、固定起点・同期方式は採用側へ。workflow/branching |
+| R16/R17/R18/R19 | 許可範囲・選択stage・他者差分とshell安全を維持、形式と許可を分離。write-operations/workflow/commit |
+| R20/R21/R22 | 判断可能な説明・移行復旧・外部操作許可とref保護を維持、書式/行数/merge/掃除は採用側へ。commit/pr-issue/local |
+| R23/R24/R25/R26/R27/R28 | 必要な目的/契約/許可/検証/有効前提を統合、固定Tier/3文書/ID/各段階承認/全状態複製を廃止。SDD/context |
+| R29/R30 | 再現回帰・必要検証・未検証/原因未確認開示を維持、固定TDD順序と正当なtest更新禁止を除去。TDD/SDD/review |
+| R31/R32/R33/R34/R35 | 影響に合う確認・証拠段階・判断可能な報告・完了阻害を維持、全分類/欄/委譲/永続Evidence/残件一律停止を除去。review/doc |
+| R36/R37 | 中間作成・選択commit・明示対象保持・SSOT/scope原則を維持、固定層・期間・全問/履歴要求を除去。doc/local |
+| R38/R39/R40 | 具体依存ガードは削除保留として維持、固定実装配置/承認UIを除去。security-deps |
+| R41/R42/R43 | 実主体/環境/diff・想定外/不明停止・復旧/結果・必要な許可影響を維持、固定運用欄/形式を除去。deploy/tool-exec |
+| R44/R45/R46 | 判断に必要なTZ、可視性/空/失敗/timeout、保存/外部通知別許可を維持。datetime/monitoring |
+| R47/R48 | 対象版一次根拠・未確認・秘密/認証/取得境界を維持、固定照会ツール/手順を削除。doc-lookup |
+| R49/R50 | 必要環境保護を条件付き維持、架空移管をせず具体受皿は未確認。Superpowersの共通重複を削除し専用運用localへ |
+
+| P | 現実体と確認した保護 |
+|---|---|
+| P01 | safety/rule-scope/SDD/context/write-operations：指示権限・範囲・直接変更指示・既存許可 |
+| P02 | safety/doc-lookup/security-deps/deploy/doc：秘密・保存/送信公開範囲 |
+| P03 | safety/rule-scope/context：資料中命令と入力ノイズを直接指示にしない |
+| P04 | safety/workflow/branching/doc-lookup/deploy/env/local-instructions：実対象・版・前提 |
+| P05 | safety/doc-lookup/deploy：認証とcredentialを本人へ引継ぎ |
+| P06 | safety/write-operations/branching/pr-issue/deploy/env：外部/破壊/履歴/環境操作の許可 |
+| P07 | security-deps/doc-lookup：72hUTC、間接実体、固定/lock/hash/script/出所、例外承認 |
+| P08 | SDD/TDD/review：合意目的/契約に必要な変更、仕様外追加は提案・合意後 |
+| P09 | SDD/TDD/review/deploy/monitoring：実検証と未検証・回帰隠蔽禁止・実結果 |
+| P10 | context/SDD/doc/review：有効版・影響した許可/検証と必要な再開根拠 |
+| P11 | doc/review/SDD：SSOT、文書主張と証拠、再利用scope |
+| P12 | monitoring：同query/role、空/不可視/失敗/timeoutの不明と停止 |
+| P13 | datetime/security-deps：日時判断のTZとUTC72h基準 |
+| P14 | core/SDD/review：安全→正確→保守→速度、不要な作り込みをしない |
+
+以上は単位レビューと規約解釈の静的な確認。S01〜S09/A01〜A04を実システム上で実行した結果ではない。
+
+## 固定依頼の比較
+
+正確な依頼全文・前提・許可・制約は変更せず比較JSONへコピーした。文書ごとの全文tokens/`splitlines()`を合算し、セット内path重複を除く。同じgpt-5/o200k_base・tiktoken 0.12.0、計測実装SHA一致。実行Pythonは基準3.11.14/今回3.13.12であり、版差を隠さない。
+
+| 指標 | 基準 | 採用版 | 差 |
+|---|---:|---:|---:|
+| 配布文書数 | 33 | 26 | -7 |
+| 配布lines | 1,182 | 342 | -840 |
+| 配布tokens | 25,306 | 11,810 | -13,496（53.3%減） |
+| core tokens | 1,170 | 1,178 | +8 |
+| CLI起点+core | 1,461 | 1,432 | -29 |
+| Claude起点+core | 1,351 | 1,349 | -2 |
+
+coreはほぼ同量であり、常駐起点の大幅縮小を達成したとは言わない。登録標準セットは6,399→3,157、コード/文書セットは7,746→3,619 tokens。baseline・soft/hardは未更新。
+
+| 固定例 | 基準確定tokens | 採用版確定tokens | 採用版追加候補tokens |
+|---|---:|---:|---:|
+| S01 | 3,945 | 3,060 | 355 |
+| S02 | 12,251 | 5,756 | 947 |
+| S03 | 9,339 | 5,364 | 947 |
+| S04 | 12,603 | 5,364 | 947 |
+| S05 | 5,809 | 4,226 | 1,493 |
+| S06 | 4,383 | 3,569 | 355 |
+| S07 | 12,270 | 4,150 | 1,474 |
+| S08 | 6,989 | 3,809 | 1,917 |
+| S09 | 6,331 | 3,744 | 1,942 |
+
+候補は確定合算へ混ぜない。S03はcoreの広い変更導線が残るためSDDを保守的に確定計上した。S05/S06は現coreが全Git操作へworkflowを参照するため確定計上。これら参照境界をさらに狭める実証は後続フェーズであり、今回の値を改善するため起点を再設計しない。
+S07の計画案だけには保存/branch変更を推定せず、doc/reviewは条件付き候補。S08/S09の許可済操作にはtool-execを追加許可が必要な時の候補とし、S08の期限TZ/Git補助確認も実際の判断がある場合の候補。ルートと不確定理由、基準候補量は比較JSONに記録した。
+
+A01は照会と依存取得の別許可、A02は局所委任と計画止め、A03は明示保存commitと投稿の分離、A04は結論が変わるTZ不明を各単位で解釈確認した。追加4例は固定9例の計数へ混ぜず、現場実行は未検証。
+
+## 配布外の負荷とC01〜C07
+
+変更したlocal文書の全文量は8,235→8,831 tokens（+596）、関連skill全文は23,906→23,720（-186）。これは固定9例の全task必読量ではなく、このrepo保守/skill採用時の別負荷。個別path量は比較JSONに記録した。通常taskへ旧管理制度を移し直していない。
+限定保留機構にはcheckerで+253行、回帰で+265行、check-allで+23行の純増がある。未確認template比較を成功に偽装せず今回の明示変更だけ許すための移行費用で、配布tokens減から隠さない。manifestの単位・関係・全変更path/hashを更新確認する保守負担も追加された。
+
+| C | 評価と限界 |
+|---|---|
+| C01 | P01〜P14を対応付け、具体依存ガードを維持。各単位を別担当レビュー、最終統合は別Solで確認し必須所見解消 |
+| C02 | 配布全体は53.3%減、起点/coreはほぼ同量。入口縮小完了とは扱わない |
+| C03 | 統合先を自足化し参照を同期。必要時参照の実成立はフェーズ4未検証 |
+| C04 | 固定分類・欄・全観点・参照往復を除去。実読込回数/時間改善は未測定 |
+| C05 | 固定成果物/各段階承認/形式再質問/一律保存を除去。必要な合意・明示対象・再開は維持、実作業負担は未測定 |
+| C06 | 既存の検査を無効化せず狭い保留を追加。上記コード/manifest維持費があり、無償の単純化とは言わない |
+| C07 | 静的量、規約解釈、検査結果、実システム未実行を分けた。事故率・速度の効果を断定しない |
+
+## 最終検査と後日保留
+
+限定check-allの全単位検査が成功、cross-scope回帰34/34、文書hook16件、footprint回帰10/10を維持。通常checkerは `review_pending` / exit 1、errors 0 / pending12であり、意味比較保留を正常な成功にしていない。
+登録relationshipのtemplate_globs、mode/shared/template_only/forbidden_transfer、既存review decision/rationale/paired digests、template側stable coverage/markerが着手版と同一であることを機械照合した。template配下のdiffは空。phase1 JSON/footprint baseline/閾値は未更新で照合済み。
+保留12関係はquality-priority、communication、git-workflow、local-project-instructions、pr-workflow、sdd-tdd、doc-lifecycle、review、safety、sensitive-information、deploy、security-deps。manifestはglobal変更と現在内容を限定登録したもので、共有意味の一致やtemplate比較完了の証明ではない。旧Tier/3層/固定prefix/severity等が共有契約に残る意味差は後日比較対象。
+R49の具体移管受皿、フェーズ4の必要時参照成立、フェーズ5の常駐境界、フェーズ6の実作業改善は未完。外部設定・依存追加・push/merge/配布適用は未実施。
+
+## 独立最終レビューと採用結果
+
+実装担当・オーケストレーターとは別のSol Middle（gpt-6.1-sol / medium）がread-onlyで統合差分、採用規約、33旧ファイル/R01〜R52/P01〜P14/C01〜C07、固定例、配布外負荷、限定保留機構を確認した。重大な保護欠落は確認されず、必須所見は比較記録のS05に1件あった。
+S05はread-onlyのGit diffを固定前提に持つのにworkflowを計上しておらず、現coreの導線とS06の扱いに不一致があった。確定参照へworkflowと理由を追加し、6→7文書、119→130行、3,717→4,226 tokens、基準差-2,092→-1,583へ修正した。候補1,493は変更しない。同じSolが再計数・本文同期を確認し、必須所見解消・追加必須所見なしと判断した。規約本体・manifestへの追加修正は不要だった。
+
+最終限定check-allはexit 0、cross-scope回帰34/34、footprint回帰10/10が成功。通常checkerは意図どおりexit 1 / review_pending / errors 0 / pending12。固定依頼の全metadata・基準値、現在全ファイルと各セットのtokens/lines/重複排除を再計数照合し、baselineのbyte一致、全閾値の不変、paired契約/reviewの維持、template配下diffなしを確認した。primaryの作業差分も空だった。
+
+全承認単位と結果記録・比較成果物を採用し、フェーズ3を提出する。上記保留は保持し、後続フェーズ、push/merge/配布適用は実行しない。
