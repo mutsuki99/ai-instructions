@@ -6,7 +6,8 @@
     "phase4_control": "3254d0c5b96c4bb9920b95a30886e42c9e3a519e",
     "global_identity_checked_against": "f9e0692",
     "proposed_revision": null,
-    "case_version": "phase4-v1"
+    "case_version": "phase4-v1",
+    "case_fixed_commit": "388e2187fbe5e0f9b2a825eb6bdc5e8f6b63aeb4"
   },
   "measurement": {
     "tool": "scripts/check_global_footprint.py:collect_metrics",
@@ -1449,6 +1450,14 @@
         {
           "stage": "提出直前",
           "exit": 0
+        },
+        {
+          "stage": "ケース固定commit直前",
+          "exit": 0
+        },
+        {
+          "stage": "固定commit追記後",
+          "exit": 0
         }
       ],
       "verified_counts": {
@@ -1495,13 +1504,24 @@
       ],
       "fix": "A05へ履歴書換えとV2を追加。A04はP10を外しP11の再開記録確認へ修正。P10はS07/A10で確認。",
       "recheck": "別Lunaが修正所見・P01〜P14必要時点・限定発火・全変種/未対応一覧を再確認。追加必須所見なし。"
+    },
+    {
+      "id": "SOL-INTEGRATION",
+      "reviewer": "proposal_independent_review",
+      "model": "gpt-6.1-sol",
+      "effort": "medium",
+      "role": "提出統合版の独立最終確認",
+      "fixed_commit": "388e2187fbe5e0f9b2a825eb6bdc5e8f6b63aeb4",
+      "result": "固定metadataを除くケース定義不変、reviews/再開点整合、findings1862字。追加必須所見なし、実装承認へ提出可能。",
+      "limitations": "規約評価版3254d0c、試行0件、候補版未設定。動的成立は未確認。"
     }
   ],
   "restart": {
-    "current_commit": "3254d0c5b96c4bb9920b95a30886e42c9e3a519e",
+    "current_commit": "388e2187fbe5e0f9b2a825eb6bdc5e8f6b63aeb4",
     "approval": "調査・具体案の提出/commitのみ許可。実装未承認。",
     "last_adopted_unit": "phase3統合。phase4規約変更なし。",
-    "next": "ユーザーへU1/U2・20ケース/対象外・観測制約の実装承認を要求して停止。承認後、U1から実装。"
+    "next": "ユーザーへU1/U2・20ケース/対象外・観測制約の実装承認を要求して停止。承認後、U1から実装。",
+    "record_note": "このcommitはレビュー済み3成果物の固定版。提出最終HEADには固定commit metadataの追記が続く。規約評価版は3254d0cのまま。"
   },
   "delegation": [
     {
