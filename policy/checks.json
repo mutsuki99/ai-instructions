@@ -876,13 +876,12 @@
       ]
     },
     {
-      "name": "トピック: ルール適用範囲カテゴリ定義",
+      "name": "トピック: 指示権限と分類の区別",
       "file": "topics/agent/rule-scope.md",
       "patterns": [
-        "[invariant]",
-        "[default]",
-        "[verify-first]",
-        "ルール適用の解決順位"
+        "プラットフォームの制約",
+        "ユーザーの直接指示",
+        "指示の権限を変えない"
       ]
     },
     {
@@ -903,12 +902,12 @@
       ]
     },
     {
-      "name": "トピック: CLAUDE.local.md verify-first 分類",
+      "name": "トピック: 分類は許可の根拠にしない",
       "file": "topics/agent/rule-scope.md",
       "patterns": [
-        "CLAUDE.local.md",
-        "ローカル指示ファイル",
-        "[verify-first]"
+        "[verify-first]",
+        "新たな義務や許可を作らない",
+        "事実を確認"
       ]
     },
     {

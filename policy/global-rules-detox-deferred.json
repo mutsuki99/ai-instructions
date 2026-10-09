@@ -1,0 +1,37 @@
+{
+  "base_revision": "d6a4ac909c965d4c010fbbc3172540a9e3131a58",
+  "unit": "群1-A許可と入力",
+  "global_checks": "P01〜P06/P09を保持。許可済み操作の形式再承認を廃止、直接指示と資料を区別、短い明確な回答を保持。App/core同期、S01/S06/A03静的受入。独立レビュー指摘のcore既定分類とApp一律unstage矛盾を解消。",
+  "unreviewed_template_comparison": "承認済みglobal単独再構成。template本文・契約・coverage・対応表は対象外。共有意味の比較は後日確認。既存review decision/paired digestsは未更新。",
+  "relationships": [
+    {
+      "id": "quality-priority",
+      "global_digest": "fa11568414a742d7f026fe70ee55696afcc27ef2eaec7231af423517ccdf1bbf"
+    },
+    {
+      "id": "git-workflow",
+      "global_digest": "2b6418242182100e9eac66bc2a51ed31bf23c00ac584874d39945e68ae1e62ce"
+    },
+    {
+      "id": "local-project-instructions",
+      "global_digest": "69da11378bee1011d23ab155a45eaa0d9f32c832c515873aec3c2e590f3cf07b"
+    },
+    {
+      "id": "safety",
+      "global_digest": "4c8c203b5b4287eac29c1b4dcf785f35f9888956511b66212cd0898c78da8fe1"
+    },
+    {
+      "id": "sensitive-information",
+      "global_digest": "4c8c203b5b4287eac29c1b4dcf785f35f9888956511b66212cd0898c78da8fe1"
+    }
+  ],
+  "global_files": {
+    "core.md": "45994453a59ec254820de356331e7aefcf3ce64bce7293262475a96a8fe62738",
+    "entrypoints/codex-app-commit-instructions.md": "13b3e132147dcde7f4eee826434e84ac63073fd9aea022a1687aa2d9cd527265",
+    "entrypoints/codex-app-pr-instructions.md": "1dc9605dc64524fdfce14eb6793aaf10109185a4e12c7f04e89af9d480d07445",
+    "topics/agent/rule-scope.md": "865b23ac3687b81aee461fc70df3a9bd7702d51a0d7b421cb8c075c4502477d2",
+    "topics/agent/safety.md": "55126a99652bbf9a5e12a3750ef163711c0424c42d17981dfa65532eb01662e0",
+    "topics/agent/tool-exec-report.md": "40363d1535c1543b6a1a6ed2cee92643666dece5b1b9859c0b5d213ad56d5a31",
+    "topics/git/write-operations.md": "2e3e1f7e73a6291b952af5d96ceb7edef277a3bdd79f1a3d2c9b2684ab587453"
+  }
+}

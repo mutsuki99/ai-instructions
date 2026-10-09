@@ -7,10 +7,10 @@ Codex App の Commit 指示欄向け短縮ルール。正本は `~/.ai-instructi
 > 本節は `[invariant]` 扱い。
 - 編集前に `git branch --show-current` を確認し、`main` / `master` または今回タスクと不一致なら作業ブランチへ切り替える。
 - ブランチ名だけで今回のタスクを説明できなければ、自動採番名として `git branch -m` でリネームしてから編集・push へ進む。
-- `git add` / `git commit` / `git push` 等は、対象とコマンドを示して承認を得てから実行する。`git push` は明示指示時のみ。
+- `git add` / `git commit` 等は既存の承認範囲で行い、対象と差分を確認する。追加許可が必要な操作だけ対象・影響を示して求め、形式だけの再承認を求めない。`git push` は明示指示時のみ。
 - `git add` 前に `git status -sb` または `git diff --name-only` で対象を確認する。
 - コミット前にテストを実行し、結果を本文へ残す。
-- `.md` / `.rst` を含む操作前は `doc-lifecycle.md` §4 の 3 層分類を行い、一時記録は `git restore --staged` で除外する。
+- `.md` / `.rst` を含む操作前は `doc-lifecycle.md` §4 の 3 層分類と対象選別を確認する。明示保存・commitが許可された記録は一時記録でも一律に除外しない。不要な自身のstageだけ必要に応じて `git restore --staged` で除外する。
 - バッククォートを含む本文は `git commit -F - <<'EOF'` のように展開を止めて渡す。
 
 ## 環境確認後に適用

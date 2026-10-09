@@ -10,8 +10,8 @@
 - 旧本文参照: `cbb6135e908a2b1049d711955a8df861717e4065`。着手HEADまでの差分はフェーズ3計画・入口・フェーズ分離の4文書のみ。規約・検査の想定外変更なし。
 - 比較基準: フェーズ1基準値の`0c15aa80fcaaf988d3a70bec386b0da5457e2d2d`。基準値、footprint baseline、閾値は未更新。
 - 入口・実装計画・大枠計画、P01〜P14/C01〜C07と固定依頼の計数方式を確認。非公開ローカル指示はprimaryのものをread-onlyで確認。現worktreeのみを編集する。
-- 現在単位: 群0実装・独立再レビュー完了、採用コミット前。Topic置換は未着手。
-- 最後の採用コミット: 着手HEAD。次操作: 群0のcommit直前検査とローカルcommit後、群1許可・入力単位の実装へ進める。
+- 現在単位: 群1-A許可・入力。実装と共有同期後、独立レビュー指摘の修正を再確認中。
+- 最後の採用コミット: 群0 `1c06396`。次操作: 群1-A再レビュー・commit直前検査・ローカルcommit後、限定した初回renameへ進める。
 
 ## 着手時検査
 
@@ -51,3 +51,17 @@ Luna Highのread-only調査、別依頼の実装、実装担当とは別のLuna 
 | 包括flagでpendingを全てWARNへする | 指定外の新しいdriftも成功に見せる |
 | 未確認review digestsを更新する | template意味比較を実施したという虚偽記録になる |
 | 検査通過のためだけにrelationship globsを広げる | 非所属global変更は明示manifest登録で限定でき、契約変更が不要 |
+
+## 群1-A：許可・入力の解釈
+
+R04/R08/R11/R16〜R18/R43/R52、H05/H10/H11をsafety・rule-scope・tool-exec-report・write-operationsで再構成した。
+Luna Highの調査と別依頼実装後、オーケストレーターがcore・App両起点とpolicyの旧カテゴリ必須検査を同期した。
+P01/P03は指示権限・資料内命令・入力ノイズの区別、P02/P05は秘密・認証引継ぎ、P04/P06は対象・許可範囲・不一致停止、P09は未検証開示で維持。
+S01/S06は無変更範囲から保存やGit書込を推定しない。A03の保存・commit許可を形式再質問で無効化せず、PR投稿へ広げない。
+「はい」「続行」は短さだけで捨てず、意味や許可範囲が曖昧なら承認として推定しない。rename既定例外は次単位へ分け、先行定義しない。
+
+独立Lunaレビューでcoreの無タグ既定分類とAppの一律unstageとの矛盾を検出した。coreは操作条件に応じた適用へ変更し、Appには明示保存・commit対象を一時分類だけで除外しない条件を同期した。
+初回の限定検査はexit 0、通常checkerは5件のpendingでexit 1（errors 0）。意味比較保留対象はquality-priority/git-workflow/local-project-instructions/safety/sensitive-information。
+既存review・paired digestsは未更新。配布物のpath/hashと対象関係を`policy/global-rules-detox-deferred.json`へ明示登録した。
+修正後の再レビューは必須所見なし。限定全体検査はexit 0、回帰34/34、bash構文・diff空白確認が成功。サイズ警告2件と意図したfootprint差分が残り、baselineは未更新。
+uv cacheのsandbox制約による実行失敗後、cache先を一時領域へ限定して再実行した。依存定義は変更していない。
