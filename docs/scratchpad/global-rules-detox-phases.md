@@ -1,10 +1,12 @@
 # グローバルルール・デトックスのフェーズ分離案
 
-状態: フェーズ1はユーザー承認済みで完了。フェーズ2は承認済み計画に沿う静的調査・判断案を保存し、結果の承認待ち。規約変更・フェーズ3以降は未着手。
+状態: フェーズ1・2はユーザー承認済みで完了。フェーズ3は計画を保存し、オーケストレーターの起動と実装は計画承認待ち。規約変更は未着手。
 
 フェーズ1の進行: [調査計画](global-rules-detox-phase-1-research-plan.md)、[調査結果](global-rules-detox-phase-1-findings.md)、[変更前の基準値](global-rules-detox-phase-1-baseline.json)を参照する。
 
-フェーズ2の進行: [調査・実施計画](global-rules-detox-phase-2-plan.md)は承認済み。次の承認対象は[調査結果・判断案](global-rules-detox-phase-2-findings.md)。
+フェーズ2の進行: [調査・実施計画](global-rules-detox-phase-2-plan.md)は承認済み。[調査結果・判断案](global-rules-detox-phase-2-findings.md)も承認済み。
+
+フェーズ3の進行: [実施計画](global-rules-detox-phase-3-plan.md)は承認待ち。
 
 文書区分: 一時記録。長期作業の継続に必要な計画・ドキュメントもコミットするというユーザー指示に基づき、本作業の一時文書はコミット対象とする。グローバル規約の正本としては扱わない。
 
