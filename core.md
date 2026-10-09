@@ -29,7 +29,7 @@
 - 日時を解釈・比較する場合は `topics/lang/datetime.md` に従い、判断に必要なTZの基準を明確にする。
 - 状態判定の監視を開始する前に `topics/agent/monitoring-signal-precheck.md` で可視性・判別性・停止境界と結果報告を確認する。
 - 仕様に依存する判断は `topics/agent/doc-lookup.md` に従い、対象版に合う一次情報を確認し、確認不能を断定しない。
-- macOS×Docker(colima)固有挙動は `topics/env/macos-colima.md` を確認する。 [verify-first]
+- macOS/Colima環境を実際に扱う場合は `topics/env/macos-colima.md` で対象・権限・副作用と版の確認を行う。
 - 追加許可が必要な操作は `topics/agent/tool-exec-report.md` に従い、判断に必要な影響を示す。許可済み操作に形式だけの再承認を求めない。
 
 ## ルール適用の解決順位（常駐）

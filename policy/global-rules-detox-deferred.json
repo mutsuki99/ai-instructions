@@ -1,12 +1,12 @@
 {
   "base_revision": "d6a4ac909c965d4c010fbbc3172540a9e3131a58",
-  "unit": "group5-B2",
-  "global_checks": "目的/影響/実検証・未確認とshell安全、投稿/remote別許可とref保護を維持。固定形式をlocal方針へ。",
+  "unit": "group5-C",
+  "global_checks": "実主体/環境/diff照合・不明想定外停止・復旧/結果保護、Colimaの実採用/権限/版条件を維持。",
   "unreviewed_template_comparison": "承認済みglobal単独再構成。template本文・契約・coverage・対応表は対象外。共有意味の比較は後日確認。既存review decision/paired digestsは未更新。",
   "relationships": [
     {
       "id": "quality-priority",
-      "global_digest": "2c09364717518ccdb64d8134c26e35b5490f7e4e85a8bdcbcb67947053c7dbf2"
+      "global_digest": "c7308ff03c2f5791972710070b29d1b560edc883f3a7eb2fd5ab7f45adf20981"
     },
     {
       "id": "communication",
@@ -18,7 +18,7 @@
     },
     {
       "id": "local-project-instructions",
-      "global_digest": "e615707cd6305eb4d32cc49716ca0f9a4a809d3adeffa387e4139ca561f075a6"
+      "global_digest": "143b5b096281a594c5610b1ad9af1d203286c533c728cdd2c66914a7cc5a9f76"
     },
     {
       "id": "pr-workflow",
@@ -45,12 +45,16 @@
       "global_digest": "4c8c203b5b4287eac29c1b4dcf785f35f9888956511b66212cd0898c78da8fe1"
     },
     {
+      "id": "deploy",
+      "global_digest": "8b4860b833cab7e7e02ff208f7b707a5eb0036726c3da5070181437b4e3538ed"
+    },
+    {
       "id": "security-deps",
       "global_digest": "fb05eb3a1d674f497080c233d34c882be39cb0f08ddbc4792d2124595960d350"
     }
   ],
   "global_files": {
-    "core.md": "3e8499dd2a5540419d3df1feaa500611431b5b3851eee2ba3539c2d3ff069ea0",
+    "core.md": "370da000b1cf848910e3a2e353205a241de5c305972991c9e196c652b9e30861",
     "entrypoints/claude-CLAUDE.md": "7fea364fc3b7eb1c197eccb8737b6774ad8662f4f74a7eb7215a749ec9e6b9d9",
     "entrypoints/codex-AGENTS.md": "7e258ef5eea41342bbe09c1cd5056ed53205c84d0fbd3e253ab1b688f216d9df",
     "entrypoints/codex-app-commit-instructions.md": "ecd05b3e760a3e4487b93bce8865ac003596c9d548de7aaac4635d3d8ca1dd6a",
@@ -70,6 +74,7 @@
     "topics/dev/sdd-tier.md": null,
     "topics/dev/sdd.md": "b77b73d00be4730ed4ed0b0fe87ef42925bd6bdf10a75fc505951116f35bfab3",
     "topics/dev/tdd.md": "114e247bef003fe43bbefbeb79aadd903c264b815bddb057753985c8386e2639",
+    "topics/env/macos-colima.md": "e605390c04ab487a8cfc95fcccdd8303d1f35158d9d064d972520bd1295d791e",
     "topics/git/branching.md": "7633d428c2f877a505dc8496837f565316eb65c4d200b58c3fa8df37f4582535",
     "topics/git/commit-messages.md": "7c41066b61828d7c20b44f4c2ad4a9915411c45b92e5fee505de983e55b97242",
     "topics/git/prefix-rules.md": null,
@@ -77,6 +82,7 @@
     "topics/git/write-operations.md": "2591336d21c8c3fa999df4c20ab095b4585f8f7844a184fb865293d256d5bf5d",
     "topics/lang/communication.md": "274c0f59c0022fccc069630241aa5bab56ce6a77f4e14f3f870b025c6dfd391b",
     "topics/lang/datetime.md": "d9be0e1ee05db83e4c995d96b58e129809eb161228b654ebc0f75d34a8970874",
+    "topics/ops/deploy.md": "997506769c717a6c0fe42418e62d9180cf1a5826eb31d1b43be630e5d4c4c32c",
     "topics/ops/pr-issue.md": "8e8b364a5167e45dfd88878a804de89237f9dd3a01ded039d0fe36cec10495a9",
     "topics/ops/security-deps.md": "80ea3e7c2cb1dbc016aca54bffa5d34a0ae71b2167793a09671dbfc81924b4e5",
     "topics/ops/superpowers.md": null
