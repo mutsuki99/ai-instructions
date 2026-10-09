@@ -12,4 +12,4 @@
 
 確認の委譲は、範囲と判断を保てて確認効果が見込める場合に使う。保存または引継ぎが必要な場合は、根拠を後から確認できる形で参照する。修正が必要というだけで永続的なEvidenceを作ることは求めない。保存・commitは `topics/dev/doc-lifecycle.md` の共通原則に従う。
 
-仕様・計画の記録と採用内容の正本反映は `topics/dev/sdd.md` と `topics/dev/doc-lifecycle.md`、配布スコープの固有事実確認は必要に応じて `topics/dev/scope-contamination-heuristics.md` を参照する。
+仕様・計画は `topics/dev/sdd.md`、採用内容の正本反映は `topics/dev/doc-lifecycle.md` に従う。

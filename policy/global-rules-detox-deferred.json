@@ -1,7 +1,7 @@
 {
   "base_revision": "d6a4ac909c965d4c010fbbc3172540a9e3131a58",
-  "unit": "group3-A",
-  "global_checks": "レビュー根拠・実影響・未確認と完了阻害を保持。関連skillの削除参照のみ最小同期、実行していない。",
+  "unit": "group3-B",
+  "global_checks": "正本反映・証拠段階・汎用scope、専用plugin重複のlocal自足化を確認。",
   "unreviewed_template_comparison": "承認済みglobal単独再構成。template本文・契約・coverage・対応表は対象外。共有意味の比較は後日確認。既存review decision/paired digestsは未更新。",
   "relationships": [
     {
@@ -26,11 +26,11 @@
     },
     {
       "id": "doc-lifecycle",
-      "global_digest": "740803b304130da58dceb990d16fde6c95cf4a2b42ea10d6633cabfbbe79938e"
+      "global_digest": "0f0c902af5f6deddd1f61d0cba0e83c1fd0db7a5841593a03af87515ac0e4344"
     },
     {
       "id": "review",
-      "global_digest": "50ab58f4b71c372451ae7b7e251689689371ef420b46e6fa06758909ed83444f"
+      "global_digest": "535e79970bcbc2f5b3e95916fcb9cecaa66760609d333a5a005c1b724e0419b4"
     },
     {
       "id": "safety",
@@ -55,11 +55,11 @@
     "topics/agent/safety.md": "55126a99652bbf9a5e12a3750ef163711c0424c42d17981dfa65532eb01662e0",
     "topics/agent/tool-exec-report.md": "40363d1535c1543b6a1a6ed2cee92643666dece5b1b9859c0b5d213ad56d5a31",
     "topics/dev/context-integrity.md": "24e18a98bb09e0277429eefca29d205c19a127b57f730df2e6d770acafc7a6b3",
-    "topics/dev/doc-lifecycle.md": "b71ba749981677d9993a137cdca8d71dbecda5509903724c2e848eb6003d9a1f",
+    "topics/dev/doc-lifecycle.md": "2b05a8a674a21c6af2918d918f482b975f46284de5d5bd7e3418cabe78ac1725",
     "topics/dev/review-report.md": null,
     "topics/dev/review-summary.md": null,
-    "topics/dev/review.md": "d66024731f109f933be2f85561148307c977ce21c3ed662f1838753afae4326b",
-    "topics/dev/scope-contamination-heuristics.md": "eef0006a265702862c9eb2bff701d728c8bd7d23b28e6aa09ddc0c3cb9777553",
+    "topics/dev/review.md": "ac15ac90743a35d1552570bf53eedde11795aef61ef5222a3922e129f58585ad",
+    "topics/dev/scope-contamination-heuristics.md": null,
     "topics/dev/sdd-artifacts.md": null,
     "topics/dev/sdd-tier.md": null,
     "topics/dev/sdd.md": "b77b73d00be4730ed4ed0b0fe87ef42925bd6bdf10a75fc505951116f35bfab3",
@@ -70,6 +70,6 @@
     "topics/lang/datetime.md": "d3da2d9484550229fda680daf0c7c67d1e490d88a5c17ee2e1023c136263a9f2",
     "topics/ops/pr-issue.md": "4eb4af2108ca68e51b560c8113bb2edbb5de02c94ccc960d255f6c11f5fe1713",
     "topics/ops/security-deps.md": "0493f247b7ce3bede0333c29cc57ad814f064c969df998577295e55f938d9169",
-    "topics/ops/superpowers.md": "2f125721e8d430af4fd0dae48f53a2de9f77cd6d8939117cb96265c67dcf8365"
+    "topics/ops/superpowers.md": null
   }
 }
