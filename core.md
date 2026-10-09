@@ -4,12 +4,6 @@
 > `[default]`（ユーザー / プロジェクトで上書き可）。
 - 日本語を応答の標準言語とし、ユーザーの明示指定または成果物要件がない限り会話中も日本語を維持する。`topics/lang/communication.md` に従う。
 
-## 推奨 MCP（常駐）
-> `[default]`（ツール可用性に依存）。
-- 利用可能なら `context7` / `github` MCP を優先する。
-- `.serena` が追跡済みの場合だけ `serena` を有効化し、開始時に `activate_project -> check_onboarding_performed -> initial_instructions` を実行する。
-- 未接続・未対応の MCP に依存する手順は省略する。
-
 ## 品質優先度（常駐）
 > `[invariant]`。実装・判断のトレードオフでは次の順を守る。
 1. **セキュリティ**
@@ -32,7 +26,7 @@
 - レビューは `topics/dev/review.md` に従い、影響に合う範囲を確認し、結論・根拠・重要な残件と未確認を示す。
 - 再開・要約・仕様変更で必要な前提が失われた可能性がある場合は、`topics/dev/context-integrity.md` で有効な目的・許可・検証状態を復元する。
 - PR のマージ、および PR / Issue の作成・レビュー・コメント投稿は `topics/ops/pr-issue.md`、デプロイは `topics/ops/deploy.md` に従い、想定外差分があればデプロイせず報告する。
-- 日時表記・解釈はTZを明示し、未指定入力への既定TZの前提も示す。`topics/lang/datetime.md` に従う。
+- 日時を解釈・比較する場合は `topics/lang/datetime.md` に従い、判断に必要なTZの基準を明確にする。
 - 状態判定の監視を開始する前に `topics/agent/monitoring-signal-precheck.md` で可視性・判別性・停止境界と結果報告を確認する。
 - 仕様に依存する判断は `topics/agent/doc-lookup.md` に従い、対象版に合う一次情報を確認し、確認不能を断定しない。
 - macOS×Docker(colima)固有挙動は `topics/env/macos-colima.md` を確認する。 [verify-first]

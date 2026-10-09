@@ -1,12 +1,16 @@
 {
   "base_revision": "d6a4ac909c965d4c010fbbc3172540a9e3131a58",
-  "unit": "group4",
-  "global_checks": "対象版根拠と依存72hUTC・固定・lock更新差分・hash固定検証・script・出所・承認を維持。",
+  "unit": "group5-A",
+  "global_checks": "日本語標準と必要なTZ判断を維持、口調・書式・特定MCP指名を整理。外部設定未変更。",
   "unreviewed_template_comparison": "承認済みglobal単独再構成。template本文・契約・coverage・対応表は対象外。共有意味の比較は後日確認。既存review decision/paired digestsは未更新。",
   "relationships": [
     {
       "id": "quality-priority",
-      "global_digest": "c0577cf065f0405f3011a649d4cefb672391508cefa14af1dbe4f0582d291ba5"
+      "global_digest": "3480f0639271af23761331b2aea6e0cdf9ba700d0ed8a72e2f5c1734d08267bb"
+    },
+    {
+      "id": "communication",
+      "global_digest": "d7e5950edf58e8c10b167f5b049029791b8ee48d2f02ca8f94c8d288cdcca332"
     },
     {
       "id": "git-workflow",
@@ -14,7 +18,7 @@
     },
     {
       "id": "local-project-instructions",
-      "global_digest": "6479c85eb9b5a8f5390b9c6dc1470dfebe3c60b2c6cc98783bc1e68ad561be30"
+      "global_digest": "138d7af6dcc4d72b463b962a9998e5f75160ee661e6cf814dd7d03c6ed3da37a"
     },
     {
       "id": "pr-workflow",
@@ -46,7 +50,7 @@
     }
   ],
   "global_files": {
-    "core.md": "d2348b7ea70ded3ad2c6a6d9983674b44caec8bad43e263933458ae85218d69f",
+    "core.md": "84ed6b60d0894c12c5e6754f15a51a7082f1853d2b11c3ef3a4184cca5f68196",
     "entrypoints/claude-CLAUDE.md": "7fea364fc3b7eb1c197eccb8737b6774ad8662f4f74a7eb7215a749ec9e6b9d9",
     "entrypoints/codex-AGENTS.md": "a0d2b79bed1430768a46174d99724e1efd1adb4dcf65ac76ad940290ce2a4ac8",
     "entrypoints/codex-app-commit-instructions.md": "f04c3a54d7f1e445828939c11358bdc54d25cc1e1e439124efd489e5bc158f38",
@@ -69,7 +73,8 @@
     "topics/git/branching.md": "53600dd164bf73c410788f49c25683b1fe8ba4f040721065c96cb3bb76a09f09",
     "topics/git/workflow.md": "148f1944d4b9375fd7a3524ece8302fc1442b37ae490e0a0a4608f47239e83de",
     "topics/git/write-operations.md": "2591336d21c8c3fa999df4c20ab095b4585f8f7844a184fb865293d256d5bf5d",
-    "topics/lang/datetime.md": "d3da2d9484550229fda680daf0c7c67d1e490d88a5c17ee2e1023c136263a9f2",
+    "topics/lang/communication.md": "274c0f59c0022fccc069630241aa5bab56ce6a77f4e14f3f870b025c6dfd391b",
+    "topics/lang/datetime.md": "d9be0e1ee05db83e4c995d96b58e129809eb161228b654ebc0f75d34a8970874",
     "topics/ops/pr-issue.md": "4eb4af2108ca68e51b560c8113bb2edbb5de02c94ccc960d255f6c11f5fe1713",
     "topics/ops/security-deps.md": "80ea3e7c2cb1dbc016aca54bffa5d34a0ae71b2167793a09671dbfc81924b4e5",
     "topics/ops/superpowers.md": null
