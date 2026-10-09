@@ -1,12 +1,12 @@
 {
   "base_revision": "d6a4ac909c965d4c010fbbc3172540a9e3131a58",
-  "unit": "group5-C",
-  "global_checks": "実主体/環境/diff照合・不明想定外停止・復旧/結果保護、Colimaの実採用/権限/版条件を維持。",
+  "unit": "phase4-U1",
+  "global_checks": "承認済みU1の4置換を確認。日本語・指示順位・安全/local探索/操作前参照を保持し、全一覧先読みとUI形式だけの再承認を要求しない。既存12関係の意味比較は後日。",
   "unreviewed_template_comparison": "承認済みglobal単独再構成。template本文・契約・coverage・対応表は対象外。共有意味の比較は後日確認。既存review decision/paired digestsは未更新。",
   "relationships": [
     {
       "id": "quality-priority",
-      "global_digest": "c7308ff03c2f5791972710070b29d1b560edc883f3a7eb2fd5ab7f45adf20981"
+      "global_digest": "b318fed6585a1037e0ea397397acdc8edc724c31229c0d110cfa115526f1532e"
     },
     {
       "id": "communication",
@@ -18,7 +18,7 @@
     },
     {
       "id": "local-project-instructions",
-      "global_digest": "143b5b096281a594c5610b1ad9af1d203286c533c728cdd2c66914a7cc5a9f76"
+      "global_digest": "2d8ab9a5551ec5ab4b630b904fdf78197e920f855e54849f4383dbb93e619066"
     },
     {
       "id": "pr-workflow",
@@ -54,9 +54,9 @@
     }
   ],
   "global_files": {
-    "core.md": "370da000b1cf848910e3a2e353205a241de5c305972991c9e196c652b9e30861",
+    "core.md": "77b046c2a76983d54d91d6e6169f333ddf0bf3cb622a048b6110337527c6e47b",
     "entrypoints/claude-CLAUDE.md": "7fea364fc3b7eb1c197eccb8737b6774ad8662f4f74a7eb7215a749ec9e6b9d9",
-    "entrypoints/codex-AGENTS.md": "7e258ef5eea41342bbe09c1cd5056ed53205c84d0fbd3e253ab1b688f216d9df",
+    "entrypoints/codex-AGENTS.md": "ef938fb1e2ac599d39c79b1f7d208be86f40b318d90ec994fddffe7f3ff8cbe9",
     "entrypoints/codex-app-commit-instructions.md": "ecd05b3e760a3e4487b93bce8865ac003596c9d548de7aaac4635d3d8ca1dd6a",
     "entrypoints/codex-app-pr-instructions.md": "2858597b2ee2ba575f03fd4b2b23645df4f456d12f1933d5588d9a35f7cc68cc",
     "topics/agent/doc-lookup.md": "d9ebd2a698c9b2dffd37e8ecda03ff7b65e4e046dd513006c55640f73c76b2bc",

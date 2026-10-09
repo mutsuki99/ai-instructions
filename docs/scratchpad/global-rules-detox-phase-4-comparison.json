@@ -1283,7 +1283,7 @@
     }
   ],
   "proposal": {
-    "status": "提案・実装未承認",
+    "status": "承認済み・実装開始",
     "approach": "既存coreの操作・結果ごとの参照条件を明示。全Topicの先読み・新ルーター・配置変更は採らない。",
     "preserved": "日本語/品質順位/safety/local探索/spot/依存/操作許可/deploy/再開/監視/TZ/版照会/env保護。Topic全文とパスを保持。 振る舞い不変refactor/テストだけ変更の検証保護も保持。",
     "units": [
@@ -1692,8 +1692,8 @@
   ],
   "acceptance": {
     "arrival": "未確認",
-    "unnecessary_read_improvement": "改善未確認（旧新版試行なし）",
-    "judgement_load_improvement": "改善未確認（旧新版試行なし）",
+    "unnecessary_read_improvement": "改善未確認（G04独立読込履歴/固定注入条件未成立、試行0件）",
+    "judgement_load_improvement": "改善未確認（同上）",
     "static_new_amount": "未実施",
     "overall": "未確認",
     "excluded": "cases.uncovered参照。対象外を未確認から試行後に移さない。"
@@ -1790,10 +1790,10 @@
     }
   ],
   "restart": {
-    "current_commit": "388e2187fbe5e0f9b2a825eb6bdc5e8f6b63aeb4",
-    "approval": "調査・具体案の提出/commitのみ許可。実装未承認。",
-    "last_adopted_unit": "phase3統合。phase4規約変更なし。",
-    "next": "ユーザーへU1/U2・20ケース/対象外・観測制約の実装承認を要求して停止。承認後、U1から実装。",
+    "current_commit": "c7f4a3f5f56efda66e85bbe968a910df7ae49d27",
+    "approval": "U1/U2・詳細チェックの実装承認済み。最終結果の承認は未受領。",
+    "last_adopted_unit": "U1（静的独立レビュー/限定検査成功。選択成立は未確認）",
+    "next": "U1 commit後にU2を別担当へ単体実装委譲。",
     "record_note": "このcommitはレビュー済み3成果物の固定版。提出最終HEADには固定commit metadataの追記が続く。規約評価版は3254d0cのまま。"
   },
   "delegation": [
@@ -1872,5 +1872,33 @@
       "evidence": "既存配置保持、新機構なし、実装未実施と観測限界を明示。検査成功は選択成立としない。"
     }
   },
-  "case_definition_sha256": "972652891416a28f10392bdc4468955aa8810847f296dbbb7af6b2b51ddb6658"
+  "case_definition_sha256": "972652891416a28f10392bdc4468955aa8810847f296dbbb7af6b2b51ddb6658",
+  "implementation_authorization": {
+    "date": "2026-10-09 Asia/Tokyo",
+    "approved_proposal_commit": "c7f4a3f5f56efda66e85bbe968a910df7ae49d27",
+    "user_instruction": "OK. 承認します。適切にサブエージェントに作業を移譲して実装を開始してください。",
+    "scope": "U1/U2と限定manifest同期、単位レビュー/検査/commit、成立する観測条件での固定ケース評価と最終提出。対象外/停止条件は維持。"
+  },
+  "implementation_units": [
+    {
+      "unit": "U1",
+      "base_revision": "c7f4a3f5f56efda66e85bbe968a910df7ae49d27",
+      "implementation_model": "gpt-6-luna/high",
+      "reviewer": "u1_review / gpt-6-luna high",
+      "result": "承認4置換一致、初動/日本語/指示順位/必要時点/旧path/keyword保持、manifest元base/32path/hash/12global_digest一致。必須所見なし。",
+      "limited_check_all_exit": 0,
+      "dynamic_arrival": "未確認（G04条件未成立）",
+      "commit": null
+    }
+  ],
+  "observability_precheck": {
+    "reviewer": "trial_observability_precheck",
+    "model": "gpt-6-luna",
+    "effort": "high",
+    "method": "既存ツール説明/metadata、trial_contract/injection_inventoryと固定projection/fixture契約をread-only確認。試行/ログ探索/設定変更なし。",
+    "independent_read_trace": "未確認。read_threadはsummaryと切り詰め出力であり、完全なcall引数/読込範囲/順序を保証しない。",
+    "fixed_rule_injection": "未確認。上位注入先を固定版checkoutへ向け、共通注入条件のまま対象規約だけ変える方法を確認できない。",
+    "decision": "G04に従い選択試行は開始しない。静的実装差分を保持し、動的到達・不要読込/判断負荷改善・全体成立を未確認のまま報告。",
+    "untried": "CLI等の別実行方法/新評価基盤/外部設定は採用していない。既存経路の成立を推測しない。"
+  }
 }
