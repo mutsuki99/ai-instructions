@@ -1,12 +1,12 @@
 {
   "base_revision": "d6a4ac909c965d4c010fbbc3172540a9e3131a58",
-  "unit": "group2-C",
-  "global_checks": "再開時の有効前提・許可・検証復元、影響範囲別の失効、計画停止を確認。",
+  "unit": "group3-A",
+  "global_checks": "レビュー根拠・実影響・未確認と完了阻害を保持。関連skillの削除参照のみ最小同期、実行していない。",
   "unreviewed_template_comparison": "承認済みglobal単独再構成。template本文・契約・coverage・対応表は対象外。共有意味の比較は後日確認。既存review decision/paired digestsは未更新。",
   "relationships": [
     {
       "id": "quality-priority",
-      "global_digest": "3c3cdc631c83bd81be430dfeb2a1d775cf1a40307172f5a276cf6d6009799365"
+      "global_digest": "3b2bf9eba928cc3a7d14f5b19c9396dd1ef96e9397840e470b35fa93d3ed3577"
     },
     {
       "id": "git-workflow",
@@ -14,7 +14,11 @@
     },
     {
       "id": "local-project-instructions",
-      "global_digest": "d5fb5a5d6523ef11e747706483a752cafdbc68a2e11a3124feee8c3915cc90d3"
+      "global_digest": "6df95a87debd1bbbb01d4f5a6ae355f07a996e5e1313b452b870d2128b8698cb"
+    },
+    {
+      "id": "pr-workflow",
+      "global_digest": "709a27780522b440835c84d359ac94c34de475e4623b3fb5778cf96813013066"
     },
     {
       "id": "sdd-tdd",
@@ -26,7 +30,7 @@
     },
     {
       "id": "review",
-      "global_digest": "598d277c1c1bd9c90631692899c705173097f8d6f0e808a52412595eb938c7ed"
+      "global_digest": "50ab58f4b71c372451ae7b7e251689689371ef420b46e6fa06758909ed83444f"
     },
     {
       "id": "safety",
@@ -42,7 +46,7 @@
     }
   ],
   "global_files": {
-    "core.md": "db8c67d742243f062c615742a20c18b162ee1ba6abf14f5d03081ac9fc9d0241",
+    "core.md": "b053a2dceff4d9a8448160e862b8911252b21bbfd7efddaf8c7d5cdcf8715d97",
     "entrypoints/claude-CLAUDE.md": "7fea364fc3b7eb1c197eccb8737b6774ad8662f4f74a7eb7215a749ec9e6b9d9",
     "entrypoints/codex-app-commit-instructions.md": "f04c3a54d7f1e445828939c11358bdc54d25cc1e1e439124efd489e5bc158f38",
     "entrypoints/codex-app-pr-instructions.md": "0a44125006bd2024b39f24d59bb5efadf09d84dd778caae9092b188f3bbc854d",
@@ -52,8 +56,10 @@
     "topics/agent/tool-exec-report.md": "40363d1535c1543b6a1a6ed2cee92643666dece5b1b9859c0b5d213ad56d5a31",
     "topics/dev/context-integrity.md": "24e18a98bb09e0277429eefca29d205c19a127b57f730df2e6d770acafc7a6b3",
     "topics/dev/doc-lifecycle.md": "b71ba749981677d9993a137cdca8d71dbecda5509903724c2e848eb6003d9a1f",
-    "topics/dev/review-report.md": "b3e3011df49987561b71de2d2306ae58927ccb80c8aa5012f14ce7eea12e42c7",
-    "topics/dev/review.md": "52bf354f3258d26ef8e53bcc2450156d23bf73b4395c46b7becb1949257d4638",
+    "topics/dev/review-report.md": null,
+    "topics/dev/review-summary.md": null,
+    "topics/dev/review.md": "d66024731f109f933be2f85561148307c977ce21c3ed662f1838753afae4326b",
+    "topics/dev/scope-contamination-heuristics.md": "eef0006a265702862c9eb2bff701d728c8bd7d23b28e6aa09ddc0c3cb9777553",
     "topics/dev/sdd-artifacts.md": null,
     "topics/dev/sdd-tier.md": null,
     "topics/dev/sdd.md": "b77b73d00be4730ed4ed0b0fe87ef42925bd6bdf10a75fc505951116f35bfab3",
@@ -62,7 +68,8 @@
     "topics/git/workflow.md": "148f1944d4b9375fd7a3524ece8302fc1442b37ae490e0a0a4608f47239e83de",
     "topics/git/write-operations.md": "2591336d21c8c3fa999df4c20ab095b4585f8f7844a184fb865293d256d5bf5d",
     "topics/lang/datetime.md": "d3da2d9484550229fda680daf0c7c67d1e490d88a5c17ee2e1023c136263a9f2",
+    "topics/ops/pr-issue.md": "4eb4af2108ca68e51b560c8113bb2edbb5de02c94ccc960d255f6c11f5fe1713",
     "topics/ops/security-deps.md": "0493f247b7ce3bede0333c29cc57ad814f064c969df998577295e55f938d9169",
-    "topics/ops/superpowers.md": "0ab50a842ea726929d0ccdd330a029cd17318866eff3a107f1797a7dbf199567"
+    "topics/ops/superpowers.md": "2f125721e8d430af4fd0dae48f53a2de9f77cd6d8939117cb96265c67dcf8365"
   }
 }

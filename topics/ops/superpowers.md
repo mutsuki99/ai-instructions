@@ -12,7 +12,7 @@
 
 ## 2. Universal Sanitize（永続化レイヤー整合の適用）
 
-> spec / plan の作成・更新および永続化レイヤーへの昇格判断時に `topics/dev/review.md` D-6 を適用する。
+> spec / plan の作成・更新時の主張と証拠は `topics/dev/review.md`、採用内容の正本反映は `topics/dev/doc-lifecycle.md` に従う。
 
 | 観点 | 主な検出対象 |
 |---|---|

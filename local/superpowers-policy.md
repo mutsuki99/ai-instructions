@@ -21,6 +21,6 @@ ai-instructions の公開リポジトリ前提（`AGENTS.md` 参照）に基づ�
 ## 参照
 - `AGENTS.md` — プロジェクト前提（公開リポジトリ状態を含む）
 - `topics/ops/superpowers.md` — 汎用 Superpowers 運用（base）
-- `topics/dev/review.md` D-6 — 永続化レイヤー整合（universal sanitize の正本）
+- `topics/dev/review.md` — 主張と証拠の確認
 - `local/repo-maintenance.md` — 公開リポジトリ運用の詳細・同期ルール
-- `local/scope-contamination-review.md` — D-7 配布スコープ整合
+- `local/scope-contamination-review.md` — 配布スコープ整合

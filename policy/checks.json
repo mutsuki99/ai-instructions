@@ -15,8 +15,6 @@
     "topics/dev/tdd.md",
     "topics/dev/context-integrity.md",
     "topics/dev/review.md",
-    "topics/dev/review-summary.md",
-    "topics/dev/review-report.md",
     "topics/dev/doc-lifecycle.md",
     "topics/dev/scope-contamination-heuristics.md",
     "topics/ops/pr-issue.md",
@@ -396,8 +394,7 @@
       {
         "id": "review",
         "global_globs": [
-          "topics/dev/review.md",
-          "topics/dev/review-summary.md"
+          "topics/dev/review.md"
         ],
         "template_globs": [
           "project-template/template/docs/conventions/git.md",
@@ -412,8 +409,8 @@
             "完了条件と最終再確認を持つ明示的な変更単位では、期間の長さだけで blocking にせず最終状態を評価する。"
           ],
           "global_only": [
-            "Review Report v1、T-1〜T-4、委譲、軸別構造化記録を扱う。",
-            "共通観点の必要十分性（C-6）と指摘範囲の限定を扱う。"
+            "影響に合う確認範囲と、判断可能な根拠・重要な残件・未確認を示す。",
+            "固定分類・報告欄・委譲・永続Evidenceを一律に要求しない。"
           ],
           "template_only": [
             "独立レビュー、実測、配線追跡から成る多層レビューをコピー先の既定として持つ。"
@@ -661,14 +658,16 @@
         "relationship_id": "review",
         "type": "ordered_markers",
         "files": {
-          "topics/dev/review-summary.md": [
-            "重要度は `緊急 / 要対応 / 要検討 / 情報`"
-          ],
           "project-template/template/docs/conventions/review.md": [
             "| Critical / 重大 | 緊急 |",
             "| High / 高 | 要対応 |",
             "| Medium / 中 | 要検討 |",
             "| Low / 低 | 情報 |"
+          ],
+          "topics/dev/review.md": [
+            "完了条件",
+            "実影響",
+            "未確認事項"
           ]
         }
       },
@@ -1360,7 +1359,6 @@
         "topics/dev/sdd.md",
         "topics/dev/tdd.md",
         "topics/dev/review.md",
-        "topics/dev/review-summary.md",
         "topics/dev/doc-lifecycle.md"
       ],
       "soft": {

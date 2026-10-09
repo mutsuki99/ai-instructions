@@ -6,7 +6,7 @@
 - 一つの目的に絞り大差分は分割検討。PR前にブランチ名が目的を説明するか確認し、自動採番名は `topics/git/branching.md` でrename/維持判断する。
 - タイトルはConventional Commits互換を推奨。本文は下記テンプレが正本で、最低限の概要/背景/仕様/変更/影響/破壊的変更/動作確認を埋める。
 - 実装は仕様ソース・AC・必要時の仕様差分を明記。Breaking: yesなら影響・移行・rollbackを具体化。
-- テストはコマンド/結果（✅/❌/Skip）を記載し長ログは要約＋参照。レビューは `topics/dev/review.md` T-4、人向け提示は `topics/dev/review-summary.md`。重点観点を先に示す。
+- テストはコマンド/結果（✅/❌/Skip）を記載し長ログは要約＋参照。レビューの確認範囲と報告は `topics/dev/review.md` に従う。
 - lockfile等の生成物が差分を支配すれば理由を示すか可能なら分割する。
 
 ## マージ方式

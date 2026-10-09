@@ -2,7 +2,7 @@
 
 規律 (discipline) 軸のサブエージェントをディスパッチする際、以下のテンプレートの `[...]` を埋めて使用する。
 
-本軸は `local/scope-contamination-review.md`（D-7）を**必須サブセット**として内包する。
+本軸は `local/scope-contamination-review.md`（配布スコープ）を**必須サブセット**として内包する。
 
 ```
 Task tool (general-purpose):
@@ -21,9 +21,9 @@ Task tool (general-purpose):
 
     ## 軸固有入力
 
-    ### D-7 自然言語チェック（必須サブセット）
+    ### 配布スコープ 自然言語チェック（必須サブセット）
 
-    [メインが local/scope-contamination-review.md の §「自然言語チェック（D-7 の問い）」を貼り付ける]
+    [メインが local/scope-contamination-review.md の §「自然言語チェック」を貼り付ける]
 
     ### policy/checks.json の forbidden_patterns（重複検出回避）
 
@@ -38,7 +38,7 @@ Task tool (general-purpose):
 
     ## 検出対象
 
-    1. **D-7 の自然言語チェック 1〜5（必須）**
+    1. **配布スコープ の自然言語チェック 1〜5（必須）**
        - この行は別プロジェクトでも字義どおり真か
        - 固有事実を婉曲表現で持ち込んでいないか
        - タグでスコープを偽装していないか
@@ -50,7 +50,7 @@ Task tool (general-purpose):
     3. **新規条項分類指針遵守** — `AGENTS.md` の指針に照らして、最近追加された
        条項が `[invariant] / [default] / [verify-first]` のいずれかに正しく分類されているか
     4. **配布物 vs プロジェクト固有の境界** — `topics/` / `core.md` 側に紛れた
-       プロジェクト固有事実（D-7 観点と一部重複するが、ここでは「混入の構造」に
+       プロジェクト固有事実（配布スコープ 観点と一部重複するが、ここでは「混入の構造」に
        注目し、再発防止策の提案を含める）
 
     ## スコープ外
@@ -77,14 +77,14 @@ Task tool (general-purpose):
 
     ## 出力フォーマット
 
-    `./report-schema.md` の Review Report v1 拡張スキーマに従い、YAML として返却せよ。
+    `./report-schema.md` の 本Skill専用スキーマに従い、YAML として返却せよ。
     所見が 0 件の場合も `findings: []` を含む YAML を返却すること。可能なら `run_status: ok` と `files_read: [<実際に Read したファイルパス>, ...]` を併記する（Phase 2 の検証精度向上のため）。
 
-    `detection_target` には D-7 のチェック番号（1〜5）またはタグ妥当性・
+    `detection_target` には 配布スコープ のチェック番号（1〜5）またはタグ妥当性・
     分類指針遵守・境界違反などの軸固有ラベルを記載する。
 
     確信度の判定:
-    - `high`: 該当箇所を 1 行特定でき、規律違反が明確（D-7 のチェック番号で示せる）
+    - `high`: 該当箇所を 1 行特定でき、規律違反が明確（配布スコープ のチェック番号で示せる）
     - `medium`: 違反候補だが解釈余地あり
     - `low`: 兆候のみ。**自軸／他軸／スコープ外の境界判断が明確に不能な場合のみ** `escalate: true` を付与（low 全件への自動付与は避ける）
 ```
@@ -92,7 +92,7 @@ Task tool (general-purpose):
 ## メイン側の前処理
 
 1. 評価対象ファイルパスリストを構築（例: `find core.md entrypoints topics -name '*.md'`）。サブエージェントが自ら Read する設計のため、本文貼り付けは不要。
-2. `local/scope-contamination-review.md` の §「自然言語チェック（D-7 の問い）」を抜粋して貼り付け。
+2. `local/scope-contamination-review.md` の §「自然言語チェック」を抜粋して貼り付け。
 3. `policy/checks.json` の `forbidden_patterns` を抜粋して貼り付け。
 4. `AGENTS.md` の §「新規条項追加時の分類指針」を抜粋して貼り付け。
 5. サブエージェント (`general-purpose`) を `run_in_background: true` で起動。
