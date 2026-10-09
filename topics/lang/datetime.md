@@ -13,4 +13,4 @@
 5. 日付だけ（ADR名・リリース日・年月等）と相対時間はTZ不要。ただし絶対時刻へ変換した出力は1、日付境界の判断は日付だけでも基準TZを示す。
 
 ## 既存ルールとの関係
-個別の基準TZは変えず明記する（`topics/ops/security-deps.md` の72時間検疫はUTC）。TZ不明で判断不能なら `topics/agent/safety.md` Cの中断・報告と `topics/agent/tool-exec-report.md` の提示形式に従う。
+個別の基準TZは変えず明記する（`topics/ops/security-deps.md` の72時間検疫はUTC）。TZ不明で判断不能なら `topics/agent/safety.md` の対象不一致時の停止・報告に従い、必要な基準を確認する。

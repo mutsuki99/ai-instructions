@@ -1,7 +1,7 @@
 {
   "base_revision": "d6a4ac909c965d4c010fbbc3172540a9e3131a58",
-  "unit": "群1-A許可と入力",
-  "global_checks": "P01〜P06/P09を保持。許可済み操作の形式再承認を廃止、直接指示と資料を区別、短い明確な回答を保持。App/core同期、S01/S06/A03静的受入。独立レビュー指摘のcore既定分類とApp一律unstage矛盾を解消。",
+  "unit": "群1-A許可入力・群1-B初回rename",
+  "global_checks": "P01〜P06/P09を保持。許可入力と限定初回renameの全許可/除外条件を静的確認。App/workflowの無条件renameとclaude質問UI必須、補助文書の旧safety節参照を同期。",
   "unreviewed_template_comparison": "承認済みglobal単独再構成。template本文・契約・coverage・対応表は対象外。共有意味の比較は後日確認。既存review decision/paired digestsは未更新。",
   "relationships": [
     {
@@ -10,7 +10,7 @@
     },
     {
       "id": "git-workflow",
-      "global_digest": "2b6418242182100e9eac66bc2a51ed31bf23c00ac584874d39945e68ae1e62ce"
+      "global_digest": "9f1db078b7fcf903702ec1fc13b22c79538619a97b175fe23237dd1b4af646a6"
     },
     {
       "id": "local-project-instructions",
@@ -27,11 +27,16 @@
   ],
   "global_files": {
     "core.md": "45994453a59ec254820de356331e7aefcf3ce64bce7293262475a96a8fe62738",
-    "entrypoints/codex-app-commit-instructions.md": "13b3e132147dcde7f4eee826434e84ac63073fd9aea022a1687aa2d9cd527265",
-    "entrypoints/codex-app-pr-instructions.md": "1dc9605dc64524fdfce14eb6793aaf10109185a4e12c7f04e89af9d480d07445",
+    "entrypoints/claude-CLAUDE.md": "7fea364fc3b7eb1c197eccb8737b6774ad8662f4f74a7eb7215a749ec9e6b9d9",
+    "entrypoints/codex-app-commit-instructions.md": "5613ec6252fe7db86822669483f37088b832aaceb67564f72a3820222a67eae2",
+    "entrypoints/codex-app-pr-instructions.md": "0a44125006bd2024b39f24d59bb5efadf09d84dd778caae9092b188f3bbc854d",
+    "topics/agent/monitoring-signal-precheck.md": "4d5cbd8a5ece88f7096262badc361c113d12b6224c9dccf08dd4eaa27c332807",
     "topics/agent/rule-scope.md": "865b23ac3687b81aee461fc70df3a9bd7702d51a0d7b421cb8c075c4502477d2",
     "topics/agent/safety.md": "55126a99652bbf9a5e12a3750ef163711c0424c42d17981dfa65532eb01662e0",
     "topics/agent/tool-exec-report.md": "40363d1535c1543b6a1a6ed2cee92643666dece5b1b9859c0b5d213ad56d5a31",
-    "topics/git/write-operations.md": "2e3e1f7e73a6291b952af5d96ceb7edef277a3bdd79f1a3d2c9b2684ab587453"
+    "topics/git/branching.md": "53600dd164bf73c410788f49c25683b1fe8ba4f040721065c96cb3bb76a09f09",
+    "topics/git/workflow.md": "148f1944d4b9375fd7a3524ece8302fc1442b37ae490e0a0a4608f47239e83de",
+    "topics/git/write-operations.md": "2591336d21c8c3fa999df4c20ab095b4585f8f7844a184fb865293d256d5bf5d",
+    "topics/lang/datetime.md": "d3da2d9484550229fda680daf0c7c67d1e490d88a5c17ee2e1023c136263a9f2"
   }
 }

@@ -19,13 +19,22 @@ main/master/ユーザー指定releaseから分岐する。未指定はmain（既
 4. `git pull --ff-only <upstream-remote> <base-branch>`
 5. `git switch -c <work-branch>`
 
-## 自動生成ブランチ名のリネーム
-> `[invariant]`。
-- 編集着手/初push/PR作成前に `git branch --show-current` で現名を取得し、名前だけでタスクを説明できるか確認。regexでなく意味で判定し、prefix/hex接尾辞は許容する。
-- 説明できなければタスク性質・既存命名（branch一覧/直近PR）・プロジェクト規約から名前を決め、`git branch -m <new-name>`。旧→新を事後告知して続行する。テンプレを機械適用しない。
-- 既pushでPR未作成/他者参照なしなら `topics/agent/tool-exec-report.md` の明示承認後にrename、新名push、旧remote削除。
-- PR作成済み/他者参照ありなら維持し理由を報告。ユーザーの現名継続指示、既に意味ある名前は変更しない。
-- worktreeディレクトリ名は変更しない。名前との不一致は許容する。
+## タスクbranchの名前と初回rename
+
+作成時にタスクを説明する適切な名前を付ける。自動生成名でも、すでにタスクを説明できるなら変更しない。
+
+自分がこのタスクのために作成した、未共有のローカルbranchについて、初回のrenameは次の全条件を確認できる場合に限り既定許可とする。通常の調査・read-only依頼だけを理由に再承認を求めない。
+
+- ユーザーがbranch名を維持するよう明示していない。
+- branchの作成者と作成経緯が分かり、自分が作成したものだと確認できる。
+- remoteへpushされておらず、他者や別worktreeと共有されていない。
+- detached HEADではなく、以前にrenameしていない。
+- rename先の名前が衝突せず、作業対象と既存命名に合っている。
+- 実行環境やツール管理上、そのrefをrenameできると確認できる。
+
+どれか一つでも不明、または他者作成・共有済み・別worktreeで使用中・名前衝突・detached HEAD・ツール管理上変更不可ならrenameを保留する。推測でrenameせず、判断に必要な情報を確認する。既に意味のある名前を変更しない。
+
+実施前に `git branch --show-current` で対象を確認し、衝突しない名前を `git branch -m <new-name>` で設定する。許可する操作は現在のローカルbranch名の初回変更だけである。remote名の変更、push、remote ref削除、履歴変更、繰返しrenameは含まない。それらは個別の許可範囲に従う。worktreeディレクトリ名は変更しない。
 
 ## worktree 内のファイル操作パス
 > `[invariant]`。
@@ -43,4 +52,4 @@ push直前にremote main/master（起点releaseならそれも）を確認。更
 > `[invariant]`（強制削除は明示指示時のみ）。
 `git branch --merged main`（master運用はmaster）で確認し、不要なマージ済みを `git branch -d <branch>` で削除。未マージは削除せず、`git branch -D` はユーザー明示指示時のみ。
 
-`backup/*` も確認する（未マージrefなのでmerged一覧では検出不能）。不要なら `topics/agent/tool-exec-report.md` の構造化質問で明示承認を得て `git branch -D <ref>`。
+`backup/*` も確認する（未マージrefなのでmerged一覧では検出不能）。削除が必要でも、ユーザーの明示許可なしに `git branch -D <ref>` を実行しない。

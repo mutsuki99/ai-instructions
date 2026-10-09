@@ -10,8 +10,8 @@
 - 旧本文参照: `cbb6135e908a2b1049d711955a8df861717e4065`。着手HEADまでの差分はフェーズ3計画・入口・フェーズ分離の4文書のみ。規約・検査の想定外変更なし。
 - 比較基準: フェーズ1基準値の`0c15aa80fcaaf988d3a70bec386b0da5457e2d2d`。基準値、footprint baseline、閾値は未更新。
 - 入口・実装計画・大枠計画、P01〜P14/C01〜C07と固定依頼の計数方式を確認。非公開ローカル指示はprimaryのものをread-onlyで確認。現worktreeのみを編集する。
-- 現在単位: 群1-A許可・入力。実装と共有同期後、独立レビュー指摘の修正を再確認中。
-- 最後の採用コミット: 群0 `1c06396`。次操作: 群1-A再レビュー・commit直前検査・ローカルcommit後、限定した初回renameへ進める。
+- 現在単位: 群1-B限定初回rename。実装・共有同期・独立レビュー完了、commit前。
+- 最後の採用コミット: 群1-A `f43942b`（群0 `1c06396`）。次操作: 群1-Bcommit直前検査・ローカルcommit後、記録選別へ進める。
 
 ## 着手時検査
 
@@ -65,3 +65,11 @@ S01/S06は無変更範囲から保存やGit書込を推定しない。A03の保�
 既存review・paired digestsは未更新。配布物のpath/hashと対象関係を`policy/global-rules-detox-deferred.json`へ明示登録した。
 修正後の再レビューは必須所見なし。限定全体検査はexit 0、回帰34/34、bash構文・diff空白確認が成功。サイズ警告2件と意図したfootprint差分が残り、baselineは未更新。
 uv cacheのsandbox制約による実行失敗後、cache先を一時領域へ限定して再実行した。依存定義は変更していない。
+
+## 群1-B：限定した初回rename
+
+R15/R16/H06、P01/P04/P06をbranching・write-operationsで整合させた。自己作成・未共有/未push・初回・明示禁止なし・非detached・衝突なし・ツール管理上可が全て確認できる場合だけ既定許可。
+共有/他者作成/別worktree使用/条件不明/明示禁止/衝突/変更不可は保留し、remote/push/ref削除/履歴変更/繰返しrenameへ広げない。意味ある現名は維持する。
+Luna実装後に親がworkflowとApp両入口を同期し、別Lunaの独立レビューで必須所見なし。実branch操作は行わず、許可例・除外例は静的に確認した。
+前単位の追加参照検索で検出したClaude入口の質問UI必須・旧tool-exec節、datetime/monitoringの旧safety C参照も最小同期した。監視の会話報告とファイル保存・外部通知を区別する。
+限定`check-all.sh`はexit 0、回帰34/34、diff空白確認成功。保留は同じ5関係、template契約・coverage・既存review記録は未変更。配布量23,812 tokens（着手差-1,494）で、条件保護の増分を隠さない。commit直前にも全体検査を実施する。

@@ -8,5 +8,4 @@
 # 該当する作業が発生した時点で自分で読みに行くこと。
 
 ## ユーザーに判断を求める際のルール
-> 本節は `[invariant]` 扱い。詳細・他ツール対応は `topics/agent/tool-exec-report.md` §「ユーザーへの選択・判断要求」が canonical。
-- ユーザーに選択・判断を求める場合は `AskUserQuestion` ツールを使うこと。
+追加許可が必要なときは `topics/agent/tool-exec-report.md` に従い、判断に必要な影響を説明する。回答方法は利用可能で適切なものを選び、特定の質問UIを許可の条件にしない。

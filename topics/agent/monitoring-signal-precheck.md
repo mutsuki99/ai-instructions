@@ -40,5 +40,5 @@ loop interval:
 ```
 
 ## 既存ルールとの関係
-- 取得失敗・停止が継続する場合は `topics/agent/safety.md` C「想定外の状況での中断・報告」に従い中断・報告する。
-- 能動通知の提示形式は `topics/agent/tool-exec-report.md` に従う。
+- 取得失敗・停止が継続する場合は `topics/agent/safety.md` の対象不一致時の停止・報告に従う。
+- 会話報告とファイル保存・外部通知は区別し、後者はその操作の許可範囲で行う。
