@@ -8,6 +8,7 @@ import hashlib
 import json
 import os
 import re
+import subprocess
 import sys
 from pathlib import Path
 from urllib.parse import urlsplit
@@ -258,6 +259,220 @@ def scope_digest(paths: list[Path]) -> str:
         digest.update(path.read_bytes())
         digest.update(b"\0")
     return digest.hexdigest()
+
+
+def is_global_distribution_path(path: str) -> bool:
+    parts = Path(path).parts
+    return (
+        path == "core.md"
+        or (len(parts) >= 3 and parts[0] == "topics" and path.endswith(".md"))
+        or (len(parts) == 2 and parts[0] == "entrypoints" and path.endswith(".md"))
+    )
+
+
+def changed_global_files(base_revision: str, errors: list[str]) -> dict[str, str | None]:
+    if not re.fullmatch(r"(?:[0-9a-f]{40}|[0-9a-f]{64})", base_revision):
+        errors.append("manifest base_revision は完全なcommit hashで指定してください")
+        return {}
+    try:
+        resolved = subprocess.run(
+            ["git", "rev-parse", "--verify", f"{base_revision}^{{commit}}"],
+            cwd=ROOT,
+            check=True,
+            capture_output=True,
+            text=True,
+        ).stdout.strip()
+        if resolved != base_revision:
+            errors.append("manifest base_revision は解決結果と一致する固定commit hashではありません")
+            return {}
+        tracked = subprocess.run(
+            [
+                "git",
+                "diff",
+                "--no-renames",
+                "--name-only",
+                "-z",
+                base_revision,
+                "--",
+                "core.md",
+                "topics",
+                "entrypoints",
+            ],
+            cwd=ROOT,
+            check=True,
+            capture_output=True,
+        ).stdout
+        untracked = subprocess.run(
+            ["git", "ls-files", "--others", "-z", "--", "core.md", "topics", "entrypoints"],
+            cwd=ROOT,
+            check=True,
+            capture_output=True,
+        ).stdout
+    except (OSError, subprocess.CalledProcessError) as error:
+        errors.append(f"保留manifestのbase_revision/変更ファイルを確認できません: {error}")
+        return {}
+    result: dict[str, str | None] = {}
+    for raw in (tracked + b"\0" + untracked).split(b"\0"):
+        if not raw:
+            continue
+        path = raw.decode("utf-8", errors="surrogateescape")
+        if not is_global_distribution_path(path):
+            continue
+        file_path = ROOT / path
+        try:
+            resolved_path = file_path.resolve()
+        except (OSError, RuntimeError):
+            errors.append(f"global変更pathを解決できません: {path}")
+            continue
+        if not is_within(resolved_path, ROOT.resolve()):
+            errors.append(f"global変更pathがリポジトリ外を指しています: {path}")
+            continue
+        if not file_path.is_file():
+            result[path] = None
+            continue
+        try:
+            result[path] = hashlib.sha256(file_path.read_bytes()).hexdigest()
+        except OSError as error:
+            errors.append(f"global変更pathを読み取れません: {path}")
+    return result
+
+
+def load_defer_manifest(manifest_arg: str, errors: list[str]) -> dict | None:
+    path = Path(manifest_arg)
+    if path.is_absolute() or ".." in path.parts or not manifest_arg:
+        errors.append("defer manifest はリポジトリ内の相対パスで指定してください")
+        return None
+    try:
+        manifest_path = (ROOT / path).resolve()
+    except (OSError, RuntimeError):
+        errors.append("defer manifest のpathを解決できません")
+        return None
+    if not is_within(manifest_path, ROOT.resolve()) or not manifest_path.is_file():
+        errors.append("defer manifest がリポジトリ内に存在しません")
+        return None
+    try:
+        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as error:
+        errors.append(f"defer manifest を読み込めません: {error}")
+        return None
+    required = {
+        "base_revision",
+        "unit",
+        "global_checks",
+        "unreviewed_template_comparison",
+        "relationships",
+        "global_files",
+    }
+    if not isinstance(manifest, dict) or required != manifest.keys():
+        errors.append("defer manifest の項目が不足または未定義です")
+        return None
+    for field in ("base_revision", "unit", "global_checks", "unreviewed_template_comparison"):
+        if not isinstance(manifest[field], str) or not manifest[field].strip():
+            errors.append(f"defer manifest の {field} は空でない文字列が必要です")
+    if not isinstance(manifest["relationships"], list) or not manifest["relationships"]:
+        errors.append("defer manifest の relationships は空でない配列が必要です")
+    if not isinstance(manifest["global_files"], dict):
+        errors.append("defer manifest の global_files はpathとsha256/nullのobjectが必要です")
+    if errors:
+        return None
+    return manifest
+
+
+def check_defer_manifest(
+    manifest_arg: str,
+    relationship_snapshots: list[dict],
+    review_pending: list[str],
+    errors: list[str],
+) -> dict | None:
+    manifest = load_defer_manifest(manifest_arg, errors)
+    if manifest is None:
+        return None
+
+    relationship_entries = manifest["relationships"]
+    ids: list[str] = []
+    for entry in relationship_entries:
+        if not isinstance(entry, dict) or set(entry) != {"id", "global_digest"}:
+            errors.append("manifest relationships は id と global_digest だけを持つobjectが必要です")
+            continue
+        if not isinstance(entry["id"], str) or not entry["id"].strip():
+            errors.append("manifest relationship id が不正です")
+            continue
+        if not isinstance(entry["global_digest"], str) or not entry["global_digest"].strip():
+            errors.append(f"[{entry['id']}] manifest global_digest が不正です")
+            continue
+        ids.append(entry["id"])
+    if len(ids) != len(set(ids)):
+        errors.append("manifest relationship id が重複しています")
+
+    global_files = manifest["global_files"]
+    if not global_files:
+        errors.append("manifest global_files は無変更指定を避けるため空にできません")
+    if any(
+        not isinstance(path, str)
+        or not path
+        or not is_global_distribution_path(path)
+        or Path(path).is_absolute()
+        or ".." in Path(path).parts
+        or (digest is not None and (not isinstance(digest, str) or not re.fullmatch(r"[0-9a-f]{64}", digest)))
+        for path, digest in global_files.items()
+    ):
+        errors.append("manifest global_files に不正なpathまたはsha256/null以外の値があります")
+    if errors:
+        return None
+
+    base_revision = manifest["base_revision"]
+    actual_changed = changed_global_files(base_revision, errors)
+    if global_files != actual_changed:
+        errors.append(
+            "manifest global_files がbase_revisionからのglobal変更path/contentと一致しません "
+            f"(manifest={global_files}, actual={actual_changed})"
+        )
+
+    snapshots = {snapshot["id"]: snapshot for snapshot in relationship_snapshots}
+    pending_ids = {
+        match.group(1)
+        for item in review_pending
+        if (match := re.match(r"\[([^]]+)\]", item))
+    }
+    selected_ids = set(ids)
+    if not selected_ids or selected_ids != pending_ids:
+        errors.append(
+            "manifest relationships は実際のpending relationship集合と一致しません "
+            f"(manifest={sorted(selected_ids)}, pending={sorted(pending_ids)})"
+        )
+
+    config = load_config()["cross_scope_checks"]
+    relationship_configs = {
+        relationship.get("id"): relationship
+        for relationship in config.get("relationships", [])
+        if isinstance(relationship, dict)
+    }
+    entries_by_id = {
+        entry["id"]: entry
+        for entry in relationship_entries
+        if isinstance(entry, dict) and isinstance(entry.get("id"), str)
+    }
+    for relationship_id in selected_ids:
+        snapshot = snapshots.get(relationship_id)
+        entry = entries_by_id.get(relationship_id)
+        relationship = relationship_configs.get(relationship_id)
+        if snapshot is None or entry is None or relationship is None:
+            errors.append(f"manifest に未登録relationshipがあります: {relationship_id}")
+            continue
+        if set(snapshot["changed_scopes"]) != {"global"}:
+            errors.append(f"[{relationship_id}] globalのみのdriftではありません")
+        if snapshot["current_digests"]["template"] != snapshot["review"]["reviewed_digests"].get("template"):
+            errors.append(f"[{relationship_id}] template scopeにも未レビュー変更があります")
+        if entry["global_digest"] != snapshot["current_digests"]["global"]:
+            errors.append(f"[{relationship_id}] manifest global_digest が現在値と一致しません")
+    return {
+        "status": "deferred_global_review",
+        "unit": manifest["unit"],
+        "global_checks": manifest["global_checks"],
+        "unreviewed_template_comparison": manifest["unreviewed_template_comparison"],
+        "relationships": relationship_entries,
+        "global_files": dict(sorted(global_files.items())),
+    }
 
 
 def check_overlap_map(
@@ -523,11 +738,23 @@ def parse_args() -> argparse.Namespace:
         action="store_true",
         help="未レビュー digest のみなら警告として成功終了する",
     )
+    parser.add_argument(
+        "--defer-global-review",
+        action="append",
+        metavar="MANIFEST.json",
+        help="明示manifestに記録したglobal変更だけ意味比較を保留する",
+    )
     return parser.parse_args()
 
 
 def main() -> int:
     args = parse_args()
+    if args.allow_review_pending and args.defer_global_review:
+        print("[ERROR] --allow-review-pending と --defer-global-review は併用できません")
+        return 2
+    if args.defer_global_review and len(args.defer_global_review) != 1:
+        print("[ERROR] --defer-global-review は一度だけ指定してください")
+        return 2
     config = load_config()
     template_config = config["project_template_checks"]
     cross_scope_config = config["cross_scope_checks"]
@@ -572,9 +799,20 @@ def main() -> int:
             errors,
         )
 
+    deferred_global_review = None
+    if args.defer_global_review:
+        deferred_global_review = check_defer_manifest(
+            args.defer_global_review[0],
+            relationship_snapshots,
+            review_pending,
+            errors,
+        )
+
     status = (
         "error"
         if errors
+        else "deferred_global_review"
+        if deferred_global_review
         else "review_pending"
         if review_pending
         else "ok"
@@ -586,6 +824,7 @@ def main() -> int:
                     "status": status,
                     "errors": errors,
                     "review_pending": review_pending,
+                    "deferred_global_review": deferred_global_review,
                     "relationships": relationship_snapshots,
                 },
                 ensure_ascii=False,
@@ -596,18 +835,30 @@ def main() -> int:
         print("=== project-template 検証 ===")
         for error in errors:
             print(f"[ERROR] {error}")
-        pending_label = "WARN" if args.allow_review_pending else "ERROR"
+        pending_label = (
+            "DEFERRED"
+            if deferred_global_review and not errors
+            else "WARN"
+            if args.allow_review_pending
+            else "ERROR"
+        )
         for pending in review_pending:
             print(f"[{pending_label}] {pending}")
         if errors:
             print(f"結果: 失敗（ERROR {len(errors)}件）")
-        elif review_pending and not args.allow_review_pending:
+        elif review_pending and not args.allow_review_pending and not deferred_global_review:
             print(f"結果: 失敗（ERROR {len(review_pending)}件）")
         elif review_pending:
-            print(
-                "結果: 成功"
-                f"（cross-scope review pending {len(review_pending)}件）"
-            )
+            if deferred_global_review:
+                print(
+                    "結果: global検査成功・templateとの意味比較は保留 "
+                    f"（cross-scope review pending {len(review_pending)}件）"
+                )
+            else:
+                print(
+                    "結果: 成功"
+                    f"（cross-scope review pending {len(review_pending)}件）"
+                )
         else:
             print(
                 "[OK] 必須ファイル、symlink、リンク、スコープ境界、"
@@ -616,6 +867,8 @@ def main() -> int:
 
     if errors:
         return 1
+    if review_pending and deferred_global_review:
+        return 0
     if review_pending and not args.allow_review_pending:
         return 1
     return 0

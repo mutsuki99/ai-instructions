@@ -80,6 +80,20 @@ relationship から監視対象ファイルが脱落すること自体を防ぐ�
 relationship の展開結果が全パスを含むことを検証する。共有規約の新規登録時は、意味の安定性が
 ファイル対応の維持に依存するか確認し、依存する場合は同じ変更で coverage invariant と回帰テストを追加する。
 
+### 承認済みglobal単独変更の限定保留
+
+人間がtemplateの調査・設計・変更を対象外とした変更では、その意味比較を保留する。
+既存の`review.decision`・paired digestsを未確認で更新せず、通常の意味レビュー成功とも扱わない。
+`scripts/check-all.sh --defer-global-review <manifest.json>`で、明示登録した変更だけのglobal検査を実施できる。
+広いpending許容flagとの併用は認めない。
+
+manifestには着手`base_revision`、変更単位`unit`、global側確認`global_checks`、後日未確認の
+`unreviewed_template_comparison`、対象`relationships`の`id`と現在`global_digest`、着手版から
+変更した配布物の完全な`global_files`一覧と各内容hash（削除はnull）を記録する。指定外の変更・digest変化・別relationshipの
+pending・template側drift・無変更指定・不正指定は失敗する。通常の独立検査と保護検査は免除しない。
+採用差分ごとにglobalの確認根拠とmanifestを更新し、結果には意味比較保留を明示する。
+後日の通常意味レビューで両scopeを確認して保留を解消するまで、恒久免除として流用しない。
+
 ## project-template コンポーネント
 
 - コンポーネント保守文書は `project-template/AGENTS.md` / `project-template/README.md` / `project-template/docs/` に置く。

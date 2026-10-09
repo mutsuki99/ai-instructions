@@ -1,0 +1,53 @@
+# グローバルルール・デトックス：フェーズ3実施結果
+
+状態: 実施中。2026-10-09（Asia/Tokyo）に承認済み専用worktreeで着手。
+本書は承認済み計画が指定する、保存・コミット対象の一時記録です。
+
+## 着手根拠と再開点
+
+- 人間の最終承認対象: `2009c0c`。承認記録・着手HEAD: `d6a4ac909c965d4c010fbbc3172540a9e3131a58`。
+- 作業branch: `codex/global-rules-detox-phase-3`。割当済み専用worktreeのdetached HEADから作成。primaryと計画checkoutは編集対象外。
+- 旧本文参照: `cbb6135e908a2b1049d711955a8df861717e4065`。着手HEADまでの差分はフェーズ3計画・入口・フェーズ分離の4文書のみ。規約・検査の想定外変更なし。
+- 比較基準: フェーズ1基準値の`0c15aa80fcaaf988d3a70bec386b0da5457e2d2d`。基準値、footprint baseline、閾値は未更新。
+- 入口・実装計画・大枠計画、P01〜P14/C01〜C07と固定依頼の計数方式を確認。非公開ローカル指示はprimaryのものをread-onlyで確認。現worktreeのみを編集する。
+- 現在単位: 群0実装・独立再レビュー完了、採用コミット前。Topic置換は未着手。
+- 最後の採用コミット: 着手HEAD。次操作: 群0のcommit直前検査とローカルcommit後、群1許可・入力単位の実装へ進める。
+
+## 着手時検査
+
+`scripts/check-all.sh`はexit 0。整合性、template独立検査・回帰28件、文書hook、worktree編集guard、scratch path、footprint回帰10件が成功。
+既存警告は標準実装セット6,399 tokensのsoft超過と、コード・文書変更セット7,746 tokensのsoft直前到達の2件。footprint差分なし。
+既存template機械検査の成功を、今回のtemplate意味比較の完了とは扱わない。
+
+## 着手版の静的比較値
+
+フェーズ1と同じ`gpt-5`/`o200k_base`・文書単位加算・`splitlines()`・セット内重複排除で再計数した。
+core 1,170 tokens/53行、topics 22,429 tokens/1,044行、entrypoints 1,707 tokens/85行、配布全体33文書/25,306 tokens/1,182行。
+S01〜S09の固定確定参照量は順に3,945 / 12,251 / 9,339 / 12,603 / 5,809 / 4,383 / 12,270 / 6,989 / 6,331 tokensで、基準値と一致する。
+固定依頼・前提・候補量の根拠は基準値JSONを保持し、最終版では新実体へ必要参照を対応付ける。
+再計数で通常の`uv run`がsandbox内cache初期化に失敗したため、既存`.venv/bin/python`で同じ計測関数を実行した。計測成功と失敗を区別する。
+
+## 権限と未完了
+
+実装担当は単体役割・直列編集、共有ファイル統合とGit書込はオーケストレーターが担当する。
+template調査・設計・変更、外部設定、依存追加、push・merge・配布先適用は対象外。
+群0〜5の置換、各単位レビュー、静的比較、別Sol Middleの最終レビューは未完了。
+フェーズ4〜6の参照成立・常駐境界・実作業改善は未検証であり、本フェーズで完了扱いしない。
+
+## 群0：限定保留の適用準備
+
+Luna Highのread-only調査、別依頼の実装、実装担当とは別のLuna Highレビューを実施した。
+対象はglobal側の検査実装・合成回帰とローカル運用。Topic・template本文・既存review decision/paired digests・coverageは未変更。
+専用`--defer-global-review`で固定着手commit、単位、global確認、未確認template比較、pending relationship集合と現在global digest、全global変更path/hash（削除null）を照合する。
+既存relationship非所属の配布pathもmanifestに明示登録し、名前だけでなく内容まで固定する。指定外path・内容・relationship・template drift・不正/無変更指定は失敗する。
+包括pending許容flagは最終合格に用いず、併用を拒否する。通常検査と保護・template独立機械検査は維持する。
+
+初回独立レビューでstaged renameの旧path削除をGitのrename検出が隠す問題を検出した。`--no-renames`で旧null/新hash双方を要求し、各片側欠落が失敗する回帰を追加した。
+別Luna Highの再レビューで修正解消・追加必須所見なしを確認。focused回帰34/34、bash構文とdiff空白確認が成功。
+通常`check-all.sh`はexit 0・既存WARN2。commit直前にも全体検査を実施する。
+
+| 採らない案 | 理由 |
+|---|---|
+| 包括flagでpendingを全てWARNへする | 指定外の新しいdriftも成功に見せる |
+| 未確認review digestsを更新する | template意味比較を実施したという虚偽記録になる |
+| 検査通過のためだけにrelationship globsを広げる | 非所属global変更は明示manifest登録で限定でき、契約変更が不要 |
