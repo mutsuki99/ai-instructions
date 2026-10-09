@@ -64,7 +64,7 @@ Task tool (general-purpose):
 
     ## 出力フォーマット
 
-    `./report-schema.md` の Review Report v1 拡張スキーマに従い、YAML として返却せよ。
+    `./report-schema.md` の 本Skill専用スキーマに従い、YAML として返却せよ。
     所見が 0 件の場合も `findings: []` を含む YAML を返却すること。可能なら `run_status: ok` と `files_read: [<実際に Read したファイルパス>, ...]` を併記する（Phase 2 の検証精度向上のため）。
 
     確信度の判定:

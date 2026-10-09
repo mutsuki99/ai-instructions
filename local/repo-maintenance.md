@@ -22,7 +22,16 @@
 - `scripts/check-all.sh` の forbidden_patterns チェックと `.githooks/pre-commit` が検出を支援する。
 
 ## マージポリシー（ローカル例外）
+- このリポジトリでは編集前にbranchを確認し、main/masterまたはタスク不一致なら作業branchへ切り替える。専用worktreeの対象を確認し、primaryへ差分を誤適用しない。
 - このリポジトリでは main への直接マージは `--no-ff` に限り許可する（単独メンテナーのため PR レビューは不要）。fast-forward マージは禁止する。
+
+## このリポジトリのコミット表記
+
+Conventional Commitsの `type(scope): 件名` と日本語の本文を使い、目的・変更・影響と検証結果を記す。
+本文末尾に `Breaking: yes/no`、`Tests: pass/fail/skip`、作成AIを示す `Co-authored-by:` を置く。
+Codexの共同作成表記は `Co-authored-by: Codex <codex@openai.com>`。
+破壊的変更は影響・移行、検証失敗/未実施は理由を明記する。本文は安全なfile/stdin経由で渡す。
+これらの表記規約はこのリポジトリだけに適用し、保存・commit許可を外部投稿やmergeへ広げない。
 
 ## 編集時の基本フロー
 1. `README.md` で全体構成を確認する。
@@ -80,6 +89,20 @@ relationship から監視対象ファイルが脱落すること自体を防ぐ�
 relationship の展開結果が全パスを含むことを検証する。共有規約の新規登録時は、意味の安定性が
 ファイル対応の維持に依存するか確認し、依存する場合は同じ変更で coverage invariant と回帰テストを追加する。
 
+### 承認済みglobal単独変更の限定保留
+
+人間がtemplateの調査・設計・変更を対象外とした変更では、その意味比較を保留する。
+既存の`review.decision`・paired digestsを未確認で更新せず、通常の意味レビュー成功とも扱わない。
+`scripts/check-all.sh --defer-global-review <manifest.json>`で、明示登録した変更だけのglobal検査を実施できる。
+広いpending許容flagとの併用は認めない。
+
+manifestには着手`base_revision`、変更単位`unit`、global側確認`global_checks`、後日未確認の
+`unreviewed_template_comparison`、対象`relationships`の`id`と現在`global_digest`、着手版から
+変更した配布物の完全な`global_files`一覧と各内容hash（削除はnull）を記録する。指定外の変更・digest変化・別relationshipの
+pending・template側drift・無変更指定・不正指定は失敗する。通常の独立検査と保護検査は免除しない。
+採用差分ごとにglobalの確認根拠とmanifestを更新し、結果には意味比較保留を明示する。
+後日の通常意味レビューで両scopeを確認して保留を解消するまで、恒久免除として流用しない。
+
 ## project-template コンポーネント
 
 - コンポーネント保守文書は `project-template/AGENTS.md` / `project-template/README.md` / `project-template/docs/` に置く。
@@ -129,7 +152,6 @@ relationship の展開結果が全パスを含むことを検証する。共有�
   - 日本語応答
   - ブランチ確認
   - 依存追加禁止
-  - AWS CLI 形式
 
 ## Git hooks のセットアップ
 - リポジトリクローン後に以下を実行する:

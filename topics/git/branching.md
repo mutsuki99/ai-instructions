@@ -1,46 +1,21 @@
-# Git ブランチ運用
+# branchとrefの扱い
 
-> `topics/git/workflow.md` の詳細。節ごとのカテゴリに従う。
+branchを作成・切替・同期するときは、現在のbranchとworktreeの差分、対象repo、設定済みremote、実在する基準branchを確認する。remote名やdefault/base branch、分岐・同期方式を推測せず、ユーザーまたはプロジェクトの作業方針を使う。作業外の差分を保護し、変更対象と起点を誤ったrepoへ適用しない。
 
-## Git リモート（upstream / origin）
-> `[verify-first]`。
-`git remote -v` で実在を確認。upstream=originと決めない。upstreamがあれば上流、なければoriginを上流とする。pushは原則origin、upstreamへのpushは明示指示時のみ。
+## 初回のローカルbranch rename
 
-## 作業ブランチの起点
-> `[verify-first]`。
-main/master/ユーザー指定releaseから分岐する。未指定はmain（既存master運用ならmaster）。過去/無関係な作業ブランチを起点にしない。
+自分がこのタスク用に作成した未共有のローカルbranchの初回renameは、次の全条件を確認できる場合に限り既定で許可する。read-only作業だけを理由に再承認を求めない。
 
-## 分岐前のリモート最新化
-> `[invariant]`。
-起点の更新を取り込んでから分岐する。上流確認後の推奨順:
-1. `git remote -v`
-2. `git fetch <upstream-remote> --prune`
-3. `git switch <base-branch>`
-4. `git pull --ff-only <upstream-remote> <base-branch>`
-5. `git switch -c <work-branch>`
+- ユーザーが現在の名前を維持するよう指示しておらず、branchの作成者・作成経緯が確認できる。
+- remoteへpushされておらず、他者や別worktreeと共有されていない。
+- detached HEADでなく、まだrenameしていない。
+- 名前が既存refと衝突せず、タスクを説明する適切な名前である。
+- 利用中の環境・ツールが対象refをrenameできると確認できる。
 
-## 自動生成ブランチ名のリネーム
-> `[invariant]`。
-- 編集着手/初push/PR作成前に `git branch --show-current` で現名を取得し、名前だけでタスクを説明できるか確認。regexでなく意味で判定し、prefix/hex接尾辞は許容する。
-- 説明できなければタスク性質・既存命名（branch一覧/直近PR）・プロジェクト規約から名前を決め、`git branch -m <new-name>`。旧→新を事後告知して続行する。テンプレを機械適用しない。
-- 既pushでPR未作成/他者参照なしなら `topics/agent/tool-exec-report.md` の明示承認後にrename、新名push、旧remote削除。
-- PR作成済み/他者参照ありなら維持し理由を報告。ユーザーの現名継続指示、既に意味ある名前は変更しない。
-- worktreeディレクトリ名は変更しない。名前との不一致は許容する。
+一つでも不明・不成立ならrenameを保留し、判断に必要な情報を確認する。すでに意味のある名前は変更しない。実施前に対象branchを再確認し、変更するのは現在のローカル名だけとする。この既定許可はremote操作、push、履歴変更、ref削除、繰り返しrenameを含まない。
 
-## worktree 内のファイル操作パス
-> `[invariant]`。
-作成/編集は現在worktreeルート配下に限定。injected context/memory/ツールの絶対パスは別checkoutを指し得るため流用せず、相対パスまたは現在ルート下の絶対パスを使う。直後の `git status` で当該ブランチの差分を確認し、空なら誤操作を疑ってパスを再確認する。
+## remote・共有ref・履歴
 
-## push 前の上流更新確認
-> `[invariant]`。
-push直前にremote main/master（起点releaseならそれも）を確認。更新があればpush前に必ずrebase、競合解消と再テスト。承認は `topics/git/write-operations.md` に従う。
-1. `git fetch <upstream-remote> --prune`
-2. `git rebase <upstream-remote>/<base-branch>`
-3. 競合解消後に再テスト。
-4. 必要時 `git push --force-with-lease origin <work-branch>`。
+push、merge、rebaseなど履歴や共有refに影響する操作では、実際のremote、基準branch、共有状態、依存する未完作業を確認し、必要な操作ごとの許可を確認する。特定remoteへのpush、更新取り込み、push前rebase、force pushを一律に選ばない。共有・長期運用中・未完の依存に使われるrefは、必要性と影響が確認できない限り変更・削除しない。
 
-## 作業完了後のブランチ整理
-> `[invariant]`（強制削除は明示指示時のみ）。
-`git branch --merged main`（master運用はmaster）で確認し、不要なマージ済みを `git branch -d <branch>` で削除。未マージは削除せず、`git branch -D` はユーザー明示指示時のみ。
-
-`backup/*` も確認する（未マージrefなのでmerged一覧では検出不能）。不要なら `topics/agent/tool-exec-report.md` の構造化質問で明示承認を得て `git branch -D <ref>`。
+branchやrefの削除は対象、現在の状態、未完作業との依存を確認し、その削除を許可された場合だけ行う。mergedか不明、他者が使用中、または依存先が未完なら削除しない。作業完了を理由に一律のbranch掃除をしない。

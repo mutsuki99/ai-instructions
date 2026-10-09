@@ -26,7 +26,7 @@ ai-instructions のグローバルルールを自然言語レベルで定期レ�
 - project-template 単体を全品質軸でレビューする用途（cross-scope は両者の意味境界だけを扱う）
 - `scripts/**` の Python コードレビュー
 - `skills/**` 自体のメタレビュー
-- 個別ファイル変更時の単発レビュー（その用途は `topics/dev/review.md` T-1/T-2 を使う）
+- 個別ファイル変更時の単発レビュー（その用途は `topics/dev/review.md` を使う）
 
 ## Stage Selection（軸選択引数）
 
@@ -85,7 +85,7 @@ ai-instructions のグローバルルールを自然言語レベルで定期レ�
 - `skills/**` の中身
 - ツール側 SDK の機能調査
 
-評価対象外で発見した所見は Review Report v1 の `out_of_scope_marker: true` でマークし、
+評価対象外で発見した所見は 本Skill専用スキーマの `out_of_scope_marker: true` でマークし、
 修正提案も ADR 昇格もしない。cross-scope の契約・登録不備は保守対象なので例外とする。
 
 ## Phase Flow
@@ -156,11 +156,11 @@ Claude Code は `Agent` ツールを `run_in_background: true` で並列ディ�
 - 評価対象ファイルパスリスト（`core.md`, `topics/**/*.md`, `entrypoints/*.md`）。サブエージェントは Read ツールで自ら本文を読み込む（テキスト貼り付けは廃止: ファイル数 × 軸数のトークン爆発回避）
 - Phase 0 の `check-all.sh` 出力（**軸別に関連 WARN を抜粋して強調**することを推奨。例: footprint 軸には size_limits 関連 WARN、compatibility 軸には codex_app_sync 関連 WARN を強調）
 - Phase 0 の `git log` 直近コミット一覧
-- `./report-schema.md` の Review Report v1 拡張スキーマへの参照
+- `./report-schema.md` の 本Skill専用スキーマへの参照
 
 **軸固有入力**:
 - `currency`: `git log` 詳細形式 + 直近インシデントキーワードリスト（任意・メインが抽出）
-- `discipline`: `local/scope-contamination-review.md` の D-7 チェックリスト + `policy/checks.json` の `forbidden_patterns`（重複検出回避） + `AGENTS.md` §「新規条項追加時の分類指針」
+- `discipline`: `local/scope-contamination-review.md` の 配布スコープ チェックリスト + `policy/checks.json` の `forbidden_patterns`（重複検出回避） + `AGENTS.md` §「新規条項追加時の分類指針」
 - `efficiency`: Phase 0 step 6 で取得した baseline metrics + current metrics + `size_limits` 値 + `check-all.sh` の関連 WARN 抜粋
 - `compatibility`: `entrypoints/` 配下のファイルパスを分離掲載（サブエージェントが Read で相互比較）
 - `footprint`: Phase 0 step 6 で取得した baseline metrics + current metrics + delta + `size_limits` / `aggregate_limits` 全値 + `check-all.sh` の関連 WARN 抜粋
@@ -172,7 +172,7 @@ Claude Code は `Agent` ツールを `run_in_background: true` で並列ディ�
 **サブエージェントの責務**:
 - 渡されたファイルパスリストを Read ツールで読む
 - 軸の検出対象に該当する所見を列挙
-- Review Report v1 形式で構造化出力（`run_status` / `files_read` を含めて返却推奨）
+- 本Skill専用スキーマで構造化出力（`run_status` / `files_read` を含めて返却推奨）
 - 確信度（high/medium/low）を所見ごとに付与
 - **評価対象ファイルへの**修正方針候補を 1〜3 個提案（書き換え自体は行わない）
 - cross-scope 所見では `relationship_id` / `subjects` / `transfer_action` を返す
@@ -221,7 +221,7 @@ Claude Code は `Agent` ツールを `run_in_background: true` で並列ディ�
 
 ### Phase 4: Final Report（メインエージェント）
 
-会話内へは `topics/dev/review-report.md` §6 の**人向けサマリ（平文・ID 逆引き不要）**に準じて提示する。YAML 本文は貼らない。含める要素:
+会話内へは `topics/dev/review.md` の**判断可能な会話報告**に準じて提示する。YAML 本文は貼らない。含める要素:
 - 総評 1 行（実行軸・結論）＋ 実行軸ごとの所見件数・主要発見
 - 検出事項（severity は日本語ラベル。観点・所見の記号 ID は出さず平易な日本語で述べる）
 - cross-scope 実行時は同期方向、差分維持、登録追加、転記削除の件数
@@ -241,7 +241,7 @@ Claude Code は `Agent` ツールを `run_in_background: true` で並列ディ�
 ## Output Conventions
 
 - **言語**: 日本語。ファイルパス・コマンド・タグ等は英語/ASCII。
-- **報告形式**: Review Report v1 派生スキーマ（`./report-schema.md` に準拠）。
+- **報告形式**: 本Skill専用スキーマ（`./report-schema.md` に準拠）。
 - **一時記録**: `.superpowers/reviews/<YYYY-MM-DD-HHMMSS>-<axis>.md`（`.gitignore` 配下、commit 対象外、タイムスタンプ秒精度で同日再実行を分離）。
 - **評価対象ファイルの書き換え**: 本 Skill では一切行わない（レビューに留める）。
 - **`.superpowers/reviews/` への書き出し**: メインエージェントが Phase 2 で実施（評価対象ファイル書き換え禁止の例外）。
@@ -252,9 +252,9 @@ Claude Code は `Agent` ツールを `run_in_background: true` で並列ディ�
 - `./consistency-prompt.md` — 整合性軸サブエージェント
 - `./currency-prompt.md` — 鮮度軸サブエージェント
 - `./clarity-prompt.md` — 明瞭性軸サブエージェント
-- `./discipline-prompt.md` — 規律軸サブエージェント（D-7 内包）
+- `./discipline-prompt.md` — 規律軸サブエージェント（配布スコープ 内包）
 - `./efficiency-prompt.md` — 効率軸サブエージェント
 - `./compatibility-prompt.md` — 互換性軸サブエージェント
 - `./footprint-prompt.md` — 消費トークン量軸サブエージェント
 - `./cross-scope-prompt.md` — global/template 意味契約軸サブエージェント
-- `./report-schema.md` — Review Report v1 拡張スキーマ
+- `./report-schema.md` — 本Skill専用スキーマ

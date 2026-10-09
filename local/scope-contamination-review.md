@@ -1,6 +1,6 @@
 # 配布スコープ汚染レビュー（ai-instructions 固有）
 
-`topics/dev/review.md` の D-7「配布スコープの整合」を ai-instructions リポジトリで実施するための具体チェックリスト。検出器（`policy/checks.json` の `forbidden_patterns`）でカバーできない自然言語レベルの混入を、目視と問いかけで発見する。
+配布スコープの整合を ai-instructions リポジトリで実施するための具体チェックリスト。検出器（`policy/checks.json` の `forbidden_patterns`）でカバーできない自然言語レベルの混入を、目視と問いかけで発見する。
 
 ## 対象ファイル
 - グローバル配布物（混入が起きうる側）
@@ -13,7 +13,7 @@
 
 > 上記のグロブ集合は `policy/checks.json` の `forbidden_patterns`（globs フィールド）が正本。差分が出たら本ファイル側を追従させる。
 
-## 自然言語チェック（D-7 の問い）
+## 自然言語チェック
 
 各行について以下を順に問う。
 
@@ -37,15 +37,15 @@
 
 ## 実施タイミング
 
-- T-2（ドキュメント整備時）に必須適用。`topics/dev/review.md` の D-7 を起点に発火する。
+- 再利用規約・配布物の整備時に、変更の影響に合う範囲を確認する。
 - グローバル配布物（`core.md` / `topics/**/*.md` / `entrypoints/*.md`）を変更する PR / コミット直前。
 - `local/global-rule-monitoring.md` のレビュー時の確認点に含める。
 
 ## サブエージェント委譲
 
-`Agent` ツール（`Explore` または `general-purpose`）に以下のブリーフィングで委譲する:
+権限と確認効果に応じて委譲する場合の依頼例:
 
-> 対象ファイル群を読み、`local/scope-contamination-review.md` の自然言語チェック 1〜5 を各行に適用せよ。違反候補を `[Review Report v1]` 形式で返却せよ。
+> 対象差分と影響する参照を確認し、`local/scope-contamination-review.md` の自然言語チェックで固有事実の混入を調べる。違反候補の場所、根拠、実影響、必要な対応と未確認を報告する。
 
 ## 検出器との関係
 
@@ -53,7 +53,7 @@
 - 本チェックで検出した新パターンは、再発防止のため可能な限り検出器側へ昇格させる。
 
 ## 参照
-- `topics/dev/review.md` D-7 — 抽象観点定義
+- `topics/dev/review.md` — レビュー範囲と報告
 - `policy/checks.json` — 機械的検出ルール
 - `local/superpowers-policy.md` — 移送先の正本
 - `local/global-rule-monitoring.md` — グローバルルール増減の継続監視
