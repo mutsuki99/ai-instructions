@@ -27,7 +27,7 @@
 - Git変更は既存許可の範囲で行い、追加操作の許可とstage対象を `topics/git/write-operations.md` で確認する。許可をpush・履歴変更へ広げない。
 - `git commit` 実行前に `topics/git/commit-messages.md` を再確認し本文必須項目を満たす。
 - git/gh/aws の read-only 操作は `topics/git/prefix-rules.md` に従う。
-- 実装は `topics/dev/sdd.md` → `topics/dev/tdd.md` を適用し、対応難易度 Tier を示す。バグ修正は再現テストから始める。
+- 変更の目的・許可・期待結果と検証は `topics/dev/sdd.md`、必要なテストは `topics/dev/tdd.md` に従う。バグ修正は再現・回帰を確認する。
 - 記録の保存とcommit選別は `topics/dev/doc-lifecycle.md` に従う。中間作成を許容し、必要な記録と採用内容の正本反映を保つ。
 - レビューは `topics/dev/review.md` のT-1〜T-4で範囲を決め、報告は `topics/dev/review-summary.md`。構造化Evidenceは必要時のみ。
 - 長い作業・仕様変更が多い場合は `topics/dev/context-integrity.md` で再同期する。

@@ -1,12 +1,12 @@
 {
   "base_revision": "d6a4ac909c965d4c010fbbc3172540a9e3131a58",
-  "unit": "群1-A〜C許可・rename・記録選別",
-  "global_checks": "P01〜P06/P09〜P12を保持。S01/S06/A03/S09静的受入、core/App/hookと旧節参照を同期。依存承認の回答UI必須だけを同期し、72h/固定/hash/lock/script保護は未変更。保留7関係。",
+  "unit": "群1共通原則・群2-A SDD統合",
+  "global_checks": "SDD目的/許可/検証/再開統合とTier/成果物2文書削除。参照・global coverage・aggregate・回帰同期。S02S03S04S07A02静的受入、独立指摘の仕様外追加は事前合意後実装へ修正。template意味比較9関係保留。",
   "unreviewed_template_comparison": "承認済みglobal単独再構成。template本文・契約・coverage・対応表は対象外。共有意味の比較は後日確認。既存review decision/paired digestsは未更新。",
   "relationships": [
     {
       "id": "quality-priority",
-      "global_digest": "5e1eef6046ba450f0efe194d8a3646be83cfd2f4d0d2b2d2f6dea3f1961294d7"
+      "global_digest": "10f21b56e512fc587c8e5dc9948e64e260504bae772f8f0b4debf1c5bf39ab80"
     },
     {
       "id": "git-workflow",
@@ -14,11 +14,19 @@
     },
     {
       "id": "local-project-instructions",
-      "global_digest": "3ca8deadf31872b08c35f71c4a1f4de287a429a35939ab5da6844d2ed630a192"
+      "global_digest": "627a31acf597a1d5aef0692c98155bbcfbebcd16819b8eaaeb72c011347b9e95"
+    },
+    {
+      "id": "sdd-tdd",
+      "global_digest": "b20fde7bd8cd42c0830ec5611c27cc53dca50dbefde39780ebb139b8efc232f4"
     },
     {
       "id": "doc-lifecycle",
       "global_digest": "740803b304130da58dceb990d16fde6c95cf4a2b42ea10d6633cabfbbe79938e"
+    },
+    {
+      "id": "review",
+      "global_digest": "598d277c1c1bd9c90631692899c705173097f8d6f0e808a52412595eb938c7ed"
     },
     {
       "id": "safety",
@@ -34,7 +42,7 @@
     }
   ],
   "global_files": {
-    "core.md": "e3d03eddc99ed257b5bdb55da1c93711c14cc1540aaf7490df9561525faf1291",
+    "core.md": "2dfdc43c6ab5d2c7256259a59352674f94d83f07cd00607ea3d74e7ef7c29c60",
     "entrypoints/claude-CLAUDE.md": "7fea364fc3b7eb1c197eccb8737b6774ad8662f4f74a7eb7215a749ec9e6b9d9",
     "entrypoints/codex-app-commit-instructions.md": "f04c3a54d7f1e445828939c11358bdc54d25cc1e1e439124efd489e5bc158f38",
     "entrypoints/codex-app-pr-instructions.md": "0a44125006bd2024b39f24d59bb5efadf09d84dd778caae9092b188f3bbc854d",
@@ -42,12 +50,19 @@
     "topics/agent/rule-scope.md": "865b23ac3687b81aee461fc70df3a9bd7702d51a0d7b421cb8c075c4502477d2",
     "topics/agent/safety.md": "55126a99652bbf9a5e12a3750ef163711c0424c42d17981dfa65532eb01662e0",
     "topics/agent/tool-exec-report.md": "40363d1535c1543b6a1a6ed2cee92643666dece5b1b9859c0b5d213ad56d5a31",
+    "topics/dev/context-integrity.md": "a384c623c41423d160bdf8054ab9e1860d5e0d4dcb31821431c9366ea4ff933a",
     "topics/dev/doc-lifecycle.md": "b71ba749981677d9993a137cdca8d71dbecda5509903724c2e848eb6003d9a1f",
+    "topics/dev/review-report.md": "b3e3011df49987561b71de2d2306ae58927ccb80c8aa5012f14ce7eea12e42c7",
+    "topics/dev/review.md": "52bf354f3258d26ef8e53bcc2450156d23bf73b4395c46b7becb1949257d4638",
+    "topics/dev/sdd-artifacts.md": null,
+    "topics/dev/sdd-tier.md": null,
+    "topics/dev/sdd.md": "b77b73d00be4730ed4ed0b0fe87ef42925bd6bdf10a75fc505951116f35bfab3",
+    "topics/dev/tdd.md": "d467bbf01ce6be0e1d9d2d1b5975733bcb3423b0af48b10c2538b54fb851c0fb",
     "topics/git/branching.md": "53600dd164bf73c410788f49c25683b1fe8ba4f040721065c96cb3bb76a09f09",
     "topics/git/workflow.md": "148f1944d4b9375fd7a3524ece8302fc1442b37ae490e0a0a4608f47239e83de",
     "topics/git/write-operations.md": "2591336d21c8c3fa999df4c20ab095b4585f8f7844a184fb865293d256d5bf5d",
     "topics/lang/datetime.md": "d3da2d9484550229fda680daf0c7c67d1e490d88a5c17ee2e1023c136263a9f2",
     "topics/ops/security-deps.md": "0493f247b7ce3bede0333c29cc57ad814f064c969df998577295e55f938d9169",
-    "topics/ops/superpowers.md": "ef76a7d57052ad58b15dce51207fa65d4e712e31fd0bacdb75faba8f03e7d660"
+    "topics/ops/superpowers.md": "0ab50a842ea726929d0ccdd330a029cd17318866eff3a107f1797a7dbf199567"
   }
 }

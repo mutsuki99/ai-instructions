@@ -6,7 +6,7 @@
 
 ## 1. 出力先
 
-- 同じ開発作業の仕様 / plan / tasks は `topics/dev/sdd-artifacts.md` の保存先・承認段階を適用し、別系統へ二重保存しない。プロジェクト規約の上書きは根拠を記録する。
+- 同じ開発作業の記録は `topics/dev/sdd.md` と `topics/dev/doc-lifecycle.md` に従い、必要な記録と正本を扱う。固定成果物数や段階承認を追加しない。
 - 既存成果物は無断移動せず参照し、昇格・正本反映は `topics/dev/doc-lifecycle.md` に従う。
 - コマンド例はフルパスではなく相対パスまたは汎用パスを優先する [default]
 

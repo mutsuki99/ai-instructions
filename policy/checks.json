@@ -12,8 +12,6 @@
     "topics/git/commit-messages.md",
     "topics/git/prefix-rules.md",
     "topics/dev/sdd.md",
-    "topics/dev/sdd-tier.md",
-    "topics/dev/sdd-artifacts.md",
     "topics/dev/tdd.md",
     "topics/dev/context-integrity.md",
     "topics/dev/review.md",
@@ -326,8 +324,6 @@
         "id": "sdd-tdd",
         "global_globs": [
           "topics/dev/sdd.md",
-          "topics/dev/sdd-tier.md",
-          "topics/dev/sdd-artifacts.md",
           "topics/dev/tdd.md"
         ],
         "template_globs": [
@@ -340,8 +336,8 @@
             "仕様ソース、受け入れ条件、テスト、変更箇所を追跡し、実装変更はテストで検証する。"
           ],
           "global_only": [
-            "Implementation Gate、Post-Change Evidence、AC/TEST ID、および YAGNI / KISS による仕様外実装抑止のエージェント実行プロトコルを扱う。",
-            "対応難易度 Tier の判定・通知、作業用成果物の配置、段階承認と引き継ぎを AI 実行規律として扱う。"
+            "作業の意味と影響に応じ、目的・契約・許可・検証の対応と有効な再開根拠を残す。",
+            "固定Tier、成果物数、各段階承認、IDを一律義務にせず、ユーザー指定の停止境界を守る。"
           ],
           "template_only": [
             "minimal、standard、strict の導入プロファイルに応じた軽量運用を許容する。"
@@ -379,7 +375,7 @@
             "完了条件と最終再確認を持つ明示的な変更単位は、単一 PR に限定せず同じ文書更新単位として扱える。"
           ],
           "global_only": [
-            "エージェントが文書作成前とコミット前に行う分類手順を扱う。"
+            "中間記録の作成を許容し、許可と目的に合うcommit対象を選ぶ。明示保存・再開に必要な記録を分類だけで除外しない。"
           ],
           "template_only": [
             "docs/spec、docs/design、docs/operation、docs/scratch などコピー先の具体的配置を定義する。"
@@ -697,8 +693,6 @@
         "files": {
           "global": [
             "topics/dev/sdd.md",
-            "topics/dev/sdd-tier.md",
-            "topics/dev/sdd-artifacts.md",
             "topics/dev/tdd.md"
           ],
           "template": [
@@ -933,7 +927,7 @@
         ".superpowers/",
         "docs/adr/",
         "tmp/<task_name>/",
-        "topics/dev/sdd-artifacts.md"
+        "topics/dev/doc-lifecycle.md"
       ]
     },
     {
@@ -945,55 +939,23 @@
       ]
     },
     {
-      "name": "SDD: 詳細規約の必読導線",
+      "name": "SDD: 目的・許可・検証の対応",
       "file": "topics/dev/sdd.md",
       "patterns": [
-        "topics/dev/sdd-tier.md",
-        "topics/dev/sdd-artifacts.md",
-        "ユーザー承認",
-        "Implementation Gate",
-        "Post-Change Evidence"
-      ]
-    },
-    {
-      "name": "SDD: Tier と限定保留",
-      "file": "topics/dev/sdd-tier.md",
-      "patterns": [
-        "対応難易度 Tier:",
-        "Touch Points",
-        "Contract Changes",
-        "Uncertainty",
-        "Dependencies",
-        "後方互換",
-        "未判定",
-        "最大値・平均",
-        "実行リスク・検証は別管理",
-        "初回調査後・仕様作成前",
-        "各成果物の承認依頼"
-      ]
-    },
-    {
-      "name": "SDD: 作業成果物と段階承認",
-      "file": "topics/dev/sdd-artifacts.md",
-      "patterns": [
-        "<active-checkout-root>/tmp/<task_name>/",
-        "requirements.md",
-        "design-spec.md",
-        "implementation-plan.md",
-        "tasks.md",
-        "明示的なスキップ指示がない限り必須",
-        "次のファイルを下書きも含め作成しない",
-        "一件終了するたび次へ進む前に",
-        "200",
-        "400"
+        "仕様ソースと目的",
+        "対象と非対象",
+        "許可された操作と停止境界",
+        "検証方法と結果",
+        "旧版だけで行った検証",
+        "topics/dev/doc-lifecycle.md"
       ]
     },
     {
       "name": "SDD: 常駐導線",
       "file": "core.md",
       "patterns": [
-        "対応難易度 Tier",
-        "topics/dev/sdd.md"
+        "topics/dev/sdd.md",
+        "期待結果と検証"
       ]
     }
   ],
@@ -1380,8 +1342,6 @@
         "core.md",
         "entrypoints/codex-AGENTS.md",
         "topics/dev/sdd.md",
-        "topics/dev/sdd-tier.md",
-        "topics/dev/sdd-artifacts.md",
         "topics/dev/tdd.md",
         "topics/dev/review.md"
       ],
@@ -1398,8 +1358,6 @@
         "core.md",
         "entrypoints/codex-AGENTS.md",
         "topics/dev/sdd.md",
-        "topics/dev/sdd-tier.md",
-        "topics/dev/sdd-artifacts.md",
         "topics/dev/tdd.md",
         "topics/dev/review.md",
         "topics/dev/review-summary.md",

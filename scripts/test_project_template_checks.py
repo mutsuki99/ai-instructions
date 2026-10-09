@@ -617,7 +617,7 @@ def test_unknown_stable_invariant_relationship() -> None:
 
 
 def test_sdd_protocol_coverage_survives_review_update() -> None:
-    """SDD 詳細が監視から脱落した場合、digest 更新でも免除されない。"""
+    """現行SDD/TDDの監視脱落は、digest更新や保留指定で免除されない。"""
     production = json.loads((ROOT / "policy" / "checks.json").read_text())
     relations = production["cross_scope_checks"]["relationships"]
     invariants = production["cross_scope_checks"]["stable_invariants"]
@@ -625,7 +625,7 @@ def test_sdd_protocol_coverage_survives_review_update() -> None:
     coverage = next(
         item for item in invariants if item["id"] == "sdd-protocol-coverage"
     )
-    for omitted in (None, "topics/dev/sdd-tier.md", "topics/dev/sdd-artifacts.md"):
+    for omitted in (None, *coverage["files"]["global"]):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             write_fixture(root)

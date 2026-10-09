@@ -46,4 +46,4 @@ PR/stacked PR/Issue/epic/release/migration等の明示変更単位は、次の�
 - T-4 他者成果・PR: C全項と必要なD。読解・確認を原則委譲。
 
 ## 報告・優先
-会話/PRは `topics/dev/review-summary.md` の平文。永続Evidence・受渡しが必要な場合だけ `topics/dev/review-report.md` の構造化形式を使う（両者が正本）。SDDの `impacted_docs:` でT-1、`review_report_ref:` でT-3を追跡。deployゲートと `topics/agent/safety.md` の中断条件を優先する。
+会話/PRは `topics/dev/review-summary.md` の平文。永続Evidence・受渡しが必要な場合だけ `topics/dev/review-report.md` の構造化形式を使う。SDDに固定のレビュー参照欄を追加しない。deployゲートと `topics/agent/safety.md` の中断条件を優先する。

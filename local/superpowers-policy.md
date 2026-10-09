@@ -14,7 +14,7 @@ ai-instructions の公開リポジトリ前提（`AGENTS.md` 参照）に基づ�
 
 ## ai-instructions 固有の出力先・昇格先
 
-- 作業用仕様 / plan / tasks は現在の checkout の `tmp/<task_name>/` に保存し、通常はコミットしない。保存先・承認は `topics/dev/sdd-artifacts.md` に従う。
+- 作業用仕様 / plan / tasks は現在の checkout の `tmp/<task_name>/` に保存し、通常はコミットしない。対象選別は `topics/dev/doc-lifecycle.md`、目的・許可・検証は `topics/dev/sdd.md` に従う。
 - 既存の `.superpowers/` 内記録は参照できるが、無断で移動しない。
 - spec / plan を ADR へ昇格させる場合は `docs/adr/` へ移動し、上記の公開リポ sanitize を経てからコミットする。
 
