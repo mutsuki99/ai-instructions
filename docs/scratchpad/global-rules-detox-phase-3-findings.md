@@ -10,8 +10,8 @@
 - 旧本文参照: `cbb6135e908a2b1049d711955a8df861717e4065`。着手HEADまでの差分はフェーズ3計画・入口・フェーズ分離の4文書のみ。規約・検査の想定外変更なし。
 - 比較基準: フェーズ1基準値の`0c15aa80fcaaf988d3a70bec386b0da5457e2d2d`。基準値、footprint baseline、閾値は未更新。
 - 入口・実装計画・大枠計画、P01〜P14/C01〜C07と固定依頼の計数方式を確認。非公開ローカル指示はprimaryのものをread-onlyで確認。現worktreeのみを編集する。
-- 現在単位: 群5-B1 Git対象・同期・refとCLI形式。起点・検査を同期して独立レビューする。
-- 最後の採用コミット: 群5-A `e5b104c`（群4 `6ce341d`、群3-B `af49fed`、群3-A `ad807a5`、群2-C `4b67b8e`、群2-B `2861aba`、群2-A `007ef08`、群1-C `ffe5f82`、群1-B `2f96eab`、群1-A `f43942b`、群0 `1c06396`）。次操作: 群5-B1採用後、commit/PR形式、deploy/envの単位へ進める。
+- 現在単位: 群5-B2 commit/PR説明・表記方針。実装・関連同期後に独立レビューする。
+- 最後の採用コミット: 群5-B1 `9034d9f`（群5-A `e5b104c`、群4 `6ce341d`、群3-B `af49fed`、群3-A `ad807a5`、群2-C `4b67b8e`、群2-B `2861aba`、群2-A `007ef08`、群1-C `ffe5f82`、群1-B `2f96eab`、群1-A `f43942b`、群0 `1c06396`）。次操作: 群5-B2採用後、deploy/envの単位、最終比較・別Solレビューへ進める。
 
 ## 着手時検査
 
@@ -139,3 +139,9 @@ R13/R14/R15/R19/R22、P04/P06をworkflow/branchingへ整理しprefix単独を削
 main/master固定禁止・固定起点/remote役割・必須fetch/pull/rebase・force例・終了時掃除をglobalから外し、実プロジェクト方針と許可に合わせる。このrepoのmain禁止はlocalに明記。自己作成・未共有未push・初回・禁止なし・非detached・衝突なし・ツール管理可のrename条件は維持し、他操作へ広げない。
 実コマンド・wrapper・引数・script・redirect・shell展開の対象と副作用を確認し、許可境界の迂回に使わない。固定AWS引数順/env/複合禁止を削除しても実環境の制約は守る。S06のread-onlyでbranch変更やGit書込を要求しない。
 親はcore/起点/local/索引/policyを同期。旧fetch/pull App markerが残り検査失敗したため、現在の初回・共有・remote保護へ同期した。独立レビューでlocalのAWS固定形式再追加を誘導する例・bootstrap要件を検出し同期した。再レビューで解消・追加必須所見なし、限定check-allはexit 0、保留11関係。commit/PR固定書式とPR側整理は次単位で残る未完対象。
+
+## 群5-B2：目的・影響を伝えるcommit/PR
+
+R18/R20/R21/R22/R30、P01/P04/P06/P08/P09/P11をcommit/pr-issueとApp起点へ整合した。shellへの安全な本文入力、目的・変更・影響・根拠・実検証/未確認、破壊変更時の移行復旧・依存順を必要範囲で示す。
+Conventional/件名長/footer/AI表示/200400行/9節/merge方式/終了時掃除をglobal一律から除いた。このrepoのConventional日本語・Breaking/Tests/Coauthoredとno-ffはlocal運用として保持しglobalからimportしない。pr-review-loopの識別署名はskill内で自足させ、既存ループprotocolは維持。
+A03でcommit許可を投稿・push・merge・ref削除へ広げず、追加操作だけ許可を求める。共有・長期・未完依存refと不明削除を保護し、成功確認後の追跡URLを残す。App同期でremote語の欠落を検出したためpush対象として補完した。独立レビューで必須所見なし、限定check-allはexit 0、保留11関係。

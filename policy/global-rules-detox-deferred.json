@@ -1,12 +1,12 @@
 {
   "base_revision": "d6a4ac909c965d4c010fbbc3172540a9e3131a58",
-  "unit": "group5-B1",
-  "global_checks": "checkout/branch/remote/ref/副作用と許可を確認。限定rename保持、固定同期・CLI形式を削除。",
+  "unit": "group5-B2",
+  "global_checks": "目的/影響/実検証・未確認とshell安全、投稿/remote別許可とref保護を維持。固定形式をlocal方針へ。",
   "unreviewed_template_comparison": "承認済みglobal単独再構成。template本文・契約・coverage・対応表は対象外。共有意味の比較は後日確認。既存review decision/paired digestsは未更新。",
   "relationships": [
     {
       "id": "quality-priority",
-      "global_digest": "831ce290d178d04063aec210c847b4d4ed7173beebd8a4ab57dd52584f04c526"
+      "global_digest": "2c09364717518ccdb64d8134c26e35b5490f7e4e85a8bdcbcb67947053c7dbf2"
     },
     {
       "id": "communication",
@@ -14,15 +14,15 @@
     },
     {
       "id": "git-workflow",
-      "global_digest": "c1e7e57be95b517bd10bcb3106f2f1f74c7910ce174a535d2e33b3c8cd7c005f"
+      "global_digest": "5cd4aaa18a06f8af201d9f74c866fea70ec28e36fd97423f3b0c82e48c0b86c6"
     },
     {
       "id": "local-project-instructions",
-      "global_digest": "2fe827691e5869bc1f4d243cdc13d16ee48debea596ff08ddc272f750ac5ba33"
+      "global_digest": "e615707cd6305eb4d32cc49716ca0f9a4a809d3adeffa387e4139ca561f075a6"
     },
     {
       "id": "pr-workflow",
-      "global_digest": "709a27780522b440835c84d359ac94c34de475e4623b3fb5778cf96813013066"
+      "global_digest": "4e8948e093a3577a4281903159530d123e7ac6724dc604511d98e787f67bf2c2"
     },
     {
       "id": "sdd-tdd",
@@ -50,11 +50,11 @@
     }
   ],
   "global_files": {
-    "core.md": "81e37068a7b5a51fe597fb82adfd4a5675a478df37bb4fbf59bcd859750e2053",
+    "core.md": "3e8499dd2a5540419d3df1feaa500611431b5b3851eee2ba3539c2d3ff069ea0",
     "entrypoints/claude-CLAUDE.md": "7fea364fc3b7eb1c197eccb8737b6774ad8662f4f74a7eb7215a749ec9e6b9d9",
     "entrypoints/codex-AGENTS.md": "7e258ef5eea41342bbe09c1cd5056ed53205c84d0fbd3e253ab1b688f216d9df",
-    "entrypoints/codex-app-commit-instructions.md": "925b3167cb9a46c179bf3d08ef77e5c938165dd3a69e0ba7263995e02ca9b3a6",
-    "entrypoints/codex-app-pr-instructions.md": "5ade9fb5eaadbfb2a3d90abe85c97eb5a5399fb2936f0ad484c8d3d14cdc58bd",
+    "entrypoints/codex-app-commit-instructions.md": "ecd05b3e760a3e4487b93bce8865ac003596c9d548de7aaac4635d3d8ca1dd6a",
+    "entrypoints/codex-app-pr-instructions.md": "2858597b2ee2ba575f03fd4b2b23645df4f456d12f1933d5588d9a35f7cc68cc",
     "topics/agent/doc-lookup.md": "d9ebd2a698c9b2dffd37e8ecda03ff7b65e4e046dd513006c55640f73c76b2bc",
     "topics/agent/monitoring-signal-precheck.md": "cb07e0f671a1d3ffab8a2850969d433d6c07fab988f7060673673669c6fc4255",
     "topics/agent/rule-scope.md": "865b23ac3687b81aee461fc70df3a9bd7702d51a0d7b421cb8c075c4502477d2",
@@ -71,12 +71,13 @@
     "topics/dev/sdd.md": "b77b73d00be4730ed4ed0b0fe87ef42925bd6bdf10a75fc505951116f35bfab3",
     "topics/dev/tdd.md": "114e247bef003fe43bbefbeb79aadd903c264b815bddb057753985c8386e2639",
     "topics/git/branching.md": "7633d428c2f877a505dc8496837f565316eb65c4d200b58c3fa8df37f4582535",
+    "topics/git/commit-messages.md": "7c41066b61828d7c20b44f4c2ad4a9915411c45b92e5fee505de983e55b97242",
     "topics/git/prefix-rules.md": null,
     "topics/git/workflow.md": "28f4db5e9841d11cd65a7e83ea412dc5b4d1b4fda37cf4a76cf55f7381437cc4",
     "topics/git/write-operations.md": "2591336d21c8c3fa999df4c20ab095b4585f8f7844a184fb865293d256d5bf5d",
     "topics/lang/communication.md": "274c0f59c0022fccc069630241aa5bab56ce6a77f4e14f3f870b025c6dfd391b",
     "topics/lang/datetime.md": "d9be0e1ee05db83e4c995d96b58e129809eb161228b654ebc0f75d34a8970874",
-    "topics/ops/pr-issue.md": "4eb4af2108ca68e51b560c8113bb2edbb5de02c94ccc960d255f6c11f5fe1713",
+    "topics/ops/pr-issue.md": "8e8b364a5167e45dfd88878a804de89237f9dd3a01ded039d0fe36cec10495a9",
     "topics/ops/security-deps.md": "80ea3e7c2cb1dbc016aca54bffa5d34a0ae71b2167793a09671dbfc81924b4e5",
     "topics/ops/superpowers.md": null
   }

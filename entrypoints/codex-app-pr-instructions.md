@@ -1,35 +1,10 @@
 # Codex App: PR Creation Instructions
 
-Codex App の PR 指示欄向け短縮ルール。正本は
-`~/.ai-instructions/topics/ops/pr-issue.md` / `~/.ai-instructions/topics/git/workflow.md`。
+正本は `~/.ai-instructions/topics/ops/pr-issue.md` と `~/.ai-instructions/topics/git/workflow.md`。
 
-## 安全規約
-> 本節は `[invariant]` 扱い。
-- `git branch --show-current` と対象checkoutを確認し、許可範囲とプロジェクト方針に合うbranchを使う。
-- PR 作成前にbranch名と目的の対応を確認する。renameは `branching.md` の自己作成・未共有・初回など全条件を確認できる場合だけ既定許可とし、PRや他者が参照するbranchは先取りして変更しない。
-- PR 作成、push、マージ、リモートブランチ削除は該当操作への許可範囲で行う。追加許可が必要なら対象・影響を示して求める。commit許可を投稿やremote操作へ広げない。
-- 実装変更では仕様ソース・受け入れ条件・仕様差分を本文へ記載する。
-- 動作確認はコマンドと結果を記載し、`Breaking: yes` なら影響・移行・ロールバックを具体化する。
-- `gh pr create` は `--body-file` を使う。push前に宛先・差分・上流状態を確認し、統合が必要なら許可された方式と検証で行う。
-
-## 既定方針
-> 本節は `[default]` 扱い。
-- PR は「1つの目的」に絞り、大きな差分は分割を検討する。
-- タイトルは Conventional Commits 互換を推奨する。
-- 401行以上は分割を検討し、機械的変更なら理由を書く。
-- 指定がなければ merge commit を第一選択とする。マージ承認時にリモート作業ブランチの削除も計画へ含め、削除前に保護・長期運用・未完了の依存 PR・規約・共同作業など残すべき理由がないか確認する。
-- 残すべき理由がないマージ済みブランチは削除し、リモート ref の削除結果を確認する。保持要否が不明な場合や削除できなかった場合は削除せず理由を報告する。
-
-## 本文構成
-> 本節は `[default]` 扱い。順序の正本は `pr-issue.md` のテンプレ。
-1. `概要`
-2. `背景`
-3. `仕様`
-4. `変更点`
-5. `影響範囲`
-6. `破壊的変更`
-7. `動作確認`
-8. `ロールアウト / ロールバック`（必要時）
-9. `運用メモ`（必要時）
-
-本文末尾に `🤖 Generated with Codex` を記載する。
+- `git branch --show-current` と対象checkout・remote・差分を確認し、許可範囲とプロジェクト方針に合う対象を使う。
+- 初回renameは `branching.md` の全条件を確認できる場合だけ。PRや他者が参照するbranchを先取りして変更しない。
+- PR/Issueの作成・投稿、push、merge、ref削除はそれぞれ該当操作の許可で行う。commit許可から外部操作を推定せず、必要な追加操作だけ許可を求める。
+- 目的・変更の影響・検証結果と未検証を判断できる説明にする。破壊的変更なら必要な移行・復旧、依存作業なら順序を示す。
+- 固定行数・本文欄・AI表示・merge方式・終了時のbranch掃除は一律要求しない。共有・長期・未完依存のrefを保護し、不明なら削除しない。
+- shellへ渡す本文は安全なfile/stdinを使う。`gh`の本文は `--body-file` で渡す。成功を確認して、追跡可能な結果リンクを示す。

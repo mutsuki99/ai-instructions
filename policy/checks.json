@@ -716,7 +716,7 @@
       "patterns": [
         "`git commit` 実行前",
         "topics/git/commit-messages.md",
-        "本文必須項目を満たす"
+        "目的・影響・検証"
       ]
     },
     {
@@ -728,25 +728,19 @@
       ]
     },
     {
-      "name": "トピック: AI 作成の明記ルール",
+      "name": "トピック: 外部投稿の許可と説明",
       "file": "topics/ops/pr-issue.md",
       "patterns": [
-        "AI 作成の明記（PR / Issue / コメント共通）",
-        "Generated with [Claude Code]",
-        "Generated with Codex",
-        "レビューコメント・一般コメントすべてを含む"
+        "許可",
+        "検証"
       ]
     },
     {
-      "name": "トピック: マージ後のリモートブランチ削除ルール",
+      "name": "トピック: ref削除の対象確認",
       "file": "topics/ops/pr-issue.md",
       "patterns": [
-        "マージ後のリモートブランチ削除",
-        "一連の作業として計画",
-        "残すべき理由がないことを read-only で確認",
-        "gh pr merge --delete-branch",
-        "保持要否を判断できない場合は削除せず",
-        "リモート ref が存在しないことを確認"
+        "削除",
+        "共有"
       ]
     },
     {
@@ -978,30 +972,29 @@
         ],
         "topics/git/write-operations.md": [
           "git add",
-          "承認"
+          "許可"
         ],
         "topics/git/commit-messages.md": [
-          "Conventional Commits",
-          "Breaking:",
-          "Tests:",
-          "Co-authored-by:",
-          "<<'"
+          "目的",
+          "影響",
+          "検証"
         ]
       },
       "required_keywords": [
         "git branch --show-current",
         "git add",
-        "Conventional Commits",
-        "Breaking:",
-        "Tests:",
-        "Co-authored-by:",
-        "<<'",
+        "許可",
+        "目的",
+        "影響",
+        "検証",
+        "未検証",
+        "shell",
+        "file/stdin",
         "doc-lifecycle.md",
         "タスク外差分",
         "明示保存",
         "初回",
-        "共有",
-        "remote"
+        "共有"
       ]
     },
     {
@@ -1013,17 +1006,8 @@
       ],
       "source_markers": {
         "topics/ops/pr-issue.md": [
-          "1つの目的",
-          "概要",
-          "背景",
-          "仕様",
-          "変更点",
-          "影響範囲",
-          "破壊的変更",
-          "動作確認",
-          "残すべき理由",
-          "リモート ref",
-          "Generated with Codex"
+          "許可",
+          "検証"
         ],
         "topics/git/workflow.md": [
           "git branch --show-current"
@@ -1031,19 +1015,16 @@
       },
       "required_keywords": [
         "git branch --show-current",
-        "1つの目的",
-        "Conventional Commits",
-        "概要",
-        "背景",
-        "仕様",
-        "変更点",
-        "影響範囲",
-        "破壊的変更",
-        "動作確認",
-        "残すべき理由",
-        "リモート ref",
-        "--body-file",
-        "Generated with Codex"
+        "許可",
+        "目的",
+        "影響",
+        "検証",
+        "未検証",
+        "移行",
+        "復旧",
+        "共有",
+        "削除",
+        "--body-file"
       ]
     }
   ],

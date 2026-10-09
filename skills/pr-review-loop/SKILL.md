@@ -33,7 +33,7 @@ description: Use when two AI agents take turns on a pull request - one reviewing
 |---|---|
 | レビュー範囲・根拠・指摘の受領 | `topics/dev/review.md` |
 | 結果の提示形式 | `topics/dev/review.md` |
-| AI 作成の明記・PR コメント運用・URL 報告 | `topics/ops/pr-issue.md` |
+| PR操作の許可・説明・URL報告 | `topics/ops/pr-issue.md` |
 | 監視 arming 前の検証・停止境界・未達通知 | `topics/agent/monitoring-signal-precheck.md` |
 | 想定外時の中断・報告 | `topics/agent/safety.md` |
 | 必要十分な実装の判断基準 | `topics/dev/sdd.md`（目的と必要な変更） |
@@ -60,8 +60,7 @@ blocking な要求にしない。
 1. 対象 PR 番号を確認する。未指定ならユーザーへ確認する。
 2. 自分の役割を決める。ユーザー指示があればそれに従う。無ければ **その PR の変更を実装した
    エージェントを responder、もう一方を reviewer** とする。判断できなければユーザーへ確認する。
-3. 自分の AI 署名を確認する（`topics/ops/pr-issue.md` §AI 作成の明記）。これが自分の投稿の
-   識別子になるため、全コメントに必ず付ける。
+3. 本スキルで参加者を区別できるAI署名を決める。従来の `🤖 Generated with Codex` / `🤖 Generated with Claude Code` 等を利用できる。これを自分の投稿識別子として全コメントに付ける。
 4. 相手側へ渡すキックオフ文を出力する（§キックオフ文）。
 5. 役割別手順を読む。reviewer は `reviewer-prompt.md`、responder は `responder-prompt.md`。
 
@@ -153,4 +152,4 @@ digraph pr_review_loop {
 
 - reviewer は Green を出したうえでユーザーへ通知する。
 - responder は Green を観測したらループを終了し、対応内容の要約をユーザーへ報告する。
-- 双方とも PR の URL を応答に含める（`topics/ops/pr-issue.md` §完了報告）。
+- 双方とも PR の URL を応答に含める（`topics/ops/pr-issue.md`）。

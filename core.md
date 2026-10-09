@@ -19,7 +19,7 @@
 - `CLAUDE.local.md` はプロジェクト指示読後・最初の実質的アクション前に `topics/agent/local-project-instructions.md` で探索し非公開ローカル指示として read-only で読む。現在の worktree に無いだけで不在と判定しない。 [verify-first]
 - `~/.ai-instructions/spot-rules.md` があれば読み込む。
 - Git変更は既存許可の範囲で行い、追加操作の許可とstage対象を `topics/git/write-operations.md` で確認する。許可をpush・履歴変更へ広げない。
-- `git commit` 実行前に `topics/git/commit-messages.md` を再確認し本文必須項目を満たす。
+- `git commit` 実行前に `topics/git/commit-messages.md` を確認し、目的・影響・検証の説明をプロジェクトの表記方針に合わせる。
 - Git操作の実際の対象・副作用とツールの許可境界は `topics/git/workflow.md` に従う。
 - 変更の目的・許可・期待結果と検証は `topics/dev/sdd.md`、必要なテストは `topics/dev/tdd.md` に従う。バグ修正は再現・回帰を確認する。
 - 記録の保存とcommit選別は `topics/dev/doc-lifecycle.md` に従う。中間作成を許容し、必要な記録と採用内容の正本反映を保つ。

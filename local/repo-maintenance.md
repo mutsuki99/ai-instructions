@@ -25,6 +25,14 @@
 - このリポジトリでは編集前にbranchを確認し、main/masterまたはタスク不一致なら作業branchへ切り替える。専用worktreeの対象を確認し、primaryへ差分を誤適用しない。
 - このリポジトリでは main への直接マージは `--no-ff` に限り許可する（単独メンテナーのため PR レビューは不要）。fast-forward マージは禁止する。
 
+## このリポジトリのコミット表記
+
+Conventional Commitsの `type(scope): 件名` と日本語の本文を使い、目的・変更・影響と検証結果を記す。
+本文末尾に `Breaking: yes/no`、`Tests: pass/fail/skip`、作成AIを示す `Co-authored-by:` を置く。
+Codexの共同作成表記は `Co-authored-by: Codex <codex@openai.com>`。
+破壊的変更は影響・移行、検証失敗/未実施は理由を明記する。本文は安全なfile/stdin経由で渡す。
+これらの表記規約はこのリポジトリだけに適用し、保存・commit許可を外部投稿やmergeへ広げない。
+
 ## 編集時の基本フロー
 1. `README.md` で全体構成を確認する。
 2. `AGENTS.md` と本ファイルを確認する。
