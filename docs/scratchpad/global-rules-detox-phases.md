@@ -1,6 +1,6 @@
 # グローバルルール・デトックスのフェーズ分離案
 
-状態: フェーズ1〜3はユーザー承認済みで完了。2026-10-09（Asia/Tokyo）にフェーズ3の成果を `codex/global-rules-detox` へ取り込んだ。フェーズ4は計画承認済み、実施計画を作成（未起動、調査・実装は未着手）。フェーズ5・6は未着手。
+状態: フェーズ1〜3はユーザー承認済みで完了。2026-10-09（Asia/Tokyo）にフェーズ3の成果を `codex/global-rules-detox` へ取り込んだ。フェーズ4は計画・改修済み実施計画が承認済み。起動指示を受領し、承認記録後に別チャットで調査・具体案作成へ着手。具体案の実装は未承認。フェーズ5・6は未着手。
 
 フェーズ1の進行: [調査計画](global-rules-detox-phase-1-research-plan.md)、[調査結果](global-rules-detox-phase-1-findings.md)、[変更前の基準値](global-rules-detox-phase-1-baseline.json)を参照する。
 
@@ -8,7 +8,7 @@
 
 フェーズ3の進行: [大枠計画](global-rules-detox-phase-3-plan.md)・[実装計画](global-rules-detox-phase-3-implementation-plan.md)・[別チャットの専用入口](global-rules-detox-phase-3-orchestrator.md)に沿う実施を完了。[承認済み実施結果](global-rules-detox-phase-3-findings.md)と[比較値](global-rules-detox-phase-3-comparison.json)を保存した。
 
-フェーズ4の進行: [計画](global-rules-detox-phase-4-plan.md)は承認済み。[オーケストレーター用実施計画](global-rules-detox-phase-4-implementation-plan.md)で成果物と読込・提出条件を定義。別チャットの起動指示まで調査を開始しない。
+フェーズ4の進行: [計画](global-rules-detox-phase-4-plan.md)は承認済み。[オーケストレーター用実施計画](global-rules-detox-phase-4-implementation-plan.md)で成果物と読込・提出条件を定義。ユーザーの最終承認と起動指示を受領。承認記録を含む版から別チャットを起動し、具体案提出後は実装承認まで停止する。
 
 文書区分: 一時記録。長期作業の継続に必要な計画・ドキュメントもコミットするというユーザー指示に基づき、本作業の一時文書はコミット対象とする。グローバル規約の正本としては扱わない。
 
