@@ -28,13 +28,12 @@
 - `git commit` 実行前に `topics/git/commit-messages.md` を再確認し本文必須項目を満たす。
 - git/gh/aws の read-only 操作は `topics/git/prefix-rules.md` に従う。
 - 実装は `topics/dev/sdd.md` → `topics/dev/tdd.md` を適用し、対応難易度 Tier を示す。バグ修正は再現テストから始める。
-- 文書作成前は `topics/dev/doc-lifecycle.md` の3層分類を行う。 [default]
-- .md / .rst 等を含む add/commit 前は `topics/dev/doc-lifecycle.md` §4 を必ず適用する。
+- 記録の保存とcommit選別は `topics/dev/doc-lifecycle.md` に従う。中間作成を許容し、必要な記録と採用内容の正本反映を保つ。
 - レビューは `topics/dev/review.md` のT-1〜T-4で範囲を決め、報告は `topics/dev/review-summary.md`。構造化Evidenceは必要時のみ。
 - 長い作業・仕様変更が多い場合は `topics/dev/context-integrity.md` で再同期する。
 - PR のマージ、および PR / Issue の作成・レビュー・コメント投稿は `topics/ops/pr-issue.md`、デプロイは `topics/ops/deploy.md` に従い、想定外差分があればデプロイせず報告する。
 - 日時表記・解釈はTZを明示し、未指定入力への既定TZの前提も示す。`topics/lang/datetime.md` に従う。
-- 状態監視のarming前に `topics/agent/monitoring-signal-precheck.md` のシグナル検査を設計・実行する。
+- 状態判定の監視を開始する前に `topics/agent/monitoring-signal-precheck.md` で可視性・判別性・停止境界と結果報告を確認する。
 - ライブラリ/API/CLI等の仕様は `topics/agent/doc-lookup.md` で最新文書を取得し、訓練データで断定しない。 [default]
 - macOS×Docker(colima)固有挙動は `topics/env/macos-colima.md` を確認する。 [verify-first]
 - 追加許可が必要な操作は `topics/agent/tool-exec-report.md` に従い、判断に必要な影響を示す。許可済み操作に形式だけの再承認を求めない。
