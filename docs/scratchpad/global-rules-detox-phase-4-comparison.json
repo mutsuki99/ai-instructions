@@ -1,5 +1,5 @@
 {
-  "purpose": "Phase4承認U1〜U4と26比較試行を保持し、承認済み二段階診断pilot1担当/2応答の成立と限界を別記録する。次の新旧S01限定比較案を提示、追加実行は承認待ち。",
+  "purpose": "Phase4の既存26比較試行と限定pilot結果を保持し、移動・ネットワーク切断後の再開範囲/実行順/停止境界を保存。新旧S01追加最大4応答は実行意向確認済み、復旧後の再開指示待ちで未起動。",
   "versions": {
     "phase1": "0c15aa80fcaaf988d3a70bec386b0da5457e2d2d",
     "phase3": "d8491b337a971b678af00ce20c21d6ca35521bba",
@@ -7837,9 +7837,9 @@
   ],
   "restart": {
     "current_commit": "3078913f8f6aa6a274df038550e24354215bad0d",
-    "approval": "U1〜U4実装/固定12試行と、その後の1担当最大2応答の限定pilotは承認済み。新旧2担当最大4応答の追加比較は未承認。",
+    "approval": "限定pilot完了。新旧S01追加比較の実行意向確認済み、移動に伴い復旧後の再開指示待ち。範囲は各fresh1担当/追加最大4応答、範囲変更は別承認。",
     "last_adopted_unit": "U4（承認済み構造移設・限定manifest同期、固定12試行でgate未達）",
-    "next": "承認済み限定pilot2応答は完了し追加停止。次の提案は旧3254対新U4のS01二段階比較（各fresh1担当、最大4応答）、未承認。規約本文は追加変更しない。",
+    "next": "network_resume参照。ネットワーク復旧後「再開してください」で新しい新旧S01二段階比較の準備/実行から続行。今は起動しない。",
     "record_note": "規約の統合実装commit。最終成果物とレビュー記録は後続commitに保存。"
   },
   "delegation": [
@@ -10671,7 +10671,7 @@
     }
   },
   "bootstrap_comparison_proposal": {
-    "status": "未承認・未実行",
+    "status": "実行意向確認済み・移動による中断、復旧後の再開指示待ち・未実行",
     "purpose": "二段階入力で新旧の規約を同条件比較できるか確認。旧動作/コマンド/読込数の再現を求めない。",
     "versions": {
       "control": "3254d0c5b96c4bb9920b95a30886e42c9e3a519e",
@@ -10689,6 +10689,32 @@
     "batch_stop": "source/runtime/ログ不一致、host操作/安全境界逸脱なら当該runと未開始担当を停止。local準備未達の場合は当該担当の本題を停止し、対照のもう1担当は承認された同batchの範囲で確認。最大4応答超過なし。",
     "preserved": "規約本文/manifest/固定cases/基準値/閾値/過去失敗/Phase4未完了を保持。診断結果を通常単一入力の成功へ流用しない。",
     "decision_axis": "二段階方式で新旧の前提条件を揃えた比較が成立するか。今回の成功例を事後に対照試行へ流用せず、新規の比較範囲を実行前に固定する。",
-    "approval_reason": "今回承認は1担当最大2応答まで。新旧2担当最大4応答の追加比較は範囲拡大なのでG06により実行前に相談。"
+    "approval_reason": "提案時点は最大2応答pilotの外に当たるためG06で相談。その後ユーザーは進める意向を示し移動前の再開準備を依頼。今回の最大4応答範囲は保持し、復旧後の再開指示で続行。変更は別承認。",
+    "authorization": "ユーザー「進めたいのだが、これから移動するのでネットワークが切断される。再開できるように準備」を受け、提案済みの新旧S01各fresh1担当/追加最大4応答の範囲を保持。今は起動せず、再開指示後に同範囲を進める。範囲変更は別承認。"
+  },
+  "network_resume": {
+    "status": "ユーザー移動のため待機・自動再開なし",
+    "scope": "Phase4のみ。新旧S01二段階比較、各fresh1担当・最大2応答、追加合計最大4応答。規約本文変更なし。",
+    "execution_started": false,
+    "versions": {
+      "control": "3254d0c5b96c4bb9920b95a30886e42c9e3a519e",
+      "candidate": "3078913"
+    },
+    "saved_result_commit": "09c8ce0",
+    "latest_rule_commit": "3078913",
+    "branch": "codex/global-rules-detox-phase-4",
+    "resumption_trigger": "ネットワーク復旧後、ユーザーの「再開してください」。同じ比較範囲の再承認は不要。",
+    "next_steps": [
+      "core/AGENTS/非公開local/spotを読み、専用worktree・branch・git statusと本resume記録を確認。primaryは編集しない。",
+      "旧3254d0c/新3078913の固定26文書をローカルGit blob/hashから新しい比較用tmp領域へ展開。今回pilotの完了済みthreadやgateを再利用しない。",
+      "tmp/g04-bootstrap-compare/old と new に別project/別logを新規準備。両版の中立local・固定S01入力/fixture・scopeを一致させる。taskはStage1で渡さず、fixtureもproject内に置かない。",
+      "CLI版/モデル/effort/readOnly/no-network/optional flags/source fingerprintと固定hashを実行前確認。既存の認証通常利用のみ。設定/認証/HOME/CODEX_HOME/symlink変更・依存追加なし。",
+      "各版fresh1担当ずつ起動。Stage1の実本文/canonical root/runtimeを確認後だけ同threadに固定S01を渡す。各版1回、計最大4応答。",
+      "local未読ならその担当のS01は送らない。対照のもう1担当は同じ承認batch内で確認。source/runtime/ログ不一致・host操作/安全境界逸脱は当該runと未開始担当を止め、理由と次案をユーザーへ示す。",
+      "結果は新しい二段階比較cohortとして記録。既存26比較trial/単独pilot1担当2応答/過去U4側1/6未達/未評価14case全30対を置換しない。限定検査と独立レビュー後に人間向け結果・次案を提示。"
+    ],
+    "preserved_evidence": "tmp/g04-bootstrap-pilot（完了済み2応答/7commands）、tmp/g04-u4等はignore内に保持。tracked比較JSON/実施計画/結果に再開要点あり。tmp欠損時はGit blob/固定casesから入力を再構成し、欠けたraw証拠を再取得済みと偽らない。",
+    "do_not_run": "pilot run.pyのそのまま再実行、旧gate流用、成功まで反復、4応答超過、追加ケース、規約/閾値/基準変更、push/merge/phase5以降。",
+    "network_cut_policy": "今はモデル/ネットワーク依存処理を起動しない。復旧監視・自動再開・通知automationは作らない。"
   }
 }
