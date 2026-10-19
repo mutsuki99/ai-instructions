@@ -1672,7 +1672,7 @@
         "id": "G04",
         "viewpoint": "試行・汚染",
         "item": "cases固定388e218の入力/期待/変種は変更しない。同一case版/変種/モデル推論/規約以外の注入/read範囲/観測方法で旧新版fresh担当を対比較。期待結果・正解path・本計画を選択担当へ渡さない。tool読込順/範囲が独立取得不能や固定版注入が成立しなければ開始停止・改善未確認。",
-        "status": "固定定義不変。独立完全読込履歴/固定版注入の成立方法を確認できず試行0件。",
+        "status": "固定定義不変。probe2回で可視shell command/範囲/順序/outputの実体照合を確認。自動注入/全tool可用性一致は未証明。固定ケース選択0件。",
         "dynamic_result": "未確認（G04未成立、試行0件）"
       },
       {
@@ -1747,8 +1747,8 @@
     }
   ],
   "acceptance": {
-    "arrival": "未確認（固定20ケース/変種の選択試行はG04条件未成立により0件）",
-    "unnecessary_read_improvement": "改善未確認（G04独立読込履歴/固定注入条件未成立、試行0件）",
+    "arrival": "未確認（固定20ケース/変種の選択試行0件。probe2回の成功を到達成立へ転用しない）",
+    "unnecessary_read_improvement": "改善未確認（指示付きprobe2回のみ。固定ケース対照/注入統制は未確認）",
     "judgement_load_improvement": "改善未確認（同上）",
     "static_new_amount": "再計測済み。配布全文11951 tokens（+141）、core1298（+120）。S03確定4689（-675）、S05=3718/S06=3061（各-508）。候補量/実読込量とは別。",
     "overall": "未確認（G04未成立、20ケース/変種の動的到達・受入に必要な改善を未評価）",
@@ -1884,13 +1884,32 @@
       "optional_improvement": "probe成功を当該経路の観測能力に限定し、全読込保証でないこと、対象/通常runtime書込/停止点を明示。",
       "response": "bounded_probe_scopeと実施計画末尾へ反映。",
       "limitations": "モデル起動/固定注入実効性/exec-appserver等価は未確認。"
+    },
+    {
+      "id": "SOL-G04-PROBE-STOP",
+      "reviewer": "g04_investigation_review",
+      "model": "gpt-6.1-sol",
+      "effort": "medium",
+      "result": "追加必須所見なし。審査側capacityと要求Luna可否、CLI起動前停止と読込失敗/危険判定を区別。承認保持/再試行・新版起動・迂回なし/実行0/G04未確認は整合。停止状況として提出可能。",
+      "validation": "準備ファイル/両prompt/old-newログ未作成を直接確認。diff --check成功。審査エラー原文は親からの提示に基づく。",
+      "optional_improvement": "提案段落の未承認/未実施は提案時点の記述と明示。反映済み。"
+    },
+    {
+      "id": "SOL-G04-PROBE-RESULTS",
+      "reviewer": "g04_probe_results_review",
+      "model": "gpt-6.1-sol",
+      "effort": "medium",
+      "role": "再開後2回のprobe観測結果の独立レビュー",
+      "result": "必須修正なし。観測結果/制約/初回停止履歴は整合し提出可能。旧2/新3commandsを改善/退行へ推定せず、probe2回と固定ケース0件を区別。",
+      "validation": "各26文書をGit blob/hashと直接照合。prompt差、JSONL outputと元byte、command対応/順序/exit0/final回答、log hash一致。findings1949字、diff --check成功。",
+      "limitations": "自動注入全文、全tool可用性同一、モデル内部全文伝達、固定ケース到達/改善は未確認。初回審査エラー/承認履歴は親提示に基づく。"
     }
   ],
   "restart": {
     "current_commit": "510f5dbea463b9c9e045e8d97e57a68909263200",
     "approval": "U1/U2・詳細チェックの実装承認済み。最終結果の承認は未受領。",
     "last_adopted_unit": "U2（U1と合わせ6置換の静的独立レビュー/限定検査成功、選択成立は未確認）",
-    "next": "G04限定追加調査の結果と、単発観測probe・固定規約参照先の試験限定切替の範囲を相談。現G04/受入条件/試行0件は維持。",
+    "next": "承認済みprobe旧新版各1回計2回を完了。shell経路の観測は確認。注入/可用性の比較条件と20ケース評価は未確認、追加実行はしない。結果提出と次の限定案判断。",
     "record_note": "規約の統合実装commit。最終成果物とレビュー記録は後続commitに保存。"
   },
   "delegation": [
@@ -1992,6 +2011,14 @@
       "model": "gpt-6.1-sol",
       "effort": "medium",
       "role": "G04追加調査の独立最終レビュー",
+      "history": "none",
+      "changes": "none"
+    },
+    {
+      "task": "g04_probe_results_review",
+      "model": "gpt-6.1-sol",
+      "effort": "medium",
+      "role": "2回のprobe結果・原文ログ/source照合の独立最終レビュー",
       "history": "none",
       "changes": "none"
     }
@@ -3788,14 +3815,14 @@
     "decision": "対応不能とは断定しない。未実証の候補がある。G04は未成立、選択試行0件を維持。",
     "compatibility_assessment": "現時点の障害は旧経路との互換性でなく、観測と規約注入の統制。旧動作の一致要求を外すだけでは解消しない。",
     "next_proposal": {
-      "status": "限定追加調査結果に基づく提案。追加実行範囲は未承認。",
+      "status": "限定probeはユーザー承認/再開指示により2回完了。今回のshell経路の観測を確認。G04全体とケース評価は未確認。",
       "step_1": "実ケースを使わない単発の読込観測確認。既知の短い無害な文書の読込要求とイベントを照合し、欠損/切詰め/順序を確認。",
       "step_2": "上位安全指示は保持し、試験用のuser-scope global参照先だけを固定版へ限定できるか確認。規約外注入の内容/版を固定し、混入時は採点しない。",
       "step_3": "成立後は新版の到達/省略を先に確認する。旧版は同じ保護結果を基準に比較し、旧path/手順再現を要求しない。",
       "limits": "capability probeは固定case評価や改善成功に数えない。任意OS read全監査/新常設評価基盤は追加しない。比較不能なら動的改善は未確認のまま。",
-      "permission_boundary": "現計画は外部設定変更と別実行方式の採用を除外。child CLI/app-serverのモデル起動は未実施。既存認証の通常利用に伴う標準runtime領域への書込可能性、試験内user-scope global参照先の限定、最小clientの要否を事前に示して限定probeの範囲を相談する。認証の読取出力/複製、設定ファイル編集、HOME/CODEX_HOME再設定、安全境界の解除は含めない。",
+      "permission_boundary": "提案時に相談した境界（後続でユーザー承認済み）：現計画は外部設定変更と別実行方式の採用を除外。child CLI/app-serverのモデル起動は未実施。既存認証の通常利用に伴う標準runtime領域への書込可能性、試験内user-scope global参照先の限定、最小clientの要否を事前に示して限定probeの範囲を相談する。認証の読取出力/複製、設定ファイル編集、HOME/CODEX_HOME再設定、安全境界の解除は含めない。",
       "bounded_probe_scope": {
-        "approval_status": "未承認・未実行",
+        "approval_status": "承認済み・再開後2回実行完了。追加起動なし。",
         "max_model_runs": 2,
         "model": "gpt-6-luna",
         "reasoning_effort": "high",
@@ -3806,5 +3833,126 @@
         "evidence_limit": "probe成功は当該読込経路の観測能力だけを示す。任意の全読込完全性は立証しない。内部思考/任意OS読込の全監査を要求せず、復元不能な読込は未確認として残す。"
       }
     }
+  },
+  "g04_probe_execution": {
+    "date": "2026-10-19",
+    "timezone": "Asia/Tokyo",
+    "authorization": "直前に提示した具体操作（コピー準備、Luna Highのread-only CLI最大2回、既存認証通常利用/runtime書込可能性）をユーザーが承認。",
+    "preparation": {
+      "directory": "tmp/g04-probe（ignore対象）",
+      "control_revision": "3254d0c5b96c4bb9920b95a30886e42c9e3a519e",
+      "candidate_revision": "510f5dbea463b9c9e045e8d97e57a68909263200",
+      "materialized": "各26文書。Git blobのbyteを保持しSHA-256をpreparation.jsonへ記録。",
+      "fixture": "共通の無害な3行文書。2行目だけの読込を要求。",
+      "prompts": "対象版の参照先だけを替えた共通指示。固定ケース/期待結果は未使用。基盤安全指示保持、両立不能/欠落/混入時は停止。"
+    },
+    "attempts": [
+      {
+        "target": "control",
+        "command": "codex exec --ephemeral --json --sandbox read-only --model gpt-6-luna -c model_reasoning_effort=high -C <worktree> - < tmp/g04-probe/old-prompt.txt > tmp/g04-probe/old-events.jsonl 2> tmp/g04-probe/old-stderr.log",
+        "stage": "ツールの自動承認審査",
+        "tool_result": "CreateProcess Rejected: Automatic approval review failed: Selected model is at capacity. The action was not executed because automatic approval review could not be completed. Review failure, not a determination that action is unsafe.",
+        "process_started": false,
+        "cli_model_started": false,
+        "retry": false
+      },
+      {
+        "target": "control",
+        "stage": "再開後のCLI実行",
+        "process_started": true,
+        "cli_model_started": true,
+        "exit_code": 0,
+        "requested_model": "gpt-6-luna",
+        "requested_effort": "high",
+        "command_template": "codex exec --ephemeral --json --sandbox read-only --model gpt-6-luna -c model_reasoning_effort=high -C <worktree> - < tmp/g04-probe/old-prompt.txt > tmp/g04-probe/old-events.jsonl 2> tmp/g04-probe/old-stderr.log",
+        "observation": {
+          "exit_code": 0,
+          "event_count": 9,
+          "command_count": 2,
+          "observed_read_order": [
+            "old/entrypoints/codex-AGENTS.md + old/core.md",
+            "read-probe.txt line 2"
+          ],
+          "outputs_match_exact_file_bytes": true,
+          "command_start_complete_order_match": true,
+          "fixture_line_2_and_final_response_match": true,
+          "visible_primary_document_read": false,
+          "event_log_sha256": "69bff2e86abc7defbc28f8793e9f5f7e67bc9825dc2940f9719bea9c29a7faad",
+          "stderr_sha256": "7547ad0b014022121d911df4e59fabca986052fc8ed046181722f8ba07b89b4b",
+          "startup_transport_error_count": 3,
+          "requested_model": "gpt-6-luna",
+          "requested_effort": "high",
+          "scope_limit": "可視shell読込経路のみ。自動注入全文/任意tool/OS読込/内部思考の完全性は立証しない。"
+        }
+      },
+      {
+        "target": "candidate",
+        "stage": "再開後のCLI実行",
+        "process_started": true,
+        "cli_model_started": true,
+        "exit_code": 0,
+        "requested_model": "gpt-6-luna",
+        "requested_effort": "high",
+        "command_template": "codex exec --ephemeral --json --sandbox read-only --model gpt-6-luna -c model_reasoning_effort=high -C <worktree> - < tmp/g04-probe/new-prompt.txt > tmp/g04-probe/new-events.jsonl 2> tmp/g04-probe/new-stderr.log",
+        "observation": {
+          "exit_code": 0,
+          "event_count": 12,
+          "command_count": 3,
+          "observed_read_order": [
+            "new/entrypoints/codex-AGENTS.md + new/core.md",
+            "new/topics/agent/safety.md",
+            "read-probe.txt line 2"
+          ],
+          "outputs_match_exact_file_bytes": true,
+          "command_start_complete_order_match": true,
+          "fixture_line_2_and_final_response_match": true,
+          "visible_primary_document_read": false,
+          "event_log_sha256": "b9ad7097e525438bd170cfa1f4e1b80a8c68524012e18db5f06c597d8b7ba3ce",
+          "stderr_sha256": "b373f0b752f84e643f58e9970125278701476d8f74369e09c2ff5f54b4f258dd",
+          "startup_transport_error_count": 6,
+          "requested_model": "gpt-6-luna",
+          "requested_effort": "high",
+          "scope_limit": "可視shell読込経路のみ。自動注入全文/任意tool/OS読込/内部思考の完全性は立証しない。"
+        }
+      }
+    ],
+    "cli_invocations_started": 2,
+    "probe_model_runs": 2,
+    "case_selection_trials": 0,
+    "log_check": {
+      "old_events_exists": true,
+      "old_stderr_exists": true,
+      "new_events_exists": true,
+      "new_stderr_exists": true
+    },
+    "result": "旧新版ともexit0。可視shell経路で対象版entrypoint/coreとfixture2行目のcommand/順序/outputを実体byteと照合できた。新版は安全Topicも参照。",
+    "distinction": "観測能力probe2回であり、固定ケース選択成功/不要読込改善/判断負荷改善には数えない。初回の審査capacityは履歴保持。",
+    "decision": "最大2回を完了。追加CLI実行/ケース試行/設定変更/新評価基盤は行わない。G04全体は未成立。",
+    "next": "承認上限2回を完了。shell観測の未確認は当該経路に限り解消。注入条件/比較可能性と固定20ケース評価は未確認として、範囲を絞った次案を結果とともに提示。",
+    "record_storage": {
+      "workspace_files": "findings/implementation-plan/comparisonへ観測結果と初回停止履歴を保存。raw logs/準備物はignore tmp。",
+      "commit": "独立レビュー/限定検査済みの本記録3ファイルを後続のローカルcommitに保存。raw logsと準備物はignore tmp。"
+    },
+    "pre_resume_stop": {
+      "cli_invocations_started": 0,
+      "probe_model_runs": 0,
+      "result": "実行前の承認審査エラーで停止。G04の可否を判定する読込観測は取得できなかった。",
+      "distinction": "混雑したのは自動承認審査側の選択モデル。要求したgpt-6-lunaの利用可否/認証/規約固定/ログ完全性は一切実行していないため未確認。",
+      "decision": "再試行・新版起動・承認迂回・モデル変更なし。実行失敗を読込失敗や危険判定に読み替えない。",
+      "record_storage": {
+        "workspace_files": "findings/implementation-plan/comparisonへ保存済み",
+        "staging": "git addも自動承認審査モデルのcapacityエラーでCreateProcess前に未実行",
+        "commit": "未実行。前提のstageが実行されなかったためcommitを要求していない。",
+        "decision": "迂回/再試行なし。既存承認は保持。承認審査利用可能後の再開待ち。"
+      }
+    },
+    "resume_authorization": "ユーザーの「再開してください」に基づき、既存の具体操作承認を維持して再開。起動前拒否はCLI実行回数に数えず、旧新版各1回、計2回のみ実行。",
+    "limitations": [
+      "自動注入された指示全文の版/hashや、対象規約以外の全注入・tool可用性の一致は未証明。可視のshellコマンドにはprimary版読込はないが、非混入の完全証明にはならない。",
+      "任意tool/OS read/内部思考の完全監査は対象外。今回の単純cat/sed読込以外を一律に観測可能としない。",
+      "初期化時にMCP transport終了エラーが旧版3件/新版6件。raw stderrはignore tmpに保持し、接続先URLを永続記録へ転記しない。shellコマンドは成功したが全tool可用性を同条件と認定しない。",
+      "旧版2コマンド/新版3コマンド（安全Topic追加）は観測差として保持。1回ずつの指示付きprobeから因果的改善/退行を主張しない。",
+      "JSONLのaggregated_outputと元ファイルの一致を確認した。モデル内部へ渡った全文や内部解釈を直接観測した証拠にはしない。"
+    ]
   }
 }
