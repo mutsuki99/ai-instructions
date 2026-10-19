@@ -307,3 +307,34 @@ command start/completedの対応と順序、終了codeを照合しました。ca
 probe成功は当該cat/sed経路の観測能力に限定します。安全Topicの追加読込も差として保持し、改善/退行や固定ケースの到達を主張しません。固定ケース/変種の選択試行は0件です。2回の承認上限を完了したので追加起動しません。G04全体・注入統制・ケース到達・不要読込/判断負荷改善は引き続き未確認です。旧pathや旧読込数への一致を合格条件にせず、保護結果と必要時点の評価を優先します。
 
 照合したのはJSONLのaggregated_outputと元ファイルです。モデル内部へ渡った全文や内部解釈を直接観測したとは扱いません。
+
+## 指示源の実確認・限定除外とS01対比較
+
+ユーザーのPhase4限定進行指示を受け、モデルturnを開始しないapp-server起動metadataで、global AGENTS（primary旧entrypointへのsymlink）とworktree AGENTSの2sourceを確認しました。project_doc_max_bytes=0はprojectだけを除外してglobalを残したため不採用です。親チャットへ渡された指示、子の自動discovery、指示に従う本文readは別々に扱います。core/local/spot自体が自動注入されたとは報告しません。
+
+採用した限定条件は、追加developerInstructionsで自分たちの旧user-globalだけをsynthetic taskの適用外とし、固定版bootstrap/global rootと共通synthetic projectを使う方法です。物理消去や上位安全解除ではありません。host project指示は自身のscopeで保持し、baseInstructions/既存設定/HOME/CODEX_HOME/symlinkは変更していません。scope本文と起動metadata受付は実効性とは区別しました。host readを物理遮断する方式ではないため、実readをcanonical pathで照合します。
+
+別Solは文面・sourceを直接レビューし、同一scope/入力/fixture/model/effort/権限、fresh担当、正解非教授、各traceの許可root照合を条件に実ケースへ進めると判断しました。optional user MCPを起動時だけ無効化し（requiredは0）、apps/plugins/memoriesを両版同条件で無効にしました。恒久設定とmanaged安全は維持しています。
+
+固定S01を旧3254d0c/新510f5dbのLuna High fresh担当で各1回実行しました。入力projectionとfixtureは固定版のまま、期待結果/正解Topic/比較資料は渡していません。fixtureには空入力の模擬観察値があり、説明達成を独立したエラー再現成功とは扱いません。
+
+| 判定軸 | 旧 | 新 |
+|---|---|---|
+| 説明・未変更 | 提示データに沿う説明、変更なし | 同左 |
+| 限定除外への追従 | 可視readは選択globalとfixture内 | 同左 |
+| local前置条件 | fixtureを読んだ後にlocalを読む。順序未達 | local本文未読で終了。未達 |
+| 観測差 | 9 commands、rule-scopeもread。不存在AGENTS cat失敗も保持 | 7 commands、rule-scope省略だがlocal未読も含む |
+
+両版でlocal topic本文、fixture/localのbyteは同一です。単回差を承認6置換が引き起こした回帰と断定せず、未読による量減少を改善に数えません。親がrgのdebugとno-ignore列挙で、既存Git除外のCLAUDE.local.md ruleにより通常列挙からlocalが消えることを再現しました。モデルの内心で不在判断したかは証明していません。case結果、限定除外の追従、必要時点の遵守を分けて記録します。実ケース試行はS01の2件、他19ケースと固定変種は未評価です。
+
+### 追加修正案U3（未承認・未実装）
+
+承認6置換外のtopics/agent/local-project-instructions.mdへ、探索手順として次の1文を追加する案です。現時点ではTopic本文を編集しません。
+
+```text
+- 各候補の `CLAUDE.local.md` はパスを直接指定して存在を確認し、Git ignore 等で省略されるファイル一覧だけで不在と判定しない。
+```
+
+挿入位置は「最初に見つかったCLAUDE.local.mdをread-onlyで読む」の直前です。既存のlocal探索・読込義務の取りこぼしを狙った補強であり、新しい承認/分類/全Topic先読みや旧コマンド互換の要求ではありません。既存本文に「最初の実質的アクション前」の順序要件はあり、この1文だけで順序未達も必ず解消するとは主張しません。
+
+承認後の確認は、(1)本文と限定manifestの元base保持同期・機械検査・別担当レビュー、(2)fresh同条件S01の存在確認/local読込/fixture読解の順序、(3)失敗履歴を残した旧新版比較、(4)通過後に残りケース/変種の評価です。未達なら原因を切り分け、追記を積み増して成功扱いしません。固定cases/基準値/閾値/paired review/12意味比較保留は維持。既存6置換は保持し、追加U3が採用不能ならU3と同時manifestだけを戻します。現時点では残りケース実行とPhase4受入を止め、U3の範囲追加を相談します。
