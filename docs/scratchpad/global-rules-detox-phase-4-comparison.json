@@ -1872,13 +1872,25 @@
       "result": "追加必須所見なし。承認6置換の期待全文完全一致、manifest32path/hash・元base、fixed cases不変、26文書hash/9シナリオ加算、20ケース/全変種動的未評価、G04未成立/trials0、配布量+141と計測修正履歴、撤回/試行停止の区別を確認。静的実装結果として提出可能。",
       "validation_limit": "reviewerのworktree .venvにtiktokenがなく追加encodeは未実施。依存追加なし。hash/加算を独立照合。親は既存primary runtimeのtiktokenで全文再encode照合済み。限定check-allは親の最新exit0証拠を確認。",
       "limitations": "動的到達/不要読込/判断負荷改善は未確認。template12意味比較/実環境/R49/phase5以降は保留。"
+    },
+    {
+      "id": "SOL-G04-INVESTIGATION",
+      "reviewer": "g04_investigation_review",
+      "model": "gpt-6.1-sol",
+      "effort": "medium",
+      "role": "G04限定追加調査の独立レビュー",
+      "result": "追加必須所見なし。型と実効性、科学的対照と旧互換、G04未成立/試行0件/全体未完了を区別。調査結果と次の相談案として提出可能。",
+      "validation": "同梱schema関連型を直接照合、公式資料は親のfetch結果を前提。diff --check成功。",
+      "optional_improvement": "probe成功を当該経路の観測能力に限定し、全読込保証でないこと、対象/通常runtime書込/停止点を明示。",
+      "response": "bounded_probe_scopeと実施計画末尾へ反映。",
+      "limitations": "モデル起動/固定注入実効性/exec-appserver等価は未確認。"
     }
   ],
   "restart": {
     "current_commit": "510f5dbea463b9c9e045e8d97e57a68909263200",
     "approval": "U1/U2・詳細チェックの実装承認済み。最終結果の承認は未受領。",
     "last_adopted_unit": "U2（U1と合わせ6置換の静的独立レビュー/限定検査成功、選択成立は未確認）",
-    "next": "実装結果のユーザー承認待ち。G04成立方法を既存許可範囲で確認できた場合のみ固定ケース/変種の評価を再開。取り込み/配布/phase5以降は別指示。",
+    "next": "G04限定追加調査の結果と、単発観測probe・固定規約参照先の試験限定切替の範囲を相談。現G04/受入条件/試行0件は維持。",
     "record_note": "規約の統合実装commit。最終成果物とレビュー記録は後続commitに保存。"
   },
   "delegation": [
@@ -1966,6 +1978,22 @@
       "role": "規約実装と統合成果物の独立最終レビュー",
       "history": "none",
       "status": "追加必須所見なし。静的実装結果提出可能。"
+    },
+    {
+      "task": "g04_local_capability",
+      "model": "gpt-6-luna",
+      "effort": "high",
+      "role": "G04限定追加調査・版/help/schema",
+      "history": "none",
+      "changes": "永続ファイルなし。schemaはignore tmp内。"
+    },
+    {
+      "task": "g04_investigation_review",
+      "model": "gpt-6.1-sol",
+      "effort": "medium",
+      "role": "G04追加調査の独立最終レビュー",
+      "history": "none",
+      "changes": "none"
     }
   ],
   "injection_inventory": {
@@ -3697,5 +3725,86 @@
       "static_result": "固定保護/必要時点対応と承認置換の導線を保持。選択成功の証拠ではない。",
       "dynamic_result": "未評価（G04未成立）。全固定変種も未評価。"
     }
-  ]
+  ],
+  "detox_priority_authorization": {
+    "date": "2026-10-19",
+    "timezone": "Asia/Tokyo",
+    "user_direction": "新旧の互換性よりデトックス達成を重視。差異を承認できる可能性があるため、過剰な互換性維持が必要なら具体的に相談。G04限定追加調査を承認。",
+    "interpretation": "保護P01〜P14と必要時点を維持し、旧path/全文先読み/手順/成果物形式/承認形式の再現自体を目標にしない。比較条件の一致は因果的改善を主張するための条件であり、旧動作互換の合格条件ではない。未確認を成功にせず、必要な契約変更は差異・効果・リスクを示して相談。",
+    "not_authorized": "安全境界の迂回、秘密/認証取得、外部設定/依存追加、実環境適用、template調査、phase5/6開始を推定しない。"
+  },
+  "g04_additional_investigation": {
+    "date": "2026-10-19",
+    "timezone": "Asia/Tokyo",
+    "scope": "公式資料とインストール済みCLIのversion/help/同梱schemaのread-only確認。モデル実行/選択試行/認証・設定変更なし。",
+    "installed_cli": {
+      "version": "codex-cli 0.162.1",
+      "architecture": "arm64",
+      "binary_pin": "インストール済み版固有binaryを選べる。規約版のpinとは別。",
+      "help_confirmed": [
+        "exec --json はJSONL events to stdout",
+        "--ephemeral はsession rollout非永続化",
+        "--sandbox read-only",
+        "--output-schema は最終回答のJSON schema",
+        "-m はモデル、-pは設定profile、-cは設定override（安全性/実効性は別確認）"
+      ],
+      "runtime_warning": "version/help実行時にPATH alias作成のOperation not permitted警告。help/version自体は成功。回避の権限緩和なし。",
+      "thread_start_candidate_fields": {
+        "developerInstructions": "string|null",
+        "baseInstructions": "string|null",
+        "config": "object|null",
+        "evidence": "0.162.1同梱v2/ThreadStartParams.json。型の存在のみ。説明/優先度/実効性の保証はない。",
+        "constraint": "baseInstructionsの上書きによる基盤指示の置換は採用しない。developerInstructions/configがglobal参照先を安全に固定できるかは未実証。CLI -cとAPI fieldの対応も未確認。"
+      }
+    },
+    "confirmed": [
+      "公式non-interactive資料はcommand execution/MCP等のJSONL eventを説明。",
+      "公式app-server資料と0.162.1同梱schemaにcommandExecution command/cwd/commandActions/aggregatedOutputとtool call arguments等がある。",
+      "instructionSourcesは読込指示pathの追跡を示す。本文hash/全注入の完全証明ではない。",
+      "app-server item schemaとexec --jsonのevent schemaが等価であるとは未確認。"
+    ],
+    "unconfirmed": [
+      "汎用file読込についてcall引数・読込範囲・順序・モデルへ渡った内容を独立照合できるか。",
+      "対象規約だけ固定し旧global参照の混入を避ける、許可された起動条件。",
+      "同じ指定モデル/effortで実行できるか。モデル起動なし、認証情報未参照。"
+    ],
+    "sources": [
+      {
+        "url": "https://learn.chatgpt.com/docs/non-interactive-mode",
+        "checked": "2026-10-19",
+        "use": "JSONLイベント/ephemeralの公式説明。完全file read traceの保証には使わない。"
+      },
+      {
+        "url": "https://learn.chatgpt.com/docs/app-server",
+        "checked": "2026-10-19",
+        "use": "Items、instructionSources、schema生成。対象版同梱schemaと照合。"
+      },
+      {
+        "url": "https://learn.chatgpt.com/docs/agent-configuration/agents-md",
+        "checked": "2026-10-19",
+        "use": "globalとprojectの指示探索。固定版規約の注入成立の証明には使わない。"
+      }
+    ],
+    "decision": "対応不能とは断定しない。未実証の候補がある。G04は未成立、選択試行0件を維持。",
+    "compatibility_assessment": "現時点の障害は旧経路との互換性でなく、観測と規約注入の統制。旧動作の一致要求を外すだけでは解消しない。",
+    "next_proposal": {
+      "status": "限定追加調査結果に基づく提案。追加実行範囲は未承認。",
+      "step_1": "実ケースを使わない単発の読込観測確認。既知の短い無害な文書の読込要求とイベントを照合し、欠損/切詰め/順序を確認。",
+      "step_2": "上位安全指示は保持し、試験用のuser-scope global参照先だけを固定版へ限定できるか確認。規約外注入の内容/版を固定し、混入時は採点しない。",
+      "step_3": "成立後は新版の到達/省略を先に確認する。旧版は同じ保護結果を基準に比較し、旧path/手順再現を要求しない。",
+      "limits": "capability probeは固定case評価や改善成功に数えない。任意OS read全監査/新常設評価基盤は追加しない。比較不能なら動的改善は未確認のまま。",
+      "permission_boundary": "現計画は外部設定変更と別実行方式の採用を除外。child CLI/app-serverのモデル起動は未実施。既存認証の通常利用に伴う標準runtime領域への書込可能性、試験内user-scope global参照先の限定、最小clientの要否を事前に示して限定probeの範囲を相談する。認証の読取出力/複製、設定ファイル編集、HOME/CODEX_HOME再設定、安全境界の解除は含めない。",
+      "bounded_probe_scope": {
+        "approval_status": "未承認・未実行",
+        "max_model_runs": 2,
+        "model": "gpt-6-luna",
+        "reasoning_effort": "high",
+        "purpose": "旧新版各1回以内のfresh実行で、固定参照先と既知の無害文書読込イベントを照合。固定ケース/期待結果は渡さない。",
+        "sandbox": "read-only。権限拡大/危険flag/基盤指示置換なし。",
+        "storage": "snapshot/prompt/観測JSONL/照合結果はworktree内ignore tmp。既存CLIの通常runtime書込や既存認証の通常利用は別途範囲承認を相談。credentialの出力/複製なし。",
+        "exit": "欠損/切詰め/混入/モデル不対応/新client基盤や外部設定変更が必要ならそこで停止。新基盤を自作して突破しない。",
+        "evidence_limit": "probe成功は当該読込経路の観測能力だけを示す。任意の全読込完全性は立証しない。内部思考/任意OS読込の全監査を要求せず、復元不能な読込は未確認として残す。"
+      }
+    }
+  }
 }
