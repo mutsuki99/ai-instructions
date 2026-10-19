@@ -1,12 +1,12 @@
 {
   "base_revision": "d6a4ac909c965d4c010fbbc3172540a9e3131a58",
-  "unit": "phase4-U3",
-  "global_checks": "承認U3のCLAUDE.local.md候補を直接パス指定で存在確認し、Git ignore 等で省略されるファイル一覧だけで不在と判定しない規則を確認。U1/U2の6置換と既存の初動/日本語/指示順位/副作用・許可/Git詳細/SDD・TDD/誤字確認を保持。template比較、既存relationshipの意味比較とG04観測は未確認。",
+  "unit": "phase4-U4",
+  "global_checks": "承認U3のCLAUDE.local.md候補を直接パス指定で存在確認し、Git ignore 等で省略されるファイル一覧だけで不在と判定しない規則を確認。U1/U2の6置換と既存の初動/日本語/指示順位/副作用・許可/Git詳細/SDD・TDD/誤字確認を保持。U4では品質優先度節後・Always-on直前に、既存のCLAUDE.local.md/spot-rules.md bulletを一字不変で移設し、元位置から削除して重複がないことを確認。template比較、既存relationshipの意味比較とG04観測は未確認。",
   "unreviewed_template_comparison": "承認済みglobal単独再構成。template本文・契約・coverage・対応表は対象外。共有意味の比較は後日確認。既存review decision/paired digestsは未更新。",
   "relationships": [
     {
       "id": "quality-priority",
-      "global_digest": "6058abe982d91e4ccbda868697bdc424c67cdf34d87db6a5e8a0dd5707cd2da3"
+      "global_digest": "361a112053279e7559711165294cbf676094d8c35eb674a884a119ae53129bcf"
     },
     {
       "id": "communication",
@@ -18,7 +18,7 @@
     },
     {
       "id": "local-project-instructions",
-      "global_digest": "ac19c3e81687d0323073e494dab854250e73e2bb906632fed7f942a0a066535c"
+      "global_digest": "6c1ab394820a7b2e1e813eceeb3b78ea00012e077c62510f3162fab0b94d4226"
     },
     {
       "id": "pr-workflow",
@@ -54,7 +54,7 @@
     }
   ],
   "global_files": {
-    "core.md": "8f80e8708c988de86b3e5fd1d502fa18bce5db8a33edd0b66220fdc3c316f68e",
+    "core.md": "d9559e05074747f9aaf02b5343888e98303a8a17886b52fc55920cd96affd1e7",
     "entrypoints/claude-CLAUDE.md": "7fea364fc3b7eb1c197eccb8737b6774ad8662f4f74a7eb7215a749ec9e6b9d9",
     "entrypoints/codex-AGENTS.md": "ef938fb1e2ac599d39c79b1f7d208be86f40b318d90ec994fddffe7f3ff8cbe9",
     "entrypoints/codex-app-commit-instructions.md": "ecd05b3e760a3e4487b93bce8865ac003596c9d548de7aaac4635d3d8ca1dd6a",

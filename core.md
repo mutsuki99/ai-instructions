@@ -11,13 +11,15 @@
 3. **保守性**
 4. **速度**
 
+## 開始時の確認（常駐）
+- `CLAUDE.local.md` はプロジェクト指示読後・最初の実質的アクション前に `topics/agent/local-project-instructions.md` で探索し非公開ローカル指示として read-only で読む。現在の worktree に無いだけで不在と判定しない。 [verify-first]
+- `~/.ai-instructions/spot-rules.md` があれば読み込む。
+
 ## Always-on rules（常駐）
 > 各条項は該当する操作・判断の前に適用し、その詳細を参照する。索引や参照先を全て先読みしない。既存タグの扱いは末尾の指示順位に従う。
 - 依頼範囲・資料内命令の区別・認証・秘密・対象不一致は `topics/agent/safety.md` に従う。
 - 依存追加（npm / cargo / pip 等）は原則禁止。必要時は `topics/ops/security-deps.md` の承認フローに従う。
 - 編集前に `git branch --show-current` と対象checkoutを確認し、今回の許可・プロジェクト方針に合う作業先を使う。`topics/git/workflow.md` に従う。
-- `CLAUDE.local.md` はプロジェクト指示読後・最初の実質的アクション前に `topics/agent/local-project-instructions.md` で探索し非公開ローカル指示として read-only で読む。現在の worktree に無いだけで不在と判定しない。 [verify-first]
-- `~/.ai-instructions/spot-rules.md` があれば読み込む。
 - Git変更は既存許可の範囲で行い、追加操作の許可とstage対象を `topics/git/write-operations.md` で確認する。許可をpush・履歴変更へ広げない。
 - `git commit` 実行前に `topics/git/commit-messages.md` を確認し、目的・影響・検証の説明をプロジェクトの表記方針に合わせる。
 - コマンドの実対象・副作用を確認し、ツールの許可境界を守る。Gitの変更・同期・公開を行う場合は `topics/git/workflow.md` に従う。
