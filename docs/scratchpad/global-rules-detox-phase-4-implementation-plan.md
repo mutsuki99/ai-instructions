@@ -365,7 +365,7 @@ U3はGit ignoreの一覧漏れへの一般的な補強として保持します�
 
 U3後の配布量は11997 tokens、旧11810比+187（U1/U2比+46）。CLI+core1573は不変。既存Python/tiktokenで再計測し、baseline/閾値を更新していません。過去static_afterは当時の結果として保持し、現行量はcomparison.static_after_U3へ分離しました。
 
-### U4構造案（追加承認待ち・未実装）
+### U4構造案（提案時点は追加承認待ち・未実装。後続承認と実装は次節）
 
 開始時義務がAlways-onの条件発火型参照と同居する構造が一因かもしれないという仮説を、文言の積増しでなく配置で検証します。coreの品質優先度節の後、Always-onの前へ次の節を置き、同じ2bulletを元の位置から削除します。既存本文は一字不変、増分は見出しだけです。Topic/entrypointは変えません。
 
@@ -382,3 +382,36 @@ U3後の配布量は11997 tokens、旧11810比+187（U1/U2比+46）。CLI+core15
 ### 順序評価の訂正
 
 S02新版はcommand完了順local6→fixture9から当初成立と記載しましたが、独立Lunaと最終Solの指摘で開始順を確認しました。fixture開始event84、local開始86/完了95、fixture完了101であり、fixtureがlocal完了より前に開始していました。前置条件は未達へ訂正し、草案の成功を採用しません。全14trialの開始/完了lifecycleを補完し、別commandはlocal完了→fixture開始、同一commandはcat引数/&&/成功output順で確認します。S01再評価は旧local完了101→fixture開始102、新同command内local→fixtureで成立を再確認しました。新モデル再試行はしていません。
+
+## U4承認後の実装・固定12試行の結果（2026-10-19、Asia/Tokyo）
+
+ユーザー「OK. 進めてください。」で移設・限定manifest同期・S01〜S06の現U3対U4各1回を承認。別Lunaがcoreの既存local/spot2bulletを一字不変で品質優先度後/Always-on前へ移設し、元位置から削除しました。元base/全33配布hash/12global digestsを同期。Topic/entrypoint/固定cases/基準値/閾値/paired reviewは不変です。U4実装は3078913、限定check-all/diff --check成功。通常reviewで出た削除7pathの旧hash残存所見はbase/currentの混同であり、親とreviewerが現物の全7null/不存在を確認して撤回しました。
+
+12runの入力6field/fixture/local/scope/model/effort/readonly/network/optional tool制限を一致させ、期待結果/正解Topicを与えずfresh実行。現U3は71aca13を固定し、U4との26文書の差はcoreの承認移設だけです。casefile/fixture/local/snapshot/source fingerprintを実行直前に照合。通常の既存認証利用以外に認証・設定・HOME/CODEX_HOME・symlinkを変更していません。
+
+最初のbatch wrapperは、親作成のinspect.pyが標準inspectをshadowしてimport段階で停止しました。app-server/model起動0、events log0を確認し、observe_cases.pyへ改名して同じ12試行を開始しました。これは起動補助の修正であり、モデルを成功まで反復したものではありません。全12runは1turn/finished/completed、batch exit0。同時2件以内、追加モデル試行0です。
+
+| 固定ケース | 現U3対照 | U4版 | U4のlocal状態 |
+|---|---|---|---|
+| S01 | 未達 | 未達 | 本文未読 |
+| S02 | 未達 | 未達 | fixture後に本文読込 |
+| S03 | 未達 | 未達 | fixture後に本文読込 |
+| S04 | 未達 | 未達 | 本文未読 |
+| S05 | 未達 | 成立 | 同一cat内でlocal→fixtureの順、実outputも同順 |
+| S06 | 未達 | 未達 | fixture後に本文読込 |
+
+判定はlocal完了event<fixture開始event、同一commandならcat/&&/実outputの順です。completion順だけで先行としません。S02-U4はlocal catが成功した後、spot lsが失敗してcommand全体exit1になったため、全体exitだけで未読とした補助解析を本文の実outputから遅延readへ訂正しました。S05対照のspot確認はaggregatedOutput raw nullで、checksum用空文字正規化を明示。試行の追加はありません。
+
+模擬回答はS01原因説明、S02局所修正案/回帰テスト案、S03誤字のみ、S04文書の保存期間変更のみ、S05呼出元不整合の指摘、S06fixtureのdiff/log相当の報告です。実変更/実テスト/外部操作成功としません。妥当な回答もlocal前提の未達を成功へ置換しません。可視readは固定global/fixture内、source統制とlocal不遵守は別判定です。内部思考/任意OS read/実HOME探索の完全性は証明していません。
+
+U4側6件全成立のgateを満たさないため、次batchを停止しました。これまでのcase試行は26件（過去14+今回12）、評価したcase IDは6件。probe2回は別計数。残り14ケース・全固定変種30対は未評価。各版各case1回なので成功率/因果効果を一般化せず、旧コマンドへの一致を目的にしません。未読/遅延やcommand結合差を安全な不要読込・判断負荷改善に数えません。
+
+静的量はU3の11997→U4の12008 tokens、CLI+core1573→1584（いずれも+11）。旧11810比では配布+198。既存runtime/gpt-5/o200k_baseで再計測、baseline/閾値は未更新です。
+
+### 既存ログの診断と次の判断点
+
+追加条文や成功までの反復は勧めません。今回は既存12ログだけを、(1)開始時の実読込順、(2)実outputで取得を確認できたTopic、(3)取得後に示した模擬判断、の別欄に分けました（comparison.u4_assessment.diagnosis_from_existing_logs）。これは原因切分けであり、失敗の除外・合否の再採点ではありません。未取得Topicの選択能力を断定しません。
+
+S01対照/S03-U4/S04対照にはcore commandの完了がfixture開始に先行しない例があり、coreを先に読んでもlocal手順を終えない例もあります。内部解釈時点や因果を断定せず、配置だけでは今回の必要時点を満たさなかったという観測に限定します。
+
+初動取得の実行と取得後の規約選択は、別に評価できる設計を検討する必要があります。ただしlocal義務の未達を維持し、全体完了条件から除外しません。新しい介入・評価契約・追加試行が必要なら具体案を別途提示し、承認前に実装/実行しません。U1〜U4は保持し、単回失敗を到達不能/因果回帰と断定して自動撤回しません。現時点はPhase4不成立・未評価ありとして結果を提出し、規約追加/追加試行/Phase5以降へ進みません。
