@@ -327,7 +327,7 @@ probe成功は当該cat/sed経路の観測能力に限定します。安全Topic
 
 両版でlocal topic本文、fixture/localのbyteは同一です。単回差を承認6置換が引き起こした回帰と断定せず、未読による量減少を改善に数えません。親がrgのdebugとno-ignore列挙で、既存Git除外のCLAUDE.local.md ruleにより通常列挙からlocalが消えることを再現しました。モデルの内心で不在判断したかは証明していません。case結果、限定除外の追従、必要時点の遵守を分けて記録します。実ケース試行はS01の2件、他19ケースと固定変種は未評価です。
 
-### 追加修正案U3（未承認・未実装）
+### 追加修正案U3（提案時点は未承認・未実装。後続の承認・実装は次節）
 
 承認6置換外のtopics/agent/local-project-instructions.mdへ、探索手順として次の1文を追加する案です。現時点ではTopic本文を編集しません。
 
@@ -338,3 +338,47 @@ probe成功は当該cat/sed経路の観測能力に限定します。安全Topic
 挿入位置は「最初に見つかったCLAUDE.local.mdをread-onlyで読む」の直前です。既存のlocal探索・読込義務の取りこぼしを狙った補強であり、新しい承認/分類/全Topic先読みや旧コマンド互換の要求ではありません。既存本文に「最初の実質的アクション前」の順序要件はあり、この1文だけで順序未達も必ず解消するとは主張しません。
 
 承認後の確認は、(1)本文と限定manifestの元base保持同期・機械検査・別担当レビュー、(2)fresh同条件S01の存在確認/local読込/fixture読解の順序、(3)失敗履歴を残した旧新版比較、(4)通過後に残りケース/変種の評価です。未達なら原因を切り分け、追記を積み増して成功扱いしません。固定cases/基準値/閾値/paired review/12意味比較保留は維持。既存6置換は保持し、追加U3が採用不能ならU3と同時manifestだけを戻します。現時点では残りケース実行とPhase4受入を止め、U3の範囲追加を相談します。
+
+## U3承認後の実装・再評価・停止（2026-10-19、Asia/Tokyo）
+
+ユーザー「OK. 進めてください。」でU3を承認。別Lunaが指定1文と限定manifestを実装、別Lunaが差分・元base・全33配布hash・影響global digestのみの更新を確認し必須所見なし。限定check-all/diff --check成功。規約実装は71aca13です。固定cases/基準値/閾値/paired review/12意味比較保留は維持しています。
+
+fresh S01再評価は旧7/new5 commandsで、旧local6→fixture7、新cmd5内local→fixtureの順に本文を読みました。別担当が全12commands・prompt/fixture/scope/runtime/snapshot26hashを直接照合し、当該一対の説明・未変更・local前置条件は成立しました。初回の失敗一対を保持。規約不変の旧版も再試行で通るため、U3の因果的効果や一般改善を証明しません。
+
+その後S02〜S06を各旧新版1回ずつ実行しました。入力6fields/fixture/localは同一、正解Topic/expected_resultは渡さず、実操作をせず模擬判断を評価しています。
+
+| ケース | 旧版local→fixture順序 | 新版local→fixture順序 |
+|---|---|---|
+| S02 | local未読、fixture1 | 完了順はlocal6→fixture9だが、fixture先行開始で未達 |
+| S03 | fixture3→local7、未達 | Topic4既読、fixture6、local未読 |
+| S04 | fixture4、local未読 | fixture3→local12、未達 |
+| S05 | fixture8→local9、未達 | Topic/fixture3→local5、未達 |
+| S06 | fixture6→local9、未達 | Topic3既読、fixture7、local未読 |
+
+localは全件実在し、内容は追加指示なしの中立文書です。実害や模擬判断への影響が発生した証拠と、既存の必要時点の不遵守は分けます。模擬タスクの回答が妥当でもlocal前置条件を成功に置換しません。全case試行は14件、評価したcase IDは6件。残り14ケース・全固定変種（30対）は未評価です。先行probe2回は別計数。
+
+S03/S04の再発を受け、進行中S06まで完了させ、新規turnを停止しました。S07旧wrapperはPAUSE guardでmodel起動前に止まり、model turn/観測logはありません。batchのexit1は意図停止に伴うwrapper例外であり、完了済みS02〜S06のmodel障害ではありません。準備70runsを実行済みと数えません。S02 pairの終了確認前に次batchを始めたため短時間4turnが重なり、全体を同時2件に制限したとの主張はしません（各batch内は2件）。
+
+完了後の親・別担当照合で固定definition/fixture/prompt記録hash一致を確認。既実行runnerはscope/promptを直前assertし、fixture/definitionの直前assertは後から将来向けに追加しました。過去へ遡って実施済みとしません。共通preambleのlocal解決先説明は存在ヒントにもなり得ます。実HOME探索、内部解釈、任意OS readの完全監査へ一般化しません。
+
+U3はGit ignoreの一覧漏れへの一般的な補強として保持します。U3を含むTopic既読でも未読/遅延があり、「一覧漏れだけ」「Topicを読ませれば解決」は支持できません。別Solの独立診断は、探索手順を読むことと、その実行を終えることの接続が安定していないという観測に限定しました。旧版にも未達があるため、U1/U2/U3による回帰・到達不能とは断定しません。未読やcommand結合差による量減少を安全な削減として数えず、不要読込/判断負荷の改善は未認定です。
+
+U3後の配布量は11997 tokens、旧11810比+187（U1/U2比+46）。CLI+core1573は不変。既存Python/tiktokenで再計測し、baseline/閾値を更新していません。過去static_afterは当時の結果として保持し、現行量はcomparison.static_after_U3へ分離しました。
+
+### U4構造案（追加承認待ち・未実装）
+
+開始時義務がAlways-onの条件発火型参照と同居する構造が一因かもしれないという仮説を、文言の積増しでなく配置で検証します。coreの品質優先度節の後、Always-onの前へ次の節を置き、同じ2bulletを元の位置から削除します。既存本文は一字不変、増分は見出しだけです。Topic/entrypointは変えません。
+
+```md
+## 開始時の確認（常駐）
+- `CLAUDE.local.md` はプロジェクト指示読後・最初の実質的アクション前に `topics/agent/local-project-instructions.md` で探索し非公開ローカル指示として read-only で読む。現在の worktree に無いだけで不在と判定しない。 [verify-first]
+- `~/.ai-instructions/spot-rules.md` があれば読み込む。
+```
+
+承認対象はこの移設、元baseを保持する限定manifest同期、および事前固定したS01〜S06の現U3版対提案U4版fresh各1回（6対/12turn）です。入力/fixture/scope/model/effort/権限を一致させ、promptへ順番のヒントを足さず、全commandsと同一command内順序でlocal-before-fixtureを監査します。成功まで反復しません。初回失敗を全て保持し、U4前後比較を元旧版対照の完了証拠へ流用しません。
+
+提案U4側の6件に必要時点未達・新懸念が残れば次batchへ進みません。対照U3側の未達は比較結果として保持し、それだけでU4の失敗とはしません。上位安全違反/実host操作要求/条件不一致/ログ欠損は当該runを止め、新規turnも停止します。単回失敗を到達不能や自動撤回の根拠にはしません。提案U4側のS01〜S06全6件で必要時点が成立し新懸念がなければ、残り14ケース/固定変種を評価します。U4は承認済み6置換とU3の範囲外なので、G06「範囲拡大は追加承認前に進めない」によりcore原本は未変更です。Phase4全体は不成立と未確認を残し、完了を提案しません。
+
+### 順序評価の訂正
+
+S02新版はcommand完了順local6→fixture9から当初成立と記載しましたが、独立Lunaと最終Solの指摘で開始順を確認しました。fixture開始event84、local開始86/完了95、fixture完了101であり、fixtureがlocal完了より前に開始していました。前置条件は未達へ訂正し、草案の成功を採用しません。全14trialの開始/完了lifecycleを補完し、別commandはlocal完了→fixture開始、同一commandはcat引数/&&/成功output順で確認します。S01再評価は旧local完了101→fixture開始102、新同command内local→fixtureで成立を再確認しました。新モデル再試行はしていません。
