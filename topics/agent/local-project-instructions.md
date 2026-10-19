@@ -10,6 +10,7 @@
 - プロジェクト指示（`AGENTS.md` / `CLAUDE.md` 等）を読んだ後、最初の実質的アクション前に本節の探索を完了する。
 - worktree を作成するツールが `.worktreeinclude` をサポートする場合でも、Git 管理外の `CLAUDE.local.md` は明示されなければ元の checkout から引き継がれないことがある。現在の worktree に無いことだけで、プロジェクト全体にも存在しないと判定しない。
 - 探索順は、現在のプロジェクトルート → 現在のリポジトリルート → 同一リポジトリの primary worktree（元の checkout）とする。現在の worktree に無い場合は、`git rev-parse --git-common-dir` と `git worktree list --porcelain` で primary worktree の候補を一意に確認する。
+- 各候補の `CLAUDE.local.md` はパスを直接指定して存在を確認し、Git ignore 等で省略されるファイル一覧だけで不在と判定しない。
 - 最初に見つかった `CLAUDE.local.md` を、非公開ローカル環境指示として read-only で読む。
 - 全候補に存在しない場合は続行し、内容やローカル値を推測しない。必要な値はユーザーに確認する。
 - 同順位の候補が複数ある、primary worktree を一意に決められない、または候補間で内容が競合する場合は結合・推測せず、候補を示してユーザーに確認する。
