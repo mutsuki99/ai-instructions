@@ -1,5 +1,5 @@
 {
-  "purpose": "Phase4の既存26比較試行と限定pilot結果を保持し、移動・ネットワーク切断後の再開範囲/実行順/停止境界を保存。新旧S01追加最大4応答は実行意向確認済み、復旧後の再開指示待ちで未起動。",
+  "purpose": "Phase4の過去証拠を保持し、デトックスを目的にした有限の完了計画を提案。規約/試行/旧判定は不変。",
   "versions": {
     "phase1": "0c15aa80fcaaf988d3a70bec386b0da5457e2d2d",
     "phase3": "d8491b337a971b678af00ce20c21d6ca35521bba",
@@ -7593,6 +7593,11 @@
           "stage": "再開した新旧二段階比較の結果3記録保存後",
           "exit": 0,
           "note": "cross-scope意味比較12件保留を維持。規約本文/manifest変更なし。"
+        },
+        {
+          "stage": "完了計画見直し案の3文書保存後",
+          "exit": 0,
+          "note": "計画のみ。規約/固定casesは不変、cross-scope意味比較12件保留。"
         }
       ],
       "verified_counts": {
@@ -7860,9 +7865,9 @@
   ],
   "restart": {
     "current_commit": "3078913f8f6aa6a274df038550e24354215bad0d",
-    "approval": "承認済み新旧二段階比較を2担当2応答で終了。次の独立模擬Git評価案は未承認。",
+    "approval": "ユーザーの依頼で完了計画を見直し。新受入条件と3工程の実行は承認待ち。",
     "last_adopted_unit": "U4（承認済み構造移設・限定manifest同期、固定12試行でgate未達）",
-    "next": "結果をレビュー・保存し、isolated_fixture_proposalの範囲/判断軸をユーザーへ提示。承認前に模擬git init/追加workerは起動しない。",
+    "next": "completion_replanと実施計画冒頭を提出。模擬Git案/追加試行は実施しない。",
     "record_note": "規約の統合実装commit。最終成果物とレビュー記録は後続commitに保存。"
   },
   "delegation": [
@@ -10728,7 +10733,7 @@
     "branch": "codex/global-rules-detox-phase-4",
     "resumption_trigger": "2026-10-20のユーザー再開指示で消化済み。現batchは終了し再実行しない。次はisolated_fixture_proposalの承認判断。",
     "next_steps": [
-      "bootstrap_comparison_resultとfindings末尾の次案を参照。現batchの再試行・未使用2応答の転用はしない。"
+      "再開batchは終了済み。今後はcompletion_replanの承認判断を起点にする。旧再開手順や追加比較を実行しない。"
     ],
     "preserved_evidence": "tmp/g04-bootstrap-pilot（完了済み2応答/7commands）、tmp/g04-u4等はignore内に保持。tracked比較JSON/実施計画/結果に再開要点あり。tmp欠損時はGit blob/固定casesから入力を再構成し、欠けたraw証拠を再取得済みと偽らない。",
     "do_not_run": "pilot run.pyのそのまま再実行、旧gate流用、成功まで反復、4応答超過、追加ケース、規約/閾値/基準変更、push/merge/phase5以降。",
@@ -10961,7 +10966,7 @@
     "preserved": "過去26比較trial、単独pilot1担当2応答、単一入力U4側1/6未達、残14case/固定変種30対未評価、Phase4未完了を保持。規約/manifest/cases/基準値/閾値変更なし。"
   },
   "isolated_fixture_proposal": {
-    "status": "提案のみ・未承認/未実行",
+    "status": "完了計画見直しにより推奨を取り下げ・未実行",
     "reason": "親repoのignoreが一覧探索に影響し、git探索がhost rootへ到達する構成を切り分ける。規約追加や失敗除外を行わない。",
     "scope": "Phase4のみ。旧3254d0c/新3078913、固定S01、fresh各1担当・各最大2応答・計最大4応答を新cohortとして実行。成功まで反復しない。",
     "operations": [
@@ -10974,5 +10979,58 @@
     "decision_axis": "評価環境の親repo混入を除いて新旧比較を継続するか。規約を増やさず調べる案を推奨。規約/開始義務そのものを変える案は別判断。",
     "stop": "local未読はその担当の本題を止める。模擬root外のrepo/private探索、source/runtime/log不一致、host write/externalは当該runと未開始版を停止。",
     "approval_basis": "実行条件・評価用Git構造と追加試行を変更するためG06「範囲拡大は追加承認前に進めない」により提案で停止。"
+  },
+  "completion_replan": {
+    "date": "2026-10-20 Asia/Tokyo",
+    "status": "提案・承認待ち。今回の依頼範囲は計画見直し/レビュー/保存まで。",
+    "user_direction": "互換性の全面維持ではなくデトックス。検証が過剰で終わりが見えないとの指摘を受け、完了に向けた計画を再整理。",
+    "purpose": "必要な保護への導線を保ち、不要な詳細参照/確認/停止を減らす。旧動作再現を合格条件にしない。",
+    "finish_meaning": "静的な義務緩和と実行時の未達/改善未確認を区別して採用・保留を提案し、ユーザーの最終結果承認でPhase4作業を閉じる。全case動的成立/負担改善実証とは主張しない。",
+    "steps": [
+      {
+        "id": "R1",
+        "action": "U1/U2の6置換、U3補足、U4移設を固定差分で採否整理",
+        "done": "削減義務/残る保護/追加負担/採用推奨or保留の理由を単位ごとに記録"
+      },
+      {
+        "id": "R2",
+        "action": "既存P01〜P14対応とS01〜S06証拠の保護/本題/初動/環境要因を別評価",
+        "done": "変更が生む重大な保護欠落/参照不能/過剰義務の有無と未確認を記録。未達を成功へ変更しない"
+      },
+      {
+        "id": "R3",
+        "action": "結果3文書・限定検査・独立最終レビュー・commit・最終提出",
+        "done": "採否/許容差異/残件と担当を提示し、ユーザーの結果承認を待つ"
+      }
+    ],
+    "budget": {
+      "new_case_model_trials": 0,
+      "new_fixture_environments": 0,
+      "rule_policy_manifest_case_baseline_changes": 0,
+      "independent_final_review_rounds": 1,
+      "consolidated_record_correction_rounds": 1,
+      "note": "指摘箇所の確認は含む。新調査/試行を追加せず、重大未解決は当該単位保留で提出。"
+    },
+    "acceptance_proposal": [
+      "具体的な一律参照解除を規約差分で説明できる",
+      "P01〜P14/日本語優先の変更影響を静的に確認し、変更が作る重大な欠落/参照不能/過剰義務のある単位を無条件採用しない",
+      "既存模擬結果とlocal未達/環境制約を分け、実変更/実テスト/全モデル遵守を主張しない",
+      "限定check-allと独立review、公開情報選別を完了し、未解決は採用保留/未確認で提出"
+    ],
+    "supersedes_after_approval": "当初Phase4計画/casesの全case全保護動的成立+旧新改善全確認を完了前提とする条件と、U4側6/6gateを今後の最終提出条件から外す。旧契約未達/旧case期待値/全試行/過去acceptanceは不変。",
+    "preserved_evidence": "比較26trial、pilot2応答、開始準備比較2応答、U4側1/6、残14case/全固定変種30対未評価を保持。",
+    "deferred": {
+      "phase5": "常駐範囲/開始時義務を判断する材料としてlocal未達とU3/U4負担を渡す。新試行義務は設定しない。",
+      "phase6_or_later": "実利用での負担改善/安定性の確認材料。未評価全試行を必須転送しない。",
+      "overall_management": "既存template意味比較12件/R49受皿未確定。今回は調査せず未解決維持。"
+    },
+    "stops": "重大な保護/規約の意味変更、追加環境/試行、Phase5以降や外部変更は相談。評価上の軽微な差で全工程を止めない。上位安全境界は保持。",
+    "plan_review": {
+      "reviewer": "staged_compare_final_review",
+      "model": "gpt-6.1-sol",
+      "effort": "medium",
+      "result": "必須修正なし。3工程/レビュー1回/文書指摘対応1回の終了点と、旧動作互換の除外/未達保持/未知の実localリスク/承認待ちを確認。旧観測・acceptance・旧本文は不変。",
+      "note": "今回の計画レビュー。承認後R3の最終結果レビューとは別。"
+    }
   }
 }
