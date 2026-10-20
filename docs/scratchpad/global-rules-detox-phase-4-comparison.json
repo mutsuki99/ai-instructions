@@ -1,5 +1,5 @@
 {
-  "purpose": "承認されたU4不採用を反映し、実装をU1〜U3へ揃えてPhase4最終受入へ提出。旧証拠・未達と保留を保持。",
+  "purpose": "ユーザーがc2d3a26の制約付き最終結果を承認し、見直した範囲のPhase4を完了。旧試行/旧acceptance/開示済み制約を保持。",
   "versions": {
     "phase1": "0c15aa80fcaaf988d3a70bec386b0da5457e2d2d",
     "phase3": "d8491b337a971b678af00ce20c21d6ca35521bba",
@@ -7912,9 +7912,9 @@
   ],
   "restart": {
     "current_commit": "3078913f8f6aa6a274df038550e24354215bad0d",
-    "approval": "U4不採用・撤回もユーザー承認済み。撤回後の最終結果受入待ち。",
+    "approval": "ユーザーがc2d3a26の最終結果を承認済み。見直した範囲のPhase4完了。",
     "last_adopted_unit": "U1〜U3保持、U4不採用・撤回済み",
-    "next": "U4撤回を含む制約付き最終結果のユーザー受入のみ。追加実装/ケース試行/次フェーズ開始/取込/配布へ自動で進まない。",
+    "next": "Phase4の残タスクなし。既存未確認・保留は開示済み制約として保持し、追加試行/次フェーズ/取込/配布へ自動で進まない。",
     "record_note": "current_commitは過去のU4実装履歴。現在の規約内容と採否はfinal_acceptanceが正本でU3と全文一致、最新保存commitはGit HEADで確認。"
   },
   "delegation": [
@@ -12101,12 +12101,12 @@
     }
   },
   "final_acceptance": {
-    "status": "Phase4内の承認済み作業を終了・制約付き最終結果のユーザー受入待ち",
+    "status": "ユーザー最終承認済み・見直した範囲のPhase4完了",
     "current_rule_content_equivalent_to": "71aca13267be7e076d34f274c3ed96ee9177fd42",
     "decisions": {
-      "U1": "採用推奨・実装保持",
-      "U2": "採用推奨・実装保持",
-      "U3": "採用推奨・実装保持",
+      "U1": "採用承認済み・実装保持",
+      "U2": "採用承認済み・実装保持",
+      "U3": "採用承認済み・実装保持",
       "U4": "不採用承認済み・見出しと移設だけ撤回済み"
     },
     "implementation_matches_recommended_subset": true,
@@ -12119,9 +12119,7 @@
       "method": "全26文書のU3 byte一致と既存同tokenizer計測を再利用。限定checkerでもall11997/core1298を実測照合。baseline/閾値更新なし。"
     },
     "evidence_reuse": "撤回後は直前の境界4件で評価したU3版と26文書全文一致。再試行は不要で実施しない。",
-    "in_phase_remaining": [
-      "制約付き最終結果のユーザー受入"
-    ],
+    "in_phase_remaining": [],
     "preserved_limits": [
       "local初動未達",
       "A04一連判断は入力不足で評価不能",
@@ -12143,6 +12141,13 @@
       "fixed_cases_and_past_observations": "不変",
       "scope": "core/manifestと既存3結果文書のみ"
     },
-    "independent_review": "必須所見なし"
+    "independent_review": "必須所見なし",
+    "approval": {
+      "date": "2026-10-20",
+      "timezone": "Asia/Tokyo",
+      "user_message": "OK. 承認します。",
+      "accepted_result_revision": "c2d3a26",
+      "scope": "U1〜U3採用、U4不採用・撤回済み、開示済み制約付き最終結果を受入。全ケース動的成立や次フェーズ/取込/配布の承認には広げない。"
+    }
   }
 }
