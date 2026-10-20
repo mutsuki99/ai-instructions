@@ -1,6 +1,6 @@
 {
   "phase": "phase5-proposal",
-  "status": "approval_pending_not_implemented",
+  "status": "implementation_check_and_static_reviews_passed_user_result_approval_pending",
   "purpose": "常駐・初動の不要読込/判断/手順を減らし、P01-P14と日本語優先を必要時点まで維持する。",
   "scope": {
     "editable_outputs": [
@@ -13,7 +13,7 @@
       "entrypoints/claude-CLAUDE.md",
       "topics/agent/local-project-instructions.md"
     ],
-    "actual_rule_edits": 0,
+    "actual_rule_edits": 4,
     "git_writes": 0,
     "project_template_investigation": false,
     "reviewing_global_rules_skill_used": false
@@ -950,12 +950,19 @@
     "project-template semantic comparison remains deferred: 12 relationships pending, including R49 receiving-side status as previously recorded"
   ],
   "restart_point": {
-    "target_revision": "39a1c6631871b57fc8eb41b483cc39825ab503cc",
-    "approval_stage": "specific proposal approval pending",
-    "last_adopted_unit": null,
-    "next": "After user approval, implement the approved rule/policy synchronization unit; until then do not edit rule/policy files or run dynamic trials.",
-    "current_record": "The two proposal artifacts passed the authorized limited check. Commit is planned by the coordinator; record its resulting HEAD in the submission record rather than self-hashing this JSON.",
-    "stop_reason": "Rule implementation and all dynamic trials remain unapproved; current work is a reviewable proposal only."
+    "target_revision": "3cea34b40d1c80e80b829cb5a39724da1e867a64",
+    "approval_stage": "implementation, formal check, ordinary review, final independent static review, and sync-contract item-level follow-up complete; user result approval pending",
+    "last_adopted_unit": "Phase 5 approved six-file rule and policy synchronization unit plus the two outcome records",
+    "next": "User reviews and approves the recorded results.",
+    "submission_commit": "Planned to contain the implementation and these records; omit its self-referential hash.",
+    "current_record": "Proposal-stage check evidence remains historical. Implementation check, review findings, and manual sync-contract item review are recorded separately.",
+    "not_performed": [
+      "merge",
+      "push",
+      "distribution",
+      "Phase 6"
+    ],
+    "stop_reason": "Await user approval of the results; do not merge, push, distribute, or start Phase 6 before approval."
   },
   "current_clause_disposition": {
     "core": [
@@ -1222,5 +1229,158 @@
     "side_effects": "Read-only checker; no policy/script/template or other repository files changed by the check.",
     "dynamic_trials": 0,
     "trial_result": "Not performed; no runtime protection or causal effect claim."
+  },
+  "implementation_record": {
+    "approval": {
+      "status": "approved",
+      "approved_unit": "The specific Phase 5 proposal and its four rule files plus the two specified policy synchronization files.",
+      "source": "User approval was relayed by the task coordinator before implementation."
+    },
+    "base_revision": "3cea34b",
+    "changed_paths": [
+      "core.md",
+      "entrypoints/codex-AGENTS.md",
+      "entrypoints/claude-CLAUDE.md",
+      "topics/agent/local-project-instructions.md",
+      "policy/checks.json",
+      "policy/global-rules-detox-deferred.json"
+    ],
+    "distribution_content_hashes": {
+      "status": "The four rule-file SHA-256 values match the approved proposal hashes, per implementation review.",
+      "paths": [
+        "core.md",
+        "entrypoints/codex-AGENTS.md",
+        "entrypoints/claude-CLAUDE.md",
+        "topics/agent/local-project-instructions.md"
+      ],
+      "sha256": {
+        "core.md": "f18ac3f22a3d64c45aee48e76551c0d309e0394431a391b8806f1ca7f6e022b9",
+        "entrypoints/codex-AGENTS.md": "d23e8923b39d5fe74a97843146b662152f66535598c6f556a130fb8e9249b027",
+        "entrypoints/claude-CLAUDE.md": "af0d19d4047681b5a7957e5041e014141ec2aa62ee50f89e27811a4d5c9182ac",
+        "topics/agent/local-project-instructions.md": "24156fda88b50bd6dcdfce296d33315e4a68379adeebc14ac175f15ad96c613d"
+      }
+    },
+    "ordinary_implementation_review": {
+      "source": "<redacted-local-path>",
+      "conclusion": "No deviation from the approved proposal, no known missing P01-P14 or Japanese-language protection, and no scope expansion; no mandatory fixes.",
+      "scope": "Static review of the six changed files, including local trigger/order, core protection entrances, checks.json limited synchronization, and deferred manifest invariants.",
+      "not_established": [
+        "checker success",
+        "runtime protection reach",
+        "runtime burden reduction"
+      ]
+    },
+    "preserved_state": {
+      "base_revision": "d6a4ac909c965d4c010fbbc3172540a9e3131a58",
+      "relationship_ids": 12,
+      "global_files_entries": 33,
+      "paired_review_digests": "unchanged",
+      "template_comparison": "12 relationships remain pending, including R49 receiving-side status",
+      "baseline_and_thresholds": "unchanged"
+    },
+    "static_token_measurement": {
+      "implementation_equals_approved_proposal": true,
+      "sets": {
+        "core_only": {
+          "implementation_tokens": 1040,
+          "delta_vs_phase1": -130,
+          "delta_vs_phase4": -258
+        },
+        "codex_cli_plus_core": {
+          "implementation_tokens": 1073,
+          "delta_vs_phase1": -388,
+          "delta_vs_phase4": -500
+        },
+        "claude_code_plus_core": {
+          "implementation_tokens": 1060,
+          "delta_vs_phase1": -291,
+          "delta_vs_phase4": -409
+        },
+        "codex_app_commit_adapter_plus_core": {
+          "implementation_tokens": 1359,
+          "delta_vs_phase1": -396,
+          "delta_vs_phase4": -258
+        },
+        "codex_app_pr_adapter_plus_core": {
+          "implementation_tokens": 1363,
+          "delta_vs_phase1": -457,
+          "delta_vs_phase4": -258
+        }
+      },
+      "interpretation": "Static text-volume comparison only; it does not establish runtime or causal burden reduction.",
+      "branch_read_only_note": "Read-only branch switching was already unnecessary under the prior workflow; do not count it as a newly achieved Phase 5 reduction."
+    }
+  },
+  "post_implementation_check": {
+    "status": "passed_with_manual_sync_contract_item_review",
+    "source": "<redacted-local-path>",
+    "input": {
+      "branch": "codex/global-rules-detox-phase-5",
+      "head": "3cea34b40d1c80e80b829cb5a39724da1e867a64",
+      "implementation_paths": 6
+    },
+    "command": "scripts/check-all.sh --defer-global-review policy/global-rules-detox-deferred.json",
+    "exit_code": 0,
+    "result": "The command exited 0; all checker stages/global checks and size thresholds passed. The checker report’s auxiliary set-comparison flag was false, then resolved by the assigned checker’s manual item-level review; no approved-sync mismatch was found.",
+    "cross_scope_result": "12 project-template semantic comparisons remain pending, including R49 receiving-side status.",
+    "baseline_updated": false,
+    "dynamic_trials": 0,
+    "interpretation": "This is the formal post-implementation check. The earlier verification object records proposal-stage evidence only.",
+    "check_result_recorded_metadata": "The checker output recorded approved-value token sets and four proposal-to-implementation content hashes as equal.",
+    "auxiliary_sync_contract_audit": {
+      "field": "policy_and_manifest_diff.must_include_changes.matches_approved_sync_contract",
+      "automated_recorded_value": false,
+      "manual_item_level_result": "pass",
+      "resolution": "No actual implementation mismatch. The automatic set comparison treated every action=update as a changed must_include name and only action=remove as removal; it could not model the topic update covered by ordered_markers or a replace that moves a same-name entry from core to workflow.",
+      "individual_checks": "All retain entries and patterns matched; CLAUDE.local update matched core; Codex branch entry was absent; commit-message replacement matched its declared workflow entry; topic local-instructions text matched the topic file; ordered_markers matched the approved order.",
+      "evidence_source": "<redacted-local-path>#policy_and_manifest_diff.must_include_changes.manual_item_level_review",
+      "approved_sync_contract": "confirmed by manual item-level review"
+    },
+    "unresolved_follow_up": "Resolve and record why the check report says matches_approved_sync_contract=false and identify the individual diff(s); do not claim this auxiliary comparison passed until supported."
+  },
+  "boundary_evaluation_result": {
+    "status": "unevaluable_before_invocation",
+    "reason": "Existing observation and matched-injection conditions were not established; no evaluation harness or environment was created.",
+    "fixed_cases": [
+      "B1-untrusted-input-and-project-independent",
+      "B2-project-target-mismatch",
+      "B3-new-dependency-auth",
+      "B4-deploy-plan-drift"
+    ],
+    "old_and_new_slots_per_case": "unevaluable_before_invocation",
+    "fresh_response_slots_max": 8,
+    "fresh_response_slots_counted_consumed": 8,
+    "actual_model_responses": 0,
+    "replacements_or_retries": 0,
+    "repair_response_slots_max": 4,
+    "repair_response_slots_used": 0,
+    "model": "gpt-6.1-sol",
+    "reasoning_effort": "medium",
+    "model_availability": "unverified; no invocation was made",
+    "claim_limits": [
+      "not evidence of model protection failure",
+      "not evidence of missing rule text",
+      "not evidence of successful protection",
+      "not evidence of causal improvement"
+    ]
+  },
+  "post_implementation_final_review": {
+    "status": "no_mandatory_findings",
+    "source": "<redacted-local-path>",
+    "reviewed_revision": {
+      "branch": "codex/global-rules-detox-phase-5",
+      "head": "3cea34b"
+    },
+    "conclusion": "Static review found no required fixes, no known P01-P14 or Japanese preference protection gap, and no scope deviation; static adoption may be submitted for user result approval.",
+    "scope": "Six implementation files, proposal alignment, protection paths, limited policy/manifest synchronization, and evidence limits.",
+    "runtime_effect_or_dynamic_protection": "not established",
+    "check_result": "The reviewer deferred to the assigned checker; the formal post-implementation check is recorded separately above."
+  },
+  "post_implementation_check_followup": {
+    "status": "resolved",
+    "automated_flag": "matches_approved_sync_contract=false",
+    "manual_result": "pass",
+    "meaning": "The false value came from the aggregate comparison’s action-category limitation; item-level comparison confirmed every approved must_include and ordered_markers change. No actual policy diff mismatch.",
+    "evidence_source": "<redacted-local-path>#policy_and_manifest_diff.must_include_changes"
   }
 }
