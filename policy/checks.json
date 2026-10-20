@@ -624,12 +624,12 @@
         "type": "ordered_markers",
         "files": {
           "core.md": [
+            "最初のプロジェクト固有の調査・判断・操作の前",
             "CLAUDE.local.md",
-            "最初の実質的アクション前",
             "read-only"
           ],
           "topics/agent/local-project-instructions.md": [
-            "最初の実質的アクション前",
+            "最初のプロジェクト固有の調査・判断・操作の前",
             ".worktreeinclude",
             "primary worktree",
             "自動 discovery",
@@ -712,11 +712,9 @@
     },
     {
       "name": "グローバル: コミットメッセージ必須項目ルール",
-      "file": "core.md",
+      "file": "topics/git/workflow.md",
       "patterns": [
-        "`git commit` 実行前",
-        "topics/git/commit-messages.md",
-        "目的・影響・検証"
+        "topics/git/commit-messages.md"
       ]
     },
     {
@@ -789,20 +787,13 @@
       "name": "グローバル: CLAUDE.local.md ローカル追加指示",
       "file": "core.md",
       "patterns": [
+        "最初のプロジェクト固有の調査・判断・操作の前",
         "CLAUDE.local.md",
         "非公開ローカル指示",
         "read-only",
-        "最初の実質的アクション前",
         "現在の worktree に無いだけで不在と判定しない",
         "topics/agent/local-project-instructions.md",
         "[verify-first]"
-      ]
-    },
-    {
-      "name": "Codex CLI 入口: ブランチ事前確認（安全ルール）",
-      "file": "entrypoints/codex-AGENTS.md",
-      "patterns": [
-        "git branch --show-current"
       ]
     },
     {
