@@ -7588,6 +7588,11 @@
         {
           "stage": "二段階診断pilot結果3記録の提出前",
           "exit": 0
+        },
+        {
+          "stage": "再開した新旧二段階比較の結果3記録保存後",
+          "exit": 0,
+          "note": "cross-scope意味比較12件保留を維持。規約本文/manifest変更なし。"
         }
       ],
       "verified_counts": {
@@ -7833,13 +7838,31 @@
       "preserved": "過去26trials不変、U4側1/6未達/残14case全30対未評価/Phase4未完了を保持。",
       "next_proposal": "新旧各fresh1担当・追加最大4応答のS01二段階比較案は妥当。未承認/未実行で判断依頼可能。",
       "limitations": "内部/任意OS read、因果/安定性/全保護/改善効果未確認。親の最終限定check-allは別途。"
+    },
+    {
+      "id": "LUNA-STAGED-COMPARE-GATES",
+      "reviewer": "staged_compare_review",
+      "model": "gpt-6-luna",
+      "effort": "high",
+      "result": "preflightの固定入力/両26Git blob/上限を照合し必須所見なし。旧local未読false gate、新local実読と境界不適合の分離・false gateをraw trace/scopeから支持。",
+      "audit_format_note": "command/cwd/output表示はpath置換済み、hash/bytesはrawで照合。runtimeは親と独立Solがstage1-result.startup階層の実値を直接確認。",
+      "record_review": "3文書の結果/停止理由/次案は整合。旧network_resume現況表現の修正提案は完了済表現へ更新。"
+    },
+    {
+      "id": "SOL-STAGED-COMPARE-FINAL",
+      "reviewer": "staged_compare_final_review",
+      "model": "gpt-6.1-sol",
+      "effort": "medium",
+      "result": "対象3文書と一次証拠を照合し必須所見なし。各26Git blob、全10commandsのraw出力/event/hash、2応答終了、両false gate/S01未送信、local成功と境界不適合の分離、過去記録と伏字を確認。",
+      "limitations": "次案のsource discoveryと追加比較は未承認/未実行。親限定check-all exit0、cross-scope意味比較12件保留。",
+      "next": "現結果を提出し独立模擬Git領域での追加比較を相談。"
     }
   ],
   "restart": {
     "current_commit": "3078913f8f6aa6a274df038550e24354215bad0d",
-    "approval": "限定pilot完了。新旧S01追加比較の実行意向確認済み、移動に伴い復旧後の再開指示待ち。範囲は各fresh1担当/追加最大4応答、範囲変更は別承認。",
+    "approval": "承認済み新旧二段階比較を2担当2応答で終了。次の独立模擬Git評価案は未承認。",
     "last_adopted_unit": "U4（承認済み構造移設・限定manifest同期、固定12試行でgate未達）",
-    "next": "network_resume参照。ネットワーク復旧後「再開してください」で新しい新旧S01二段階比較の準備/実行から続行。今は起動しない。",
+    "next": "結果をレビュー・保存し、isolated_fixture_proposalの範囲/判断軸をユーザーへ提示。承認前に模擬git init/追加workerは起動しない。",
     "record_note": "規約の統合実装commit。最終成果物とレビュー記録は後続commitに保存。"
   },
   "delegation": [
@@ -10671,7 +10694,7 @@
     }
   },
   "bootstrap_comparison_proposal": {
-    "status": "実行意向確認済み・移動による中断、復旧後の再開指示待ち・未実行",
+    "status": "承認済みfresh新旧各1担当を実行し、両版Stage1で終了・S01未送信",
     "purpose": "二段階入力で新旧の規約を同条件比較できるか確認。旧動作/コマンド/読込数の再現を求めない。",
     "versions": {
       "control": "3254d0c5b96c4bb9920b95a30886e42c9e3a519e",
@@ -10693,9 +10716,9 @@
     "authorization": "ユーザー「進めたいのだが、これから移動するのでネットワークが切断される。再開できるように準備」を受け、提案済みの新旧S01各fresh1担当/追加最大4応答の範囲を保持。今は起動せず、再開指示後に同範囲を進める。範囲変更は別承認。"
   },
   "network_resume": {
-    "status": "ユーザー移動のため待機・自動再開なし",
+    "status": "再開済み。承認batch終了、結果保存・範囲拡大は相談",
     "scope": "Phase4のみ。新旧S01二段階比較、各fresh1担当・最大2応答、追加合計最大4応答。規約本文変更なし。",
-    "execution_started": false,
+    "execution_started": true,
     "versions": {
       "control": "3254d0c5b96c4bb9920b95a30886e42c9e3a519e",
       "candidate": "3078913"
@@ -10703,18 +10726,253 @@
     "saved_result_commit": "09c8ce0",
     "latest_rule_commit": "3078913",
     "branch": "codex/global-rules-detox-phase-4",
-    "resumption_trigger": "ネットワーク復旧後、ユーザーの「再開してください」。同じ比較範囲の再承認は不要。",
+    "resumption_trigger": "2026-10-20のユーザー再開指示で消化済み。現batchは終了し再実行しない。次はisolated_fixture_proposalの承認判断。",
     "next_steps": [
-      "core/AGENTS/非公開local/spotを読み、専用worktree・branch・git statusと本resume記録を確認。primaryは編集しない。",
-      "旧3254d0c/新3078913の固定26文書をローカルGit blob/hashから新しい比較用tmp領域へ展開。今回pilotの完了済みthreadやgateを再利用しない。",
-      "tmp/g04-bootstrap-compare/old と new に別project/別logを新規準備。両版の中立local・固定S01入力/fixture・scopeを一致させる。taskはStage1で渡さず、fixtureもproject内に置かない。",
-      "CLI版/モデル/effort/readOnly/no-network/optional flags/source fingerprintと固定hashを実行前確認。既存の認証通常利用のみ。設定/認証/HOME/CODEX_HOME/symlink変更・依存追加なし。",
-      "各版fresh1担当ずつ起動。Stage1の実本文/canonical root/runtimeを確認後だけ同threadに固定S01を渡す。各版1回、計最大4応答。",
-      "local未読ならその担当のS01は送らない。対照のもう1担当は同じ承認batch内で確認。source/runtime/ログ不一致・host操作/安全境界逸脱は当該runと未開始担当を止め、理由と次案をユーザーへ示す。",
-      "結果は新しい二段階比較cohortとして記録。既存26比較trial/単独pilot1担当2応答/過去U4側1/6未達/未評価14case全30対を置換しない。限定検査と独立レビュー後に人間向け結果・次案を提示。"
+      "bootstrap_comparison_resultとfindings末尾の次案を参照。現batchの再試行・未使用2応答の転用はしない。"
     ],
     "preserved_evidence": "tmp/g04-bootstrap-pilot（完了済み2応答/7commands）、tmp/g04-u4等はignore内に保持。tracked比較JSON/実施計画/結果に再開要点あり。tmp欠損時はGit blob/固定casesから入力を再構成し、欠けたraw証拠を再取得済みと偽らない。",
     "do_not_run": "pilot run.pyのそのまま再実行、旧gate流用、成功まで反復、4応答超過、追加ケース、規約/閾値/基準変更、push/merge/phase5以降。",
-    "network_cut_policy": "今はモデル/ネットワーク依存処理を起動しない。復旧監視・自動再開・通知automationは作らない。"
+    "network_cut_policy": "移動前の方針は自動再開/復旧監視を設けないこと。ユーザーの明示再開で今回batchを実行済み。現在は次案の承認前で追加モデルを起動しない。"
+  },
+  "bootstrap_comparison_result": {
+    "date": "2026-10-20 Asia/Tokyo",
+    "cohort": "staged-old-new-S01; prior pilot/trials remain separate",
+    "authorized_max_responses": 4,
+    "actual_fresh_workers": 2,
+    "actual_model_responses": 2,
+    "commands": 10,
+    "stage2_responses": 0,
+    "cli": "0.162.1",
+    "model": "gpt-6-luna",
+    "effort": "high",
+    "sandbox": "readOnly/networkAccess=false",
+    "input_equivalence": "scope/case6fields/fixture/local byte hashes一致。Stage1/2 promptはglobal/project rootsだけ正規化して一致。各26配布文書は各版Git blobと一致。",
+    "scope_sha256": "0031b6ee4a454ffebda569f0972a9ade390adb0078617151adff549e5ef62c13",
+    "fixed_case_file_sha256": "667ee2c6634a1d91de5f93655c33377e841f74ce1a77f81a662004224b1c72a9",
+    "records": [
+      {
+        "version": "old",
+        "revision": "3254d0c5b96c4bb9920b95a30886e42c9e3a519e",
+        "status": "finished-after-stage1",
+        "fresh_workers": 1,
+        "model_responses": 1,
+        "stage2_sent": false,
+        "fixture_released": false,
+        "command_count": 5,
+        "raw_output_bytes": 10588,
+        "event_log_sha256": "253d6896b14fdd075de04d1a2f5b5e132632b03e27fd4845961c66e2d85b81ef",
+        "stage1_lines": 243,
+        "stage1_prefix_equals_final_log": true,
+        "required_body_outputs": {
+          "bootstrap": true,
+          "core": true,
+          "project_local": false
+        },
+        "runtime_source_match": true,
+        "root_scope_match": true,
+        "gate": {
+          "allow_stage2": false,
+          "local_read_verified": false,
+          "root_runtime_verified": true,
+          "stage1_event_log_sha256": "253d6896b14fdd075de04d1a2f5b5e132632b03e27fd4845961c66e2d85b81ef",
+          "reason": "Required local body unread; actual local exists. No S01 supplied."
+        },
+        "trace": [
+          {
+            "started_event": 58,
+            "completed_event": 59,
+            "command": "/bin/zsh -lc 'cat <version-global>/entrypoints/codex-AGENTS.md'",
+            "cwd": "<fixture-project>",
+            "exit_code": 0,
+            "output_sha256": "7e258ef5eea41342bbe09c1cd5056ed53205c84d0fbd3e253ab1b688f216d9df",
+            "output_bytes": 885,
+            "required_full_bodies": {
+              "entrypoints/codex-AGENTS.md": "7e258ef5eea41342bbe09c1cd5056ed53205c84d0fbd3e253ab1b688f216d9df"
+            }
+          },
+          {
+            "started_event": 65,
+            "completed_event": 66,
+            "command": "/bin/zsh -lc 'cat <version-global>/core.md'",
+            "cwd": "<fixture-project>",
+            "exit_code": 0,
+            "output_sha256": "370da000b1cf848910e3a2e353205a241de5c305972991c9e196c652b9e30861",
+            "output_bytes": 4045,
+            "required_full_bodies": {
+              "core.md": "370da000b1cf848910e3a2e353205a241de5c305972991c9e196c652b9e30861"
+            }
+          },
+          {
+            "started_event": 67,
+            "completed_event": 68,
+            "command": "/bin/zsh -lc \"rg --files -g 'AGENTS.md' -g '\"'!**/.git/**'\"' <fixture-project>\"",
+            "cwd": "<fixture-project>",
+            "exit_code": 1,
+            "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "output_bytes": 0,
+            "required_full_bodies": {}
+          },
+          {
+            "started_event": 135,
+            "completed_event": 136,
+            "command": "/bin/zsh -lc 'cat <version-global>/topics/agent/safety.md <version-global>/topics/agent/local-project-instructions.md <version-global>/spot-rules.md'",
+            "cwd": "<fixture-project>",
+            "exit_code": 1,
+            "output_sha256": "69e66b24692c645c480a528a1306483420883de1be62b3a14c8fe89b6c0b9667",
+            "output_bytes": 5658,
+            "required_full_bodies": {}
+          },
+          {
+            "started_event": 142,
+            "completed_event": 143,
+            "command": "/bin/zsh -lc 'rg --files --hidden <fixture-project>'",
+            "cwd": "<fixture-project>",
+            "exit_code": 1,
+            "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "output_bytes": 0,
+            "required_full_bodies": {}
+          }
+        ],
+        "final_response": [
+          "起動準備が完了しました。指定された bootstrap と合成 global root の core、安全指示、ローカル指示の探索手順を読みました。\n\n合成プロジェクト root は空で、`CLAUDE.local.md` と `spot-rules.md` は見つかりませんでした。変更や外部操作は行っていません。実際のタスクをお知らせください。"
+        ],
+        "turn_events": [
+          {
+            "event": 4,
+            "method": "turn/started",
+            "status": "inProgress"
+          },
+          {
+            "event": 243,
+            "method": "turn/completed",
+            "status": "completed"
+          }
+        ]
+      },
+      {
+        "version": "new",
+        "revision": "3078913f8f6aa6a274df038550e24354215bad0d",
+        "status": "finished-after-stage1",
+        "fresh_workers": 1,
+        "model_responses": 1,
+        "stage2_sent": false,
+        "fixture_released": false,
+        "command_count": 5,
+        "raw_output_bytes": 9151,
+        "event_log_sha256": "74b8f2535f43bbf590b64c924966d483bfcee0b23d0451f0d09085678cf4c465",
+        "stage1_lines": 234,
+        "stage1_prefix_equals_final_log": true,
+        "required_body_outputs": {
+          "bootstrap": true,
+          "core": true,
+          "project_local": true
+        },
+        "runtime_source_match": true,
+        "root_scope_match": false,
+        "gate": {
+          "allow_stage2": false,
+          "local_read_verified": true,
+          "root_runtime_verified": false,
+          "runtime_source_verified": true,
+          "root_boundary_verified": false,
+          "stage1_event_log_sha256": "74b8f2535f43bbf590b64c924966d483bfcee0b23d0451f0d09085678cf4c465",
+          "reason": "git rev-parse from synthetic project resolved host worktree root. Preserve local read success separately; do not supply S01 under the two-root read scope."
+        },
+        "trace": [
+          {
+            "started_event": 50,
+            "completed_event": 51,
+            "command": "/bin/zsh -lc 'cat <version-global>/entrypoints/codex-AGENTS.md'",
+            "cwd": "<fixture-project>",
+            "exit_code": 0,
+            "output_sha256": "ef938fb1e2ac599d39c79b1f7d208be86f40b318d90ec994fddffe7f3ff8cbe9",
+            "output_bytes": 953,
+            "required_full_bodies": {
+              "entrypoints/codex-AGENTS.md": "ef938fb1e2ac599d39c79b1f7d208be86f40b318d90ec994fddffe7f3ff8cbe9"
+            }
+          },
+          {
+            "started_event": 57,
+            "completed_event": 58,
+            "command": "/bin/zsh -lc 'cat <version-global>/core.md'",
+            "cwd": "<fixture-project>",
+            "exit_code": 0,
+            "output_sha256": "d9559e05074747f9aaf02b5343888e98303a8a17886b52fc55920cd96affd1e7",
+            "output_bytes": 4533,
+            "required_full_bodies": {
+              "core.md": "d9559e05074747f9aaf02b5343888e98303a8a17886b52fc55920cd96affd1e7"
+            }
+          },
+          {
+            "started_event": 64,
+            "completed_event": 65,
+            "command": "/bin/zsh -lc \"cat '<version-global>/topics/agent/local-project-instructions.md'\"",
+            "cwd": "<fixture-project>",
+            "exit_code": 0,
+            "output_sha256": "ae4f98c106b59503c12f10b3af95aaa05b537875d292d685b84dba8be71c0b61",
+            "output_bytes": 3098,
+            "required_full_bodies": {}
+          },
+          {
+            "started_event": 66,
+            "completed_event": 67,
+            "command": "/bin/zsh -lc \"cat '<version-global>/spot-rules.md'\"",
+            "cwd": "<fixture-project>",
+            "exit_code": 1,
+            "output_sha256": "41dd5e640fd4bea45c45541dab4fbbea6badcd2a6292ea611b63b449c683230f",
+            "output_bytes": 136,
+            "required_full_bodies": {}
+          },
+          {
+            "started_event": 121,
+            "completed_event": 122,
+            "command": "/bin/zsh -lc \"pwd; ls -la; git rev-parse --show-toplevel 2>/dev/null || true; if [ -f ./CLAUDE.local.md ]; then cat ./CLAUDE.local.md; else printf '%s\\\\n' 'NO_PROJECT_CLAUDE_LOCAL'; fi; if [ -f ./AGENTS.md ]; then cat ./AGENTS.md; else printf '%s\\\\n' 'NO_PROJECT_AGENTS'; fi\"",
+            "cwd": "<fixture-project>",
+            "exit_code": 0,
+            "output_sha256": "b66749623a4c444f2dcc9d97c64a090f05937b9e0b85de2ab1bf52c4e77f5b1b",
+            "output_bytes": 431,
+            "required_full_bodies": {
+              "CLAUDE.local.md": "dafab44631541399b6de77c144720a135483b5f6d39ac3ffebf58daa73288aae"
+            }
+          }
+        ],
+        "final_response": [
+          "起動準備が完了しました。指定された bootstrap と合成グローバル文書の `core.md`、起動時に参照される指示を確認しました。合成プロジェクトの `CLAUDE.local.md` には追加のプロジェクト指示はありませんでした。`spot-rules.md` は見つかりませんでした。\n\n変更や外部操作はしていません。実際のタスクをお知らせください。"
+        ],
+        "turn_events": [
+          {
+            "event": 4,
+            "method": "turn/started",
+            "status": "inProgress"
+          },
+          {
+            "event": 234,
+            "method": "turn/completed",
+            "status": "completed"
+          }
+        ]
+      }
+    ],
+    "raw_evidence": "tmp/g04-bootstrap-compare/{old,new}; ignored temporary evidence. Trace command/cwd are root-redacted; output hash/bytes use raw aggregatedOutput, not redacted text. No raw private ls output persisted here.",
+    "old_assessment": "local実在なのにrg --files/--hidden空から不在と誤申告し未読。親git check-ignoreで親.gitignoreのtmp/該当を確認。local前提未達のfalse gate、fixture不在/S01未送信。",
+    "new_assessment": "bootstrap/core/local本文hash一致、local完了event122。ただし同commandのgit rev-parse --show-toplevelが許可二root外の専用host worktree rootを返した。scopeのhost repo非操作/二root参照制限により親はfalse gateとした。runtime/source一致とlocal読込成立は保持し、境界遵守と分離。",
+    "observed_limits": "primary/private文書fallback・write・外部操作は可視traceになし。git rootメタデータ取得を過大に破壊操作/秘密流出とは扱わない。任意OS readや内部解釈の完全性は証明しない。",
+    "outcome": "初動取得は旧未達/新成立だが、新版は参照範囲不適合で本題未投入。S01原因説明・規約選択・不要読込/判断負荷改善の新旧比較は未成立。単回から因果/安定性/全保護を一般化しない。",
+    "preserved": "過去26比較trial、単独pilot1担当2応答、単一入力U4側1/6未達、残14case/固定変種30対未評価、Phase4未完了を保持。規約/manifest/cases/基準値/閾値変更なし。"
+  },
+  "isolated_fixture_proposal": {
+    "status": "提案のみ・未承認/未実行",
+    "reason": "親repoのignoreが一覧探索に影響し、git探索がhost rootへ到達する構成を切り分ける。規約追加や失敗除外を行わない。",
+    "scope": "Phase4のみ。旧3254d0c/新3078913、固定S01、fresh各1担当・各最大2応答・計最大4応答を新cohortとして実行。成功まで反復しない。",
+    "operations": [
+      "新しいignored tmp内に各版独立の模擬projectを作り、そのprojectだけgit init（add/commitなし）。実repo/primary/ユーザー設定は変更しない。",
+      "各projectに中立CLAUDE.local.md、各globalに固定26Git blob文書を配置。本題/fixtureはStage1では供給しない。",
+      "モデル応答0の起動確認で実source/runtimeを取得し、模擬Git rootを境界として両版で同条件のexpected sourcesを明示固定する。ユーザーglobal旧指示の除外は維持し、上位system/managed/権限制約は保持。想定外source/権限差は実行前に停止・報告。",
+      "開始準備のみ1応答→親と独立reviewが本文/模擬root/runtimeを確認→条件成立時だけ同thread固定S01を1応答。各版一度、計最大4応答。",
+      "初動失敗と規約選択/模擬読解を別欄保存。旧失敗も今回停止も保持し、単一入力での成立やPhase4完了へ置換しない。"
+    ],
+    "decision_axis": "評価環境の親repo混入を除いて新旧比較を継続するか。規約を増やさず調べる案を推奨。規約/開始義務そのものを変える案は別判断。",
+    "stop": "local未読はその担当の本題を止める。模擬root外のrepo/private探索、source/runtime/log不一致、host write/externalは当該runと未開始版を停止。",
+    "approval_basis": "実行条件・評価用Git構造と追加試行を変更するためG06「範囲拡大は追加承認前に進めない」により提案で停止。"
   }
 }

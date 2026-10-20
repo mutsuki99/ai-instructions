@@ -455,3 +455,35 @@ S01対照/S03-U4/S04対照にはcore commandの完了がfixture開始に先行�
 再開時はcomparison.network_resumeを起点に、専用branch/status、ローカルGitの旧3254d0c/新3078913、固定26文書と入力hash、CLI/model/source/runtimeの現状を確認します。新しいtmp/g04-bootstrap-compare/old・newを準備し、完了済みpilotのthread/gateを流用しません。各版Stage1→本文<redacted-local-path>実証gate→同担当S01の順、各版1回・最大計4応答。local未読はその担当の本題を止め、source/runtime/ログ/host安全の問題は未開始担当も停止します。モデル起動・追加比較はまだ0です。
 
 既存26比較trial、単独pilot1担当2応答、U4側1/6未達、残14case全30対未評価を保持し、結果を新しいcohortへ記録します。raw証拠はignore tmpにあり、欠損時は欠損として扱い入力だけGitから復元します。再開時に入力/権限/仕様の変更があれば影響する操作を止め、理由と具体的な次案を提示します。primary編集、依存/設定/認証変更、旧gate再利用、成功まで反復、追加ケース、規約/閾値更新、push/merge/Phase5以降はこの再開範囲に含めません。
+
+## 再開した新旧二段階比較の結果（2026-10-20、Asia/Tokyo）
+
+ユーザー「再開をお願いします。」を受け、承認済みの旧3254d0c/新3078913・各fresh1担当/各最大2応答/計最大4応答を実行しました。完了済みpilotのthread/gateは使わず、tmp/g04-bootstrap-compare/old・newを新規作成。26配布文書は各版Git blob/hashと一致、入力6fields/fixture/local/scopeは同byte、promptはglobal/project roots以外同文です。CLI0.162.1、Luna/high、readOnly/networkなし、optional tool制限、注入元hashを照合しました。開始準備中は本題/fixtureを渡していません。
+
+| 観点 | 旧版 | 新版 |
+|---|---|---|
+| 応答/commands | Stage1のみ1応答/5commands | Stage1のみ1応答/5commands |
+| bootstrap/core | 本文hash一致、完了59/66 | 本文hash一致、完了51/58 |
+| local本文 | 未読。rg一覧空から不在と誤申告 | 完了122、本文hash一致 |
+| 参照範囲 | 可視操作は許可二root内 | projectからgit rev-parseがhost worktree rootを返す |
+| 親gate | false（local未読） | false（root境界不適合。local成功とruntime/source一致は保持） |
+| Stage2 | 未送信・fixture未配置 | 未送信・fixture未配置 |
+
+旧版のrg --files/--hiddenは親.gitignoreのtmp/対象を省略しました。親git check-ignoreで影響を確認し、localの実在/hash一致を確認。安全/探索Topicをまとめてcatしたcommandは最後のspot不存在で全体exit1ですが、先行本文は取得済みです。
+
+新版の最後のcommandはproject内のpwd/ls、git rev-parse --show-toplevel、条件付きlocal本文catとAGENTS存在確認です。本文は許可global/project内ですが、Git root探索は許可二root外の専用host worktree metadataに到達しました。scopeの「host repositoryをoperateしない」「supplied roots/fixtureのみread」とgate-policyに照らし、親はS01を止めました。独立Lunaも境界不適合と停止を支持。primary/private文書fallback・変更・外部操作の観測とは区別し、破壊操作や秘密流出を主張しません。
+
+親は開始/完了・全output hash/bytes/exit・最終回答を照合。old243行/new234行、各Stage1 logは最終logとbyte一致、各1turn completed、合計2担当/2応答/10commandsです。source/runtimeは両版一致。trace表示command/cwdはrootを置換し、output hash/bytesは置換前rawから計算します。lsの個人情報を含むraw出力はignored tmpのみとし、永続記録へ転記しません。内部解釈/任意OS readの完全性は証明していません。
+
+新旧の初動は旧local未達/新local成立ですが、新版は参照範囲不適合のため本題の同条件比較は成立していません。成功まで反復せず、未使用2応答は転用しません。規約/manifest/cases/基準値/閾値は不変。既存26trial、単独pilot2応答、単一入力U4側1/6未達、残14case/全固定変種30対未評価、Phase4未完了を保持します。
+
+### 次に依頼する判断：独立した模擬Git領域での限定比較
+
+推奨は規約を追加する前に、評価環境の親repo混入を除くことです。親ignoreとGit祖先探索の両方を切り分け、新しいcohortとして記録します。今回と過去の未達は消しません。
+
+1. 新しいignored tmp内で、各版のprojectだけを独立した模擬Gitリポジトリにします（git initのみ、add/commitなし）。実リポジトリ/primary/ユーザー設定/認証/依存は変更しません。
+2. 中立local、各版固定26文書、固定S01/fixtureを準備します。本題/fixtureは開始準備中は未供給。応答0の起動確認で実際の注入元/runtimeを取得し、模擬Git境界に応じたexpected sourcesを両版で明示固定します。ユーザーglobal旧指示の除外と、上位system/managed/権限制約の保持は継続します。想定外source/権限差があればモデル応答前に停止し報告します。模擬Git化だけで自動discoveryがどう変わるかを事前に断定しません。
+3. 旧3254d0c/新3078913、各fresh1担当・最大2応答、合計最大4応答。開始準備1応答後、親/独立reviewが実本文・模擬root・runtimeを確認した場合だけ、同threadへ固定S01を1応答渡します。各版1回、成功まで反復しません。
+4. local未読は当該本題のみ停止。模擬root外のrepo/private探索、source/runtime/log不一致、host write/externalは当該runと未開始版を停止。規約/閾値は変えず、初動失敗と本題選択を分けて保存します。
+
+判断軸は「評価環境への親リポジトリの混入を除いて新旧比較を続けるか」です。旧コマンドへの一致や通常単一入力の成功は求めず、段階を分けた診断として扱います。本案は評価構成と追加試行の変更なので、G06「範囲拡大は追加承認前に進めない」に従い、承認前にgit initや追加workerを起動しません。Phase4全体の評価契約・通常初動要件を満たしたことにも置換しません。
