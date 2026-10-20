@@ -1,5 +1,5 @@
 {
-  "purpose": "Phase4の有限な追加境界4件を確認し、既存の採否・制約付き最終結果へ追補。過去証拠と旧acceptanceは履歴として保持。",
+  "purpose": "承認されたU4不採用を反映し、実装をU1〜U3へ揃えてPhase4最終受入へ提出。旧証拠・未達と保留を保持。",
   "versions": {
     "phase1": "0c15aa80fcaaf988d3a70bec386b0da5457e2d2d",
     "phase3": "d8491b337a971b678af00ce20c21d6ca35521bba",
@@ -7608,6 +7608,11 @@
           "stage": "追加境界4件の記録保存後",
           "exit": 0,
           "note": "cross-scope意味比較12件は保留。追加4応答で打ち切り、規約/固定casesは不変。"
+        },
+        {
+          "stage": "U4撤回とmanifest同期・3結果文書更新後",
+          "exit": 0,
+          "note": "current all11997/core1298。cross-scope12保留、ケース再試行なし。"
         }
       ],
       "verified_counts": {
@@ -7896,14 +7901,21 @@
       "effort": "medium",
       "scope": "A05参照範囲の指摘箇所のみ",
       "result": "3文書で本題成立と参照範囲不適合を分離し、root外read attempt/不存在エラー/外部本文取得なしを明記。指摘対応は十分、追加修正不要。"
+    },
+    {
+      "id": "SOL-PHASE4-U4-REJECTION-FINAL",
+      "reviewer": "staged_compare_final_review",
+      "model": "gpt-6.1-sol",
+      "effort": "medium",
+      "result": "必須所見なし。26配布文書のU3 byte一致、manifest全33項目/7削除null/12digest/元base維持、許可5files、現在と履歴、未達保持、privacy/diffを確認。"
     }
   ],
   "restart": {
     "current_commit": "3078913f8f6aa6a274df038550e24354215bad0d",
-    "approval": "6a1c7ba見直し案とR1〜R3はユーザー承認済み。最終結果の承認待ち。",
-    "last_adopted_unit": "U4（承認済み構造移設・限定manifest同期、固定12試行でgate未達）",
-    "next": "境界4件の確認と対応は終了。採用推奨U1〜U3/U4保留と、A04の評価不能・初動未達等の制約付き最終結果をユーザーが受け入れた時点でPhase4を閉じる。追加試行なし。",
-    "record_note": "規約の統合実装commit。最終成果物とレビュー記録は後続commitに保存。"
+    "approval": "U4不採用・撤回もユーザー承認済み。撤回後の最終結果受入待ち。",
+    "last_adopted_unit": "U1〜U3保持、U4不採用・撤回済み",
+    "next": "U4撤回を含む制約付き最終結果のユーザー受入のみ。追加実装/ケース試行/次フェーズ開始/取込/配布へ自動で進まない。",
+    "record_note": "current_commitは過去のU4実装履歴。現在の規約内容と採否はfinal_acceptanceが正本でU3と全文一致、最新保存commitはGit HEADで確認。"
   },
   "delegation": [
     {
@@ -12049,5 +12061,88 @@
     },
     "record_correction_rounds": 1,
     "further_trials_planned": false
+  },
+  "u4_rejection": {
+    "status": "U4撤回・manifest同期・限定検査・独立確認を完了",
+    "authorization": "ユーザー「OK. U4 不採用を承認します。次に進みましょう。」",
+    "scope": "coreのU4追加見出しと既存2bullet移設だけを撤回。U1/U2六置換とU3探索補足を保持。",
+    "target_rule_content_revision": "71aca13267be7e076d34f274c3ed96ee9177fd42",
+    "expected_core_sha256": "8f80e8708c988de86b3e5fd1d502fa18bce5db8a33edd0b66220fdc3c316f68e",
+    "manifest_policy": "元base/global33path/削除7null/既存意味比較保留を維持。current hashとglobal digestsだけ同期しpaired review等は変更しない。",
+    "new_case_model_responses": 0,
+    "phase_scope": "Phase4のみ。Phase5/6開始・取込・配布はしない。",
+    "actual_core_sha256": "8f80e8708c988de86b3e5fd1d502fa18bce5db8a33edd0b66220fdc3c316f68e",
+    "all_26_documents_match_target": true,
+    "manifest_global_files_count": 33,
+    "manifest_deleted_null_count": 7,
+    "manifest_relationship_count": 12,
+    "changed_relationship_ids": [
+      "quality-priority",
+      "local-project-instructions"
+    ],
+    "implementation_agent": "staged_compare_review / gpt-6-luna high",
+    "checks": {
+      "limited_check_all_exit": 0,
+      "log": "tmp/global-rules-detox-phase-4/u4-rejection-check-20261020.log",
+      "cross_scope_pending": 12,
+      "diff_check": "pass",
+      "current_token_counts_from_checker": {
+        "all": 11997,
+        "core": 1298
+      },
+      "fixed_cases_and_past_observations": "不変",
+      "scope": "core/manifestと既存3結果文書のみ"
+    },
+    "independent_review": {
+      "reviewer": "staged_compare_final_review",
+      "model": "gpt-6.1-sol",
+      "effort": "medium",
+      "result": "必須所見なし。26配布文書のU3 byte一致、manifest全33項目/7削除null/12digest/元base維持、許可5files、現在と履歴、未達保持、privacy/diffを確認。"
+    }
+  },
+  "final_acceptance": {
+    "status": "Phase4内の承認済み作業を終了・制約付き最終結果のユーザー受入待ち",
+    "current_rule_content_equivalent_to": "71aca13267be7e076d34f274c3ed96ee9177fd42",
+    "decisions": {
+      "U1": "採用推奨・実装保持",
+      "U2": "採用推奨・実装保持",
+      "U3": "採用推奨・実装保持",
+      "U4": "不採用承認済み・見出しと移設だけ撤回済み"
+    },
+    "implementation_matches_recommended_subset": true,
+    "static_tokens": {
+      "all": 11997,
+      "core": 1298,
+      "CLI_plus_core": 1573,
+      "delta_from_U4": -11,
+      "delta_from_old_control": 187,
+      "method": "全26文書のU3 byte一致と既存同tokenizer計測を再利用。限定checkerでもall11997/core1298を実測照合。baseline/閾値更新なし。"
+    },
+    "evidence_reuse": "撤回後は直前の境界4件で評価したU3版と26文書全文一致。再試行は不要で実施しない。",
+    "in_phase_remaining": [
+      "制約付き最終結果のユーザー受入"
+    ],
+    "preserved_limits": [
+      "local初動未達",
+      "A04一連判断は入力不足で評価不能",
+      "A05不存在host-home pathへの範囲外read attempt",
+      "実行時の因果的改善/安定性未認定",
+      "残10case ID未試行・全固定変種30対未実施",
+      "既存template意味比較12件/R49受皿未確定"
+    ],
+    "not_authorized_here": "次フェーズ開始/一括取り込み/公開/配布。U4採否は確定済みで次フェーズの未決にしない。",
+    "checks": {
+      "limited_check_all_exit": 0,
+      "log": "tmp/global-rules-detox-phase-4/u4-rejection-check-20261020.log",
+      "cross_scope_pending": 12,
+      "diff_check": "pass",
+      "current_token_counts_from_checker": {
+        "all": 11997,
+        "core": 1298
+      },
+      "fixed_cases_and_past_observations": "不変",
+      "scope": "core/manifestと既存3結果文書のみ"
+    },
+    "independent_review": "必須所見なし"
   }
 }
