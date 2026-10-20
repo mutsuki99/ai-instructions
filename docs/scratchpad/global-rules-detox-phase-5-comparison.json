@@ -1,6 +1,6 @@
 {
   "phase": "phase5-proposal",
-  "status": "implementation_check_and_static_reviews_passed_user_result_approval_pending",
+  "status": "complete_within_user_approved_phase5_scope",
   "purpose": "常駐・初動の不要読込/判断/手順を減らし、P01-P14と日本語優先を必要時点まで維持する。",
   "scope": {
     "editable_outputs": [
@@ -950,19 +950,18 @@
     "project-template semantic comparison remains deferred: 12 relationships pending, including R49 receiving-side status as previously recorded"
   ],
   "restart_point": {
-    "target_revision": "3cea34b40d1c80e80b829cb5a39724da1e867a64",
-    "approval_stage": "implementation, formal check, ordinary review, final independent static review, and sync-contract item-level follow-up complete; user result approval pending",
-    "last_adopted_unit": "Phase 5 approved six-file rule and policy synchronization unit plus the two outcome records",
-    "next": "User reviews and approves the recorded results.",
-    "submission_commit": "Planned to contain the implementation and these records; omit its self-referential hash.",
-    "current_record": "Proposal-stage check evidence remains historical. Implementation check, review findings, and manual sync-contract item review are recorded separately.",
+    "target_revision": "ec0e19ca861e9153365358fc4c52561d8ba1c095",
+    "approval_stage": "user final approval received; Phase 5 complete within approved scope",
+    "last_adopted_unit": "Phase 5 six-file rule/policy change and both final outcome records",
+    "next": "No remaining Phase 5 action within the approved scope.",
+    "current_record": "User approved the final results at the recorded commit, including the disclosed dynamic-evaluation and project-template limits.",
     "not_performed": [
       "merge",
       "push",
       "distribution",
       "Phase 6"
     ],
-    "stop_reason": "Await user approval of the results; do not merge, push, distribute, or start Phase 6 before approval."
+    "stop_reason": "This approval completes the bounded Phase 5 task only. Further incorporation, publication, or Phase 6 work was not authorized or performed."
   },
   "current_clause_disposition": {
     "core": [
@@ -1335,8 +1334,7 @@
       "individual_checks": "All retain entries and patterns matched; CLAUDE.local update matched core; Codex branch entry was absent; commit-message replacement matched its declared workflow entry; topic local-instructions text matched the topic file; ordered_markers matched the approved order.",
       "evidence_source": "<redacted-local-path>#policy_and_manifest_diff.must_include_changes.manual_item_level_review",
       "approved_sync_contract": "confirmed by manual item-level review"
-    },
-    "unresolved_follow_up": "Resolve and record why the check report says matches_approved_sync_contract=false and identify the individual diff(s); do not claim this auxiliary comparison passed until supported."
+    }
   },
   "boundary_evaluation_result": {
     "status": "unevaluable_before_invocation",
@@ -1377,10 +1375,34 @@
     "check_result": "The reviewer deferred to the assigned checker; the formal post-implementation check is recorded separately above."
   },
   "post_implementation_check_followup": {
-    "status": "resolved",
+    "status": "resolved_by_manual_item_level_pass",
     "automated_flag": "matches_approved_sync_contract=false",
     "manual_result": "pass",
     "meaning": "The false value came from the aggregate comparison’s action-category limitation; item-level comparison confirmed every approved must_include and ordered_markers change. No actual policy diff mismatch.",
     "evidence_source": "<redacted-local-path>#policy_and_manifest_diff.must_include_changes"
+  },
+  "final_acceptance": {
+    "status": "approved",
+    "user_confirmation": "OK.承認します。",
+    "approved_commit": "ec0e19ca861e9153365358fc4c52561d8ba1c095",
+    "approved_scope": "Complete the bounded Phase 5 instruction-overload reduction while preserving known P01-P14 and Japanese-language protection entrances.",
+    "decision": "Phase 5 is complete within the approved scope.",
+    "accepted_evidence": {
+      "formal_check_exit_code": 0,
+      "final_independent_review": "no mandatory findings",
+      "static_proposal_alignment": "four distribution file hashes and measured token values match the approved proposal",
+      "sync_contract_audit": "automated aggregate flag false; assigned checker completed item-level review with pass and found no actual mismatch"
+    },
+    "accepted_limits": {
+      "dynamic_boundary_cases": "B1-B4 old/new slots unevaluable before invocation; eight slots counted, zero model responses, zero retries, zero repair slots used",
+      "runtime_effect_and_dynamic_protection": "unverified; accepted as a stated limitation, not a pending Phase 5 task",
+      "project_template": "12 semantic relationships remain deferred, including R49 receiving-side status; no investigation was part of this approval"
+    },
+    "not_authorized_or_performed": [
+      "merge",
+      "push",
+      "distribution",
+      "Phase 6"
+    ]
   }
 }
