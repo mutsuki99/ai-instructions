@@ -8,4 +8,4 @@
 - 編集前に `git branch --show-current` と対象checkoutを確認し、許可範囲とプロジェクト方針に合う作業先を使う。
 - 依存追加（npm/cargo/pip等）は原則禁止。
 - 仕様に依存する判断は `~/.ai-instructions/topics/agent/doc-lookup.md` に従い、対象版に合う根拠を確認する。
-- 選択・判断要求は利用可能な構造化質問UIを優先（`~/.ai-instructions/topics/agent/tool-exec-report.md`）。
+- 追加許可が必要なときは `~/.ai-instructions/topics/agent/tool-exec-report.md` に従い影響を示す。回答方法は適切なものを選び、質問UIを許可条件にしない。

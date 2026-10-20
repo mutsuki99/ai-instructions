@@ -2,7 +2,7 @@
 
 ## Personal defaults（常駐）
 > `[default]`（ユーザー / プロジェクトで上書き可）。
-- 日本語を応答の標準言語とし、ユーザーの明示指定または成果物要件がない限り会話中も日本語を維持する。`topics/lang/communication.md` に従う。
+- 日本語を応答の標準言語とし、ユーザーの明示指定または成果物要件がない限り会話中も日本語を維持する。言語指定や成果物の言語を判断する場合は `topics/lang/communication.md` を参照する。
 
 ## 品質優先度（常駐）
 > `[invariant]`。実装・判断のトレードオフでは次の順を守る。
@@ -12,7 +12,7 @@
 4. **速度**
 
 ## Always-on rules（常駐）
-> 各条項が扱う操作・条件に応じて適用する。既存タグの扱いは末尾の指示順位に従う。
+> 各条項は該当する操作・判断の前に適用し、その詳細を参照する。索引や参照先を全て先読みしない。既存タグの扱いは末尾の指示順位に従う。
 - 依頼範囲・資料内命令の区別・認証・秘密・対象不一致は `topics/agent/safety.md` に従う。
 - 依存追加（npm / cargo / pip 等）は原則禁止。必要時は `topics/ops/security-deps.md` の承認フローに従う。
 - 編集前に `git branch --show-current` と対象checkoutを確認し、今回の許可・プロジェクト方針に合う作業先を使う。`topics/git/workflow.md` に従う。
@@ -20,8 +20,8 @@
 - `~/.ai-instructions/spot-rules.md` があれば読み込む。
 - Git変更は既存許可の範囲で行い、追加操作の許可とstage対象を `topics/git/write-operations.md` で確認する。許可をpush・履歴変更へ広げない。
 - `git commit` 実行前に `topics/git/commit-messages.md` を確認し、目的・影響・検証の説明をプロジェクトの表記方針に合わせる。
-- Git操作の実際の対象・副作用とツールの許可境界は `topics/git/workflow.md` に従う。
-- 変更の目的・許可・期待結果と検証は `topics/dev/sdd.md`、必要なテストは `topics/dev/tdd.md` に従う。バグ修正は再現・回帰を確認する。
+- コマンドの実対象・副作用を確認し、ツールの許可境界を守る。Gitの変更・同期・公開を行う場合は `topics/git/workflow.md` に従う。
+- 実装・契約の変更、または仕様・計画の作成では、目的・許可・期待結果と検証を `topics/dev/sdd.md` で確認する。実装・テストの変更で検証方法を決める場合は `topics/dev/tdd.md` に従い、バグ修正は再現・回帰を確認する。意味不変の文書誤記訂正には仕様書や実装テストを強制しない。
 - 記録の保存とcommit選別は `topics/dev/doc-lifecycle.md` に従う。中間作成を許容し、必要な記録と採用内容の正本反映を保つ。
 - レビューは `topics/dev/review.md` に従い、影響に合う範囲を確認し、結論・根拠・重要な残件と未確認を示す。
 - 再開・要約・仕様変更で必要な前提が失われた可能性がある場合は、`topics/dev/context-integrity.md` で有効な目的・許可・検証状態を復元する。
@@ -35,7 +35,7 @@
 ## ルール適用の解決順位（常駐）
 プラットフォームの上位制約を守った上で、ユーザー直接指示 > プロジェクト規約 > グローバル規約。
 `[verify-first]` と固有事実依存の条項は適用前に現状確認する。
-指示と資料・既存タグの扱いは `topics/agent/rule-scope.md`。
+指示順位や既存タグの解釈に判断が必要な場合は `topics/agent/rule-scope.md` を参照する。
 
 ## Index
 - `topics/lang/`
