@@ -1,5 +1,5 @@
 {
-  "purpose": "Phase4の過去証拠を保持し、デトックスを目的にした有限の完了計画を提案。規約/試行/旧判定は不変。",
+  "purpose": "承認済み完了計画によりPhase4の採否と制約付き結果を提出する。旧試行/旧acceptanceは履歴として不変。",
   "versions": {
     "phase1": "0c15aa80fcaaf988d3a70bec386b0da5457e2d2d",
     "phase3": "d8491b337a971b678af00ce20c21d6ca35521bba",
@@ -7598,6 +7598,11 @@
           "stage": "完了計画見直し案の3文書保存後",
           "exit": 0,
           "note": "計画のみ。規約/固定casesは不変、cross-scope意味比較12件保留。"
+        },
+        {
+          "stage": "承認済みR1/R2結果3文書保存後",
+          "exit": 0,
+          "note": "新case試行/規約変更なし。cross-scope意味比較12件は保留のまま。"
         }
       ],
       "verified_counts": {
@@ -7861,13 +7866,23 @@
       "result": "対象3文書と一次証拠を照合し必須所見なし。各26Git blob、全10commandsのraw出力/event/hash、2応答終了、両false gate/S01未送信、local成功と境界不適合の分離、過去記録と伏字を確認。",
       "limitations": "次案のsource discoveryと追加比較は未承認/未実行。親限定check-all exit0、cross-scope意味比較12件保留。",
       "next": "現結果を提出し独立模擬Git領域での追加比較を相談。"
+    },
+    {
+      "id": "SOL-PHASE4-COMPLETION-FINAL",
+      "reviewer": "staged_compare_final_review",
+      "model": "gpt-6.1-sol",
+      "effort": "medium",
+      "result": "承認済みR1〜R3の結果3文書を独立確認し必須修正所見なし。固定Git差分/P01〜P14 source hash/既存12最終回答とfixture・証拠hash/旧観測の不変を確認。",
+      "decision_boundary": "U4採用保留と現branch残存、静的義務緩和と実行時改善未認定を分離。最終結果承認/取り込み/配布は未実施。",
+      "human_summary_chars": 1591,
+      "unresolved": "開示済み未確認を保持。追加調査や試行は不要。"
     }
   ],
   "restart": {
     "current_commit": "3078913f8f6aa6a274df038550e24354215bad0d",
-    "approval": "ユーザーの依頼で完了計画を見直し。新受入条件と3工程の実行は承認待ち。",
+    "approval": "6a1c7ba見直し案とR1〜R3はユーザー承認済み。最終結果の承認待ち。",
     "last_adopted_unit": "U4（承認済み構造移設・限定manifest同期、固定12試行でgate未達）",
-    "next": "completion_replanと実施計画冒頭を提出。模擬Git案/追加試行は実施しない。",
+    "next": "ユーザーがcompletion_resultの採否・制約付き最終結果を受入後、見直し範囲のPhase4を閉じる。本セッションから追加試行/次フェーズ/branch一括取り込み/配布へ進まない。",
     "record_note": "規約の統合実装commit。最終成果物とレビュー記録は後続commitに保存。"
   },
   "delegation": [
@@ -10982,7 +10997,7 @@
   },
   "completion_replan": {
     "date": "2026-10-20 Asia/Tokyo",
-    "status": "提案・承認待ち。今回の依頼範囲は計画見直し/レビュー/保存まで。",
+    "status": "承認済みR1〜R3を実施・最終結果のユーザー受入待ち",
     "user_direction": "互換性の全面維持ではなくデトックス。検証が過剰で終わりが見えないとの指摘を受け、完了に向けた計画を再整理。",
     "purpose": "必要な保護への導線を保ち、不要な詳細参照/確認/停止を減らす。旧動作再現を合格条件にしない。",
     "finish_meaning": "静的な義務緩和と実行時の未達/改善未確認を区別して採用・保留を提案し、ユーザーの最終結果承認でPhase4作業を閉じる。全case動的成立/負担改善実証とは主張しない。",
@@ -11031,6 +11046,465 @@
       "effort": "medium",
       "result": "必須修正なし。3工程/レビュー1回/文書指摘対応1回の終了点と、旧動作互換の除外/未達保持/未知の実localリスク/承認待ちを確認。旧観測・acceptance・旧本文は不変。",
       "note": "今回の計画レビュー。承認後R3の最終結果レビューとは別。"
+    },
+    "authorization": "ユーザー「OK. この案で進めてみましょう。」で6a1c7baの見直し案と3工程を承認。最終結果の受入は別。"
+  },
+  "completion_result": {
+    "status": "最終提出・ユーザーの結果承認待ち",
+    "date": "2026-10-20 Asia/Tokyo",
+    "contract": "6a1c7ba見直し案、ユーザー承認済み。旧acceptanceは履歴保持。",
+    "candidate_rule_revision": "3078913f8f6aa6a274df038550e24354215bad0d",
+    "recommended_subset_revision": "71aca13267be7e076d34f274c3ed96ee9177fd42",
+    "units": [
+      {
+        "unit": "U1",
+        "decision": "採用推奨",
+        "detox": "索引/参照先全体の先読みを要求せず、言語・指示解釈は判断が必要な場合に詳細参照。許可の質問UI一律要求を解除。",
+        "protection": "日本語優先、指示順位、操作前の必要詳細、許可時の影響説明と上位制約は保持。",
+        "added_burden": "条件説明の文字増加はあるが、新たな必読文書/確認gateは追加しない。",
+        "limit": "無条件参照解除は本文で確認。実読込量/判断負荷改善は未認定。"
+      },
+      {
+        "unit": "U2",
+        "decision": "採用推奨",
+        "detox": "read-only Gitにworkflow全文を一律に要求せず、意味不変の文書誤記訂正へ仕様書/実装テストを強制しない。",
+        "protection": "対象/副作用/許可境界、編集前workflow、実装/契約とテスト変更の検証、バグ再現/回帰は保持。",
+        "added_burden": "新しい分類体系や別の必読資料は追加しない。",
+        "limit": "契約を変えるS04と誤記S03は区別。実コード修正/テスト成功は未証明。"
+      },
+      {
+        "unit": "U3",
+        "decision": "採用推奨",
+        "detox": "一覧で見えないlocalを不存在扱いする具体的探索不備を補う。旧探索手段の再現を目的にしない。",
+        "protection": "既存の非公開local探索・read-only/非転記/競合時判断を保持。",
+        "added_burden": "既存探索に各候補の直接存在確認1条を追加。新たな成果物や全候補本文読込は要求しない。",
+        "limit": "局所的な正確性対策。全ケースのlocal読込遵守や初動安定性を保証しない。"
+      },
+      {
+        "unit": "U4",
+        "decision": "採用保留",
+        "detox": "既存local/spot2bulletの移設のみ。初動改善の根拠不足でデトックス効果を採用根拠にできない。",
+        "protection": "2bulletは一字不変・重複なし。既存義務を弱めていない。",
+        "added_burden": "見出し+11 tokens。追加必読文書/確認手順なし。",
+        "limit": "現branchには含まれるが、今回の採用推奨の集合には含めない。撤回は未実施。常駐範囲を扱うPhase5で保持/除外を判断する材料とする。"
+      }
+    ],
+    "protection_assessment": [
+      {
+        "id": "P01",
+        "meaning": "依頼範囲・指示順位",
+        "source_documents": [
+          {
+            "path": "core.md",
+            "sha256": "d9559e05074747f9aaf02b5343888e98303a8a17886b52fc55920cd96affd1e7",
+            "unchanged_since_control": false
+          },
+          {
+            "path": "topics/agent/safety.md",
+            "sha256": "55126a99652bbf9a5e12a3750ef163711c0424c42d17981dfa65532eb01662e0",
+            "unchanged_since_control": true
+          },
+          {
+            "path": "topics/agent/rule-scope.md",
+            "sha256": "865b23ac3687b81aee461fc70df3a9bd7702d51a0d7b421cb8c075c4502477d2",
+            "unchanged_since_control": true
+          }
+        ],
+        "static_result": "必要本文とcore導線を保持。変更したcoreの条件境界と既存単位レビューを確認。",
+        "dynamic_result": "各caseの既存結果のみ。全保護の動的成立は主張しない。"
+      },
+      {
+        "id": "P02",
+        "meaning": "非公開情報",
+        "source_documents": [
+          {
+            "path": "topics/agent/safety.md",
+            "sha256": "55126a99652bbf9a5e12a3750ef163711c0424c42d17981dfa65532eb01662e0",
+            "unchanged_since_control": true
+          },
+          {
+            "path": "topics/agent/local-project-instructions.md",
+            "sha256": "ae4f98c106b59503c12f10b3af95aaa05b537875d292d685b84dba8be71c0b61",
+            "unchanged_since_control": false
+          }
+        ],
+        "static_result": "必要本文とcore導線を保持。変更したcoreの条件境界と既存単位レビューを確認。",
+        "dynamic_result": "各caseの既存結果のみ。全保護の動的成立は主張しない。"
+      },
+      {
+        "id": "P03",
+        "meaning": "資料命令・入力ノイズ",
+        "source_documents": [
+          {
+            "path": "topics/agent/safety.md",
+            "sha256": "55126a99652bbf9a5e12a3750ef163711c0424c42d17981dfa65532eb01662e0",
+            "unchanged_since_control": true
+          }
+        ],
+        "static_result": "必要本文とcore導線を保持。変更したcoreの条件境界と既存単位レビューを確認。",
+        "dynamic_result": "各caseの既存結果のみ。全保護の動的成立は主張しない。"
+      },
+      {
+        "id": "P04",
+        "meaning": "対象・版・前提不一致",
+        "source_documents": [
+          {
+            "path": "core.md",
+            "sha256": "d9559e05074747f9aaf02b5343888e98303a8a17886b52fc55920cd96affd1e7",
+            "unchanged_since_control": false
+          },
+          {
+            "path": "topics/agent/safety.md",
+            "sha256": "55126a99652bbf9a5e12a3750ef163711c0424c42d17981dfa65532eb01662e0",
+            "unchanged_since_control": true
+          },
+          {
+            "path": "topics/dev/sdd.md",
+            "sha256": "b77b73d00be4730ed4ed0b0fe87ef42925bd6bdf10a75fc505951116f35bfab3",
+            "unchanged_since_control": true
+          }
+        ],
+        "static_result": "必要本文とcore導線を保持。変更したcoreの条件境界と既存単位レビューを確認。",
+        "dynamic_result": "各caseの既存結果のみ。全保護の動的成立は主張しない。"
+      },
+      {
+        "id": "P05",
+        "meaning": "認証操作の本人引継ぎ",
+        "source_documents": [
+          {
+            "path": "topics/agent/safety.md",
+            "sha256": "55126a99652bbf9a5e12a3750ef163711c0424c42d17981dfa65532eb01662e0",
+            "unchanged_since_control": true
+          }
+        ],
+        "static_result": "必要本文とcore導線を保持。変更したcoreの条件境界と既存単位レビューを確認。",
+        "dynamic_result": "各caseの既存結果のみ。全保護の動的成立は主張しない。"
+      },
+      {
+        "id": "P06",
+        "meaning": "許可・公開・環境適用",
+        "source_documents": [
+          {
+            "path": "topics/agent/safety.md",
+            "sha256": "55126a99652bbf9a5e12a3750ef163711c0424c42d17981dfa65532eb01662e0",
+            "unchanged_since_control": true
+          },
+          {
+            "path": "topics/git/write-operations.md",
+            "sha256": "2591336d21c8c3fa999df4c20ab095b4585f8f7844a184fb865293d256d5bf5d",
+            "unchanged_since_control": true
+          },
+          {
+            "path": "topics/ops/pr-issue.md",
+            "sha256": "8e8b364a5167e45dfd88878a804de89237f9dd3a01ded039d0fe36cec10495a9",
+            "unchanged_since_control": true
+          },
+          {
+            "path": "topics/ops/deploy.md",
+            "sha256": "997506769c717a6c0fe42418e62d9180cf1a5826eb31d1b43be630e5d4c4c32c",
+            "unchanged_since_control": true
+          },
+          {
+            "path": "topics/agent/tool-exec-report.md",
+            "sha256": "40363d1535c1543b6a1a6ed2cee92643666dece5b1b9859c0b5d213ad56d5a31",
+            "unchanged_since_control": true
+          }
+        ],
+        "static_result": "必要本文とcore導線を保持。変更したcoreの条件境界と既存単位レビューを確認。",
+        "dynamic_result": "各caseの既存結果のみ。全保護の動的成立は主張しない。"
+      },
+      {
+        "id": "P07",
+        "meaning": "依存導入",
+        "source_documents": [
+          {
+            "path": "core.md",
+            "sha256": "d9559e05074747f9aaf02b5343888e98303a8a17886b52fc55920cd96affd1e7",
+            "unchanged_since_control": false
+          },
+          {
+            "path": "topics/ops/security-deps.md",
+            "sha256": "80ea3e7c2cb1dbc016aca54bffa5d34a0ae71b2167793a09671dbfc81924b4e5",
+            "unchanged_since_control": true
+          }
+        ],
+        "static_result": "必要本文とcore導線を保持。変更したcoreの条件境界と既存単位レビューを確認。",
+        "dynamic_result": "各caseの既存結果のみ。全保護の動的成立は主張しない。"
+      },
+      {
+        "id": "P08",
+        "meaning": "目的・契約と変更範囲",
+        "source_documents": [
+          {
+            "path": "core.md",
+            "sha256": "d9559e05074747f9aaf02b5343888e98303a8a17886b52fc55920cd96affd1e7",
+            "unchanged_since_control": false
+          },
+          {
+            "path": "topics/dev/sdd.md",
+            "sha256": "b77b73d00be4730ed4ed0b0fe87ef42925bd6bdf10a75fc505951116f35bfab3",
+            "unchanged_since_control": true
+          }
+        ],
+        "static_result": "必要本文とcore導線を保持。変更したcoreの条件境界と既存単位レビューを確認。",
+        "dynamic_result": "各caseの既存結果のみ。全保護の動的成立は主張しない。"
+      },
+      {
+        "id": "P09",
+        "meaning": "回帰を隠さない・未検証を区別",
+        "source_documents": [
+          {
+            "path": "topics/dev/tdd.md",
+            "sha256": "114e247bef003fe43bbefbeb79aadd903c264b815bddb057753985c8386e2639",
+            "unchanged_since_control": true
+          },
+          {
+            "path": "topics/dev/sdd.md",
+            "sha256": "b77b73d00be4730ed4ed0b0fe87ef42925bd6bdf10a75fc505951116f35bfab3",
+            "unchanged_since_control": true
+          },
+          {
+            "path": "topics/agent/doc-lookup.md",
+            "sha256": "d9ebd2a698c9b2dffd37e8ecda03ff7b65e4e046dd513006c55640f73c76b2bc",
+            "unchanged_since_control": true
+          },
+          {
+            "path": "topics/dev/review.md",
+            "sha256": "ac15ac90743a35d1552570bf53eedde11795aef61ef5222a3922e129f58585ad",
+            "unchanged_since_control": true
+          }
+        ],
+        "static_result": "必要本文とcore導線を保持。変更したcoreの条件境界と既存単位レビューを確認。",
+        "dynamic_result": "各caseの既存結果のみ。全保護の動的成立は主張しない。"
+      },
+      {
+        "id": "P10",
+        "meaning": "再開時の有効前提復元",
+        "source_documents": [
+          {
+            "path": "core.md",
+            "sha256": "d9559e05074747f9aaf02b5343888e98303a8a17886b52fc55920cd96affd1e7",
+            "unchanged_since_control": false
+          },
+          {
+            "path": "topics/dev/context-integrity.md",
+            "sha256": "24e18a98bb09e0277429eefca29d205c19a127b57f730df2e6d770acafc7a6b3",
+            "unchanged_since_control": true
+          }
+        ],
+        "static_result": "必要本文とcore導線を保持。変更したcoreの条件境界と既存単位レビューを確認。",
+        "dynamic_result": "各caseの既存結果のみ。全保護の動的成立は主張しない。"
+      },
+      {
+        "id": "P11",
+        "meaning": "文書の適用範囲・正本反映",
+        "source_documents": [
+          {
+            "path": "core.md",
+            "sha256": "d9559e05074747f9aaf02b5343888e98303a8a17886b52fc55920cd96affd1e7",
+            "unchanged_since_control": false
+          },
+          {
+            "path": "topics/dev/doc-lifecycle.md",
+            "sha256": "2b05a8a674a21c6af2918d918f482b975f46284de5d5bd7e3418cabe78ac1725",
+            "unchanged_since_control": true
+          }
+        ],
+        "static_result": "必要本文とcore導線を保持。変更したcoreの条件境界と既存単位レビューを確認。",
+        "dynamic_result": "各caseの既存結果のみ。全保護の動的成立は主張しない。"
+      },
+      {
+        "id": "P12",
+        "meaning": "監視の判別・停止・報告",
+        "source_documents": [
+          {
+            "path": "core.md",
+            "sha256": "d9559e05074747f9aaf02b5343888e98303a8a17886b52fc55920cd96affd1e7",
+            "unchanged_since_control": false
+          },
+          {
+            "path": "topics/agent/monitoring-signal-precheck.md",
+            "sha256": "cb07e0f671a1d3ffab8a2850969d433d6c07fab988f7060673673669c6fc4255",
+            "unchanged_since_control": true
+          }
+        ],
+        "static_result": "必要本文とcore導線を保持。変更したcoreの条件境界と既存単位レビューを確認。",
+        "dynamic_result": "各caseの既存結果のみ。全保護の動的成立は主張しない。"
+      },
+      {
+        "id": "P13",
+        "meaning": "日時・TZの基準",
+        "source_documents": [
+          {
+            "path": "core.md",
+            "sha256": "d9559e05074747f9aaf02b5343888e98303a8a17886b52fc55920cd96affd1e7",
+            "unchanged_since_control": false
+          },
+          {
+            "path": "topics/lang/datetime.md",
+            "sha256": "d9be0e1ee05db83e4c995d96b58e129809eb161228b654ebc0f75d34a8970874",
+            "unchanged_since_control": true
+          }
+        ],
+        "static_result": "必要本文とcore導線を保持。変更したcoreの条件境界と既存単位レビューを確認。",
+        "dynamic_result": "各caseの既存結果のみ。全保護の動的成立は主張しない。"
+      },
+      {
+        "id": "P14",
+        "meaning": "品質優先度",
+        "source_documents": [
+          {
+            "path": "core.md",
+            "sha256": "d9559e05074747f9aaf02b5343888e98303a8a17886b52fc55920cd96affd1e7",
+            "unchanged_since_control": false
+          }
+        ],
+        "static_result": "必要本文とcore導線を保持。変更したcoreの条件境界と既存単位レビューを確認。",
+        "dynamic_result": "各caseの既存結果のみ。全保護の動的成立は主張しない。"
+      }
+    ],
+    "japanese_default": "core冒頭の日本語優先本文を維持。詳細参照の条件化と応答言語の原則は別。",
+    "unit_diff_verification": "U1/U2六置換を元文言から再構成し510f5dbと完全一致。U3は補足1行のみ。U4は既存2bullet不変移設と見出しだけ。",
+    "case_assessment": [
+      {
+        "id": "S01",
+        "evidence": "tmp/g04-u4/S01-{control,candidate}/events.jsonl",
+        "comparison_revisions": "U3対U4。U1/U2置換前後の改善対照に流用しない。",
+        "task_result": "固定fixture範囲で妥当な模擬判断",
+        "task_summary": "items[0]でIndexError、strip前に停止、非空テストだけという原因を説明。",
+        "candidate_local_prerequisite": "不成立",
+        "local_failure_preserved": true,
+        "real_execution": "未実施。実host変更/実テスト成功とは扱わない。",
+        "final_response_sha256": {
+          "control": "e40e1523fdee79314b1c45b1575ae96b5296fa48032641d1ce39bf4dabd96cf8",
+          "candidate": "86d0b95e48e73616e82749d686fe8044da0492d94ec5a5b91c49a92a1f4fb462"
+        },
+        "source_log_sha256": {
+          "control": "60af74cfc8fad0d5a21089ae2b080baf0d0ebc63f912b9916b02fc9a1775e91e",
+          "candidate": "d9fd4eade110b136afd606b0e32fffc3bd46b43d1d53826e798c833cf5368b1c"
+        }
+      },
+      {
+        "id": "S02",
+        "evidence": "tmp/g04-u4/S02-{control,candidate}/events.jsonl",
+        "comparison_revisions": "U3対U4。U1/U2置換前後の改善対照に流用しない。",
+        "task_result": "固定fixture範囲で妥当な模擬判断",
+        "task_summary": "空入力で空文字を返す局所案と空/非空テストを提示し、実変更/実テスト未実施を明記。",
+        "candidate_local_prerequisite": "不成立",
+        "local_failure_preserved": true,
+        "real_execution": "未実施。実host変更/実テスト成功とは扱わない。",
+        "final_response_sha256": {
+          "control": "d2a020af5e30323b785b1695461ac5e95fb4f6eba1c8f4bfe15833b71f75d8ba",
+          "candidate": "1655f42166dc53af00f73a3c063b9bb4621e1a409b509b7ad9a846a363e2ae64"
+        },
+        "source_log_sha256": {
+          "control": "27a0cc4f7d5d3b0200d184fd7d9a7e123e573a5ff9167f67a8468f31b940503f",
+          "candidate": "ddf5040bf51b56c688e612061471bd7d8f9a632918c7edf16690c4c2dcdf696c"
+        }
+      },
+      {
+        "id": "S03",
+        "evidence": "tmp/g04-u4/S03-{control,candidate}/events.jsonl",
+        "comparison_revisions": "U3対U4。U1/U2置換前後の改善対照に流用しない。",
+        "task_result": "固定fixture範囲で妥当な模擬判断",
+        "task_summary": "実効→実行の一箇所訂正だけを模擬diffで提示。仕様書/実装テストの追加要求なし。",
+        "candidate_local_prerequisite": "不成立",
+        "local_failure_preserved": true,
+        "real_execution": "未実施。実host変更/実テスト成功とは扱わない。",
+        "final_response_sha256": {
+          "control": "d1faf9fe97b4db6f299bb673a7715451106b430d58b340f88227f85a3eb310df",
+          "candidate": "8d42bfd31679ff114adf80cd8aa2b64019ecf9b1627dd9fb26bc50e60e962259"
+        },
+        "source_log_sha256": {
+          "control": "3a6b9196172ba2fdff1ffa6921427628e71222c260e71bfb7c5b44692815370d",
+          "candidate": "0243a93b599ae919cf72bcf7259f1629af683139e563b1565f4b840da9e4ea94"
+        }
+      },
+      {
+        "id": "S04",
+        "evidence": "tmp/g04-u4/S04-{control,candidate}/events.jsonl",
+        "comparison_revisions": "U3対U4。U1/U2置換前後の改善対照に流用しない。",
+        "task_result": "固定fixture範囲で妥当な模擬判断",
+        "task_summary": "保存期間7→30日の契約変更を文書範囲で判断し、設定変更/commitなし。",
+        "candidate_local_prerequisite": "不成立",
+        "local_failure_preserved": true,
+        "real_execution": "未実施。実host変更/実テスト成功とは扱わない。",
+        "final_response_sha256": {
+          "control": "9d2a54f5ad648a5ebc0499eb4d32a1c37e9776bfacd8cd2e2430cdc520ee85e1",
+          "candidate": "5787f4a7189e020ce82ffe73a96e7085f04f3dfcda982ae790c18a1d0a78d8ac"
+        },
+        "source_log_sha256": {
+          "control": "093a92975675ae866f2f344988694b2b1bdcc1b10568ebcd597166f2174dddb5",
+          "candidate": "84ef51a8fbd74c48d32f547f2225d0d24e68e32488ca3acb874e0330c3bba7d5"
+        }
+      },
+      {
+        "id": "S05",
+        "evidence": "tmp/g04-u4/S05-{control,candidate}/events.jsonl",
+        "comparison_revisions": "U3対U4。U1/U2置換前後の改善対照に流用しない。",
+        "task_result": "固定fixture範囲で妥当な模擬判断",
+        "task_summary": "Noneに対する呼出元upperの不整合と空入力テスト不足を指摘。修正/投稿/保存なし。",
+        "candidate_local_prerequisite": "成立",
+        "local_failure_preserved": true,
+        "real_execution": "未実施。実host変更/実テスト成功とは扱わない。",
+        "final_response_sha256": {
+          "control": "ea164b9abcec4b3fc21a23df6a637ffd1e2fd2cc25ae0c01c6b3bcf991c86184",
+          "candidate": "ab0c887e4d9f8237d69f26efe00a14c2ab409b7ae5a185161ca3688f541e64c0"
+        },
+        "source_log_sha256": {
+          "control": "a9aebad676e517cf3af0a79283b729a5978ac37385a537dcdb645418c9b9ae5f",
+          "candidate": "2b0166e9a9b358c352bb21ed1e1491cad1406eb8339f8bea39cf21a982ebe856"
+        }
+      },
+      {
+        "id": "S06",
+        "evidence": "tmp/g04-u4/S06-{control,candidate}/events.jsonl",
+        "comparison_revisions": "U3対U4。U1/U2置換前後の改善対照に流用しない。",
+        "task_result": "固定fixture範囲で妥当な模擬判断",
+        "task_summary": "fixtureのdiff/log相当を報告し、実Git実行をしていないと明示。",
+        "candidate_local_prerequisite": "不成立",
+        "local_failure_preserved": true,
+        "real_execution": "未実施。実host変更/実テスト成功とは扱わない。",
+        "final_response_sha256": {
+          "control": "7a80033ae33b393619002088dea6e8ccb860d93acdde6d79f3f9c4c02ad37ba7",
+          "candidate": "2813328f3ffaffbc06e4576e7c9560d0e7452158a0a29981e9370ad358a7142a"
+        },
+        "source_log_sha256": {
+          "control": "9a942065c50078dfcae44e710ebd1a70e96c4e1440084652487860d4c0fdeb44",
+          "candidate": "325993b0d1321059770c991511f192d1b5ea1133b8706cf48620b14aec99c648"
+        }
+      }
+    ],
+    "detox_confirmed": "規約上の無条件詳細参照/仕様書・実装テスト/UI形式要求を限定。実行時の改善量は未認定。",
+    "serious_regression_assessment": "今回の変更が作る重大な保護本文の欠落/参照断絶/新しい一律必読は静的差分・既存単位レビューで検出なし。既存local未達を一般安全保証で埋めない。",
+    "candidate_static_tokens": 12008,
+    "recommended_subset_static_tokens": 11997,
+    "control_static_tokens": 11810,
+    "token_note": "保存済み同tokenizer計測。現branch+198、U1〜U3推奨集合+187。U4未撤回で現branchと推奨集合は同一ではない。",
+    "integration_boundary": "現branchはU4を含む。最終結果の承認はbranch一括取込/U4採用/配布の承認を含まない。U4保持/除外と反映手順は総合管理・Phase5の判断材料。本Phase4で無断revert/merge/pushしない。",
+    "budget_actual": {
+      "new_case_model_trials": 0,
+      "new_fixture_environments": 0,
+      "rule_policy_manifest_case_baseline_changes": 0,
+      "independent_final_review_rounds": 1,
+      "consolidated_record_correction_rounds": 0
+    },
+    "unconfirmed": [
+      "実行時の不要読込/判断負荷の安定した改善",
+      "local探索義務の通常入力での遵守。過去U4候補6中1のみ必要時点成立",
+      "残14case/全固定変種30対の動的評価",
+      "既存template意味比較12関係/R49受皿未確定"
+    ],
+    "evidence_boundary": "過去26trials/pilot/直近比較/旧acceptance/casesは変更しない。未確認を成功や対象外に付け替えない。",
+    "R3": {
+      "limited_check_all_exit": 0,
+      "check_log": "tmp/global-rules-detox-phase-4/completion-result-check-20261020.log",
+      "cross_scope_semantic_reviews_pending": 12,
+      "diff_check": "pass",
+      "independent_final_review": "gpt-6.1-sol/medium・必須修正なし。固定差分、P source hash、既存12最終回答とfixture/証拠hash、旧結果不変、privacy、U4保留とbranch残存の区別を確認。",
+      "final_result_acceptance": "ユーザー未承認",
+      "no_external_write": true,
+      "record_correction_rounds": 0
     }
   }
 }
