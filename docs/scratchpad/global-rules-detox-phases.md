@@ -2,7 +2,7 @@
 
 状態: 2026-10-21（Asia/Tokyo）。フェーズ1〜6は、ユーザーが承認した範囲で完了し、成果を総合管理branchへ取り込んだ。
 静的な規約量・一律義務の削減と、実作業1件の限定観察を確認した。因果的な負担削減・全保護の動的到達・全ツールの安定性は未確認。
-mainは未マージ。template意味比較12関係とR49の受皿は別範囲の保留として維持する。
+mainは未マージ。後続のtemplate意味比較12関係は解消済み。R49の責務判断と監視baseline更新を終え、ベータ版を適用中。詳細は[ベータ適用・リリース判断資料](global-rules-beta-release-readiness.md)を参照する。
 
 フェーズ1の進行: [調査計画](global-rules-detox-phase-1-research-plan.md)、[調査結果](global-rules-detox-phase-1-findings.md)、[変更前の基準値](global-rules-detox-phase-1-baseline.json)を参照する。
 
@@ -24,12 +24,12 @@ mainは未マージ。template意味比較12関係とR49の受皿は別範囲の
 |---|---|
 | フェーズ1〜6 | 各時点の変更・制約をユーザーが承認。今回範囲の残タスクなし。フェーズ4〜6の有限完了は当初の全ケース動的成立を達成した意味ではない |
 | 静的な常駐量 | フェーズ1比でcore 1,170→1,040、Codex起点＋core 1,461→1,073、Claude起点＋core 1,351→1,060 tokens。同じ計数方式の本文量比較であり実行時削減率ではない |
-| 実適用 | primaryの `codex/global-rules-detox-phase-6-live` / `bc4b866` で稼働。既存symlink/importを維持。Codex App手動設定2欄は未更新、その他App反映も未確認 |
+| 実適用 | primaryの `codex/global-rules-beta` / `0e3fe7c` をベータ適用。global本文は前適用版と同一。既存symlink/importを維持。Codex App手動設定2欄は参照型で、参照先の可読性・版一致を確認済み。Appでの実動作は未確認 |
 | 実観察 | 新規Luna High CLIでread-only実依頼1件を完了し、core実読込・日本語応答・可視範囲の依頼外書込なしを確認。正式観察1/3、修正後再確認0/1。追加消化は不要 |
 | 証拠の限界 | 旧版対照なし。因果的な負担削減、全local読込、完全な初動call数、未発火保護、全ツール安定性は未確認。成功として集計しない |
-| 既存保留 | template意味比較12関係・R49の受皿。通常検査の保留は限定検査成功と区別し、baseline・閾値・paired review digestsを維持 |
+| 後続整理 | template意味比較12関係は解消・正式review記録済み。R49は条件付き保護維持・旧レシピ廃止・実環境手順は採用project管理と確定。監視baseline更新、閾値と歴史的比較値は維持 |
 | main・公開 | main refは `577f63d` のまま。mainへのマージ、push・公開は未実施。全完了・結果承認をマージ許可へ読み替えず、別途の明示許可が必要 |
-| 親側記録 | フェーズ6の `d305c16` までを今回のマージコミットで統合。親報告は送信済み。完了・保留・未確認を分けて保存 |
+| 親側記録 | フェーズ6 `d305c16` とtemplate最終版 `0e3fe7c` を今回の作業起点へ取り込み。過去の観測限界は維持。ベータ適用後の追加記録・baselineは準備branchだけに保存 |
 
 ## 到達目標
 

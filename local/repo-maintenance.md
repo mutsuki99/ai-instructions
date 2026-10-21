@@ -43,6 +43,13 @@ Codexの共同作成表記は `Co-authored-by: Codex <codex@openai.com>`。
 - worktree で `core.md` / `topics/**` 等を編集する際、この context 由来の絶対パス（`~/.ai-instructions/<file>`）をそのまま使うと、cwd の worktree ではなく **メインチェックアウトを誤って書き換える**（同名ファイルが両チェックアウトに実在し `git status` を見るまで気付きにくい）。
 - 必ず worktree コピー（相対パス、または worktree ルート配下の絶対パス）を対象にする。行動則は `topics/git/branching.md` の worktree 節、機械的遮断は `local/worktree-edit-guard.md` を参照。
 
+## 環境固有ガイダンスの責務（R49）
+
+- `topics/env/macos-colima.md` は、実採用を確認した場合の権限・socket・版確認の条件付き保護として維持する。全projectへのColima採用や固定設定を要求しない。
+- 旧UID/GID・socket path・chown・監視除外・touchの固定レシピは、現行の配布手順として復活させない。旧版はGit履歴に残す。
+- 具体的な設定・対処が必要なら、実採用project自身の環境文書・Runbookを正本とする。本repoにはColimaの実行構成も移管を要する現行レシピもないため、具体ファイルへの移管は不要と判断する。架空の受皿は作らない。
+- R49は「条件付き保護を維持／旧レシピは廃止／必要な実環境手順は採用projectが管理」として整理済みであり、他projectへの移管完了を意味しない。
+
 ## 同期ルール
 - `topics` の追加・削除・改名時は、同一変更内で `README.md` と `core.md` の一覧を更新する。
 - 常駐ルール（`core.md`）変更時は、各エントリポイントの安全ルールに影響がないか確認する（通常は変更不要）。
