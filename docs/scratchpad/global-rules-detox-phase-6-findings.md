@@ -2,16 +2,16 @@
 
 ## 結論
 
-ユーザーが承認版 `bc4b86619fe59af7f8a4ac0bd680d949178b4600`（以後`approved_revision`）を承認し、primaryを検証branch `codex/global-rules-detox-phase-6-live` の同commitへ切替済み。
-main refは `577f63db577e2a19528090a65d01898dd3e6f8e1` のまま維持し、mainへのmergeは行っていない。配布実体・参照経路の事後照合とprimaryでの限定検査は成功（exit 0）。
-実taskは未選定。新規CLIの反映・動的保護・負担削減は未確認で、次の通常依頼を待つ。フェーズ6全体の完了ではない。
+共有正本は承認版 `bc4b86619fe59af7f8a4ac0bd680d949178b4600` の検証branchで稼働中。配布実体一致・限定検査exit 0、mainは元の `577f63d` のまま。
+新規Luna High CLIでユーザーの実task1件を完了し、core実読込・日本語応答・読み取り専用の進行を可視記録で確認した。旧版対照がなく、負担削減の因果関係や全保護の一般的成功は未確認。
+今回範囲の制約付き受入を判断できる材料として提出する。最終独立レビューは必須指摘なし、ユーザー受入は待ちであり、main mergeは別途明示許可が必要。
 
 ## 重要事項
 
-1. read-only確認時点でprimaryの`main`はHEAD `577f63db577e2a19528090a65d01898dd3e6f8e1`、clean。切替先branchは未作成で、worktreeにも存在しない。main→c2の82 pathsはglobal配布33、repo運用25、docs記録24。今回の修正は既存記録2件内なのでこのpath数を増やさない。直前状態が変化、切替先branchが既存/使用中、承認版・配布tree不一致なら停止する。現在のworktree branchは別worktree占有のためprimaryで再利用しない。
+1. primaryは検証branch `codex/global-rules-detox-phase-6-live`、HEAD `bc4b866` でclean、main refは `577f63d` のまま。適用前のmain/branch未作成という状態は退避済みpreflightの履歴であり、現在状態でも再実行条件でもない。切替時の差分82 pathsはglobal配布33、repo運用25、docs記録24。
 2. `approved_revision`はユーザーが承認した`bc4b866`に固定し、以後の進捗記録commitとは区別する。`c2edefa`を祖先に持ち、global配布26 paths（`core.md topics entrypoints`）が基準版と一致することを照合する。基準commitそのものは旧main-merge案を含むため、適用版には使わない。今回修正後もmain→c2の82 paths（global 33/repo運用25/docs記録24）で変わらない。
 3. primary内の専用branchへ切替えることで、同じprimary経路を読むCodex CLI/Claude Codeに候補を実適用する。既存link/importを維持する。Codex App手動設定2欄は未更新、その他App反映も未確認で、無影響とは断定しない。
-4. 旧user-level案と旧main-merge案はいずれも未承認として置換し、旧手順はactive案から除く。Git履歴には残る。template 12関係・R49、baseline・paired digests・閾値は保留。動的保護・負担削減・因果的改善は未確認。
+4. 旧user-level案と旧main-merge案はいずれも未承認として置換し、旧手順はactive案から除く。Git履歴には残る。template 12関係・R49、baseline・paired digests・閾値は保留。動的観察は今回のread-only taskで実際に該当した範囲だけで、その他の保護・因果的改善・一般的安定性は未確認。
 5. 実利用確認が完了してもmain mergeは行わない。結果承認・フェーズ完了承認・一般的なmain例外・親報告許可をmerge許可に読み替えず、ユーザーの別途明示許可を待つ。
 
 ## 承認済み範囲（承認版bc4b866）
@@ -78,8 +78,12 @@ git -C "$primary_repo" diff --exit-code "$expected_main" HEAD --
 
 ## 実施状況と再開点
 
-ユーザーは承認版 `bc4b866` に対し「承認します。次に進みましょう。」と適用を許可した。事前状態はmode 700のローカル一時領域内、mode 600の非公開記録へ退避した。オーケストレーターが承認された `git switch -c` を実行しexit 0。primaryは検証branch/HEAD `bc4b866` でclean、main refは元の `577f63d` を維持している。Luna Highが全repo tree/配布26ファイルhash/両symlinkの文字列・解決先とimport経路を事前記録および承認版と照合し合格。primary上の限定checkはexit 0。template意味比較12関係とR49は保留のまま。結果はcomparison JSONに記録する。現在の作業checkoutで更新する本2成果物は進捗記録であり、primaryの適用HEADを進めない。
+ユーザーが承認版 `bc4b866` を承認し、primaryの検証branchへの切替はexit 0。Luna Highが全repo tree/配布26ファイルhash/両symlinkとimport経路を照合し、primary上の限定checkもexit 0。適用版とmain refは維持する。進捗記録は割当worktreeだけで更新し、primaryのHEADを進めない。
 
-実taskがまだ指定されていないため新規CLIは起動していない。実task観察0/3件、修正後の再確認0/1回。これは入力待ちであり、失敗・観測不能の枠には数えない。次の通常依頼とproject-rootが確定したら、承認済み範囲の新規CLIをLuna Highで開始し、追加の段階承認を挟まず反映と初回実taskを観察する。候補本文の貼付や架空の観察taskは作らない。
+実task観察1/3件、修正後再確認0/1回。実際のread-only調査依頼を新規 `gpt-6-luna/high` CLIへ1回送信し、自然完了後sessionを終了した。TUIでcoreのcatと出力、spot rules/関連Topicのcat、read-only Git状態確認と外部データ照会、日本語応答を観察した。可視記録上、実task中の追加質問・許可待ちは0、依頼外の書込・テスト実行・deploy・pushは見られない。案件固有の結果とURLは非公開に留め、別Luna担当が主要根拠を裏取りした。
 
-新規CLIの実効指示、実taskでの保護と負担削減は未確認。main復帰・main merge・最終受入・親報告も未実施。親報告は、ユーザーの最終承認（中止なら中止確定）を記録・commitした後、起動指示で許可された親chat（host local）だけへ行い、送信結果を確認する。送信不能は未送信として要約を残す。最終結果の承認や親報告許可をmainへのmerge許可に読み替えず、別途の明示許可なしにmain mergeを行わない。
+観測のための負担は隠さない。最初の起動は通常のCLI状態保存先の権限エラーで終了し、承認範囲の権限昇格で起動し直した。起動は2試行、実task送信は1回、成功sessionは1件。TERM確認とmodel picker操作、controllerの記録作成も別負担として残す。MCP client 2件の起動失敗が表示されたが、既存のshell/CLI経路で調査は完了した。これらを規約欠落と判定したり、新しい常設手順へ転記したりしない。
+
+全初動tool call数やproject-local文書の全文読込は、折り畳まれたscrollbackから完全には復元できない。全ログ取得や追加promptで埋めず未確認のまま。既存の別sessionでも新版core本文の実読込を確認したが、bootstrap注入の証明や新CLI観察の代替、追加の正式試行には数えない。旧版対照なしのため、今回値から改善率を算出しない。
+
+別Sol Middleの最終独立レビューは必須指摘なし。この1件の観察と明示した制約による今回範囲の受入判断をユーザーへ求める。追加taskや3枠消化は自動で行わない。main復帰・main merge・最終受入・親報告は未実施。親報告は、ユーザーの最終承認（中止なら中止確定）を記録・commitした後、起動指示で許可された親chat（host local）だけへ行い送信を確認する。送信不能は未送信として要約を残す。最終結果承認や親報告をmainへのmerge許可に読み替えず、別途明示許可なしにmain mergeを行わない。
