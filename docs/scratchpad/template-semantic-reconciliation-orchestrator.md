@@ -4,13 +4,13 @@
 完全な動作互換・全文一致・全差分解消は求めません。各関係の意味判断は初回と所見反映後1回までで、未決は選択肢を添えて人間へ返します。
 初回は調査・具体案の保存と独立レビューまで。ユーザーの具体案承認前に本文・契約・policy・対応表・検査を変更しません。
 
-具体案全採用・実装開始。ユーザーは「OK. 全て採用します。進めてください。」と明示し、`02b99d3` 保存の全5群・12関係の具体案を採用しました。採用提案の文案と従前の通常/独立レビュー・失敗・検査実績は証跡として保持します。具体案のLuna通常レビューと、`c236c3e5ea406b0526800b7b703467f2c8e8a0e9` を対象とした別Sol独立レビューは通過済みです。実装後の結果を検証したものではありません。
+実装・検査・独立レビュー済み、最終結果ユーザー承認待ち。別Solの最終独立レビューが全12関係の保留解消受入条件を満たすと判定し、解消12/未解決0を確定しました。必須残件はありません。5群要約だけで解消・残す差・影響・承認範囲を理解でき、詳細JSONは必読不要と確認しました。
 
-再開commitはユーザー採用版・実装起点 `02b99d3`、branch `codex/template-semantic-reconciliation`。最後の採用単位は保存された全5群具体案と、その範囲内の実装開始です。直近観測は解消0/未解決12、各ID初回1/再確認0、最終digest nullを維持します。最終結果承認は未取得で、完了・親への終了報告は先取りしません。
+本文固定版は `4d94837b9ab8470516df38dc47da8a38802fe657`、branch `codex/template-semantic-reconciliation`。全12は初回1/再確認1、paired digestはpolicy・意味A/B・実snapshotと一致。退役前後の通常snapshotはerrors0/pending0/12関係/exit0、フラグなしcheck-allもexit0。専用manifest退役・記録照合・通常統合レビューも完了。global本文維持、Git/PR最小修正、契約/glob/coverage同期という採用範囲の実装です。過去観測・初回失敗・提案文案は履歴として保持します。
 
-次操作: Git/contract担当による承認範囲の実装 → 実装担当と独立した検査 → 通常レビュー → 全本文固定後の意味再確認1回 → reviewとpaired digests更新 → 通常snapshotとフラグなしcheck-all → 全件解消条件成立後に限定manifest退役 → 通常再検査 → 別Sol最終レビュー → 最終結果をユーザーへ提出し承認を待つ。main/push・配布・baseline更新・依存追加・R49・既存コピー先は承認範囲外です。
+最終独立レビューは `independent_proposal_review`（gpt-6.1-sol / medium）、結果acceptable/必須残件空。`tmp/template-semantic/independent-final-review.json` にHEAD・working diff hash・対象file hashを含む実体根拠を記録し、具体案独立レビューとは分けています。通常実装レビュー=`implementation_review`、検査=`baseline_check`、最終意味=`final_meaning_a` / `final_meaning_b` は別担当です。実装所有者は比較JSONとfindingsの実績欄に保持しています。
 
-過去観測: 保存後の通常snapshotはerrors=0/pending=12（exit 1）、通常check-allはpending 12でexit 1、限定check-allは全工程exit 0。具体案commit直前の限定check-allもexit 0、通常check-allは再実行せず直前観測を保持。根拠は `tmp/template-semantic/proposal-check.json`、`tmp/template-semantic/precommit-check.json`、`tmp/template-semantic/independent-proposal-review.json` と比較JSONのレビュー記録です。実装後の意味再確認/paired digest・通常検査成功・manifest退役・最終独立レビューは未実施です。
+次操作: 最終commit・結果提出 → ユーザー最終結果承認後に承認記録commit → 固定親 `<redacted-session-id>`（local）へ終了報告。起動指示の親報告許可は保持しますが、まだ送信しません。今回の承認は結果受入と固定親への終了報告のみで、merge/push・公開・配布・baseline・R49・既存コピー先を含みません。最終結果ユーザー承認は未取得、タスク完了・親報告は未実施です。
 
 状態: 2026-10-21（Asia/Tokyo）。[計画](template-semantic-reconciliation-plan.md)の修正版 `9973d0e` をユーザーが承認し、次段階への着手を指示。ユーザーが作業入口 `52d669c` も承認して次段階への進行を指示したため、新規オーケストレーターを起動する。当時は調査・具体案作成までを承認済みとして開始しました。その後、上記の全採用により具体案の範囲内の規約実装へ進んでいます。本書も継続・承認用の保存・commit対象です。
 

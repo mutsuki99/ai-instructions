@@ -102,6 +102,7 @@ manifestには着手`base_revision`、変更単位`unit`、global側確認`globa
 pending・template側drift・無変更指定・不正指定は失敗する。通常の独立検査と保護検査は免除しない。
 採用差分ごとにglobalの確認根拠とmanifestを更新し、結果には意味比較保留を明示する。
 後日の通常意味レビューで両scopeを確認して保留を解消するまで、恒久免除として流用しない。
+通常意味レビューで保留を解消し、通常snapshotとフラグなしの`check-all`が成功した後は、当該変更専用のmanifestを退役させ、以降は通常snapshotと`check-all`を使う。
 
 ## project-template コンポーネント
 

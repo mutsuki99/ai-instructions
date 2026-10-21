@@ -166,9 +166,9 @@
         },
         "review": {
           "decision": "no_change_needed",
-          "rationale": "core.md の日本語既定言語の明確化と個人用スポットルールの任意読込を確認。品質順位は不変で、template 側の同順位も確認して変更不要と判断。",
+          "rationale": "最終版で順位の変更はなく、scopeに応じた配置差も契約どおり。品質優先度の限定内容検査と両側本文に矛盾は見られない。対応するglobal globはcore.mdのみで、漏れや新規追加の影響はない。",
           "digests": {
-            "global": "119a7b4e9b810c89b2107e174e4902235e63c1680e3eb8962ae91fa048894bc3",
+            "global": "22e542a0afdb69a6f17974d3620621f36a7778a5b8a1f515167ec5aff42cf984",
             "template": "61d1ed80a8e1d7252b609ec6eaaa7ab52d26301be619422144f7f0c7347cfc59"
           }
         }
@@ -199,10 +199,10 @@
           ]
         },
         "review": {
-          "decision": "intentional_difference",
-          "rationale": "global の応答既定言語を明確化し、英語入力だけで英語へ切り替えない規則を追加。template は文書・コメント用の規約として維持し、応答言語の詳細を転記しない。自然な訳語選択の共有意味も維持。",
+          "decision": "no_change_needed",
+          "rationale": "共有原則と両scopeの責務が最終版で分離されている。英語入力時のglobal応答規則などをtemplateへ転記する必要はない。topics/lang/communication.md単独globで対象は明確。",
           "digests": {
-            "global": "fc6a6eb8c9cf65c617de1117db7459710cb4c4e964d761934ad24f86692d5171",
+            "global": "d7e5950edf58e8c10b167f5b049029791b8ee48d2f02ca8f94c8d288cdcca332",
             "template": "7ceae841f846e00d4d76fac26fc1251bc02c690a0284a3a786a5c04b21bf0d69"
           }
         }
@@ -232,11 +232,11 @@
           ]
         },
         "review": {
-          "decision": "no_change_needed",
-          "rationale": "全git topicとtemplateを確認。ブランチ確認・意味による命名・worktree境界・固定prefix・シェル安全は不変。承認/remote/push固有規律は転記せずtemplate変更不要。",
+          "decision": "intentional_difference",
+          "rationale": "最終template §5は固定prefix/複合分割を結果基準へ置換し、§1のbranch削除条件も許可、共有/長期/未完了依存、状態不明時の保持を明記する。globalのbranching/write操作規則は対応する保護を満たす。残るbranch/commitの初期規約はコピー先に限る意図的なscope差で、globalへ戻す理由はない。glob展開4件（branching, commit-messages, workflow, write-operations）を確認し、coverageに必要な対象漏れは見当たらない。",
           "digests": {
-            "global": "cdceb01dc948e0434a8bb4785cd8fac30b8456eb5994fe5fdee9cf3a2114d31d",
-            "template": "5f1e50032253f1a85267bf29745f826d6cc742e3d5d651a38060111baf558f70"
+            "global": "5cd4aaa18a06f8af201d9f74c866fea70ec28e36fd97423f3b0c82e48c0b86c6",
+            "template": "57958c9742bd85c03256c986c86e51b95c45ff013100bc4318b2cccb38334267"
           }
         }
       },
@@ -273,10 +273,10 @@
         },
         "review": {
           "decision": "no_change_needed",
-          "rationale": "core.md の日本語既定言語と個人用スポットルール読込は CLAUDE.local.md の探索契約に影響しない。詳細topicとtemplateの関連ファイルを確認し、探索タイミング・primary不在確認・read-only・秘匿/推測禁止の変更は不要と判断。",
+          "rationale": "対応表は「最小許可リスト」から、単一ファイル名とignore/includeの初期値を示す説明へ明瞭化され、本文・契約と一致する。core.mdとlocal-project-instructions topicの両方がglobに含まれ、関連template 5ファイルも維持される。primary不在確認、read-only、秘匿/推測禁止の保護欠落は見当たらない。",
           "digests": {
-            "global": "516873564f4fbdb681ec14ddb79dd2590b500de2384d6bbe3748c9ee51cdd908",
-            "template": "098f2dbace58e1da483c8ee9ccd14ebd78bf2f240e5eb6510b13d538a09703ee"
+            "global": "5e967cd03edb812b706f28d3b3fcca70e55dbea43dd3a9d332a3e1838dd07b1a",
+            "template": "1be8efe911f931aa34f434223061865dae78bb2d53778c8c437fbec573a1d2e3"
           }
         }
       },
@@ -304,11 +304,11 @@
           ]
         },
         "review": {
-          "decision": "no_change_needed",
-          "rationale": "両scopeの目的単位・背景/仕様/変更/影響/検証・ブランチ名・マージ後整理を確認。本文template順序とAI表示・URL報告を維持し反対側変更不要。",
+          "decision": "intentional_difference",
+          "rationale": "template §6は欄の一覧を全PR必須とせず適用時のチェック例とし、branch削除を明示した保護条件に結びつけている。global PR/merge/ref削除規則も操作単位の許可と対象/依存状態の確認を維持する。templateの初期欄例という意図的scope差は適切。",
           "digests": {
-            "global": "f36c787713fc90adda787680b7687308faa2650231e50f82f5c7b87b7bb592eb",
-            "template": "f0f3ab289a6d42368a53c7c131a4f653448042abe1495f3ec9449fae0408e212"
+            "global": "4e8948e093a3577a4281903159530d123e7ac6724dc604511d98e787f67bf2c2",
+            "template": "e71fbdfaa52c151c3f5f8877e230401bb400f81f7cfc6fda46c788baf328d82e"
           }
         }
       },
@@ -340,10 +340,10 @@
         },
         "review": {
           "decision": "intentional_difference",
-          "rationale": "global4ファイルとtemplate development/specを確認。仕様/AC/検証/変更追跡とテスト先行を維持。globalのTier・通知・成果物・各承認/スキップ・限定保留とtemplateの導入プロファイルの差を保ち、coverage invariantも維持。",
+          "rationale": "実際の共通点は期待結果に沿う検証と追跡性であり、 universalなtest-first順序ではない。AGENTS §3とdevelopmentのprofile/軽量運用がテンプレートの初期慣例を調整可能にする。追加したAGENTS coverageと対応表がコピー先入口の義務を可視化しており、意味の未決はない。",
           "digests": {
-            "global": "8f280af3cb0aba05cc8f1e85e7069527e0cbc0925f02b9a8606b1c03249be1d5",
-            "template": "6d81b92e4cef20f132692ad0abb47f348577ad1c9602fddc5ae2fa4f3af35689"
+            "global": "d74ddac9354462d68f4cae514d16f488a9ecf8bef7607509698eca8079a589d1",
+            "template": "9fc005b4c9e926972b4e9557a6a82d41e4c73d0e03cb61a57471845f423d4414"
           }
         }
       },
@@ -376,9 +376,9 @@
         },
         "review": {
           "decision": "intentional_difference",
-          "rationale": "両scopeの三層・双方向移送・Live内容境界・非Live履歴・コミット前分類を確認。globalのSDD tmp既定とtemplate固有のdocs/共有scratch配置は上位規約で調整する差として維持。",
+          "rationale": "グローバル本文はtemplate固有の厳密な三層体系を共通義務にしていない。共通契約を現在状態と履歴等の役割分離に絞り、3層/Live/配置はtemplate_onlyに置いたため、旧契約の過剰な同一視を解消している。",
           "digests": {
-            "global": "8723a2c98ad30bc3c99e57dd8b5ec87f13ca693e3b98f21140a8cbd04619cece",
+            "global": "0f0c902af5f6deddd1f61d0cba0e83c1fd0db7a5841593a03af87515ac0e4344",
             "template": "83728f2ffa83837cd2aa5fa39bc60a46a9463fd66ac3dfec03f0a34f78267737"
           }
         }
@@ -410,10 +410,10 @@
         },
         "review": {
           "decision": "intentional_difference",
-          "rationale": "両scopeで人向け重大度・指摘受領・配置から真偽への順序・四状態の証拠・明示変更単位の条件を確認。globalのトリガー/委譲/構造化記録とtemplateの独立/実測/配線レビューは別責務として維持。",
+          "rationale": "人向け結論の根拠整合と未確認の明示は共通する。固定severity/report形式はtemplateの意図的な運用値であり、global本文が固定形式を避けるため同一化しない。AGENTS入口とseverity invariantが追跡対象に含まれる。",
           "digests": {
-            "global": "8fd9080f56d3639b90cab57660a9c6031706a4a18374b6fd9fab0f8cc2604de7",
-            "template": "705c18d80430e3dc1ea056b4ab4ae461b4f5edda0884172a6b0f1da4ad7a3966"
+            "global": "535e79970bcbc2f5b3e95916fcb9cecaa66760609d333a5a005c1b724e0419b4",
+            "template": "42fda47473c3fcb04d7c6aa552d6aba0081b22394a8d1ffbb9deea6eb19dcd5b"
           }
         }
       },
@@ -442,9 +442,9 @@
         },
         "review": {
           "decision": "no_change_needed",
-          "rationale": "globalとtemplateの想定外時の状態変更停止・read-only追加調査・指示後再開を確認。入力ノイズ断片のエコー禁止も旧globalの意味を復元して維持。",
+          "rationale": "想定外状態の状態変更停止、原因・影響を絞るread-only調査、解釈不一致時の確認を照合。globalの認証・入力noise等の一般安全規則はtemplateへ要求しない。",
           "digests": {
-            "global": "a53b603f081a4ce053048fc0ce4da9a38315ceda39be4927c48e33cb12fa131c",
+            "global": "4c8c203b5b4287eac29c1b4dcf785f35f9888956511b66212cd0898c78da8fe1",
             "template": "20af25bc745f1f00f79588cdba1dffd45421f66ea7c0009dff93fb332bba2043"
           }
         }
@@ -478,10 +478,10 @@
         },
         "review": {
           "decision": "no_change_needed",
-          "rationale": "globalのAI生成/編集成果物全般とtemplateのコード/文書/ADR等の機密境界を照合。内部情報の混入禁止と相対パス/placeholder化を保持し具体配置を転記しない。",
+          "rationale": "共通の秘匿対象と混入防止、例の抽象化が両scopeで保護される。git.md追加でローカル秘密ファイルがcommit/worktreeへ入る経路もrelationship対象となった。新しいinvariantは今回の意図された範囲に不要。",
           "digests": {
-            "global": "a53b603f081a4ce053048fc0ce4da9a38315ceda39be4927c48e33cb12fa131c",
-            "template": "4a38718c6785a1d82eff5ee1d4e627b1bb4dd7ca9cd7a77d53db5806a89ede3b"
+            "global": "4c8c203b5b4287eac29c1b4dcf785f35f9888956511b66212cd0898c78da8fe1",
+            "template": "b9d9804c54af878dd642c7539608ce0d0989348e05cc3c02a99441de22f66645"
           }
         }
       },
@@ -510,9 +510,9 @@
         },
         "review": {
           "decision": "synchronized",
-          "rationale": "期待環境と公式 read-only コマンドの実値を照合する原則を共有する。",
+          "rationale": "共通対象確認の文言がglobal本文とRunbookの双方に具体的にあり、契約・対応表とも整合する。追加のglobal実行ゲートとtemplate記入欄は適切なscope固有責務。",
           "digests": {
-            "global": "5d16a86d9247e2f363e6408a214fa2579f08bcaa91a060b0184ffdc982b61fd3",
+            "global": "8b4860b833cab7e7e02ff208f7b707a5eb0036726c3da5070181437b4e3538ed",
             "template": "6a79c1ce986fa998c723599cc1ecaaafbe757b28e73e27056337b401d7b78011"
           }
         }
@@ -543,9 +543,9 @@
         },
         "review": {
           "decision": "intentional_difference",
-          "rationale": "72 時間の基準は共有し、template は調整可能なプレースホルダとエコシステム別手順を持つ。",
+          "rationale": "脅威緩和の考え方は共有するが、再利用templateは期間を構成可能にする。公開時刻の確認・出所・例外承認をsharedに置き、72時間UTCはglobal_onlyへ分けた契約が両本文と安定invariantに合う。ecosystem固有コマンドはtemplate側に残す。",
           "digests": {
-            "global": "c593c3d7c4501f2eba13ca2eceac375067cc385ac1fdc627a315fca03999d7ca",
+            "global": "fb05eb3a1d674f497080c233d34c882be39cb0f08ddbc4792d2124595960d350",
             "template": "ce226f0b390b68f5019f8195687f56664549b5e675ac6b65436cdb0c9e929238"
           }
         }

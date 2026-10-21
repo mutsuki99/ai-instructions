@@ -1,6 +1,52 @@
-# Template意味比較12関係：調査結果と具体案
+# Template意味比較12関係：実装結果と確認状況
 
-## 承認要約
+## 最終結果要約
+
+承認済みの全5群を実装し、別Sol最終独立レビューで全12関係の保留解消を確定しました（解消12/未解決0）。
+global本文は全て維持し、templateのGit/PRと契約・監視対象を必要な範囲で修正しました。
+退役前の通常検査に通過して専用manifestを削除済み。退役後通常検査・記録照合・最終独立レビューも通過しました。最終結果のユーザー承認待ちです。
+
+1. globalへ固定コマンド形式・PR欄・文書3層・重大度書式を戻していません。
+2. Git/PRは削除前の許可・共有/依存確認を補い、不明なbranchを保持します。
+3. 12関係は最終意味再確認1回を終え、未決0。正式reviewと両側digestを記録しました。
+4. 通常snapshotはerrors=0/pending=0、フラグなしcheck-allはexit 0。退役前・退役後の双方で確認し、記録照合も完了しました。
+5. 最終結果のユーザー承認は未取得です。今回の結果受入と承認後の固定親への終了報告を求めます。
+
+| 対象 | 実装結果・残す差 | 利用者への影響 |
+|---|---|---|
+| 基本方針・初動 | 品質・言語を維持。ローカル指示の対応表を明確化 | 探索詳細はglobal、コピー先の自己完結した初期値はtemplateに残ります。 |
+| Git・PR | 固定形式を任意例にし、branch削除を許可・共有/依存確認付きへ | 安全なコマンド形式を選べ、作業中branchの誤削除を防げます。 |
+| 開発・記録・レビュー | 契約境界、AGENTSのglob、既存SDD coverageを同期 | profile別SDD/TDD・3層分類・重大度等の初期慣例はtemplate固有に残ります。 |
+| 安全・依存 | 秘匿のgit.md登録漏れとrationaleを修正。依存承認・検疫保護を維持 | global既定72時間UTCとtemplateの設定可能期間を区別します。 |
+| 適用環境 | 公式read-only方法での環境照合を維持 | global実行手順とtemplate Runbookの役割差を残します。 |
+
+main/push・配布・baseline更新・依存追加・R49・既存コピー先は対象外です。完了・親への終了報告はまだ行っていません。
+
+## 実績と残件
+
+本文根拠版は `4d94837b9ab8470516df38dc47da8a38802fe657`。全12関係は初回1/再確認1、意味未決0、通常snapshot保留0です。最終独立レビューも受入条件充足・必須残件なしと判定し、解消12/未解決0を確定しました。最終判断・理由・両側のpath/節/版・最終digestは比較JSONの各relationshipへ記録しました。チェック担当がpolicy・意味A/B・実snapshotのdigest一致を確認しています。
+
+| 段階 | 実績 | 証拠 |
+|---|---|---|
+| 通常実装レビュー | acceptable、必須修正なし。最終意味担当とは別担当 | `tmp/template-semantic/implementation-review.json` |
+| 実装途中検査 | pending許容check-all exit 0、fixture34/34。通常は当時pending12/exit1 | `tmp/template-semantic/implementation-check.json` |
+| 最終意味再確認 | 5件+7件を各1回、全件未決なし | `tmp/template-semantic/final-meaning-a.json`、`final-meaning-b.json` |
+| review統合 | 正式decision/rationale/digestsを12関係へ反映 | `tmp/template-semantic/review-integration.json` |
+| 退役前の通常検査 | snapshot errors0/pending0/exit0、フラグなしcheck-all exit0 | `tmp/template-semantic/normal-before-retirement-check.json` |
+| 専用manifest退役 | 専用manifest削除とlocal運用説明1文。汎用機能・過去履歴は維持 | `tmp/template-semantic/manifest-retirement.json` |
+| 退役後通常検査 | snapshot errors0/pending0/exit0、通常check-all exit0。全工程成功、既存footprint WARNのみ。全12のdigest/decision・回数・根拠版・未決0・公開パターン/差分の照合もpass | `tmp/template-semantic/normal-after-retirement-check.json`（確定） |
+| 通常統合レビュー | acceptable、必須修正なし。退役後レポート未確定という当時の制約は後続検査で解消 | `tmp/template-semantic/final-integration-review.json` |
+| 別Sol最終独立レビュー | acceptable、必須残件なし。全12関係の保留解消受入条件を充足 | `tmp/template-semantic/independent-final-review.json` |
+
+実装所有者は `git_implementation`（Git/PR）、`contract_implementation`（契約・登録・review統合）、`coverage_implementation`（fixture）、`manifest_retirement`（退役・local運用）。通常実装レビューは `implementation_review`、検査は `baseline_check`、意味再確認は `final_meaning_a` / `final_meaning_b` が担当しました（全てgpt-6-luna / high）。記録統合は前段不整合再発により `json_repair`（gpt-6.1-sol / medium）へ移管。最終独立レビューは別Solの `independent_proposal_review`（gpt-6.1-sol / medium）が担当し、本文固定版とworking diff/file hashを含む実体を確認しました。
+
+再開点: branch `codex/template-semantic-reconciliation`、本文固定版 `4d94837b9ab8470516df38dc47da8a38802fe657`。具体案は `02b99d3` 保存版をユーザーが全採用済みです。現在は実装・検査・独立レビュー済み、最終結果ユーザー承認待ち。次操作は最終commit・結果提出 → ユーザー承認後の承認記録commit → 固定親 `<redacted-session-id>`（local）への終了報告です。終了報告は起動指示で許可されていますが、まだ送っていません。今回求める承認は結果の受入と固定親への終了報告のみで、merge/push・公開・配布・baseline・R49・既存コピー先を含みません。タスク完了や最終ユーザー承認は先取りしていません。
+
+## 履歴付録：承認済み具体案と段階別観測
+
+以下は具体案提出から実装開始までの当時の記録です。「未承認」「未開始」「null」「再確認0」「保留12」等は当時の状態であり、現在状態は上の実績欄を参照してください。採用文案と初回失敗を含む観測を保持します。
+
+### 承認要約
 
 結論：global本文は全件維持し、旧契約の過剰な共有義務を共有結果へ直します。
 テンプレート固有の初期慣例は適用範囲を明示して維持し、Git/PRのbranch削除条件を補います。
@@ -24,7 +70,7 @@
 
 **承認済みの実行範囲:** 下記文案のtemplate本文、relationship契約、対応表、coverage登録と必要最小限の検査変更。実装後に各変更区切りとコミット前のcheck-allを実施します。全本文確定後に影響IDを1回再確認し、paired digest、通常snapshotのerrors/pendingゼロ、フラグなしcheck-all成功を確認してから限定manifestを退役させます。main/push、baseline更新、依存追加、R49受皿、既存コピー先は対象外です。具体案の全採用は最終結果承認や対象外操作の許可を含みません。
 
-## 12関係：根拠と判断
+### 12関係：根拠と判断
 
 この表のtemplateパスは `project-template/template/` を基準にした短縮表記です。比較JSONには全相対pathを記録しています。確認版は全件 `01a3979a`（source commit `01a3979a01b67d4b4f4b6e2e40b5e72fe8e82529`）。両側の節名、契約/mapの全根拠、初回判断、回数、現在digestは付属JSONに記録しています。ここでは承認判断に必要な所在と意味を示します。
 
@@ -43,7 +89,7 @@
 | security-deps | `topics/ops/security-deps.md` | `docs/conventions/security.md` §1–5、`docs/conventions/supply-chain/` | 公開時刻ベース検疫、一次情報確認、緊急例外承認を共有。global既定72h UTC、templateは`<quarantine-hours>`を設定 | 旧shared「72時間」は過大。共有文を結果要件へ、72hをglobal_only、設定値をtemplate_onlyへ。invariantはglobal既定とtemplate例を守るため維持。影響: security-deps。 |
 | deploy | `topics/ops/deploy.md` target/identity/plan/permission/recovery | `docs/operation/runbook-template.md`、`docs/operation/README.md` | 変更前に公式read-only方法で意図環境を照合し、不一致/不明なら停止。実行ゲートはglobal、Runbook枠はtemplate | 契約は共有結果を正しく表す。変更なし。影響: deploy, doc-lifecycle, review。 |
 
-### 承認対象の置換文案
+#### 承認対象の置換文案
 
 以下は契約・対応表とtemplateの提案文です。global本文の変更案はありません。
 
@@ -87,13 +133,13 @@
 - `review`: 「根拠に合う結論と未確認/実影響を共有し、templateは初期レビュー手順と重大度/summary形式を提供する。globalは固定報告protocolを要求しない。」
 - `security-deps`: 「公開時刻ベース検疫と緊急例外を共有。global既定は72時間、templateは期間と実務手順を設定する。」
 
-## 実装割当・順序
+### 実装割当・順序
 
 契約と対応表は一人の実装担当に固定し、群ごとに直列編集します。template Git §1/§5/§6は一人のGit/PR担当がまとめます。coverage対象の変更は検査担当がchecker/fixtureの必要最小限だけを更新します。manifest退役・運用説明同期は全件解消条件の成立後に一人の運用担当が実施します。共有ファイルを並列編集しません。
 
 退役順は、全本文確定 → 影響IDの意味再確認1回 → paired digest → 通常snapshot `errors=0`/`review_pending=0` → フラグなし `scripts/check-all.sh` exit 0 → 限定manifest削除と運用説明同期 → 通常check-all再実行です。部分未解決ならmanifestを残します。template変更後は旧manifestに依存せず既存pending許容flagで途中検査し、実exitを保存します。rollbackは承認単位の差分で行い、別checkoutへ適用しません。
 
-## 検査・レビュー・再開点
+### 検査・レビュー・再開点
 
 | 検査 | 実exit | 結果 |
 |---|---:|---|
