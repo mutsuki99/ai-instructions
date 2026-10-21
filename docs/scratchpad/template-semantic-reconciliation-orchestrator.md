@@ -4,13 +4,12 @@
 完全な動作互換・全文一致・全差分解消は求めません。各関係の意味判断は初回と所見反映後1回までで、未決は選択肢を添えて人間へ返します。
 初回は調査・具体案の保存と独立レビューまで。ユーザーの具体案承認前に本文・契約・policy・対応表・検査を変更しません。
 
-実装・検査・独立レビュー済み、最終結果ユーザー承認待ち。別Solの最終独立レビューが全12関係の保留解消受入条件を満たすと判定し、解消12/未解決0を確定しました。必須残件はありません。5群要約だけで解消・残す差・影響・承認範囲を理解でき、詳細JSONは必読不要と確認しました。
+最終結果承認済み・承認記録commitと親報告準備。ユーザーは「OK. 終了して報告しましょう。お疲れ様。」と、`469933cf29f0fffeab02a918835f48f65881a3f0` に保存した全5群の結果受入・終了・固定親報告を明示承認しました。全12解消/未決0、実装・意味再確認・digests・通常検査・独立レビュー実績は維持します。
 
-本文固定版は `4d94837b9ab8470516df38dc47da8a38802fe657`、branch `codex/template-semantic-reconciliation`。全12は初回1/再確認1、paired digestはpolicy・意味A/B・実snapshotと一致。退役前後の通常snapshotはerrors0/pending0/12関係/exit0、フラグなしcheck-allもexit0。専用manifest退役・記録照合・通常統合レビューも完了。global本文維持、Git/PR最小修正、契約/glob/coverage同期という採用範囲の実装です。過去観測・初回失敗・提案文案は履歴として保持します。
+再開点は承認対象commit `469933cf29f0fffeab02a918835f48f65881a3f0`、branch `codex/template-semantic-reconciliation`。次操作は本承認記録commit → 親オーケストレーターによる固定親 `<redacted-session-id>`（local）への終了報告です。現時点の報告状態は `pending_after_commit`、未送信。成功は先取りしません。main/push・公開・配布・既存コピー先・baseline等の許可は含みません。
 
-最終独立レビューは `independent_proposal_review`（gpt-6.1-sol / medium）、結果acceptable/必須残件空。`tmp/template-semantic/independent-final-review.json` にHEAD・working diff hash・対象file hashを含む実体根拠を記録し、具体案独立レビューとは分けています。通常実装レビュー=`implementation_review`、検査=`baseline_check`、最終意味=`final_meaning_a` / `final_meaning_b` は別担当です。実装所有者は比較JSONとfindingsの実績欄に保持しています。
+この承認記録commit時点では未送信。commit後に送信し、成否の確定証拠は本子チャットのsend_message_to_thread実行結果/最終回答を参照。再開時も当該tool結果で送信済みか確認し、送信記録のためだけの再commitは要求しない。
 
-次操作: 最終commit・結果提出 → ユーザー最終結果承認後に承認記録commit → 固定親 `<redacted-session-id>`（local）へ終了報告。起動指示の親報告許可は保持しますが、まだ送信しません。今回の承認は結果受入と固定親への終了報告のみで、merge/push・公開・配布・baseline・R49・既存コピー先を含みません。最終結果ユーザー承認は未取得、タスク完了・親報告は未実施です。
 
 状態: 2026-10-21（Asia/Tokyo）。[計画](template-semantic-reconciliation-plan.md)の修正版 `9973d0e` をユーザーが承認し、次段階への着手を指示。ユーザーが作業入口 `52d669c` も承認して次段階への進行を指示したため、新規オーケストレーターを起動する。当時は調査・具体案作成までを承認済みとして開始しました。その後、上記の全採用により具体案の範囲内の規約実装へ進んでいます。本書も継続・承認用の保存・commit対象です。
 
@@ -73,3 +72,15 @@ mainマージ・push・公開・primaryや既存コピー先への反映は別�
 ## 終了時の親報告
 
 起動時に親チャットIDと終了報告の許可を固定します。最終承認または中止の記録をcommit後、その親だけへ結論先行の要約を送信し、送信結果を確認します。報告には承認範囲、最終HEAD、branch/clean、解消済みと未解決、実施変更、通常検査と独立レビューの結果、成果物、残件/再開点を含めます。送信不能は未送信として記録し、転送用要約を最終回答へ残します。未解決ありの終了を全12件解消へ読み替えません。
+
+## 履歴：最終結果承認前の状態
+
+以下はユーザーの終了承認前の記録であり、現在状態ではありません。
+
+実装・検査・独立レビュー済み、最終結果ユーザー承認待ち。別Solの最終独立レビューが全12関係の保留解消受入条件を満たすと判定し、解消12/未解決0を確定しました。必須残件はありません。5群要約だけで解消・残す差・影響・承認範囲を理解でき、詳細JSONは必読不要と確認しました。
+
+本文固定版は `4d94837b9ab8470516df38dc47da8a38802fe657`、branch `codex/template-semantic-reconciliation`。全12は初回1/再確認1、paired digestはpolicy・意味A/B・実snapshotと一致。退役前後の通常snapshotはerrors0/pending0/12関係/exit0、フラグなしcheck-allもexit0。専用manifest退役・記録照合・通常統合レビューも完了。global本文維持、Git/PR最小修正、契約/glob/coverage同期という採用範囲の実装です。過去観測・初回失敗・提案文案は履歴として保持します。
+
+最終独立レビューは `independent_proposal_review`（gpt-6.1-sol / medium）、結果acceptable/必須残件空。`tmp/template-semantic/independent-final-review.json` にHEAD・working diff hash・対象file hashを含む実体根拠を記録し、具体案独立レビューとは分けています。通常実装レビュー=`implementation_review`、検査=`baseline_check`、最終意味=`final_meaning_a` / `final_meaning_b` は別担当です。実装所有者は比較JSONとfindingsの実績欄に保持しています。
+
+次操作: 最終commit・結果提出 → ユーザー最終結果承認後に承認記録commit → 固定親 `<redacted-session-id>`（local）へ終了報告。起動指示の親報告許可は保持しますが、まだ送信しません。今回の承認は結果受入と固定親への終了報告のみで、merge/push・公開・配布・baseline・R49・既存コピー先を含みません。最終結果ユーザー承認は未取得、タスク完了・親報告は未実施です。

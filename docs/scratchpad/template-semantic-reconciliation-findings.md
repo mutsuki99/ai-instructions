@@ -4,13 +4,13 @@
 
 承認済みの全5群を実装し、別Sol最終独立レビューで全12関係の保留解消を確定しました（解消12/未解決0）。
 global本文は全て維持し、templateのGit/PRと契約・監視対象を必要な範囲で修正しました。
-退役前の通常検査に通過して専用manifestを削除済み。退役後通常検査・記録照合・最終独立レビューも通過しました。最終結果のユーザー承認待ちです。
+退役前の通常検査に通過して専用manifestを削除済み。退役後通常検査・記録照合・最終独立レビューも通過しました。最終結果はユーザー承認済みで、承認記録commitと親報告を準備しています。
 
 1. globalへ固定コマンド形式・PR欄・文書3層・重大度書式を戻していません。
 2. Git/PRは削除前の許可・共有/依存確認を補い、不明なbranchを保持します。
 3. 12関係は最終意味再確認1回を終え、未決0。正式reviewと両側digestを記録しました。
 4. 通常snapshotはerrors=0/pending=0、フラグなしcheck-allはexit 0。退役前・退役後の双方で確認し、記録照合も完了しました。
-5. 最終結果のユーザー承認は未取得です。今回の結果受入と承認後の固定親への終了報告を求めます。
+5. ユーザーは「OK. 終了して報告しましょう。お疲れ様。」と、`469933c` の全5群の結果受入・終了・固定親報告を明示承認しました。
 
 | 対象 | 実装結果・残す差 | 利用者への影響 |
 |---|---|---|
@@ -40,7 +40,9 @@ main/push・配布・baseline更新・依存追加・R49・既存コピー先は
 
 実装所有者は `git_implementation`（Git/PR）、`contract_implementation`（契約・登録・review統合）、`coverage_implementation`（fixture）、`manifest_retirement`（退役・local運用）。通常実装レビューは `implementation_review`、検査は `baseline_check`、意味再確認は `final_meaning_a` / `final_meaning_b` が担当しました（全てgpt-6-luna / high）。記録統合は前段不整合再発により `json_repair`（gpt-6.1-sol / medium）へ移管。最終独立レビューは別Solの `independent_proposal_review`（gpt-6.1-sol / medium）が担当し、本文固定版とworking diff/file hashを含む実体を確認しました。
 
-再開点: branch `codex/template-semantic-reconciliation`、本文固定版 `4d94837b9ab8470516df38dc47da8a38802fe657`。具体案は `02b99d3` 保存版をユーザーが全採用済みです。現在は実装・検査・独立レビュー済み、最終結果ユーザー承認待ち。次操作は最終commit・結果提出 → ユーザー承認後の承認記録commit → 固定親 `<redacted-session-id>`（local）への終了報告です。終了報告は起動指示で許可されていますが、まだ送っていません。今回求める承認は結果の受入と固定親への終了報告のみで、merge/push・公開・配布・baseline・R49・既存コピー先を含みません。タスク完了や最終ユーザー承認は先取りしていません。
+再開点: branch `codex/template-semantic-reconciliation`、最終結果承認対象 `469933cf29f0fffeab02a918835f48f65881a3f0`。本文根拠版・実装/意味判断/digests・検査実績は維持します。現在は最終結果承認済み・承認記録commitと親報告準備。次操作は承認記録commit → 親オーケストレーターが固定親 `<redacted-session-id>`（local）へ終了報告です。報告状態は `pending_after_commit`、現時点では未送信です。今回の承認は全5群の結果受入・終了・固定親への報告のみで、main/push・公開・配布・baseline・依存追加・R49・既存コピー先を含みません。
+
+この承認記録commit時点では未送信。commit後に送信し、成否の確定証拠は本子チャットのsend_message_to_thread実行結果/最終回答を参照。再開時も当該tool結果で送信済みか確認し、送信記録のためだけの再commitは要求しない。
 
 ## 履歴付録：承認済み具体案と段階別観測
 

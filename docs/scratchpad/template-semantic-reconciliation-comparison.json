@@ -1,6 +1,6 @@
 {
   "artifact": "template-semantic-reconciliation-comparison",
-  "stage": "実装・検査・独立レビュー済み、最終結果ユーザー承認待ち",
+  "stage": "最終結果承認済み・承認記録commitと親報告準備",
   "source_revision": "01a3979a01b67d4b4f4b6e2e40b5e72fe8e82529",
   "source_revision_short": "01a3979a",
   "source_branch": "codex/template-semantic-reconciliation",
@@ -179,7 +179,7 @@
       "proposed_decision": "no_change_needed",
       "specific_change": "変更なし。品質順位とtemplate内の自己完結した二箇所を維持。",
       "owner": "変更なし",
-      "proposal_status": "02b99d3保存の具体案をユーザーが採用し、担当が実装済み。最終結果のユーザー承認は未取得。",
+      "proposal_status": "02b99d3保存の具体案を採用・実装済み。469933c保存の最終結果受入と終了をユーザー承認済み。",
       "unresolved_status": "最終意味再確認の未決なし。初回疑問は履歴として保持。",
       "current_contract_summary": {
         "mode": "semantic_parity",
@@ -443,7 +443,7 @@
       "proposed_decision": "no_change_needed",
       "specific_change": "変更なし。globalの応答言語規則とtemplateの文書・コメント用語例をscope別に維持。",
       "owner": "変更なし",
-      "proposal_status": "02b99d3保存の具体案をユーザーが採用し、担当が実装済み。最終結果のユーザー承認は未取得。",
+      "proposal_status": "02b99d3保存の具体案を採用・実装済み。469933c保存の最終結果受入と終了をユーザー承認済み。",
       "unresolved_status": "最終意味再確認の未決なし。初回疑問は履歴として保持。",
       "current_contract_summary": {
         "mode": "scoped_adaptation",
@@ -759,7 +759,7 @@
       "proposed_decision": "intentional_difference",
       "specific_change": "契約のshared_invariantsからread-only固定prefix/複合コマンド分割を削除し、template_onlyに「コピー先で採用する任意の参照例・実行慣例」と移す。template git.md §5は対象・副作用・許可境界を確認する結果ベース文へ置換。§1へ「削除対象が不要で削除が許可され、共有・長期運用・未完了の依存作業に使われていないことを確認する。いずれか不明または保護対象なら保持する。プロジェクトの保護規則に従う。」を追加。",
       "owner": "Git/PR統合担当1名がgit.mdを編集し、契約/対応表担当1名がpolicy/checks.jsonと対応表を直列編集",
-      "proposal_status": "02b99d3保存の具体案をユーザーが採用し、担当が実装済み。最終結果のユーザー承認は未取得。",
+      "proposal_status": "02b99d3保存の具体案を採用・実装済み。469933c保存の最終結果受入と終了をユーザー承認済み。",
       "unresolved_status": "最終意味再確認の未決なし。初回疑問は履歴として保持。",
       "proposal_resolution": "Fixed prefix/compound-command convention is proposed to be relaxed; branch deletion text uses permission and shared/dependency checks.",
       "proposed_contract_text": {
@@ -1097,7 +1097,7 @@
       "proposed_decision": "no_change_needed",
       "specific_change": "対応表の説明を「読込・秘匿の原則を共有。globalは探索・競合手順、templateはCLAUDE.local.mdを.gitignoreと.worktreeincludeで管理する初期値」とする。",
       "owner": "対応表担当",
-      "proposal_status": "02b99d3保存の具体案をユーザーが採用し、担当が実装済み。最終結果のユーザー承認は未取得。",
+      "proposal_status": "02b99d3保存の具体案を採用・実装済み。469933c保存の最終結果受入と終了をユーザー承認済み。",
       "unresolved_status": "最終意味再確認の未決なし。初回疑問は履歴として保持。",
       "current_contract_summary": {
         "mode": "scoped_adaptation",
@@ -1431,7 +1431,7 @@
       "proposed_decision": "intentional_difference",
       "specific_change": "契約の共有結果を目的単位・目的/範囲/影響/根拠/検証と未確認の明示へ寄せ、固定欄はtemplate_onlyの適用時チェック例とする。§6の欄一覧は「該当する場合に使う初期チェック例」と明記。remote branch削除はgit-workflowと同じ許可・共有/依存・状態確認条件を適用し、不明なら保持。",
       "owner": "Git/PR統合担当1名がgit.mdを編集し、契約/対応表担当1名がpolicy/checks.jsonと対応表を直列編集",
-      "proposal_status": "02b99d3保存の具体案をユーザーが採用し、担当が実装済み。最終結果のユーザー承認は未取得。",
+      "proposal_status": "02b99d3保存の具体案を採用・実装済み。469933c保存の最終結果受入と終了をユーザー承認済み。",
       "unresolved_status": "最終意味再確認の未決なし。初回疑問は履歴として保持。",
       "proposal_resolution": "Checklist retained as applicable examples; protected deletion wording is proposed.",
       "proposed_contract_text": {
@@ -1754,7 +1754,7 @@
         ],
         "forbidden_transfer": []
       },
-      "proposal_status": "02b99d3保存の具体案をユーザーが採用し、担当が実装済み。最終結果のユーザー承認は未取得。",
+      "proposal_status": "02b99d3保存の具体案を採用・実装済み。469933c保存の最終結果受入と終了をユーザー承認済み。",
       "unresolved_status": "最終意味再確認の未決なし。初回疑問は履歴として保持。",
       "proposed_contract_text": {
         "shared_invariants": [
@@ -2099,7 +2099,7 @@
         ],
         "forbidden_transfer": []
       },
-      "proposal_status": "02b99d3保存の具体案をユーザーが採用し、担当が実装済み。最終結果のユーザー承認は未取得。",
+      "proposal_status": "02b99d3保存の具体案を採用・実装済み。469933c保存の最終結果受入と終了をユーザー承認済み。",
       "unresolved_status": "最終意味再確認の未決なし。初回疑問は履歴として保持。",
       "current_contract_summary_source": {
         "path": "policy/checks.json",
@@ -2445,7 +2445,7 @@
         ],
         "forbidden_transfer": []
       },
-      "proposal_status": "02b99d3保存の具体案をユーザーが採用し、担当が実装済み。最終結果のユーザー承認は未取得。",
+      "proposal_status": "02b99d3保存の具体案を採用・実装済み。469933c保存の最終結果受入と終了をユーザー承認済み。",
       "unresolved_status": "最終意味再確認の未決なし。初回疑問は履歴として保持。",
       "current_contract_summary_source": {
         "path": "policy/checks.json",
@@ -2742,7 +2742,7 @@
         ],
         "forbidden_transfer": []
       },
-      "proposal_status": "02b99d3保存の具体案をユーザーが採用し、担当が実装済み。最終結果のユーザー承認は未取得。",
+      "proposal_status": "02b99d3保存の具体案を採用・実装済み。469933c保存の最終結果受入と終了をユーザー承認済み。",
       "unresolved_status": "最終意味再確認の未決なし。初回疑問は履歴として保持。",
       "current_contract_summary_source": {
         "path": "policy/checks.json",
@@ -3019,7 +3019,7 @@
         ],
         "forbidden_transfer": []
       },
-      "proposal_status": "02b99d3保存の具体案をユーザーが採用し、担当が実装済み。最終結果のユーザー承認は未取得。",
+      "proposal_status": "02b99d3保存の具体案を採用・実装済み。469933c保存の最終結果受入と終了をユーザー承認済み。",
       "unresolved_status": "最終意味再確認の未決なし。初回疑問は履歴として保持。",
       "current_contract_summary_source": {
         "path": "policy/checks.json",
@@ -3309,7 +3309,7 @@
         ],
         "forbidden_transfer": []
       },
-      "proposal_status": "02b99d3保存の具体案をユーザーが採用し、担当が実装済み。最終結果のユーザー承認は未取得。",
+      "proposal_status": "02b99d3保存の具体案を採用・実装済み。469933c保存の最終結果受入と終了をユーザー承認済み。",
       "unresolved_status": "最終意味再確認の未決なし。初回疑問は履歴として保持。",
       "current_contract_summary_source": {
         "path": "policy/checks.json",
@@ -3601,7 +3601,7 @@
         ],
         "forbidden_transfer": []
       },
-      "proposal_status": "02b99d3保存の具体案をユーザーが採用し、担当が実装済み。最終結果のユーザー承認は未取得。",
+      "proposal_status": "02b99d3保存の具体案を採用・実装済み。469933c保存の最終結果受入と終了をユーザー承認済み。",
       "unresolved_status": "最終意味再確認の未決なし。初回疑問は履歴として保持。",
       "proposed_contract_text": {
         "shared_invariants": [
@@ -4109,7 +4109,7 @@
     }
   },
   "review": {
-    "independent_review": "具体案の独立レビューと最終結果の独立レビューは各段階で通過。実装後意味再確認も全12件で完了。最終結果ユーザー承認は未取得。",
+    "independent_review": "具体案・最終結果の独立レビューと実装後意味再確認は通過。469933cの最終結果受入・終了・固定親報告もユーザー承認済み。",
     "result": "acceptable",
     "reviewer": "independent_proposal_review",
     "normal_review": {
@@ -4262,18 +4262,18 @@
     }
   },
   "resume_point": {
-    "commit": "4d94837b9ab8470516df38dc47da8a38802fe657",
+    "commit": "469933cf29f0fffeab02a918835f48f65881a3f0",
     "branch": "codex/template-semantic-reconciliation",
-    "approval_stage": "実装・検査・独立レビュー済み、最終結果ユーザー承認待ち",
-    "last_accepted_unit": "02b99d3保存の全5群具体案を全採用し実装。最終結果承認は未取得。",
-    "next_action": "最終commit・結果提出 → ユーザー最終結果承認後に承認記録commit → 固定親へ終了報告。",
+    "approval_stage": "最終結果承認済み・承認記録commitと親報告準備",
+    "last_accepted_unit": "469933c保存の全5群最終結果を受入れ、終了と固定親報告を承認。",
+    "next_action": "承認記録commit → 親オーケストレーターが固定親へ終了報告。",
     "remaining_ids": [],
-    "commit_role": "最終意味再確認の本文固定版。後続のpolicy review統合・manifest退役はローカル実装実績として別記。",
+    "commit_role": "ユーザーが最終結果を受け入れた保存版。次commitに本承認記録を保存。",
     "remaining_work": [
-      "最終commitと結果提出",
-      "ユーザーの最終結果承認",
-      "承認記録commitと固定親への終了報告"
-    ]
+      "承認記録commit",
+      "固定親への終了報告"
+    ],
+    "report_status_verification": "この承認記録commit時点では未送信。commit後に送信し、成否の確定証拠は本子チャットのsend_message_to_thread実行結果/最終回答を参照。再開時も当該tool結果で送信済みか確認し、送信記録のためだけの再commitは要求しない。"
   },
   "status_history": [
     {
@@ -4489,6 +4489,55 @@
         "scope": "今後実施。具体案の独立レビュー成功とは別。"
       },
       "note": "最終独立レビュー結果の統合前。"
+    },
+    {
+      "stage": "実装・検査・独立レビュー済み、最終結果ユーザー承認待ち",
+      "approval": {
+        "status": "approved",
+        "user_statement": "OK. 全て採用します。進めてください。",
+        "approved_proposal_revision": "02b99d3",
+        "scope": "保存された全5群・12関係の具体案と、その範囲内の実装開始",
+        "excluded": [
+          "main/push",
+          "配布",
+          "baseline更新",
+          "依存追加",
+          "R49受皿",
+          "既存コピー先"
+        ],
+        "final_result_approval": "未取得"
+      },
+      "resume_point": {
+        "commit": "4d94837b9ab8470516df38dc47da8a38802fe657",
+        "branch": "codex/template-semantic-reconciliation",
+        "approval_stage": "実装・検査・独立レビュー済み、最終結果ユーザー承認待ち",
+        "last_accepted_unit": "02b99d3保存の全5群具体案を全採用し実装。最終結果承認は未取得。",
+        "next_action": "最終commit・結果提出 → ユーザー最終結果承認後に承認記録commit → 固定親へ終了報告。",
+        "remaining_ids": [],
+        "commit_role": "最終意味再確認の本文固定版。後続のpolicy review統合・manifest退役はローカル実装実績として別記。",
+        "remaining_work": [
+          "最終commitと結果提出",
+          "ユーザーの最終結果承認",
+          "承認記録commitと固定親への終了報告"
+        ]
+      },
+      "completion_reporting": {
+        "parent_thread_id": "<redacted-session-id>",
+        "host": "local",
+        "authorization_source": "起動指示",
+        "status": "not_sent",
+        "condition": "最終結果のユーザー承認後、承認記録をcommitしてから終了報告する。",
+        "outside_approval_scope": [
+          "merge",
+          "push",
+          "公開",
+          "配布",
+          "baseline",
+          "R49",
+          "既存コピー先"
+        ]
+      },
+      "note": "ユーザーの最終結果受入・終了承認前の状態。"
     }
   ],
   "approval": {
@@ -4504,10 +4553,10 @@
       "R49受皿",
       "既存コピー先"
     ],
-    "final_result_approval": "未取得"
+    "final_result_approval": "approved。469933c保存の全5群の結果受入・終了・固定親報告をユーザーが明示承認。"
   },
   "implementation_progress": {
-    "status": "resolution_conditions_met_waiting_user_approval",
+    "status": "accepted_preparing_approval_commit_and_parent_report",
     "resolved_count": 12,
     "unresolved_count": 0,
     "count_basis": "通常snapshot保留0・意味未決0・通常検査成功・最終独立レビュー通過。",
@@ -4565,11 +4614,10 @@
     },
     "manifest_retired": true,
     "remaining": [
-      "最終commitと結果提出",
-      "ユーザーの最終結果承認",
-      "承認記録commitと固定親への終了報告"
+      "承認記録commit",
+      "固定親への終了報告"
     ],
-    "final_result_approval": "未取得。タスク完了・親報告は未実施。",
+    "final_result_approval": "approved",
     "resolution_status": "全12関係の保留解消受入条件を最終独立レビューで確認。解消12/未解決0。",
     "semantic_unresolved_count": 0,
     "snapshot_pending_count": 0,
@@ -4705,8 +4753,8 @@
     "parent_thread_id": "<redacted-session-id>",
     "host": "local",
     "authorization_source": "起動指示",
-    "status": "not_sent",
-    "condition": "最終結果のユーザー承認後、承認記録をcommitしてから終了報告する。",
+    "status": "pending_after_commit",
+    "condition": "ユーザーが最終結果受入・終了・固定親報告を承認済み。この承認記録commit後に親オーケストレーターが送信。",
     "outside_approval_scope": [
       "merge",
       "push",
@@ -4715,6 +4763,24 @@
       "baseline",
       "R49",
       "既存コピー先"
-    ]
+    ],
+    "sent": false,
+    "observation_time_note": "この承認記録commit時点では未送信。commit後に送信し、成否の確定証拠は本子チャットのsend_message_to_thread実行結果/最終回答を参照。再開時も当該tool結果で送信済みか確認し、送信記録のためだけの再commitは要求しない。"
+  },
+  "final_result_approval": {
+    "status": "approved",
+    "user_statement": "OK. 終了して報告しましょう。お疲れ様。",
+    "accepted_revision": "469933cf29f0fffeab02a918835f48f65881a3f0",
+    "scope": "全5群の最終結果受入・終了・固定親への終了報告",
+    "excluded": [
+      "main/push",
+      "公開",
+      "配布",
+      "既存コピー先",
+      "baseline更新",
+      "依存追加",
+      "R49"
+    ],
+    "parent_report_condition": "この承認記録commit後に親オーケストレーターが送信。"
   }
 }
