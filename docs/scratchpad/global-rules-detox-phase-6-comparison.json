@@ -1,6 +1,6 @@
 {
   "phase": 6,
-  "status": "One real task and its key-evidence review completed; bounded result prepared for user acceptance. No merge to main.",
+  "status": "Phase 6 bounded result accepted by the user and complete for the approved scope. Main is not merged.",
   "objective": "Apply accepted lightweight rules through the existing shared source route on an isolated primary checkout branch, then observe a real task for pre-task reading, decisions, and steps.",
   "proposal": {
     "supersedes": {
@@ -90,7 +90,7 @@
     "transcript_or_extra_task": "none",
     "tasks_observed": 1,
     "rechecks_used": 0,
-    "current_state": "First actual task completed; no automatic extra task or slot replacement. Final bounded acceptance remains pending.",
+    "current_state": "One actual task completed and its bounded result accepted; no automatic extra observations.",
     "first_task": {
       "task_type": "User-requested read-only issue triage using existing local and remote records; project-specific details and URLs are retained only in private task results.",
       "model_effort": "gpt-6-luna/high",
@@ -205,10 +205,10 @@
     "first_task_private_records": "Project-specific task results and key-evidence review retained only in non-public local reports; no private project identifiers, issue numbers, or URLs are committed."
   },
   "resume": {
-    "next_step": "Submit the one-case bounded result and limitations for user acceptance; do not automatically add observations or consume the remaining slots.",
+    "next_step": "Commit the final acceptance and report completion to the previously authorized parent chat; do not add tasks or merge main.",
     "approval_boundary": "No main merge permission is included. Separate explicit user permission is required after all results are reviewed.",
     "parent_report": "Only after final user approval (or confirmed cancellation) is recorded and committed, send to the explicitly authorized parent chat from the launch instructions on host local; verify delivery. If unavailable, record unsent and retain a forwarding summary. This never authorizes merging to main.",
-    "current_stage": "One real task and key-evidence review completed; independent final review has no mandatory findings. User acceptance pending; main merge and parent report remain unperformed."
+    "current_stage": "User accepted the bounded one-task result. Phase 6 approved scope complete; parent report pending delivery after this acceptance is committed. Main merge remains unauthorized and unperformed."
   },
   "approval_record": {
     "status": "approved",
@@ -216,7 +216,12 @@
     "user_confirmation": "承認します。次に進みましょう。",
     "scope": "The approved switch/session/first-real-task/conditional-return bundle only.",
     "main_merge_permission": false,
-    "final_result_acceptance": "Pending user decision on the bounded result; no acceptance recorded."
+    "final_result_acceptance": {
+      "status": "accepted",
+      "user_confirmation": "OK. 承認します。",
+      "reviewed_result_commit": "e397f44",
+      "scope": "Bounded Phase 6 applied scope and one real-task observation with stated limitations; excludes Issue Close and main merge."
+    }
   },
   "approved_proposal_review_and_check": {
     "normal_review": "Luna High final re-review: no mandatory findings; static review only.",
@@ -269,7 +274,7 @@
   "bounded_result_submission": {
     "recommendation": "Consider constrained acceptance of this applied scope with one real-task observation; no causal reduction, general stability, or complete dynamic-protection claim.",
     "independent_final_review": "Separate Sol Middle final review: no mandatory findings after the limited stale-unverified-list correction; one-case constrained acceptance submission is appropriate.",
-    "user_final_acceptance": "pending",
+    "user_final_acceptance": "accepted: OK. 承認します。",
     "extra_observations": "Not automatic; maximum three total, no failure replacement; affected-task repair recheck remains unused.",
     "main_merge_permission": false,
     "normal_result_review": "Luna High final normal review: the historical/current-state labeling correction is resolved; no mandatory findings.",
