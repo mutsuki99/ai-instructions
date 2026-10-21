@@ -219,16 +219,13 @@
         "contract": {
           "mode": "scoped_adaptation",
           "shared_invariants": [
-            "編集前のブランチ確認、worktree 内編集境界、コミット時のシェル安全を維持する。",
-            "作業ブランチ名がタスク内容を説明していることを確認し、説明できない自動生成名はリネームする。",
-            "read-only コマンドは固定 prefix から開始し、複合コマンドを分割する。"
+            "編集前に対象branchとworktree境界を確認し、許可範囲・対象・副作用を確かめる。自動生成branch名は目的を説明できるものにする。commit内容とshell引数は安全に渡す。read-only操作の固定prefix・単一コマンド形式は要求しない。"
           ],
           "global_only": [
-            "対象checkout・branch・remote・差分と操作の許可境界を確認する。",
-            "自己作成・未共有ローカルbranchの初回renameだけを確認条件下で既定許可する。"
+            "実checkout・branch・remote・base・差分・共有状態・許可境界を確認し、自己作成・未共有ローカルbranchの初回renameだけを確認条件下で既定許可する。"
           ],
           "template_only": [
-            "コピー先が調整するブランチ、Conventional Commits、PR の初期既定を持つ。"
+            "コピー先のbranch命名・Conventional Commit・ignore/includeの初期規約とコマンド例を提供する。固定prefixや複合コマンド分割はコピー先が採用する任意の実行慣例とする。"
           ],
           "forbidden_transfer": [
             "Claude Code や Codex の固有 UI・承認機構を template の必須手順へ転記しない。"
@@ -294,15 +291,13 @@
         "contract": {
           "mode": "scoped_adaptation",
           "shared_invariants": [
-            "PR を目的・論理単位でレビュー可能な大きさに保ち、本文に背景、変更、影響、検証結果を残す。",
-            "マージ後に不要なリモート作業ブランチを削除する。",
-            "PR 作成前に作業ブランチ名が PR の目的を説明していることを確認する。"
+            "PRは目的を説明できる論理単位とし、branch名も作業目的を説明する。目的・範囲・影響・根拠・検証の実態と未確認事項をレビュー可能な形で伝える。branch削除は許可され、共有・長期・未完了の依存作業がないと確認できた場合に限り、対象・状態不明時は保持する。"
           ],
           "global_only": [
-            "AI 作成表示、投稿 URL 報告、gh を使うエージェント実行手順を扱う。"
+            "投稿単位の許可、投稿成功後のURL報告、必要なagent操作手順を扱う。固定AI表示は一律要求しない。"
           ],
           "template_only": [
-            "コピー先が仕様ソース、受け入れ基準、多層レビューを PR 本文へ接続する初期規約を持つ。"
+            "仕様ソース、受け入れ条件、review summary等のPR欄を、該当時の初期チェック例として示す。"
           ],
           "forbidden_transfer": [
             "AI ツール固有の投稿表示や操作方法を template の全利用者へ必須転記しない。"
@@ -324,20 +319,20 @@
           "topics/dev/tdd.md"
         ],
         "template_globs": [
+          "project-template/template/AGENTS.md",
           "project-template/template/docs/conventions/development.md",
           "project-template/template/docs/spec/README.md"
         ],
         "contract": {
           "mode": "scoped_adaptation",
           "shared_invariants": [
-            "仕様ソース、受け入れ条件、テスト、変更箇所を追跡し、実装変更はテストで検証する。"
+            "変更する振る舞い・契約を期待結果に合う検証で確認し、再現可能な不具合には回帰確認を設ける。記録が必要な変更では仕様ソース・受け入れ条件・変更箇所・関連検証を追跡できるようにし、未検証を明示する。"
           ],
           "global_only": [
-            "作業の意味と影響に応じ、目的・契約・許可・検証の対応と有効な再開根拠を残す。",
-            "固定Tier、成果物数、各段階承認、IDを一律義務にせず、ユーザー指定の停止境界を守る。"
+            "記録と確認の深さは影響に応じて選ぶ。固定Tier・成果物数・承認・ID・Red-Green-Refactor順を要求せず、明示された作業範囲と停止境界を守る。"
           ],
           "template_only": [
-            "minimal、standard、strict の導入プロファイルに応じた軽量運用を許容する。"
+            "SDD/TDD詳細checklistとstandard/strict profileの強い初期慣例を提供する。minimalでは軽量記録を使え、採用しない規約は項目ごと外せる。"
           ],
           "forbidden_transfer": [
             "グローバルの構造化ゲート全文を template の全プロファイルへ必須転記しない。"
@@ -367,15 +362,13 @@
         "contract": {
           "mode": "scoped_adaptation",
           "shared_invariants": [
-            "永続化ドキュメント、意思決定記録、一時記録の3層と層間移送の意味を共有する。",
-            "Liveドキュメントは採用される現在状態だけを示し、実装ステータス、進捗、作業履歴を進行管理先または別層へ分離する。",
-            "完了条件と最終再確認を持つ明示的な変更単位は、単一 PR に限定せず同じ文書更新単位として扱える。"
+            "採用された現在状態を示す文書と、意思決定・進行履歴・一時記録の役割を混同せず、採用内容を正本へ反映する。"
           ],
           "global_only": [
             "中間記録の作成を許容し、許可と目的に合うcommit対象を選ぶ。明示保存・再開に必要な記録を分類だけで除外しない。"
           ],
           "template_only": [
-            "docs/spec、docs/design、docs/operation、docs/scratch などコピー先の具体的配置を定義する。"
+            "3層分類、Live文書の詳細、コピー先固有の文書分類・配置を定める。"
           ],
           "forbidden_transfer": [
             "template の具体的ディレクトリを全プロジェクト共通の global default として転記しない。"
@@ -396,23 +389,20 @@
           "topics/dev/review.md"
         ],
         "template_globs": [
+          "project-template/template/AGENTS.md",
           "project-template/template/docs/conventions/git.md",
           "project-template/template/docs/conventions/review.md"
         ],
         "contract": {
           "mode": "scoped_adaptation",
           "shared_invariants": [
-            "人向け重大度と、確認内容・未確認事項・次アクションを自足的に報告する原則を共有する。",
-            "指摘への対応可否を技術的根拠で判断し、形式的な同意で済ませない。",
-            "as-built は Liveドキュメントの不要情報を先に分離し、残った主張を状態に応じた証拠で判定する。",
-            "完了条件と最終再確認を持つ明示的な変更単位では、期間の長さだけで blocking にせず最終状態を評価する。"
+            "人向け結論は根拠に合う主張とし、対象範囲・未確認事項を示し、問題を実影響と明示した完了条件で評価する。"
           ],
           "global_only": [
-            "影響に合う確認範囲と、判断可能な根拠・重要な残件・未確認を示す。",
-            "固定分類・報告欄・委譲・永続Evidenceを一律に要求しない。"
+            "レビュー深度と報告形式は影響に応じて選び、重大度ラベル、固定欄、委譲、恒久証跡を必須にしない。"
           ],
           "template_only": [
-            "独立レビュー、実測、配線追跡から成る多層レビューをコピー先の既定として持つ。"
+            "重要変更の多層レビュー、重大度尺度、人向けsummaryをコピー先の初期値として提供し、適用範囲はprofile/プロジェクト判断に従う。"
           ],
           "forbidden_transfer": [
             "エージェント内部の構造化記録と委譲プロトコルを template の必須規約へ転記しない。"
@@ -467,7 +457,8 @@
         "template_globs": [
           "project-template/template/AGENTS.md",
           "project-template/template/docs/conventions/documentation.md",
-          "project-template/template/docs/conventions/security.md"
+          "project-template/template/docs/conventions/security.md",
+          "project-template/template/docs/conventions/git.md"
         ],
         "contract": {
           "mode": "semantic_parity",
@@ -538,13 +529,13 @@
         "contract": {
           "mode": "scoped_adaptation",
           "shared_invariants": [
-            "依存追加・更新の承認、公開後72時間の検疫、一次情報確認、緊急修正の例外承認を共有する。"
+            "依存追加・更新は適用される承認を得て行い、リリース公開時刻に基づく検疫を適用する。一次情報で公開時刻と出所を確認し、検疫中の重要な修正は承認済み例外とする。"
           ],
           "global_only": [
-            "複数エコシステムに共通するエージェント承認フローと実行禁止事項を扱う。"
+            "既定72時間（UTC）の検疫、複数エコシステムに共通するエージェント承認フロー、厳密pin、lock差分・出所確認、install/script保護を扱う。"
           ],
           "template_only": [
-            "調整可能な検疫プレースホルダ、ロック・ハッシュ方針、エコシステム別手順を持つ。"
+            "検疫期間は<quarantine-hours>としてプロジェクトで設定し、ecosystem別のpin/hash/script/取得手順を適用する。"
           ],
           "forbidden_transfer": [
             "エコシステム別コマンドを全環境共通の global 手順として転記しない。"
@@ -694,6 +685,7 @@
             "topics/dev/tdd.md"
           ],
           "template": [
+            "project-template/template/AGENTS.md",
             "project-template/template/docs/conventions/development.md",
             "project-template/template/docs/spec/README.md"
           ]

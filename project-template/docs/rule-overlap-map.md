@@ -31,16 +31,16 @@
 |---|---|---|---|
 | `quality-priority` | 品質優先度 | `semantic_parity` | 順位は同等。スコープごとに保持 |
 | `communication` | 技術用語の直訳回避 | `scoped_adaptation` | template は文書・コメント向け短縮版 |
-| `git-workflow` | Git ブランチ・コミット・参照系コマンド | `scoped_adaptation` | 安全境界を共有し、template は導入用に簡略化 |
-| `local-project-instructions` | 非公開ローカル指示の探索・worktree 可用性 | `scoped_adaptation` | 読込原則を共有し、global は探索詳細、template は最小許可リストを保持 |
-| `pr-workflow` | PR 運用 | `scoped_adaptation` | 目的単位・説明責任・検証・ブランチ整理を共有 |
-| `sdd-tdd` | SDD / TDD | `scoped_adaptation` | 追跡の核を共有し、global は Tier 明示・成果物・承認・仕様外実装抑止、template はプロファイル別に軽量化 |
-| `doc-lifecycle` | 3 層ドキュメント分類 | `scoped_adaptation` | Liveドキュメントの内容境界と層の意味を共有し、template の下位分類まで追跡 |
-| `review` | レビュー | `scoped_adaptation` | 人向け報告、配置と真偽の二段階判定、as-built の証拠と変更単位を共有 |
+| `git-workflow` | Git ブランチ・コミット・参照系コマンド | `scoped_adaptation` | 対象・許可・副作用の確認を共有。固定prefix/複合分割はtemplateの任意例とし、branch削除は共有/依存状態と許可を確認する |
+| `local-project-instructions` | 非公開ローカル指示の探索・worktree 可用性 | `scoped_adaptation` | 読込・秘匿の原則を共有。globalは探索/競合手順、templateはCLAUDE.local.mdを.gitignoreと.worktreeincludeで管理する初期値を保持 |
+| `pr-workflow` | PR 運用 | `scoped_adaptation` | PRで目的・範囲・影響・根拠・検証と未確認を伝える。templateは欄の初期チェック例を示す。branch削除は保護条件を満たす場合のみ |
+| `sdd-tdd` | SDD / TDD | `scoped_adaptation` | globalは影響に応じた仕様/契約/許可/検証を扱い、固定ゲートを課さない。templateはprofile別SDD/TDD初期慣例を提供する |
+| `doc-lifecycle` | 3 層ドキュメント分類 | `scoped_adaptation` | 現在状態と履歴/一時記録の役割分離を共有し、templateは3層分類と配置を具体化する |
+| `review` | レビュー | `scoped_adaptation` | 根拠に合う結論と未確認/実影響を共有し、templateは初期レビュー手順と重大度/summary形式を提供する。globalは固定報告protocolを要求しない |
 | `safety` | 想定外時の安全行動 | `semantic_parity` | 状態変更停止と read-only 調査の境界を共有 |
 | `sensitive-information` | 秘匿情報 | `semantic_parity` | コミット可能な成果物への混入禁止と抽象化を共有 |
 | `deploy` | デプロイ対象確認 | `semantic_parity` | 期待環境と公式 read-only 実値の照合を共有 |
-| `security-deps` | 依存検疫・サプライチェーン | `scoped_adaptation` | 72時間基準を共有し、template は具体手順を保持 |
+| `security-deps` | 依存検疫・サプライチェーン | `scoped_adaptation` | 公開時刻ベース検疫と緊急例外を共有。global既定は72時間、templateは期間と実務手順を設定する |
 
 ## 意図的に同期しない領域
 

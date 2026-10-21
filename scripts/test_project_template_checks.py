@@ -617,7 +617,7 @@ def test_unknown_stable_invariant_relationship() -> None:
 
 
 def test_sdd_protocol_coverage_survives_review_update() -> None:
-    """現行SDD/TDDの監視脱落は、digest更新や保留指定で免除されない。"""
+    """SDD/TDDのcoverage脱落は、digestを更新しても検出される。"""
     production = json.loads((ROOT / "policy" / "checks.json").read_text())
     relations = production["cross_scope_checks"]["relationships"]
     invariants = production["cross_scope_checks"]["stable_invariants"]
@@ -625,7 +625,13 @@ def test_sdd_protocol_coverage_survives_review_update() -> None:
     coverage = next(
         item for item in invariants if item["id"] == "sdd-protocol-coverage"
     )
-    for omitted in (None, *coverage["files"]["global"]):
+    omissions = [None]
+    omissions.extend(
+        (scope, filename)
+        for scope in ("global", "template")
+        for filename in coverage["files"][scope]
+    )
+    for omission in omissions:
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             write_fixture(root)
@@ -637,8 +643,9 @@ def test_sdd_protocol_coverage_survives_review_update() -> None:
                     target = root / filename
                     target.parent.mkdir(parents=True, exist_ok=True)
                     target.write_text("# SDD fixture\n")
-            if omitted:
-                relation["global_globs"].remove(omitted)
+            if omission:
+                scope, filename = omission
+                relation[f"{scope}_globs"].remove(filename)
             relation["review"]["digests"] = {
                 scope: scope_digest(root, relation[f"{scope}_globs"])
                 for scope in ("global", "template")
@@ -650,8 +657,8 @@ def test_sdd_protocol_coverage_survives_review_update() -> None:
             overlap.write_text(overlap.read_text() + "| `sdd-tdd` | SDD |\n")
             assert_result(
                 run_checker(root),
-                succeeds=omitted is None,
-                contains="relationship coverage が不足" if omitted else "[OK]",
+                succeeds=omission is None,
+                contains="relationship coverage が不足" if omission else "[OK]",
             )
 
 

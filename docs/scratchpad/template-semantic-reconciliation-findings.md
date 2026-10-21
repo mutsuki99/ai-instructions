@@ -4,7 +4,7 @@
 
 結論：global本文は全件維持し、旧契約の過剰な共有義務を共有結果へ直します。
 テンプレート固有の初期慣例は適用範囲を明示して維持し、Git/PRのbranch削除条件を補います。
-以下の採用提案を承認・修正・保留から選んでください。承認後に限り、記載した範囲を実装します。
+ユーザーは「OK. 全て採用します。進めてください。」と明示し、`02b99d3` に保存した全5群の具体案を全採用しました。記載した範囲の実装を開始しています。以下の文案は採用提案の証跡として保持します。最終結果の承認は未取得です。
 
 **重要事項**
 
@@ -22,7 +22,7 @@
 | 安全・依存（3件） | 想定外状態・秘匿境界を維持。global既定72時間/template設定可能値を区別 | globalの保護とtemplateの設定自由度を両立します。 |
 | 適用環境（1件） | 変更なし | 環境照合の共有結果とscope別手順を維持します。 |
 
-**承認後の実行範囲:** 下記文案のtemplate本文、relationship契約、対応表、coverage登録と必要最小限の検査変更。実装後に各変更区切りとコミット前のcheck-allを実施します。全本文確定後に影響IDを1回再確認し、paired digest、通常snapshotのerrors/pendingゼロ、フラグなしcheck-all成功を確認してから限定manifestを退役させます。main/push、baseline更新、依存追加、R49受皿、既存コピー先は対象外です。修正・保留の場合は対象と希望する追加調査/範囲分割/不採用/保留継続を指定してください。
+**承認済みの実行範囲:** 下記文案のtemplate本文、relationship契約、対応表、coverage登録と必要最小限の検査変更。実装後に各変更区切りとコミット前のcheck-allを実施します。全本文確定後に影響IDを1回再確認し、paired digest、通常snapshotのerrors/pendingゼロ、フラグなしcheck-all成功を確認してから限定manifestを退役させます。main/push、baseline更新、依存追加、R49受皿、既存コピー先は対象外です。具体案の全採用は最終結果承認や対象外操作の許可を含みません。
 
 ## 12関係：根拠と判断
 
@@ -107,8 +107,9 @@
 | 具体案のLuna通常レビュー | 通過 | acceptable、必須修正なし。初回意味比較の全面再実施ではありません。 |
 | commit直前の限定check-all | 0 | `tmp/template-semantic/precommit-check.json`。通常check-allは再実行せず、直前のpending 12/exit 1を保持。依存追加なし。 |
 | 別Sol独立レビュー | 通過 | `c236c3e5ea406b0526800b7b703467f2c8e8a0e9`をgpt-6.1-sol / mediumが確認。承認提出可能、必須残件なし。 |
-| 規約実装 / 最終意味再確認・paired digest / 最終通常検査・manifest退役 | 未実施 | 具体案採否と本文変更は未承認。最終digestはnull、保留12件継続。 |
+| 具体案全採用・規約実装 | 実装開始 | `02b99d3` 保存の全5群をユーザーが全採用。実装結果の検査・承認は未了。 |
+| 最終意味再確認・paired digest / 最終通常検査・manifest退役 | 未実施 | 最終digestはnull、直近観測は解消0/保留12件。 |
 
-ローカル絶対pathは記載していません。現在snapshot digestは比較JSON内の `source_snapshot.current_digests_by_id`、最終digestは全件 `null` として明確に分離。通常snapshot pending 12は未解消です。具体案のLuna通常レビューは通過、保存後成果物検査も完了しています。別Sol独立レビューも通過し、承認要約と5群表だけで変更・維持差・影響・保留12件・承認後範囲を理解でき、詳細JSONは必読不要と確認しました。根拠は `tmp/template-semantic/independent-proposal-review.json` です。本文・contract・policy・対応表・検査コードの実装は未承認・未開始です。検査根拠は `tmp/template-semantic/proposal-check.json`、通常レビュー根拠は比較JSONの `review.normal_review.evidence_file` です。今回の記録同期後の最終検査は未実施で、上記実績は各観測時点に限ります。
+ローカル絶対pathは記載していません。現在snapshot digestは比較JSON内の `source_snapshot.current_digests_by_id`、最終digestは全件 `null` として明確に分離。通常snapshot pending 12は未解消です。具体案のLuna通常レビューは通過、保存後成果物検査も完了しています。別Sol独立レビューも通過し、承認要約と5群表だけで変更・維持差・影響・保留12件・承認後範囲を理解でき、詳細JSONは必読不要と確認しました。根拠は `tmp/template-semantic/independent-proposal-review.json` です。本文・contract・policy・対応表と必要最小限の検査変更は、採用範囲に限り実装開始しています。過去の具体案レビュー・検査実績は履歴として保持し、実装後の検査や最終レビュー成功を示しません。検査根拠は `tmp/template-semantic/proposal-check.json`、通常レビュー根拠は比較JSONの `review.normal_review.evidence_file` です。今回の記録同期後の最終検査は未実施で、上記実績は各観測時点に限ります。
 
-再開点: branch `codex/template-semantic-reconciliation`、独立レビュー対象commit `c236c3e5ea406b0526800b7b703467f2c8e8a0e9`。調査・具体案の起点は `01a3979a01b67d4b4f4b6e2e40b5e72fe8e82529` として保持します。現在は具体案提出・人間承認待ち、規約変更未開始。最後の採用単位は調査・具体案作成までで、実装は未承認です。次commitに独立レビュー記録を保存し、次操作はユーザーの採用・修正・保留の判断を受けることです。決定回数は各ID初回1/再確認0、proposed_decisionは未採用、最終digestはnullを維持します。影響IDの最終意味再確認は本文固定後に1回のみ行います。
+再開点: branch `codex/template-semantic-reconciliation`、ユーザー採用版・実装起点 `02b99d3`。独立レビュー対象 `c236c3e5ea406b0526800b7b703467f2c8e8a0e9` と調査起点 `01a3979a01b67d4b4f4b6e2e40b5e72fe8e82529` は履歴として保持します。最後の採用単位は保存された全5群の具体案とその範囲内の実装開始です。次操作は Git/contract担当による承認範囲の実装 → 実装担当と独立した検査 → 通常レビュー → 全本文固定後の意味再確認1回 → reviewとpaired digests更新 → 通常snapshotとフラグなしcheck-all → 全件解消条件成立後に限定manifest退役 → 通常再検査 → 別Sol最終レビュー → 最終結果をユーザーへ提出し承認を待つ。決定回数は各ID初回1/再確認0、最終digestはnull、直近観測は解消0/未解決12を維持します。最終結果承認は未取得で、完了・親への終了報告は未実施です。main/push・配布・baseline更新・依存追加・R49等は承認対象外です。

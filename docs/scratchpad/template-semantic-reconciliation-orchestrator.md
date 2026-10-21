@@ -4,13 +4,15 @@
 完全な動作互換・全文一致・全差分解消は求めません。各関係の意味判断は初回と所見反映後1回までで、未決は選択肢を添えて人間へ返します。
 初回は調査・具体案の保存と独立レビューまで。ユーザーの具体案承認前に本文・契約・policy・対応表・検査を変更しません。
 
-具体案提出・人間承認待ち、規約変更未開始。findings/comparisonを保存し、Luna通常レビューと別Sol独立レビューが通過しました。独立レビューは `c236c3e5ea406b0526800b7b703467f2c8e8a0e9` をgpt-6.1-sol / mediumが確認し、承認提出可能・必須残件なしと判定しました。承認要約と5群表で判断でき、詳細JSONは必読不要です。12件は保留継続、解消済み0。各IDのproposed_decisionは未採用で、初回1/再確認0と最終digest nullを維持します。
+具体案全採用・実装開始。ユーザーは「OK. 全て採用します。進めてください。」と明示し、`02b99d3` 保存の全5群・12関係の具体案を採用しました。採用提案の文案と従前の通常/独立レビュー・失敗・検査実績は証跡として保持します。具体案のLuna通常レビューと、`c236c3e5ea406b0526800b7b703467f2c8e8a0e9` を対象とした別Sol独立レビューは通過済みです。実装後の結果を検証したものではありません。
 
-再開commitは独立レビュー対象の `c236c3e5ea406b0526800b7b703467f2c8e8a0e9`、branch `codex/template-semantic-reconciliation`。調査起点 `01a3979a01b67d4b4f4b6e2e40b5e72fe8e82529` は履歴として保持します。最後の採用単位は調査・具体案作成まで、実装は未承認です。次commitに独立レビュー記録を保存し、自己hashは埋め込みません。次操作はユーザーの採用・修正・保留の判断を受けることです。
+再開commitはユーザー採用版・実装起点 `02b99d3`、branch `codex/template-semantic-reconciliation`。最後の採用単位は保存された全5群具体案と、その範囲内の実装開始です。直近観測は解消0/未解決12、各ID初回1/再確認0、最終digest nullを維持します。最終結果承認は未取得で、完了・親への終了報告は先取りしません。
 
-保存後検査は通常snapshot errors=0/pending=12（exit 1）、通常check-allはpending 12でexit 1、限定check-allは全工程exit 0。commit直前の限定check-allもexit 0、通常check-allは再実行せず直前観測を保持。3成果物のみの差分で依存追加なし。根拠は `tmp/template-semantic/proposal-check.json`、`tmp/template-semantic/precommit-check.json`、`tmp/template-semantic/independent-proposal-review.json` と比較JSONの `review.normal_review.evidence_file` です。規約本文実装、最終意味再確認/paired digest、通常検査成功、manifest退役は未実施です。今回の記録同期後の最終検査成功も未確認です。
+次操作: Git/contract担当による承認範囲の実装 → 実装担当と独立した検査 → 通常レビュー → 全本文固定後の意味再確認1回 → reviewとpaired digests更新 → 通常snapshotとフラグなしcheck-all → 全件解消条件成立後に限定manifest退役 → 通常再検査 → 別Sol最終レビュー → 最終結果をユーザーへ提出し承認を待つ。main/push・配布・baseline更新・依存追加・R49・既存コピー先は承認範囲外です。
 
-状態: 2026-10-21（Asia/Tokyo）。[計画](template-semantic-reconciliation-plan.md)の修正版 `9973d0e` をユーザーが承認し、次段階への着手を指示。ユーザーが作業入口 `52d669c` も承認して次段階への進行を指示したため、新規オーケストレーターを起動する。承認記録後の調査・具体案作成は委任範囲内、規約変更は具体案承認待ち。本書も継続・承認用の保存・commit対象です。
+過去観測: 保存後の通常snapshotはerrors=0/pending=12（exit 1）、通常check-allはpending 12でexit 1、限定check-allは全工程exit 0。具体案commit直前の限定check-allもexit 0、通常check-allは再実行せず直前観測を保持。根拠は `tmp/template-semantic/proposal-check.json`、`tmp/template-semantic/precommit-check.json`、`tmp/template-semantic/independent-proposal-review.json` と比較JSONのレビュー記録です。実装後の意味再確認/paired digest・通常検査成功・manifest退役・最終独立レビューは未実施です。
+
+状態: 2026-10-21（Asia/Tokyo）。[計画](template-semantic-reconciliation-plan.md)の修正版 `9973d0e` をユーザーが承認し、次段階への着手を指示。ユーザーが作業入口 `52d669c` も承認して次段階への進行を指示したため、新規オーケストレーターを起動する。当時は調査・具体案作成までを承認済みとして開始しました。その後、上記の全採用により具体案の範囲内の規約実装へ進んでいます。本書も継続・承認用の保存・commit対象です。
 
 ## 起点と初回読込
 

@@ -1,6 +1,6 @@
 {
   "artifact": "template-semantic-reconciliation-comparison",
-  "stage": "具体案提出・人間承認待ち、規約変更未開始",
+  "stage": "全5群の具体案を採用済み・実装開始。最終結果承認待ち（未提出）。",
   "source_revision": "01a3979a01b67d4b4f4b6e2e40b5e72fe8e82529",
   "source_revision_short": "01a3979a",
   "source_branch": "codex/template-semantic-reconciliation",
@@ -160,7 +160,7 @@
       "proposed_decision": "no_change_needed",
       "specific_change": "変更なし。品質順位とtemplate内の自己完結した二箇所を維持。",
       "owner": "変更なし",
-      "proposal_status": "具体案。未承認・未実装",
+      "proposal_status": "02b99d3保存の具体案をユーザーが全採用。承認範囲の実装段階。",
       "unresolved_status": "現提案上の未決なし",
       "current_contract_summary": {
         "mode": "semantic_parity",
@@ -200,7 +200,7 @@
           }
         }
       ],
-      "proposed_decision_status": "未採用の具体案。ユーザー承認待ち。"
+      "proposed_decision_status": "具体案として採用済み。実装後意味再確認と正式review/digestsへの反映は未実施。"
     },
     {
       "id": "communication",
@@ -281,7 +281,7 @@
       "proposed_decision": "no_change_needed",
       "specific_change": "変更なし。globalの応答言語規則とtemplateの文書・コメント用語例をscope別に維持。",
       "owner": "変更なし",
-      "proposal_status": "具体案。未承認・未実装",
+      "proposal_status": "02b99d3保存の具体案をユーザーが全採用。承認範囲の実装段階。",
       "unresolved_status": "現提案上の未決なし",
       "current_contract_summary": {
         "mode": "scoped_adaptation",
@@ -322,7 +322,7 @@
           }
         }
       ],
-      "proposed_decision_status": "未採用の具体案。ユーザー承認待ち。"
+      "proposed_decision_status": "具体案として採用済み。実装後意味再確認と正式review/digestsへの反映は未実施。"
     },
     {
       "id": "git-workflow",
@@ -454,7 +454,7 @@
       "proposed_decision": "intentional_difference",
       "specific_change": "契約のshared_invariantsからread-only固定prefix/複合コマンド分割を削除し、template_onlyに「コピー先で採用する任意の参照例・実行慣例」と移す。template git.md §5は対象・副作用・許可境界を確認する結果ベース文へ置換。§1へ「削除対象が不要で削除が許可され、共有・長期運用・未完了の依存作業に使われていないことを確認する。いずれか不明または保護対象なら保持する。プロジェクトの保護規則に従う。」を追加。",
       "owner": "Git/PR統合担当1名がgit.mdを編集し、契約/対応表担当1名がpolicy/checks.jsonと対応表を直列編集",
-      "proposal_status": "具体案。未承認・未実装",
+      "proposal_status": "02b99d3保存の具体案をユーザーが全採用。承認範囲の実装段階。",
       "unresolved_status": "初回の疑問履歴を保持。現提案では推奨案を選択済み、現提案上の未決なし。",
       "proposal_resolution": "Fixed prefix/compound-command convention is proposed to be relaxed; branch deletion text uses permission and shared/dependency checks.",
       "proposed_contract_text": {
@@ -514,7 +514,7 @@
           }
         }
       ],
-      "proposed_decision_status": "未採用の具体案。ユーザー承認待ち。"
+      "proposed_decision_status": "具体案として採用済み。実装後意味再確認と正式review/digestsへの反映は未実施。"
     },
     {
       "id": "local-project-instructions",
@@ -614,7 +614,7 @@
       "proposed_decision": "no_change_needed",
       "specific_change": "対応表の説明を「読込・秘匿の原則を共有。globalは探索・競合手順、templateはCLAUDE.local.mdを.gitignoreと.worktreeincludeで管理する初期値」とする。",
       "owner": "対応表担当",
-      "proposal_status": "具体案。未承認・未実装",
+      "proposal_status": "02b99d3保存の具体案をユーザーが全採用。承認範囲の実装段階。",
       "unresolved_status": "現提案上の未決なし",
       "current_contract_summary": {
         "mode": "scoped_adaptation",
@@ -657,7 +657,7 @@
           }
         }
       ],
-      "proposed_decision_status": "未採用の具体案。ユーザー承認待ち。"
+      "proposed_decision_status": "具体案として採用済み。実装後意味再確認と正式review/digestsへの反映は未実施。"
     },
     {
       "id": "pr-workflow",
@@ -765,7 +765,7 @@
       "proposed_decision": "intentional_difference",
       "specific_change": "契約の共有結果を目的単位・目的/範囲/影響/根拠/検証と未確認の明示へ寄せ、固定欄はtemplate_onlyの適用時チェック例とする。§6の欄一覧は「該当する場合に使う初期チェック例」と明記。remote branch削除はgit-workflowと同じ許可・共有/依存・状態確認条件を適用し、不明なら保持。",
       "owner": "Git/PR統合担当1名がgit.mdを編集し、契約/対応表担当1名がpolicy/checks.jsonと対応表を直列編集",
-      "proposal_status": "具体案。未承認・未実装",
+      "proposal_status": "02b99d3保存の具体案をユーザーが全採用。承認範囲の実装段階。",
       "unresolved_status": "初回の疑問履歴を保持。現提案では推奨案を選択済み、現提案上の未決なし。",
       "proposal_resolution": "Checklist retained as applicable examples; protected deletion wording is proposed.",
       "proposed_contract_text": {
@@ -824,7 +824,7 @@
           }
         }
       ],
-      "proposed_decision_status": "未採用の具体案。ユーザー承認待ち。"
+      "proposed_decision_status": "具体案として採用済み。実装後意味再確認と正式review/digestsへの反映は未実施。"
     },
     {
       "id": "sdd-tdd",
@@ -957,7 +957,7 @@
         ],
         "forbidden_transfer": []
       },
-      "proposal_status": "具体案。未承認・未実装",
+      "proposal_status": "02b99d3保存の具体案をユーザーが全採用。承認範囲の実装段階。",
       "unresolved_status": "現提案上の未決なし",
       "proposed_contract_text": {
         "shared_invariants": [
@@ -998,7 +998,7 @@
           }
         }
       ],
-      "proposed_decision_status": "未採用の具体案。ユーザー承認待ち。"
+      "proposed_decision_status": "具体案として採用済み。実装後意味再確認と正式review/digestsへの反映は未実施。"
     },
     {
       "id": "doc-lifecycle",
@@ -1137,7 +1137,7 @@
         ],
         "forbidden_transfer": []
       },
-      "proposal_status": "具体案。未承認・未実装",
+      "proposal_status": "02b99d3保存の具体案をユーザーが全採用。承認範囲の実装段階。",
       "unresolved_status": "現提案上の未決なし",
       "current_contract_summary_source": {
         "path": "policy/checks.json",
@@ -1178,7 +1178,7 @@
           }
         }
       ],
-      "proposed_decision_status": "未採用の具体案。ユーザー承認待ち。"
+      "proposed_decision_status": "具体案として採用済み。実装後意味再確認と正式review/digestsへの反映は未実施。"
     },
     {
       "id": "review",
@@ -1305,7 +1305,7 @@
         ],
         "forbidden_transfer": []
       },
-      "proposal_status": "具体案。未承認・未実装",
+      "proposal_status": "02b99d3保存の具体案をユーザーが全採用。承認範囲の実装段階。",
       "unresolved_status": "現提案上の未決なし",
       "current_contract_summary_source": {
         "path": "policy/checks.json",
@@ -1346,7 +1346,7 @@
           }
         }
       ],
-      "proposed_decision_status": "未採用の具体案。ユーザー承認待ち。"
+      "proposed_decision_status": "具体案として採用済み。実装後意味再確認と正式review/digestsへの反映は未実施。"
     },
     {
       "id": "safety",
@@ -1444,7 +1444,7 @@
         ],
         "forbidden_transfer": []
       },
-      "proposal_status": "具体案。未承認・未実装",
+      "proposal_status": "02b99d3保存の具体案をユーザーが全採用。承認範囲の実装段階。",
       "unresolved_status": "現提案上の未決なし",
       "current_contract_summary_source": {
         "path": "policy/checks.json",
@@ -1469,7 +1469,7 @@
           }
         }
       ],
-      "proposed_decision_status": "未採用の具体案。ユーザー承認待ち。"
+      "proposed_decision_status": "具体案として採用済み。実装後意味再確認と正式review/digestsへの反映は未実施。"
     },
     {
       "id": "sensitive-information",
@@ -1588,7 +1588,7 @@
         ],
         "forbidden_transfer": []
       },
-      "proposal_status": "具体案。未承認・未実装",
+      "proposal_status": "02b99d3保存の具体案をユーザーが全採用。承認範囲の実装段階。",
       "unresolved_status": "現提案上の未決なし",
       "current_contract_summary_source": {
         "path": "policy/checks.json",
@@ -1613,7 +1613,7 @@
           }
         }
       ],
-      "proposed_decision_status": "未採用の具体案。ユーザー承認待ち。"
+      "proposed_decision_status": "具体案として採用済み。実装後意味再確認と正式review/digestsへの反映は未実施。"
     },
     {
       "id": "deploy",
@@ -1715,7 +1715,7 @@
         ],
         "forbidden_transfer": []
       },
-      "proposal_status": "具体案。未承認・未実装",
+      "proposal_status": "02b99d3保存の具体案をユーザーが全採用。承認範囲の実装段階。",
       "unresolved_status": "現提案上の未決なし",
       "current_contract_summary_source": {
         "path": "policy/checks.json",
@@ -1740,7 +1740,7 @@
           }
         }
       ],
-      "proposed_decision_status": "未採用の具体案。ユーザー承認待ち。"
+      "proposed_decision_status": "具体案として採用済み。実装後意味再確認と正式review/digestsへの反映は未実施。"
     },
     {
       "id": "security-deps",
@@ -1867,7 +1867,7 @@
         ],
         "forbidden_transfer": []
       },
-      "proposal_status": "具体案。未承認・未実装",
+      "proposal_status": "02b99d3保存の具体案をユーザーが全採用。承認範囲の実装段階。",
       "unresolved_status": "現提案上の未決なし",
       "proposed_contract_text": {
         "shared_invariants": [
@@ -1908,7 +1908,7 @@
           }
         }
       ],
-      "proposed_decision_status": "未採用の具体案。ユーザー承認待ち。"
+      "proposed_decision_status": "具体案として採用済み。実装後意味再確認と正式review/digestsへの反映は未実施。"
     }
   ],
   "cross_cutting": {
@@ -2013,7 +2013,7 @@
         "result": "全check通過。12関係は明示保留、footprintはdetox差分の想定WARN"
       }
     ],
-    "implementation_checks": "未実施。規約本文/contract/map/policy/検査コードの実装は未承認・未開始。",
+    "implementation_checks": "承認範囲の実装を開始。実装後の検査は未実施で、既存の具体案検査実績を実装後検査に流用しない。",
     "ordinary_final_check": "未実施。実装後、全解消条件成立時のみフラグなしsnapshotとcheck-allを実行。",
     "evidence_files": [
       "tmp/template-semantic/baseline.json",
@@ -2115,7 +2115,10 @@
         "ordinary_review": "pass as recorded in proposal artifacts",
         "independent_review": "not performed as recorded"
       }
-    }
+    },
+    "implementation_check_state_history": [
+      "未実施。規約本文/contract/map/policy/検査コードの実装は未承認・未開始。"
+    ]
   },
   "review": {
     "independent_review": "具体案の独立レビュー通過。実装後の意味再確認は未実施。",
@@ -2148,11 +2151,11 @@
   },
   "final_digests": null,
   "resume_point": {
-    "commit": "c236c3e5ea406b0526800b7b703467f2c8e8a0e9",
+    "commit": "02b99d3",
     "branch": "codex/template-semantic-reconciliation",
-    "approval_stage": "具体案提出・人間承認待ち、規約変更未開始",
-    "last_accepted_unit": "調査・具体案作成まで。具体案の採否と実装は未承認。",
-    "next_action": "ユーザーの採用・修正・保留の判断を受ける。採用された単位のみ承認範囲に従って実装する。",
+    "approval_stage": "全5群の具体案を採用済み・実装開始。最終結果承認待ち（未提出）。",
+    "last_accepted_unit": "02b99d3保存の全5群具体案を全採用し、その範囲内の実装開始を承認。",
+    "next_action": "Git/contract担当による承認範囲の実装 → 実装担当と独立した検査 → 通常レビュー → 全本文固定後の意味再確認1回 → reviewとpaired digests更新 → 通常snapshotとフラグなしcheck-all → 全件解消条件成立後に限定manifest退役 → 通常再検査 → 別Sol最終レビュー → 最終結果をユーザーへ提出し承認を待つ",
     "remaining_ids": [
       "quality-priority",
       "communication",
@@ -2167,7 +2170,7 @@
       "deploy",
       "security-deps"
     ],
-    "commit_role": "独立レビュー対象の具体案保存commit。次commitに独立レビュー記録を保存し、自己hashは埋め込まない。"
+    "commit_role": "ユーザーが全採用した具体案保存版・実装開始の起点。"
   },
   "status_history": [
     {
@@ -2208,6 +2211,69 @@
         "commit_role": "調査・具体案の起点。次commitに本成果物を保存し、保存commitの自己hashを本文へ埋め込まない。"
       },
       "note": "当時の観測。現在状態はreview/resume_pointを参照。"
+    },
+    {
+      "stage": "具体案提出・人間承認待ち、規約変更未開始",
+      "resume_point": {
+        "commit": "c236c3e5ea406b0526800b7b703467f2c8e8a0e9",
+        "branch": "codex/template-semantic-reconciliation",
+        "approval_stage": "具体案提出・人間承認待ち、規約変更未開始",
+        "last_accepted_unit": "調査・具体案作成まで。具体案の採否と実装は未承認。",
+        "next_action": "ユーザーの採用・修正・保留の判断を受ける。採用された単位のみ承認範囲に従って実装する。",
+        "remaining_ids": [
+          "quality-priority",
+          "communication",
+          "git-workflow",
+          "local-project-instructions",
+          "pr-workflow",
+          "sdd-tdd",
+          "doc-lifecycle",
+          "review",
+          "safety",
+          "sensitive-information",
+          "deploy",
+          "security-deps"
+        ],
+        "commit_role": "独立レビュー対象の具体案保存commit。次commitに独立レビュー記録を保存し、自己hashは埋め込まない。"
+      },
+      "relationship_proposal_status": "全12件は当時未承認・未採用。具体案レビューのみ通過。",
+      "note": "具体案全採用前の状態を履歴として保持。"
     }
-  ]
+  ],
+  "approval": {
+    "status": "approved",
+    "user_statement": "OK. 全て採用します。進めてください。",
+    "approved_proposal_revision": "02b99d3",
+    "scope": "保存された全5群・12関係の具体案と、その範囲内の実装開始",
+    "excluded": [
+      "main/push",
+      "配布",
+      "baseline更新",
+      "依存追加",
+      "R49受皿",
+      "既存コピー先"
+    ],
+    "final_result_approval": "未取得"
+  },
+  "implementation_progress": {
+    "status": "started",
+    "resolved_count": 0,
+    "unresolved_count": 12,
+    "count_basis": "直近の通常snapshot観測。実装後snapshotは未取得。",
+    "semantic_recheck_count": 0,
+    "final_digests": null,
+    "next_steps": [
+      "Git/contract担当による承認範囲の実装",
+      "実装担当と独立した検査",
+      "通常レビュー",
+      "全本文固定後の意味再確認1回",
+      "reviewとpaired digests更新",
+      "通常snapshotとフラグなしcheck-all",
+      "全件解消条件成立後に限定manifest退役",
+      "通常再検査",
+      "別Sol最終レビュー",
+      "最終結果をユーザーへ提出し承認を待つ"
+    ],
+    "final_result_approval": "未取得。完了・親報告は未実施。"
+  }
 }
