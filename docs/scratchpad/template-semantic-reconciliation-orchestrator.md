@@ -4,9 +4,11 @@
 完全な動作互換・全文一致・全差分解消は求めません。各関係の意味判断は初回と所見反映後1回までで、未決は選択肢を添えて人間へ返します。
 初回は調査・具体案の保存と独立レビューまで。ユーザーの具体案承認前に本文・契約・policy・対応表・検査を変更しません。
 
-具体案: findings/comparisonを保存済み。Luna通常レビュー通過・保存後成果物検査済み。次は具体案commit、別Sol独立レビューを経て5群の承認要約をユーザーへ提出します。具体案採否は未承認、12件の保留を継続し、規約実装・独立レビュー・最終通常検査は未実施です。
+具体案提出・人間承認待ち、規約変更未開始。findings/comparisonを保存し、Luna通常レビューと別Sol独立レビューが通過しました。独立レビューは `c236c3e5ea406b0526800b7b703467f2c8e8a0e9` をgpt-6.1-sol / mediumが確認し、承認提出可能・必須残件なしと判定しました。承認要約と5群表で判断でき、詳細JSONは必読不要です。12件は保留継続、解消済み0。各IDのproposed_decisionは未採用で、初回1/再確認0と最終digest nullを維持します。
 
-再開起点は `01a3979a01b67d4b4f4b6e2e40b5e72fe8e82529`、branch `codex/template-semantic-reconciliation`。次commitに本成果物を保存し、保存commitの自己hashは本文へ埋め込みません。保存後検査は通常snapshot errors=0/pending=12（exit 1）、通常check-allはpending 12でexit 1、限定check-allは全工程exit 0。3成果物のみの差分で依存追加なし。観測根拠は `tmp/template-semantic/proposal-check.json` と比較JSONの `review.normal_review.evidence_file` です。今回の記録同期後の最終検査成功は未確認です。
+再開commitは独立レビュー対象の `c236c3e5ea406b0526800b7b703467f2c8e8a0e9`、branch `codex/template-semantic-reconciliation`。調査起点 `01a3979a01b67d4b4f4b6e2e40b5e72fe8e82529` は履歴として保持します。最後の採用単位は調査・具体案作成まで、実装は未承認です。次commitに独立レビュー記録を保存し、自己hashは埋め込みません。次操作はユーザーの採用・修正・保留の判断を受けることです。
+
+保存後検査は通常snapshot errors=0/pending=12（exit 1）、通常check-allはpending 12でexit 1、限定check-allは全工程exit 0。commit直前の限定check-allもexit 0、通常check-allは再実行せず直前観測を保持。3成果物のみの差分で依存追加なし。根拠は `tmp/template-semantic/proposal-check.json`、`tmp/template-semantic/precommit-check.json`、`tmp/template-semantic/independent-proposal-review.json` と比較JSONの `review.normal_review.evidence_file` です。規約本文実装、最終意味再確認/paired digest、通常検査成功、manifest退役は未実施です。今回の記録同期後の最終検査成功も未確認です。
 
 状態: 2026-10-21（Asia/Tokyo）。[計画](template-semantic-reconciliation-plan.md)の修正版 `9973d0e` をユーザーが承認し、次段階への着手を指示。ユーザーが作業入口 `52d669c` も承認して次段階への進行を指示したため、新規オーケストレーターを起動する。承認記録後の調査・具体案作成は委任範囲内、規約変更は具体案承認待ち。本書も継続・承認用の保存・commit対象です。
 

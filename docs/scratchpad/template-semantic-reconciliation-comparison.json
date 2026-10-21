@@ -1,6 +1,6 @@
 {
   "artifact": "template-semantic-reconciliation-comparison",
-  "stage": "具体案・人間承認待ち（規約本文/contract/map/policy/検査の実装は未承認）",
+  "stage": "具体案提出・人間承認待ち、規約変更未開始",
   "source_revision": "01a3979a01b67d4b4f4b6e2e40b5e72fe8e82529",
   "source_revision_short": "01a3979a",
   "source_branch": "codex/template-semantic-reconciliation",
@@ -137,15 +137,24 @@
         "recheck": 0
       },
       "review": {
-        "status": "not_performed",
-        "result": null,
-        "reviewer": null,
+        "status": "proposal_reviews_passed",
+        "result": "acceptable",
+        "reviewer": "Luna通常レビュー担当・別Sol独立レビュー担当",
         "normal_proposal_review": {
           "status": "completed",
           "result": "acceptable",
           "scope": "具体案全体の通常レビュー。意味判断の再確認回数には加算しない。",
-          "evidence_file": "<redacted-local-path>"
-        }
+          "evidence_file": "tmp/template-semantic/proposal-review.json"
+        },
+        "independent_proposal_review": {
+          "status": "completed",
+          "result": "acceptable",
+          "reviewed_revision": "c236c3e5ea406b0526800b7b703467f2c8e8a0e9",
+          "model": "gpt-6.1-sol",
+          "reasoning_effort": "medium",
+          "evidence_file": "tmp/template-semantic/independent-proposal-review.json"
+        },
+        "implementation_semantic_recheck": "未実施。具体案の通常/独立レビュー通過と、実装後の意味再確認を区別する。"
       },
       "final_digests": null,
       "proposed_decision": "no_change_needed",
@@ -177,7 +186,21 @@
       "current_digests": {
         "global": "22e542a0afdb69a6f17974d3620621f36a7778a5b8a1f515167ec5aff42cf984",
         "template": "61d1ed80a8e1d7252b609ec6eaaa7ab52d26301be619422144f7f0c7347cfc59"
-      }
+      },
+      "review_history": [
+        {
+          "status": "not_performed",
+          "result": null,
+          "reviewer": null,
+          "normal_proposal_review": {
+            "status": "completed",
+            "result": "acceptable",
+            "scope": "具体案全体の通常レビュー。意味判断の再確認回数には加算しない。",
+            "evidence_file": "tmp/template-semantic/proposal-review.json"
+          }
+        }
+      ],
+      "proposed_decision_status": "未採用の具体案。ユーザー承認待ち。"
     },
     {
       "id": "communication",
@@ -235,15 +258,24 @@
         "recheck": 0
       },
       "review": {
-        "status": "not_performed",
-        "result": null,
-        "reviewer": null,
+        "status": "proposal_reviews_passed",
+        "result": "acceptable",
+        "reviewer": "Luna通常レビュー担当・別Sol独立レビュー担当",
         "normal_proposal_review": {
           "status": "completed",
           "result": "acceptable",
           "scope": "具体案全体の通常レビュー。意味判断の再確認回数には加算しない。",
-          "evidence_file": "<redacted-local-path>"
-        }
+          "evidence_file": "tmp/template-semantic/proposal-review.json"
+        },
+        "independent_proposal_review": {
+          "status": "completed",
+          "result": "acceptable",
+          "reviewed_revision": "c236c3e5ea406b0526800b7b703467f2c8e8a0e9",
+          "model": "gpt-6.1-sol",
+          "reasoning_effort": "medium",
+          "evidence_file": "tmp/template-semantic/independent-proposal-review.json"
+        },
+        "implementation_semantic_recheck": "未実施。具体案の通常/独立レビュー通過と、実装後の意味再確認を区別する。"
       },
       "final_digests": null,
       "proposed_decision": "no_change_needed",
@@ -276,7 +308,21 @@
       "current_digests": {
         "global": "d7e5950edf58e8c10b167f5b049029791b8ee48d2f02ca8f94c8d288cdcca332",
         "template": "7ceae841f846e00d4d76fac26fc1251bc02c690a0284a3a786a5c04b21bf0d69"
-      }
+      },
+      "review_history": [
+        {
+          "status": "not_performed",
+          "result": null,
+          "reviewer": null,
+          "normal_proposal_review": {
+            "status": "completed",
+            "result": "acceptable",
+            "scope": "具体案全体の通常レビュー。意味判断の再確認回数には加算しない。",
+            "evidence_file": "tmp/template-semantic/proposal-review.json"
+          }
+        }
+      ],
+      "proposed_decision_status": "未採用の具体案。ユーザー承認待ち。"
     },
     {
       "id": "git-workflow",
@@ -385,15 +431,24 @@
         "recheck": 0
       },
       "review": {
-        "status": "not_performed",
-        "result": null,
-        "reviewer": null,
+        "status": "proposal_reviews_passed",
+        "result": "acceptable",
+        "reviewer": "Luna通常レビュー担当・別Sol独立レビュー担当",
         "normal_proposal_review": {
           "status": "completed",
           "result": "acceptable",
           "scope": "具体案全体の通常レビュー。意味判断の再確認回数には加算しない。",
-          "evidence_file": "<redacted-local-path>"
-        }
+          "evidence_file": "tmp/template-semantic/proposal-review.json"
+        },
+        "independent_proposal_review": {
+          "status": "completed",
+          "result": "acceptable",
+          "reviewed_revision": "c236c3e5ea406b0526800b7b703467f2c8e8a0e9",
+          "model": "gpt-6.1-sol",
+          "reasoning_effort": "medium",
+          "evidence_file": "tmp/template-semantic/independent-proposal-review.json"
+        },
+        "implementation_semantic_recheck": "未実施。具体案の通常/独立レビュー通過と、実装後の意味再確認を区別する。"
       },
       "final_digests": null,
       "proposed_decision": "intentional_difference",
@@ -445,7 +500,21 @@
       "current_digests": {
         "global": "5cd4aaa18a06f8af201d9f74c866fea70ec28e36fd97423f3b0c82e48c0b86c6",
         "template": "5f1e50032253f1a85267bf29745f826d6cc742e3d5d651a38060111baf558f70"
-      }
+      },
+      "review_history": [
+        {
+          "status": "not_performed",
+          "result": null,
+          "reviewer": null,
+          "normal_proposal_review": {
+            "status": "completed",
+            "result": "acceptable",
+            "scope": "具体案全体の通常レビュー。意味判断の再確認回数には加算しない。",
+            "evidence_file": "tmp/template-semantic/proposal-review.json"
+          }
+        }
+      ],
+      "proposed_decision_status": "未採用の具体案。ユーザー承認待ち。"
     },
     {
       "id": "local-project-instructions",
@@ -522,15 +591,24 @@
         "recheck": 0
       },
       "review": {
-        "status": "not_performed",
-        "result": null,
-        "reviewer": null,
+        "status": "proposal_reviews_passed",
+        "result": "acceptable",
+        "reviewer": "Luna通常レビュー担当・別Sol独立レビュー担当",
         "normal_proposal_review": {
           "status": "completed",
           "result": "acceptable",
           "scope": "具体案全体の通常レビュー。意味判断の再確認回数には加算しない。",
-          "evidence_file": "<redacted-local-path>"
-        }
+          "evidence_file": "tmp/template-semantic/proposal-review.json"
+        },
+        "independent_proposal_review": {
+          "status": "completed",
+          "result": "acceptable",
+          "reviewed_revision": "c236c3e5ea406b0526800b7b703467f2c8e8a0e9",
+          "model": "gpt-6.1-sol",
+          "reasoning_effort": "medium",
+          "evidence_file": "tmp/template-semantic/independent-proposal-review.json"
+        },
+        "implementation_semantic_recheck": "未実施。具体案の通常/独立レビュー通過と、実装後の意味再確認を区別する。"
       },
       "final_digests": null,
       "proposed_decision": "no_change_needed",
@@ -565,7 +643,21 @@
       "current_digests": {
         "global": "5e967cd03edb812b706f28d3b3fcca70e55dbea43dd3a9d332a3e1838dd07b1a",
         "template": "098f2dbace58e1da483c8ee9ccd14ebd78bf2f240e5eb6510b13d538a09703ee"
-      }
+      },
+      "review_history": [
+        {
+          "status": "not_performed",
+          "result": null,
+          "reviewer": null,
+          "normal_proposal_review": {
+            "status": "completed",
+            "result": "acceptable",
+            "scope": "具体案全体の通常レビュー。意味判断の再確認回数には加算しない。",
+            "evidence_file": "tmp/template-semantic/proposal-review.json"
+          }
+        }
+      ],
+      "proposed_decision_status": "未採用の具体案。ユーザー承認待ち。"
     },
     {
       "id": "pr-workflow",
@@ -650,15 +742,24 @@
         "recheck": 0
       },
       "review": {
-        "status": "not_performed",
-        "result": null,
-        "reviewer": null,
+        "status": "proposal_reviews_passed",
+        "result": "acceptable",
+        "reviewer": "Luna通常レビュー担当・別Sol独立レビュー担当",
         "normal_proposal_review": {
           "status": "completed",
           "result": "acceptable",
           "scope": "具体案全体の通常レビュー。意味判断の再確認回数には加算しない。",
-          "evidence_file": "<redacted-local-path>"
-        }
+          "evidence_file": "tmp/template-semantic/proposal-review.json"
+        },
+        "independent_proposal_review": {
+          "status": "completed",
+          "result": "acceptable",
+          "reviewed_revision": "c236c3e5ea406b0526800b7b703467f2c8e8a0e9",
+          "model": "gpt-6.1-sol",
+          "reasoning_effort": "medium",
+          "evidence_file": "tmp/template-semantic/independent-proposal-review.json"
+        },
+        "implementation_semantic_recheck": "未実施。具体案の通常/独立レビュー通過と、実装後の意味再確認を区別する。"
       },
       "final_digests": null,
       "proposed_decision": "intentional_difference",
@@ -709,7 +810,21 @@
       "current_digests": {
         "global": "4e8948e093a3577a4281903159530d123e7ac6724dc604511d98e787f67bf2c2",
         "template": "f0f3ab289a6d42368a53c7c131a4f653448042abe1495f3ec9449fae0408e212"
-      }
+      },
+      "review_history": [
+        {
+          "status": "not_performed",
+          "result": null,
+          "reviewer": null,
+          "normal_proposal_review": {
+            "status": "completed",
+            "result": "acceptable",
+            "scope": "具体案全体の通常レビュー。意味判断の再確認回数には加算しない。",
+            "evidence_file": "tmp/template-semantic/proposal-review.json"
+          }
+        }
+      ],
+      "proposed_decision_status": "未採用の具体案。ユーザー承認待ち。"
     },
     {
       "id": "sdd-tdd",
@@ -806,15 +921,24 @@
         "recheck": 0
       },
       "review": {
-        "status": "not_performed",
-        "result": null,
-        "reviewer": null,
+        "status": "proposal_reviews_passed",
+        "result": "acceptable",
+        "reviewer": "Luna通常レビュー担当・別Sol独立レビュー担当",
         "normal_proposal_review": {
           "status": "completed",
           "result": "acceptable",
           "scope": "具体案全体の通常レビュー。意味判断の再確認回数には加算しない。",
-          "evidence_file": "<redacted-local-path>"
-        }
+          "evidence_file": "tmp/template-semantic/proposal-review.json"
+        },
+        "independent_proposal_review": {
+          "status": "completed",
+          "result": "acceptable",
+          "reviewed_revision": "c236c3e5ea406b0526800b7b703467f2c8e8a0e9",
+          "model": "gpt-6.1-sol",
+          "reasoning_effort": "medium",
+          "evidence_file": "tmp/template-semantic/independent-proposal-review.json"
+        },
+        "implementation_semantic_recheck": "未実施。具体案の通常/独立レビュー通過と、実装後の意味再確認を区別する。"
       },
       "final_digests": null,
       "proposed_decision": "intentional_difference",
@@ -860,7 +984,21 @@
       "current_digests": {
         "global": "d74ddac9354462d68f4cae514d16f488a9ecf8bef7607509698eca8079a589d1",
         "template": "6d81b92e4cef20f132692ad0abb47f348577ad1c9602fddc5ae2fa4f3af35689"
-      }
+      },
+      "review_history": [
+        {
+          "status": "not_performed",
+          "result": null,
+          "reviewer": null,
+          "normal_proposal_review": {
+            "status": "completed",
+            "result": "acceptable",
+            "scope": "具体案全体の通常レビュー。意味判断の再確認回数には加算しない。",
+            "evidence_file": "tmp/template-semantic/proposal-review.json"
+          }
+        }
+      ],
+      "proposed_decision_status": "未採用の具体案。ユーザー承認待ち。"
     },
     {
       "id": "doc-lifecycle",
@@ -963,15 +1101,24 @@
         "recheck": 0
       },
       "review": {
-        "status": "not_performed",
-        "result": null,
-        "reviewer": null,
+        "status": "proposal_reviews_passed",
+        "result": "acceptable",
+        "reviewer": "Luna通常レビュー担当・別Sol独立レビュー担当",
         "normal_proposal_review": {
           "status": "completed",
           "result": "acceptable",
           "scope": "具体案全体の通常レビュー。意味判断の再確認回数には加算しない。",
-          "evidence_file": "<redacted-local-path>"
-        }
+          "evidence_file": "tmp/template-semantic/proposal-review.json"
+        },
+        "independent_proposal_review": {
+          "status": "completed",
+          "result": "acceptable",
+          "reviewed_revision": "c236c3e5ea406b0526800b7b703467f2c8e8a0e9",
+          "model": "gpt-6.1-sol",
+          "reasoning_effort": "medium",
+          "evidence_file": "tmp/template-semantic/independent-proposal-review.json"
+        },
+        "implementation_semantic_recheck": "未実施。具体案の通常/独立レビュー通過と、実装後の意味再確認を区別する。"
       },
       "final_digests": null,
       "proposed_decision": "intentional_difference",
@@ -1017,7 +1164,21 @@
         "forbidden_transfer": [
           "template の具体的ディレクトリを全プロジェクト共通の global default として転記しない。"
         ]
-      }
+      },
+      "review_history": [
+        {
+          "status": "not_performed",
+          "result": null,
+          "reviewer": null,
+          "normal_proposal_review": {
+            "status": "completed",
+            "result": "acceptable",
+            "scope": "具体案全体の通常レビュー。意味判断の再確認回数には加算しない。",
+            "evidence_file": "tmp/template-semantic/proposal-review.json"
+          }
+        }
+      ],
+      "proposed_decision_status": "未採用の具体案。ユーザー承認待ち。"
     },
     {
       "id": "review",
@@ -1108,15 +1269,24 @@
         "recheck": 0
       },
       "review": {
-        "status": "not_performed",
-        "result": null,
-        "reviewer": null,
+        "status": "proposal_reviews_passed",
+        "result": "acceptable",
+        "reviewer": "Luna通常レビュー担当・別Sol独立レビュー担当",
         "normal_proposal_review": {
           "status": "completed",
           "result": "acceptable",
           "scope": "具体案全体の通常レビュー。意味判断の再確認回数には加算しない。",
-          "evidence_file": "<redacted-local-path>"
-        }
+          "evidence_file": "tmp/template-semantic/proposal-review.json"
+        },
+        "independent_proposal_review": {
+          "status": "completed",
+          "result": "acceptable",
+          "reviewed_revision": "c236c3e5ea406b0526800b7b703467f2c8e8a0e9",
+          "model": "gpt-6.1-sol",
+          "reasoning_effort": "medium",
+          "evidence_file": "tmp/template-semantic/independent-proposal-review.json"
+        },
+        "implementation_semantic_recheck": "未実施。具体案の通常/独立レビュー通過と、実装後の意味再確認を区別する。"
       },
       "final_digests": null,
       "proposed_decision": "intentional_difference",
@@ -1162,7 +1332,21 @@
         "forbidden_transfer": [
           "エージェント内部の構造化記録と委譲プロトコルを template の必須規約へ転記しない。"
         ]
-      }
+      },
+      "review_history": [
+        {
+          "status": "not_performed",
+          "result": null,
+          "reviewer": null,
+          "normal_proposal_review": {
+            "status": "completed",
+            "result": "acceptable",
+            "scope": "具体案全体の通常レビュー。意味判断の再確認回数には加算しない。",
+            "evidence_file": "tmp/template-semantic/proposal-review.json"
+          }
+        }
+      ],
+      "proposed_decision_status": "未採用の具体案。ユーザー承認待ち。"
     },
     {
       "id": "safety",
@@ -1224,15 +1408,24 @@
         "recheck": 0
       },
       "review": {
-        "status": "not_performed",
-        "result": null,
-        "reviewer": null,
+        "status": "proposal_reviews_passed",
+        "result": "acceptable",
+        "reviewer": "Luna通常レビュー担当・別Sol独立レビュー担当",
         "normal_proposal_review": {
           "status": "completed",
           "result": "acceptable",
           "scope": "具体案全体の通常レビュー。意味判断の再確認回数には加算しない。",
-          "evidence_file": "<redacted-local-path>"
-        }
+          "evidence_file": "tmp/template-semantic/proposal-review.json"
+        },
+        "independent_proposal_review": {
+          "status": "completed",
+          "result": "acceptable",
+          "reviewed_revision": "c236c3e5ea406b0526800b7b703467f2c8e8a0e9",
+          "model": "gpt-6.1-sol",
+          "reasoning_effort": "medium",
+          "evidence_file": "tmp/template-semantic/independent-proposal-review.json"
+        },
+        "implementation_semantic_recheck": "未実施。具体案の通常/独立レビュー通過と、実装後の意味再確認を区別する。"
       },
       "final_digests": null,
       "proposed_decision": "no_change_needed",
@@ -1262,7 +1455,21 @@
       "current_digests": {
         "global": "4c8c203b5b4287eac29c1b4dcf785f35f9888956511b66212cd0898c78da8fe1",
         "template": "20af25bc745f1f00f79588cdba1dffd45421f66ea7c0009dff93fb332bba2043"
-      }
+      },
+      "review_history": [
+        {
+          "status": "not_performed",
+          "result": null,
+          "reviewer": null,
+          "normal_proposal_review": {
+            "status": "completed",
+            "result": "acceptable",
+            "scope": "具体案全体の通常レビュー。意味判断の再確認回数には加算しない。",
+            "evidence_file": "tmp/template-semantic/proposal-review.json"
+          }
+        }
+      ],
+      "proposed_decision_status": "未採用の具体案。ユーザー承認待ち。"
     },
     {
       "id": "sensitive-information",
@@ -1345,15 +1552,24 @@
         "recheck": 0
       },
       "review": {
-        "status": "not_performed",
-        "result": null,
-        "reviewer": null,
+        "status": "proposal_reviews_passed",
+        "result": "acceptable",
+        "reviewer": "Luna通常レビュー担当・別Sol独立レビュー担当",
         "normal_proposal_review": {
           "status": "completed",
           "result": "acceptable",
           "scope": "具体案全体の通常レビュー。意味判断の再確認回数には加算しない。",
-          "evidence_file": "<redacted-local-path>"
-        }
+          "evidence_file": "tmp/template-semantic/proposal-review.json"
+        },
+        "independent_proposal_review": {
+          "status": "completed",
+          "result": "acceptable",
+          "reviewed_revision": "c236c3e5ea406b0526800b7b703467f2c8e8a0e9",
+          "model": "gpt-6.1-sol",
+          "reasoning_effort": "medium",
+          "evidence_file": "tmp/template-semantic/independent-proposal-review.json"
+        },
+        "implementation_semantic_recheck": "未実施。具体案の通常/独立レビュー通過と、実装後の意味再確認を区別する。"
       },
       "final_digests": null,
       "proposed_decision": "no_change_needed",
@@ -1383,7 +1599,21 @@
       "current_digests": {
         "global": "4c8c203b5b4287eac29c1b4dcf785f35f9888956511b66212cd0898c78da8fe1",
         "template": "4a38718c6785a1d82eff5ee1d4e627b1bb4dd7ca9cd7a77d53db5806a89ede3b"
-      }
+      },
+      "review_history": [
+        {
+          "status": "not_performed",
+          "result": null,
+          "reviewer": null,
+          "normal_proposal_review": {
+            "status": "completed",
+            "result": "acceptable",
+            "scope": "具体案全体の通常レビュー。意味判断の再確認回数には加算しない。",
+            "evidence_file": "tmp/template-semantic/proposal-review.json"
+          }
+        }
+      ],
+      "proposed_decision_status": "未採用の具体案。ユーザー承認待ち。"
     },
     {
       "id": "deploy",
@@ -1449,15 +1679,24 @@
         "recheck": 0
       },
       "review": {
-        "status": "not_performed",
-        "result": null,
-        "reviewer": null,
+        "status": "proposal_reviews_passed",
+        "result": "acceptable",
+        "reviewer": "Luna通常レビュー担当・別Sol独立レビュー担当",
         "normal_proposal_review": {
           "status": "completed",
           "result": "acceptable",
           "scope": "具体案全体の通常レビュー。意味判断の再確認回数には加算しない。",
-          "evidence_file": "<redacted-local-path>"
-        }
+          "evidence_file": "tmp/template-semantic/proposal-review.json"
+        },
+        "independent_proposal_review": {
+          "status": "completed",
+          "result": "acceptable",
+          "reviewed_revision": "c236c3e5ea406b0526800b7b703467f2c8e8a0e9",
+          "model": "gpt-6.1-sol",
+          "reasoning_effort": "medium",
+          "evidence_file": "tmp/template-semantic/independent-proposal-review.json"
+        },
+        "implementation_semantic_recheck": "未実施。具体案の通常/独立レビュー通過と、実装後の意味再確認を区別する。"
       },
       "final_digests": null,
       "proposed_decision": "synchronized",
@@ -1487,7 +1726,21 @@
       "current_digests": {
         "global": "8b4860b833cab7e7e02ff208f7b707a5eb0036726c3da5070181437b4e3538ed",
         "template": "6a79c1ce986fa998c723599cc1ecaaafbe757b28e73e27056337b401d7b78011"
-      }
+      },
+      "review_history": [
+        {
+          "status": "not_performed",
+          "result": null,
+          "reviewer": null,
+          "normal_proposal_review": {
+            "status": "completed",
+            "result": "acceptable",
+            "scope": "具体案全体の通常レビュー。意味判断の再確認回数には加算しない。",
+            "evidence_file": "tmp/template-semantic/proposal-review.json"
+          }
+        }
+      ],
+      "proposed_decision_status": "未採用の具体案。ユーザー承認待ち。"
     },
     {
       "id": "security-deps",
@@ -1578,15 +1831,24 @@
         "recheck": 0
       },
       "review": {
-        "status": "not_performed",
-        "result": null,
-        "reviewer": null,
+        "status": "proposal_reviews_passed",
+        "result": "acceptable",
+        "reviewer": "Luna通常レビュー担当・別Sol独立レビュー担当",
         "normal_proposal_review": {
           "status": "completed",
           "result": "acceptable",
           "scope": "具体案全体の通常レビュー。意味判断の再確認回数には加算しない。",
-          "evidence_file": "<redacted-local-path>"
-        }
+          "evidence_file": "tmp/template-semantic/proposal-review.json"
+        },
+        "independent_proposal_review": {
+          "status": "completed",
+          "result": "acceptable",
+          "reviewed_revision": "c236c3e5ea406b0526800b7b703467f2c8e8a0e9",
+          "model": "gpt-6.1-sol",
+          "reasoning_effort": "medium",
+          "evidence_file": "tmp/template-semantic/independent-proposal-review.json"
+        },
+        "implementation_semantic_recheck": "未実施。具体案の通常/独立レビュー通過と、実装後の意味再確認を区別する。"
       },
       "final_digests": null,
       "proposed_decision": "intentional_difference",
@@ -1632,7 +1894,21 @@
       "current_digests": {
         "global": "fb05eb3a1d674f497080c233d34c882be39cb0f08ddbc4792d2124595960d350",
         "template": "ce226f0b390b68f5019f8195687f56664549b5e675ac6b65436cdb0c9e929238"
-      }
+      },
+      "review_history": [
+        {
+          "status": "not_performed",
+          "result": null,
+          "reviewer": null,
+          "normal_proposal_review": {
+            "status": "completed",
+            "result": "acceptable",
+            "scope": "具体案全体の通常レビュー。意味判断の再確認回数には加算しない。",
+            "evidence_file": "tmp/template-semantic/proposal-review.json"
+          }
+        }
+      ],
+      "proposed_decision_status": "未採用の具体案。ユーザー承認待ち。"
     }
   ],
   "cross_cutting": {
@@ -1743,9 +2019,11 @@
       "tmp/template-semantic/baseline.json",
       "tmp/template-semantic/snapshot-existing-runtime.json",
       "tmp/template-semantic/check-all-deferred-existing-runtime.log",
-      "<redacted-local-path>",
+      "tmp/template-semantic/findings-check-all.log",
       "tmp/template-semantic/proposal-check.json",
-      "<redacted-local-path>"
+      "tmp/template-semantic/proposal-review.json",
+      "tmp/template-semantic/independent-proposal-review.json",
+      "tmp/template-semantic/precommit-check.json"
     ],
     "runtime_disclosure": "既存runtimeを利用、依存追加なし。evidence_filesとevidence_logはローカル一時検証資料の所在であり、検査成功の主張は各観測時点に限定する。",
     "artifact_writer_observations": [
@@ -1753,7 +2031,7 @@
         "command": "文書成果物作成後: PATHに既存runtime shimを指定し、UV_NO_SYNC=1 UV_OFFLINE=1 ./scripts/check-all.sh --defer-global-review policy/global-rules-detox-deferred.json",
         "exit": 0,
         "result": "全検査通過。12件はDEFERREDで保留のまま。footprint WARNは想定範囲。",
-        "evidence_log": "<redacted-local-path>",
+        "evidence_log": "tmp/template-semantic/findings-check-all.log",
         "applies_to": "writer実行時の成果物。今回のJSON整合修正の保存後検査ではない。"
       }
     ],
@@ -1804,28 +2082,77 @@
       "status": "not_performed",
       "exit": null,
       "scope": "今回のレビュー/検査記録同期後の最終検査。成功を先取りしない。"
+    },
+    "precommit_observation": {
+      "stage": "commit直前チェック",
+      "checks": {
+        "comparison_json_valid": true,
+        "public_forbidden_patterns_clear": true,
+        "git_diff_check_clean": true,
+        "protected_rule_policy_and_template_scopes_unchanged": true,
+        "only_three_expected_artifacts_changed": true
+      },
+      "evidence_file": "tmp/template-semantic/precommit-check.json",
+      "commands": {
+        "limited_check_all": {
+          "command": "既存runtime経由 ./scripts/check-all.sh --defer-global-review policy/global-rules-detox-deferred.json（実コマンドのruntime環境指定はローカル証拠参照）",
+          "exit": 0,
+          "log": "tmp/template-semantic/check-all-precommit-limited.log",
+          "command_display_note": "公開表示のruntime環境指定のみ正規化。実コマンドはtmp/template-semantic/precommit-check.jsonのcommands.limited_check_all.commandを参照。実exitと観測内容は変更していない。"
+        },
+        "normal_check_all": {
+          "status": "not rerun; prior immediate observation remains normal check-all exit 1 for 12 pending relationships"
+        },
+        "diff_check": {
+          "command": "git diff --check",
+          "exit": 0,
+          "output": ""
+        }
+      },
+      "dependency_install_or_sync": false,
+      "applies_to": "独立レビュー対象commitの保存直前。通常check-allは再実行せず直前観測pending12/exit1を保持。今回の記録同期後の検査成功を示さない。",
+      "review_state_at_that_time": {
+        "ordinary_review": "pass as recorded in proposal artifacts",
+        "independent_review": "not performed as recorded"
+      }
     }
   },
   "review": {
-    "independent_review": "未実施",
-    "result": null,
-    "reviewer": null,
+    "independent_review": "具体案の独立レビュー通過。実装後の意味再確認は未実施。",
+    "result": "acceptable",
+    "reviewer": "別Sol独立レビュー担当",
     "normal_review": {
       "status": "completed",
       "result": "acceptable",
       "reviewer": "Luna通常レビュー担当",
       "scope": "保存された具体案の通常レビュー。初回意味比較の全面やり直し・規約実装後レビューではない。",
       "must_fix": [],
-      "evidence_file": "<redacted-local-path>"
+      "evidence_file": "tmp/template-semantic/proposal-review.json"
+    },
+    "independent_proposal_review": {
+      "status": "completed",
+      "result": "acceptable",
+      "reviewer": "別Sol独立レビュー担当",
+      "model": "gpt-6.1-sol",
+      "reasoning_effort": "medium",
+      "reviewed_revision": "c236c3e5ea406b0526800b7b703467f2c8e8a0e9",
+      "scope": "具体案の独立レビュー。実装後意味再確認ではない。",
+      "conclusion": "具体案は承認提出可能。必須残件なし。承認要約と5群表だけで変更・維持差・影響・保留12件・承認後範囲・採用/修正/保留を理解でき、詳細JSONを必読にしない。",
+      "must_fix": [],
+      "not_checked": [
+        "規約本文・contract/map/policy/checkerの実装は未承認・未実施。最終本文に対する意味再確認、paired digests、通常pending0/check-all0、manifest退役は未実施。",
+        "検査コマンドは本レビューで再実行せず、保存後/commit直前の担当証拠を確認した。既存コピー先、main/push、baseline/閾値、R49、全軸globalレビュー、動的な全ツール互換性は対象外。"
+      ],
+      "evidence_file": "tmp/template-semantic/independent-proposal-review.json"
     }
   },
   "final_digests": null,
   "resume_point": {
-    "commit": "01a3979a01b67d4b4f4b6e2e40b5e72fe8e82529",
+    "commit": "c236c3e5ea406b0526800b7b703467f2c8e8a0e9",
     "branch": "codex/template-semantic-reconciliation",
-    "approval_stage": "具体案の人間承認待ち",
-    "last_accepted_unit": null,
-    "next_action": "通常レビュー通過・保存後検査済み。次は具体案をcommitし、別Sol独立レビューを受けてから5群の承認要約をユーザーへ提出。具体案採否は未承認、12関係は保留継続。",
+    "approval_stage": "具体案提出・人間承認待ち、規約変更未開始",
+    "last_accepted_unit": "調査・具体案作成まで。具体案の採否と実装は未承認。",
+    "next_action": "ユーザーの採用・修正・保留の判断を受ける。採用された単位のみ承認範囲に従って実装する。",
     "remaining_ids": [
       "quality-priority",
       "communication",
@@ -1840,6 +2167,47 @@
       "deploy",
       "security-deps"
     ],
-    "commit_role": "調査・具体案の起点。次commitに本成果物を保存し、保存commitの自己hashを本文へ埋め込まない。"
-  }
+    "commit_role": "独立レビュー対象の具体案保存commit。次commitに独立レビュー記録を保存し、自己hashは埋め込まない。"
+  },
+  "status_history": [
+    {
+      "stage": "通常レビュー・保存後検査完了、独立レビュー前",
+      "review": {
+        "independent_review": "未実施",
+        "result": null,
+        "reviewer": null,
+        "normal_review": {
+          "status": "completed",
+          "result": "acceptable",
+          "reviewer": "Luna通常レビュー担当",
+          "scope": "保存された具体案の通常レビュー。初回意味比較の全面やり直し・規約実装後レビューではない。",
+          "must_fix": [],
+          "evidence_file": "tmp/template-semantic/proposal-review.json"
+        }
+      },
+      "resume_point": {
+        "commit": "01a3979a01b67d4b4f4b6e2e40b5e72fe8e82529",
+        "branch": "codex/template-semantic-reconciliation",
+        "approval_stage": "具体案の人間承認待ち",
+        "last_accepted_unit": null,
+        "next_action": "通常レビュー通過・保存後検査済み。次は具体案をcommitし、別Sol独立レビューを受けてから5群の承認要約をユーザーへ提出。具体案採否は未承認、12関係は保留継続。",
+        "remaining_ids": [
+          "quality-priority",
+          "communication",
+          "git-workflow",
+          "local-project-instructions",
+          "pr-workflow",
+          "sdd-tdd",
+          "doc-lifecycle",
+          "review",
+          "safety",
+          "sensitive-information",
+          "deploy",
+          "security-deps"
+        ],
+        "commit_role": "調査・具体案の起点。次commitに本成果物を保存し、保存commitの自己hashを本文へ埋め込まない。"
+      },
+      "note": "当時の観測。現在状態はreview/resume_pointを参照。"
+    }
+  ]
 }

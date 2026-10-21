@@ -12,7 +12,7 @@
 2. PR欄は該当時の初期チェック例とします。固定AI表示はglobalでも一律要求せず、投稿単位の許可・投稿成功後URL・必要なagent操作手順のみをglobal側に残します。branch削除は許可と共有/依存状態を確認できる場合に限ります。
 3. SDD/TDD、3層文書分類、レビュー重大度/形式はtemplateの初期慣例として維持し、global義務に戻しません。
 4. 依存検疫の72時間はglobal既定として維持し、templateの設定可能値を正確に記録します。
-5. 通常snapshotの保留12件は残っています。独立レビュー・最終digest・最終通常検査は未実施です。
+5. 通常snapshotの保留12件は残っています。具体案の通常・独立レビューは通過し、規約実装・最終意味再確認・最終digest・最終通常検査は未実施です。
 
 | 対象 | 現状→提案 | 利用者への影響 |
 |---|---|---|
@@ -105,8 +105,10 @@
 | 保存後の通常snapshot / 通常check-all | 各1 | snapshotはerrors=0/pending=12。通常check-allも保留12件による想定失敗。 |
 | 保存後の限定check-all | 0 | 全工程通過。12件はDEFERREDのまま。想定footprint WARN、依存追加・同期なし。 |
 | 具体案のLuna通常レビュー | 通過 | acceptable、必須修正なし。初回意味比較の全面再実施ではありません。 |
-| 規約実装検査 / 別Sol独立レビュー / 最終通常検査 | 未実施 | 具体案採否と本文変更は未承認。最終digestはnull。 |
+| commit直前の限定check-all | 0 | `tmp/template-semantic/precommit-check.json`。通常check-allは再実行せず、直前のpending 12/exit 1を保持。依存追加なし。 |
+| 別Sol独立レビュー | 通過 | `c236c3e5ea406b0526800b7b703467f2c8e8a0e9`をgpt-6.1-sol / mediumが確認。承認提出可能、必須残件なし。 |
+| 規約実装 / 最終意味再確認・paired digest / 最終通常検査・manifest退役 | 未実施 | 具体案採否と本文変更は未承認。最終digestはnull、保留12件継続。 |
 
-ローカル絶対pathは記載していません。現在snapshot digestは比較JSON内の `source_snapshot.current_digests_by_id`、最終digestは全件 `null` として明確に分離。通常snapshot pending 12は未解消です。具体案のLuna通常レビューは通過、保存後成果物検査も完了しています。別Sol独立レビューは未実施。本文・contract・policy・対応表・検査コードの実装は未承認・未開始です。検査根拠は `tmp/template-semantic/proposal-check.json`、通常レビュー根拠は比較JSONの `review.normal_review.evidence_file` です。今回の記録同期後の最終検査は未実施で、上記実績は各観測時点に限ります。
+ローカル絶対pathは記載していません。現在snapshot digestは比較JSON内の `source_snapshot.current_digests_by_id`、最終digestは全件 `null` として明確に分離。通常snapshot pending 12は未解消です。具体案のLuna通常レビューは通過、保存後成果物検査も完了しています。別Sol独立レビューも通過し、承認要約と5群表だけで変更・維持差・影響・保留12件・承認後範囲を理解でき、詳細JSONは必読不要と確認しました。根拠は `tmp/template-semantic/independent-proposal-review.json` です。本文・contract・policy・対応表・検査コードの実装は未承認・未開始です。検査根拠は `tmp/template-semantic/proposal-check.json`、通常レビュー根拠は比較JSONの `review.normal_review.evidence_file` です。今回の記録同期後の最終検査は未実施で、上記実績は各観測時点に限ります。
 
-再開点: branch `codex/template-semantic-reconciliation`、commit `01a3979a01b67d4b4f4b6e2e40b5e72fe8e82529`。このcommitは調査・具体案の起点で、次commitに本成果物を保存します。次は具体案commit、別Sol独立レビューの順に進め、その後この5群要約をユーザーへ提出します。具体案採否は未承認で、12件の保留を継続します。決定回数は各ID初回1/再確認0。影響IDの最終意味再確認は本文固定後に1回のみ行います。
+再開点: branch `codex/template-semantic-reconciliation`、独立レビュー対象commit `c236c3e5ea406b0526800b7b703467f2c8e8a0e9`。調査・具体案の起点は `01a3979a01b67d4b4f4b6e2e40b5e72fe8e82529` として保持します。現在は具体案提出・人間承認待ち、規約変更未開始。最後の採用単位は調査・具体案作成までで、実装は未承認です。次commitに独立レビュー記録を保存し、次操作はユーザーの採用・修正・保留の判断を受けることです。決定回数は各ID初回1/再確認0、proposed_decisionは未採用、最終digestはnullを維持します。影響IDの最終意味再確認は本文固定後に1回のみ行います。
