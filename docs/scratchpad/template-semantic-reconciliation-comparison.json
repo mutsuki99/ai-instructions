@@ -1,0 +1,1845 @@
+{
+  "artifact": "template-semantic-reconciliation-comparison",
+  "stage": "具体案・人間承認待ち（規約本文/contract/map/policy/検査の実装は未承認）",
+  "source_revision": "01a3979a01b67d4b4f4b6e2e40b5e72fe8e82529",
+  "source_revision_short": "01a3979a",
+  "source_branch": "codex/template-semantic-reconciliation",
+  "source_snapshot": {
+    "command": "python3 scripts/check-project-template.py --json",
+    "exit": 1,
+    "status": "review_pending",
+    "errors": [],
+    "review_pending_count": 12,
+    "review_pending_ids": [
+      "quality-priority",
+      "communication",
+      "git-workflow",
+      "local-project-instructions",
+      "pr-workflow",
+      "sdd-tdd",
+      "doc-lifecycle",
+      "review",
+      "safety",
+      "sensitive-information",
+      "deploy",
+      "security-deps"
+    ],
+    "current_digests_by_id": {
+      "quality-priority": {
+        "global": "22e542a0afdb69a6f17974d3620621f36a7778a5b8a1f515167ec5aff42cf984",
+        "template": "61d1ed80a8e1d7252b609ec6eaaa7ab52d26301be619422144f7f0c7347cfc59"
+      },
+      "communication": {
+        "global": "d7e5950edf58e8c10b167f5b049029791b8ee48d2f02ca8f94c8d288cdcca332",
+        "template": "7ceae841f846e00d4d76fac26fc1251bc02c690a0284a3a786a5c04b21bf0d69"
+      },
+      "git-workflow": {
+        "global": "5cd4aaa18a06f8af201d9f74c866fea70ec28e36fd97423f3b0c82e48c0b86c6",
+        "template": "5f1e50032253f1a85267bf29745f826d6cc742e3d5d651a38060111baf558f70"
+      },
+      "local-project-instructions": {
+        "global": "5e967cd03edb812b706f28d3b3fcca70e55dbea43dd3a9d332a3e1838dd07b1a",
+        "template": "098f2dbace58e1da483c8ee9ccd14ebd78bf2f240e5eb6510b13d538a09703ee"
+      },
+      "pr-workflow": {
+        "global": "4e8948e093a3577a4281903159530d123e7ac6724dc604511d98e787f67bf2c2",
+        "template": "f0f3ab289a6d42368a53c7c131a4f653448042abe1495f3ec9449fae0408e212"
+      },
+      "sdd-tdd": {
+        "global": "d74ddac9354462d68f4cae514d16f488a9ecf8bef7607509698eca8079a589d1",
+        "template": "6d81b92e4cef20f132692ad0abb47f348577ad1c9602fddc5ae2fa4f3af35689"
+      },
+      "doc-lifecycle": {
+        "global": "0f0c902af5f6deddd1f61d0cba0e83c1fd0db7a5841593a03af87515ac0e4344",
+        "template": "83728f2ffa83837cd2aa5fa39bc60a46a9463fd66ac3dfec03f0a34f78267737"
+      },
+      "review": {
+        "global": "535e79970bcbc2f5b3e95916fcb9cecaa66760609d333a5a005c1b724e0419b4",
+        "template": "705c18d80430e3dc1ea056b4ab4ae461b4f5edda0884172a6b0f1da4ad7a3966"
+      },
+      "safety": {
+        "global": "4c8c203b5b4287eac29c1b4dcf785f35f9888956511b66212cd0898c78da8fe1",
+        "template": "20af25bc745f1f00f79588cdba1dffd45421f66ea7c0009dff93fb332bba2043"
+      },
+      "sensitive-information": {
+        "global": "4c8c203b5b4287eac29c1b4dcf785f35f9888956511b66212cd0898c78da8fe1",
+        "template": "4a38718c6785a1d82eff5ee1d4e627b1bb4dd7ca9cd7a77d53db5806a89ede3b"
+      },
+      "deploy": {
+        "global": "8b4860b833cab7e7e02ff208f7b707a5eb0036726c3da5070181437b4e3538ed",
+        "template": "6a79c1ce986fa998c723599cc1ecaaafbe757b28e73e27056337b401d7b78011"
+      },
+      "security-deps": {
+        "global": "fb05eb3a1d674f497080c233d34c882be39cb0f08ddbc4792d2124595960d350",
+        "template": "ce226f0b390b68f5019f8195687f56664549b5e675ac6b65436cdb0c9e929238"
+      }
+    }
+  },
+  "comparison_passes": {
+    "initial": 1,
+    "recheck": 0,
+    "reason": "具体案作成段階。調査担当との意味再確認は最終本文固定後に行う。"
+  },
+  "relationships": [
+    {
+      "id": "quality-priority",
+      "evidence_version": "01a3979a01b67d4b4f4b6e2e40b5e72fe8e82529",
+      "sources": [
+        {
+          "path": "core.md",
+          "section": "§品質優先度",
+          "scope": "global"
+        },
+        {
+          "path": "project-template/template/AGENTS.md",
+          "section": "§4 常駐ルール / 品質優先度",
+          "scope": "template"
+        },
+        {
+          "path": "project-template/template/docs/conventions/development.md",
+          "section": "§1 品質優先度",
+          "scope": "template"
+        },
+        {
+          "path": "policy/checks.json",
+          "section": "cross_scope_checks.relationships[id=quality-priority]",
+          "scope": "contract"
+        },
+        {
+          "path": "project-template/docs/rule-overlap-map.md",
+          "section": "対応関係 / quality-priority",
+          "scope": "map"
+        }
+      ],
+      "shared_result": "品質のトレードオフ順位は両側で一致し、templateは入口の要約と開発規約の詳細の双方で自己完結している。",
+      "global_only": [
+        "coreのinvariantタグ、常駐配置"
+      ],
+      "template_only": [
+        "コピー先AGENTSの常駐要約とdevelopment.md内の詳細"
+      ],
+      "old_contract_delta": "登録契約と現行本文に実質差なし。古いdigest/rationaleは根拠から除外。",
+      "proposal": {
+        "action": "変更なし",
+        "before": "品質優先順位の同一性を維持",
+        "after": "変更なし。品質順位とtemplate内の自己完結した二箇所を維持。",
+        "target_files": [],
+        "change": "変更なし。品質順位とtemplate内の自己完結した二箇所を維持。",
+        "owner": "変更なし",
+        "contract_text": "現行契約本文を維持。"
+      },
+      "decision_reason": "共有する結果そのものが同等で、配置差はscope固有。固定形式をglobalへ逆流させない。",
+      "proposed_target_files": [],
+      "affected_ids": [],
+      "unresolved_from_first_pass": [],
+      "decision_passes": {
+        "initial": 1,
+        "recheck": 0
+      },
+      "review": {
+        "status": "not_performed",
+        "result": null,
+        "reviewer": null,
+        "normal_proposal_review": {
+          "status": "completed",
+          "result": "acceptable",
+          "scope": "具体案全体の通常レビュー。意味判断の再確認回数には加算しない。",
+          "evidence_file": "<redacted-local-path>"
+        }
+      },
+      "final_digests": null,
+      "proposed_decision": "no_change_needed",
+      "specific_change": "変更なし。品質順位とtemplate内の自己完結した二箇所を維持。",
+      "owner": "変更なし",
+      "proposal_status": "具体案。未承認・未実装",
+      "unresolved_status": "現提案上の未決なし",
+      "current_contract_summary": {
+        "mode": "semantic_parity",
+        "shared_invariants": [
+          "トレードオフ時の順位: security > correctness > maintainability > speed"
+        ],
+        "global_only": [
+          "global category tags and always-on placement"
+        ],
+        "template_only": [
+          "self-contained summary and development rule"
+        ],
+        "forbidden_transfer": [
+          "full-text parity, generation, runtime reference"
+        ]
+      },
+      "current_contract_summary_source": {
+        "path": "policy/checks.json",
+        "section": "cross_scope_checks.relationships[id=quality-priority].contract",
+        "revision": "01a3979a01b67d4b4f4b6e2e40b5e72fe8e82529",
+        "representation": "調査担当による要約。契約原文は指定版のpath/sectionを参照する。modeのみ現行契約値を記録。"
+      },
+      "current_digests": {
+        "global": "22e542a0afdb69a6f17974d3620621f36a7778a5b8a1f515167ec5aff42cf984",
+        "template": "61d1ed80a8e1d7252b609ec6eaaa7ab52d26301be619422144f7f0c7347cfc59"
+      }
+    },
+    {
+      "id": "communication",
+      "evidence_version": "01a3979a01b67d4b4f4b6e2e40b5e72fe8e82529",
+      "sources": [
+        {
+          "path": "topics/lang/communication.md",
+          "section": "全文 (標準言語・応答の明確さ・用語選択)",
+          "scope": "global"
+        },
+        {
+          "path": "project-template/template/AGENTS.md",
+          "section": "§4 言語・表記",
+          "scope": "template"
+        },
+        {
+          "path": "project-template/template/docs/conventions/communication.md",
+          "section": "§1 技術用語の機械的直訳を避ける",
+          "scope": "template"
+        },
+        {
+          "path": "policy/checks.json",
+          "section": "cross_scope_checks.relationships[id=communication]",
+          "scope": "contract"
+        },
+        {
+          "path": "project-template/docs/rule-overlap-map.md",
+          "section": "対応関係 / communication",
+          "scope": "map"
+        }
+      ],
+      "shared_result": "technical-termの直訳回避・自然な表現という原則は共有。globalは会話と成果物の言語選択、説明、不確実性も扱い、templateは文書/コメントの語彙選択と例に限定。",
+      "global_only": [
+        "会話・成果物の標準言語、明示言語要件の優先、目的/根拠の明確さ、不確実性の明示"
+      ],
+      "template_only": [
+        "分野別の訳語選択順と代表例、コピー先での用語追加"
+      ],
+      "old_contract_delta": "契約・現行本文は整合。旧review文の「英語入力だけでは英語にしない」細則をtemplateへ転記する必要はなく、転記すればglobal応答規則をコピー成果物へ逆流させる。",
+      "proposal": {
+        "action": "変更なし",
+        "before": "globalは応答規約、templateは文書・コメント表記",
+        "after": "変更なし。globalの応答言語規則とtemplateの文書・コメント用語例をscope別に維持。",
+        "target_files": [],
+        "change": "変更なし。globalの応答言語規則とtemplateの文書・コメント用語例をscope別に維持。",
+        "owner": "変更なし",
+        "contract_text": "現行契約本文を維持。"
+      },
+      "decision_reason": "共有原則とscope固有義務が分離され、templateの軽量性を保つ。",
+      "proposed_target_files": [],
+      "affected_ids": [],
+      "unresolved_from_first_pass": [],
+      "decision_passes": {
+        "initial": 1,
+        "recheck": 0
+      },
+      "review": {
+        "status": "not_performed",
+        "result": null,
+        "reviewer": null,
+        "normal_proposal_review": {
+          "status": "completed",
+          "result": "acceptable",
+          "scope": "具体案全体の通常レビュー。意味判断の再確認回数には加算しない。",
+          "evidence_file": "<redacted-local-path>"
+        }
+      },
+      "final_digests": null,
+      "proposed_decision": "no_change_needed",
+      "specific_change": "変更なし。globalの応答言語規則とtemplateの文書・コメント用語例をscope別に維持。",
+      "owner": "変更なし",
+      "proposal_status": "具体案。未承認・未実装",
+      "unresolved_status": "現提案上の未決なし",
+      "current_contract_summary": {
+        "mode": "scoped_adaptation",
+        "shared_invariants": [
+          "技術用語を機械的に直訳せず、文脈で自然な表現を選ぶ"
+        ],
+        "global_only": [
+          "日本語を標準とし、明示要求と成果物要件を優先",
+          "口調や訳語の固定検査を全タスクに要求しない"
+        ],
+        "template_only": [
+          "文書・コードコメント用の短縮規約と例"
+        ],
+        "forbidden_transfer": [
+          "エージェント人格・ツール応答固有の詳細"
+        ]
+      },
+      "current_contract_summary_source": {
+        "path": "policy/checks.json",
+        "section": "cross_scope_checks.relationships[id=communication].contract",
+        "revision": "01a3979a01b67d4b4f4b6e2e40b5e72fe8e82529",
+        "representation": "調査担当による要約。契約原文は指定版のpath/sectionを参照する。modeのみ現行契約値を記録。"
+      },
+      "current_digests": {
+        "global": "d7e5950edf58e8c10b167f5b049029791b8ee48d2f02ca8f94c8d288cdcca332",
+        "template": "7ceae841f846e00d4d76fac26fc1251bc02c690a0284a3a786a5c04b21bf0d69"
+      }
+    },
+    {
+      "id": "git-workflow",
+      "evidence_version": "01a3979a01b67d4b4f4b6e2e40b5e72fe8e82529",
+      "sources": [
+        {
+          "path": "topics/git/workflow.md",
+          "section": "§Git操作の共通原則",
+          "scope": "global"
+        },
+        {
+          "path": "topics/git/branching.md",
+          "section": "全文 (branch選定、初回rename、remote/ref保護)",
+          "scope": "global"
+        },
+        {
+          "path": "topics/git/write-operations.md",
+          "section": "§Git変更の許可と対象, §git add対象, §シェル引数",
+          "scope": "global"
+        },
+        {
+          "path": "topics/git/commit-messages.md",
+          "section": "全文 (説明責任・shell安全・固定形式なし)",
+          "scope": "global"
+        },
+        {
+          "path": "project-template/template/AGENTS.md",
+          "section": "§4 Git要約, §6 setup step 3",
+          "scope": "template"
+        },
+        {
+          "path": "project-template/template/docs/conventions/git.md",
+          "section": "§1 branch, §2 commit, §3 ignore/include, §4 shell safety, §5 read-only commands",
+          "scope": "template"
+        },
+        {
+          "path": "policy/checks.json",
+          "section": "cross_scope_checks.relationships[id=git-workflow]",
+          "scope": "contract"
+        },
+        {
+          "path": "project-template/docs/rule-overlap-map.md",
+          "section": "対応関係 / git-workflow",
+          "scope": "map"
+        }
+      ],
+      "shared_result": "編集対象worktreeの確認、タスクに説明可能なbranch名、許可境界、shell引数/commit本文の安全は共有可能。scope独自のコマンド実行UIは共有しない。",
+      "global_only": [
+        "実remote/base branch/差分/共有状態/許可の検証",
+        "未共有local branchの条件付き初回rename許可",
+        "Git操作の副作用とツール制約に基づく判断"
+      ],
+      "template_only": [
+        "コピー先のbranch命名初期案、Conventional Commitの初期規約、.gitignore/.worktreeinclude運用、例示コマンド"
+      ],
+      "old_contract_delta": "現行global workflow §3はprefix/複合形式を一律要求しないと明記するが、template git.md §5はprefix固定・変動値排除・複合コマンド分割を規範化。contractの該当shared_invariantはglobal本文と意味不一致。template側の初期慣例として残す選択は可能だが、globalとの共有不変条件として扱えない。template §1の無条件な作業後cleanupはglobal branching §21の『作業完了を理由に一律cleanupしない』とも緊張。",
+      "proposal": {
+        "action": "契約の共有分類とtemplate §5を結果基準へ更新し、§1のbranch削除を許可・共有/依存状態確認付きにする。",
+        "before": "shared_invariantsに read-only fixed prefix / split composite を含む。template §1, §5を無条件運用。",
+        "after": "契約のshared_invariantsからread-only固定prefix/複合コマンド分割を削除し、template_onlyに「コピー先で採用する任意の参照例・実行慣例」と移す。template git.md §5は対象・副作用・許可境界を確認する結果ベース文へ置換。§1へ「削除対象が不要で削除が許可され、共有・長期運用・未完了の依存作業に使われていないことを確認する。いずれか不明または保護対象なら保持する。プロジェクトの保護規則に従う。」を追加。",
+        "recommendation": {
+          "preferred": "template §5を固定prefix/複合分割の規範から、対象・副作用・許可境界を確認する結果ベースの短い要点へ置換する。具体的なread-only例は例示として残す場合も任意形と明記する。",
+          "reason": "この規則は現行globalが明示的に外した機械形式であり、コピー後も不要なコマンド制約と負荷を作る。共有すべき安全結果は本文で維持できる。固定形をtemplate-onlyの既定として維持する案は可能だが、scope別の差として承認者に明示すべきで、shared_invariantsには置かない。",
+          "impact": "template利用者に固定prefixや複合コマンド分割を課さなくなる。コマンド安全・副作用・許可境界の確認は残る。"
+        },
+        "target_files": [
+          "policy/checks.json",
+          "project-template/template/docs/conventions/git.md",
+          "project-template/docs/rule-overlap-map.md"
+        ],
+        "change": "契約のshared_invariantsからread-only固定prefix/複合コマンド分割を削除し、template_onlyに「コピー先で採用する任意の参照例・実行慣例」と移す。template git.md §5は対象・副作用・許可境界を確認する結果ベース文へ置換。§1へ「削除対象が不要で削除が許可され、共有・長期運用・未完了の依存作業に使われていないことを確認する。いずれか不明または保護対象なら保持する。プロジェクトの保護規則に従う。」を追加。",
+        "owner": "Git/PR統合担当1名がgit.mdを編集し、契約/対応表担当1名がpolicy/checks.jsonと対応表を直列編集",
+        "contract_text": {
+          "shared_invariants": [
+            "編集前に対象branchとworktree境界を確認し、許可範囲・対象・副作用を確かめる。自動生成branch名は目的を説明できるものにする。commit内容とshell引数は安全に渡す。read-only操作の固定prefix・単一コマンド形式は要求しない。"
+          ],
+          "global_only": [
+            "実checkout/branch/remote/base/diff/共有状態/許可を検証する。自己作成・未共有local branchの初回renameだけを確認条件下で既定許可する。Git操作は副作用とツール制約を踏まえて選ぶ。"
+          ],
+          "template_only": [
+            "コピー先のbranch命名/Conventional Commit/ignore-includeの初期規約とコマンド例を提供する。固定prefixや複合コマンド分割はコピー先が採用する任意の実行慣例とする。"
+          ],
+          "retention_note": "既存の編集前確認、worktree境界、説明可能なbranch名、許可範囲、commit安全は維持。削るのは固定prefix/複合分割だけ。global_onlyの既存条件は維持。",
+          "mode": "scoped_adaptation",
+          "forbidden_transfer": [
+            "Claude Code や Codex の固有 UI・承認機構を template の必須手順へ転記しない。"
+          ]
+        }
+      },
+      "decision_reason": "現在のglobalは結果中心で形式非依存。旧固定機構をglobalへ戻すと軽量化を巻き戻す。branch削除は実保護欠落につながるため、template側で許可・共有/依存の確認を補う必要がある。",
+      "proposed_target_files": [
+        "policy/checks.json",
+        "project-template/template/docs/conventions/git.md",
+        "project-template/docs/rule-overlap-map.md"
+      ],
+      "affected_ids": [
+        "local-project-instructions",
+        "pr-workflow"
+      ],
+      "unresolved_from_first_pass": [
+        "template §5固定prefix/複合command規則を維持するproject-specific starter conventionとするか、柔軟化/削除するか",
+        "template branch cleanupの最小具体文言と削除許可の表現"
+      ],
+      "decision_passes": {
+        "initial": 1,
+        "recheck": 0
+      },
+      "review": {
+        "status": "not_performed",
+        "result": null,
+        "reviewer": null,
+        "normal_proposal_review": {
+          "status": "completed",
+          "result": "acceptable",
+          "scope": "具体案全体の通常レビュー。意味判断の再確認回数には加算しない。",
+          "evidence_file": "<redacted-local-path>"
+        }
+      },
+      "final_digests": null,
+      "proposed_decision": "intentional_difference",
+      "specific_change": "契約のshared_invariantsからread-only固定prefix/複合コマンド分割を削除し、template_onlyに「コピー先で採用する任意の参照例・実行慣例」と移す。template git.md §5は対象・副作用・許可境界を確認する結果ベース文へ置換。§1へ「削除対象が不要で削除が許可され、共有・長期運用・未完了の依存作業に使われていないことを確認する。いずれか不明または保護対象なら保持する。プロジェクトの保護規則に従う。」を追加。",
+      "owner": "Git/PR統合担当1名がgit.mdを編集し、契約/対応表担当1名がpolicy/checks.jsonと対応表を直列編集",
+      "proposal_status": "具体案。未承認・未実装",
+      "unresolved_status": "初回の疑問履歴を保持。現提案では推奨案を選択済み、現提案上の未決なし。",
+      "proposal_resolution": "Fixed prefix/compound-command convention is proposed to be relaxed; branch deletion text uses permission and shared/dependency checks.",
+      "proposed_contract_text": {
+        "shared_invariants": [
+          "編集前に対象branchとworktree境界を確認し、許可範囲・対象・副作用を確かめる。自動生成branch名は目的を説明できるものにする。commit内容とshell引数は安全に渡す。read-only操作の固定prefix・単一コマンド形式は要求しない。"
+        ],
+        "global_only": [
+          "実checkout/branch/remote/base/diff/共有状態/許可を検証する。自己作成・未共有local branchの初回renameだけを確認条件下で既定許可する。Git操作は副作用とツール制約を踏まえて選ぶ。"
+        ],
+        "template_only": [
+          "コピー先のbranch命名/Conventional Commit/ignore-includeの初期規約とコマンド例を提供する。固定prefixや複合コマンド分割はコピー先が採用する任意の実行慣例とする。"
+        ],
+        "retention_note": "既存の編集前確認、worktree境界、説明可能なbranch名、許可範囲、commit安全は維持。削るのは固定prefix/複合分割だけ。global_onlyの既存条件は維持。",
+        "mode": "scoped_adaptation",
+        "forbidden_transfer": [
+          "Claude Code や Codex の固有 UI・承認機構を template の必須手順へ転記しない。"
+        ]
+      },
+      "current_contract_summary": {
+        "mode": "scoped_adaptation",
+        "shared_invariants": [
+          "編集前branch確認、worktree編集境界、commit時shell安全",
+          "自動生成branch名を説明可能にする",
+          "read-only commandは固定prefixから始め複合commandを分割"
+        ],
+        "global_only": [
+          "対象checkout/branch/remote/diff/許可境界",
+          "条件付き初回rename既定許可"
+        ],
+        "template_only": [
+          "コピー先のbranch/Conventional Commit/PR初期値"
+        ],
+        "forbidden_transfer": [
+          "agent固有UI/承認機構"
+        ]
+      },
+      "current_contract_summary_source": {
+        "path": "policy/checks.json",
+        "section": "cross_scope_checks.relationships[id=git-workflow].contract",
+        "revision": "01a3979a01b67d4b4f4b6e2e40b5e72fe8e82529",
+        "representation": "調査担当による要約。契約原文は指定版のpath/sectionを参照する。modeのみ現行契約値を記録。"
+      },
+      "current_digests": {
+        "global": "5cd4aaa18a06f8af201d9f74c866fea70ec28e36fd97423f3b0c82e48c0b86c6",
+        "template": "5f1e50032253f1a85267bf29745f826d6cc742e3d5d651a38060111baf558f70"
+      }
+    },
+    {
+      "id": "local-project-instructions",
+      "evidence_version": "01a3979a01b67d4b4f4b6e2e40b5e72fe8e82529",
+      "sources": [
+        {
+          "path": "core.md",
+          "section": "§Safety and scope / CLAUDE.local.md verify-first",
+          "scope": "global"
+        },
+        {
+          "path": "topics/agent/local-project-instructions.md",
+          "section": "§目的, §適用手順, §自動 discovery との関係, §機密・永続化制約",
+          "scope": "global"
+        },
+        {
+          "path": "project-template/template/AGENTS.md",
+          "section": "§4 ローカル指示; §6 setup step 3",
+          "scope": "template"
+        },
+        {
+          "path": "project-template/template/docs/conventions/git.md",
+          "section": "§3 .gitignore/.worktreeinclude",
+          "scope": "template"
+        },
+        {
+          "path": "project-template/template/.worktreeinclude",
+          "section": "唯一の初期項目 CLAUDE.local.md",
+          "scope": "template"
+        },
+        {
+          "path": "project-template/template/.gitignore",
+          "section": "CLAUDE.local.mdをGit管理外にする既定値",
+          "scope": "template"
+        },
+        {
+          "path": "policy/checks.json",
+          "section": "cross_scope_checks.relationships[id=local-project-instructions]",
+          "scope": "contract"
+        },
+        {
+          "path": "project-template/docs/rule-overlap-map.md",
+          "section": "対応関係 / local-project-instructions",
+          "scope": "map"
+        }
+      ],
+      "shared_result": "探索の時点、通常規約を置換しないこと、read-only・非公開性、ローカル値を推測/永続化しない結果を維持。実際の探索順・primary特定・候補競合処理はglobalの実行規約。templateは自己完結したコピー先初期設定として一項目allowlistを示す。",
+      "global_only": [
+        "current project/repository/primary worktreeの探索順、primary一意特定手順、候補競合時停止、agent discovery差"
+      ],
+      "template_only": [
+        "CLAUDE.local.mdをgitignoreかつworktreeincludeにする初期値、追加ファイルの安全評価"
+      ],
+      "old_contract_delta": "契約は現在の本文と概ね整合。対応表は『最小許可リスト』と略記し、実体は .worktreeinclude の単一許可ファイルと .gitignore 対応を指す。情報欠落ではないが説明が曖昧。",
+      "proposal": {
+        "action": "対応表説明を限定的に明瞭化",
+        "before": "読込原則を共有し、global は探索詳細、template は最小許可リストを保持",
+        "after": "対応表の説明を「読込・秘匿の原則を共有。globalは探索・競合手順、templateはCLAUDE.local.mdを.gitignoreと.worktreeincludeで管理する初期値」とする。",
+        "target_files": [
+          "project-template/docs/rule-overlap-map.md"
+        ],
+        "change": "対応表の説明を「読込・秘匿の原則を共有。globalは探索・競合手順、templateはCLAUDE.local.mdを.gitignoreと.worktreeincludeで管理する初期値」とする。",
+        "owner": "対応表担当",
+        "contract_text": "現行契約本文を維持。提案はchange記載の登録/対応表/rationale変更のみ。"
+      },
+      "decision_reason": "現在の実体を正確に示し、runtime参照やglobal探索手順のtemplate転記を避ける。本文変更は不要。",
+      "proposed_target_files": [
+        "project-template/docs/rule-overlap-map.md"
+      ],
+      "affected_ids": [],
+      "unresolved_from_first_pass": [],
+      "decision_passes": {
+        "initial": 1,
+        "recheck": 0
+      },
+      "review": {
+        "status": "not_performed",
+        "result": null,
+        "reviewer": null,
+        "normal_proposal_review": {
+          "status": "completed",
+          "result": "acceptable",
+          "scope": "具体案全体の通常レビュー。意味判断の再確認回数には加算しない。",
+          "evidence_file": "<redacted-local-path>"
+        }
+      },
+      "final_digests": null,
+      "proposed_decision": "no_change_needed",
+      "specific_change": "対応表の説明を「読込・秘匿の原則を共有。globalは探索・競合手順、templateはCLAUDE.local.mdを.gitignoreと.worktreeincludeで管理する初期値」とする。",
+      "owner": "対応表担当",
+      "proposal_status": "具体案。未承認・未実装",
+      "unresolved_status": "現提案上の未決なし",
+      "current_contract_summary": {
+        "mode": "scoped_adaptation",
+        "shared_invariants": [
+          "normal project instructionsの後、最初の実質行動前に探索",
+          "worktreeに無いだけで不在としない",
+          "非公開・read-only補足として扱い、推測・永続化しない"
+        ],
+        "global_only": [
+          "Gitでprimary worktree候補を特定し、探索順/競合を処理",
+          "agent discovery制約"
+        ],
+        "template_only": [
+          ".worktreeincludeにCLAUDE.local.mdのみを初期登録し、対応.gitignoreと追加基準を持つ"
+        ],
+        "forbidden_transfer": [
+          "実体/具体値、広範囲のパターン、agent固有UI/discovery"
+        ]
+      },
+      "current_contract_summary_source": {
+        "path": "policy/checks.json",
+        "section": "cross_scope_checks.relationships[id=local-project-instructions].contract",
+        "revision": "01a3979a01b67d4b4f4b6e2e40b5e72fe8e82529",
+        "representation": "調査担当による要約。契約原文は指定版のpath/sectionを参照する。modeのみ現行契約値を記録。"
+      },
+      "current_digests": {
+        "global": "5e967cd03edb812b706f28d3b3fcca70e55dbea43dd3a9d332a3e1838dd07b1a",
+        "template": "098f2dbace58e1da483c8ee9ccd14ebd78bf2f240e5eb6510b13d538a09703ee"
+      }
+    },
+    {
+      "id": "pr-workflow",
+      "evidence_version": "01a3979a01b67d4b4f4b6e2e40b5e72fe8e82529",
+      "sources": [
+        {
+          "path": "topics/ops/pr-issue.md",
+          "section": "§PR/Issue説明, 投稿成功, merge/ref削除",
+          "scope": "global"
+        },
+        {
+          "path": "project-template/template/docs/conventions/git.md",
+          "section": "§6 PR",
+          "scope": "template"
+        },
+        {
+          "path": "policy/checks.json",
+          "section": "cross_scope_checks.relationships[id=pr-workflow]",
+          "scope": "contract"
+        },
+        {
+          "path": "project-template/docs/rule-overlap-map.md",
+          "section": "対応関係 / pr-workflow",
+          "scope": "map"
+        }
+      ],
+      "shared_result": "目的単位のPR、目的を説明できるbranch名、実際の影響/根拠/検証を説明し未確認を隠さない点は共有。globalは必要情報を読める範囲で求め、固定見出し/欄/行数/AI表示を一律要求しない。",
+      "global_only": [
+        "投稿ごとの許可、投稿成功後のURL、AI表示/agent手順"
+      ],
+      "template_only": [
+        "初期PR本文項目一覧と仕様ソース・受け入れ基準・review summaryへの案内"
+      ],
+      "old_contract_delta": "template §6は必須項目の具体チェックリストを初期規約として持ち、globalは必要情報を読み取れる範囲で足りる。これはscope適応として許容可能だが、固定の欄を意味上の共有義務にしない。PR contractの『merge後不要なremote branch削除』は、global pr-issue §3,§9とbranching §19-21の個別許可/共有/依存保護/一律削除禁止に比べて条件不足。template §1にもlocal branch cleanupの無条件規定がある。",
+      "proposal": {
+        "action": "PR cleanup共有不変条件を条件付きの保護付き表現へ更新し、template本文も修正",
+        "before": "merge後不要なremote branchを削除; templateではマージ時にremote branchを削除し、gh pr merge --delete-branch等を使用。",
+        "after": "契約の共有結果を目的単位・目的/範囲/影響/根拠/検証と未確認の明示へ寄せ、固定欄はtemplate_onlyの適用時チェック例とする。§6の欄一覧は「該当する場合に使う初期チェック例」と明記。remote branch削除はgit-workflowと同じ許可・共有/依存・状態確認条件を適用し、不明なら保持。",
+        "recommendation": {
+          "preferred": "PRの情報要件は「目的・範囲・影響・根拠・実施/未実施の確認を伝える」と結果で定め、現在列挙する欄（仕様ソース、受け入れ基準等）は適用される場合のチェック例として扱う。branch削除文は許可・共有/依存状態確認を含む条件付き表現へ変更する。",
+          "reason": "現在のglobalは必要情報を結果として求める一方、固定欄を一律必須とはしない。templateのコピー先に有用なチェック例は残しながら、全プロジェクトへ同じschemaを課さない。削除は共有・未完了依存を壊し得るため、条件付けは任意差ではなく保護の維持に必要。",
+          "impact": "コピー先のPR作成者がタスクに応じて本文項目を選べる。検証未実施の明示と削除保護は残る。"
+        },
+        "target_files": [
+          "policy/checks.json",
+          "project-template/template/docs/conventions/git.md",
+          "project-template/docs/rule-overlap-map.md"
+        ],
+        "change": "契約の共有結果を目的単位・目的/範囲/影響/根拠/検証と未確認の明示へ寄せ、固定欄はtemplate_onlyの適用時チェック例とする。§6の欄一覧は「該当する場合に使う初期チェック例」と明記。remote branch削除はgit-workflowと同じ許可・共有/依存・状態確認条件を適用し、不明なら保持。",
+        "owner": "Git/PR統合担当1名がgit.mdを編集し、契約/対応表担当1名がpolicy/checks.jsonと対応表を直列編集",
+        "contract_text": {
+          "shared_invariants": [
+            "PRは目的を説明できる論理単位とし、branch名も作業目的を説明する。目的・範囲・影響・根拠・検証の実態と未確認事項をレビュー可能な形で伝える。branch削除は許可され、共有/長期/未完了の依存作業がないと確認できた場合に限り、対象/状態不明時は保持する。"
+          ],
+          "global_only": [
+            "投稿操作ごとの許可、投稿成功後のURL報告、実際に必要なagent実行手順を扱う。固定のAI作成表示・書式は一律に要求しない。"
+          ],
+          "template_only": [
+            "仕様ソース、受け入れ条件、review summary等の欄は、該当時の初期チェック例として示す。"
+          ],
+          "retention_note": "目的単位と説明可能なbranch名を維持。固定欄は結果要件を満たす範囲で任意例へ移す。",
+          "mode": "scoped_adaptation",
+          "forbidden_transfer": [
+            "AI ツール固有の投稿表示や操作方法を template の全利用者へ必須転記しない。"
+          ]
+        }
+      },
+      "decision_reason": "無条件削除が現行global保護義務と衝突する。PR説明の固定欄はコピー先の初期慣例として許容できるが、共有契約では結果要件と形式を分ける必要がある。",
+      "proposed_target_files": [
+        "policy/checks.json",
+        "project-template/template/docs/conventions/git.md",
+        "project-template/docs/rule-overlap-map.md"
+      ],
+      "affected_ids": [
+        "git-workflow"
+      ],
+      "unresolved_from_first_pass": [
+        "PRテンプレ項目一覧を保持したままtemplate-onlyと明記するか、より短い結果ベース表現へまとめるか"
+      ],
+      "decision_passes": {
+        "initial": 1,
+        "recheck": 0
+      },
+      "review": {
+        "status": "not_performed",
+        "result": null,
+        "reviewer": null,
+        "normal_proposal_review": {
+          "status": "completed",
+          "result": "acceptable",
+          "scope": "具体案全体の通常レビュー。意味判断の再確認回数には加算しない。",
+          "evidence_file": "<redacted-local-path>"
+        }
+      },
+      "final_digests": null,
+      "proposed_decision": "intentional_difference",
+      "specific_change": "契約の共有結果を目的単位・目的/範囲/影響/根拠/検証と未確認の明示へ寄せ、固定欄はtemplate_onlyの適用時チェック例とする。§6の欄一覧は「該当する場合に使う初期チェック例」と明記。remote branch削除はgit-workflowと同じ許可・共有/依存・状態確認条件を適用し、不明なら保持。",
+      "owner": "Git/PR統合担当1名がgit.mdを編集し、契約/対応表担当1名がpolicy/checks.jsonと対応表を直列編集",
+      "proposal_status": "具体案。未承認・未実装",
+      "unresolved_status": "初回の疑問履歴を保持。現提案では推奨案を選択済み、現提案上の未決なし。",
+      "proposal_resolution": "Checklist retained as applicable examples; protected deletion wording is proposed.",
+      "proposed_contract_text": {
+        "shared_invariants": [
+          "PRは目的を説明できる論理単位とし、branch名も作業目的を説明する。目的・範囲・影響・根拠・検証の実態と未確認事項をレビュー可能な形で伝える。branch削除は許可され、共有/長期/未完了の依存作業がないと確認できた場合に限り、対象/状態不明時は保持する。"
+        ],
+        "global_only": [
+          "投稿操作ごとの許可、投稿成功後のURL報告、実際に必要なagent実行手順を扱う。固定のAI作成表示・書式は一律に要求しない。"
+        ],
+        "template_only": [
+          "仕様ソース、受け入れ条件、review summary等の欄は、該当時の初期チェック例として示す。"
+        ],
+        "retention_note": "目的単位と説明可能なbranch名を維持。固定欄は結果要件を満たす範囲で任意例へ移す。",
+        "mode": "scoped_adaptation",
+        "forbidden_transfer": [
+          "AI ツール固有の投稿表示や操作方法を template の全利用者へ必須転記しない。"
+        ]
+      },
+      "current_contract_summary": {
+        "mode": "scoped_adaptation",
+        "shared_invariants": [
+          "PRをレビュー可能な論理単位に保ち、説明に背景・変更・影響・検証結果",
+          "merge後不要なremote branchを削除",
+          "PR作成前にbranch名が目的を説明"
+        ],
+        "global_only": [
+          "AI表示、投稿URL、gh手順"
+        ],
+        "template_only": [
+          "spec/acceptance/multi-layer reviewをPR bodyへ接続"
+        ],
+        "forbidden_transfer": [
+          "AI固有投稿表示/操作"
+        ]
+      },
+      "current_contract_summary_source": {
+        "path": "policy/checks.json",
+        "section": "cross_scope_checks.relationships[id=pr-workflow].contract",
+        "revision": "01a3979a01b67d4b4f4b6e2e40b5e72fe8e82529",
+        "representation": "調査担当による要約。契約原文は指定版のpath/sectionを参照する。modeのみ現行契約値を記録。"
+      },
+      "current_digests": {
+        "global": "4e8948e093a3577a4281903159530d123e7ac6724dc604511d98e787f67bf2c2",
+        "template": "f0f3ab289a6d42368a53c7c131a4f653448042abe1495f3ec9449fae0408e212"
+      }
+    },
+    {
+      "id": "sdd-tdd",
+      "evidence_version": "01a3979a01b67d4b4f4b6e2e40b5e72fe8e82529",
+      "sources": [
+        {
+          "path": "topics/dev/sdd.md",
+          "section": "仕様・計画・検証; fixed tiers/artifacts/approval prohibited; work scope, permission, verification",
+          "scope": "global",
+          "version": "01a3979a"
+        },
+        {
+          "path": "topics/dev/tdd.md",
+          "section": "Tests and verification; risk/behavior-based verification, reproducible regression, no universal unit-first/Red-Green gate",
+          "scope": "global",
+          "version": "01a3979a"
+        },
+        {
+          "path": "project-template/template/docs/conventions/development.md",
+          "section": "§2 SDD; §3 TDD; §4 guardrails; §6 checklist",
+          "scope": "template",
+          "version": "01a3979a"
+        },
+        {
+          "path": "project-template/template/docs/spec/README.md",
+          "section": "方針; 受け入れ基準; profile-based ID rule",
+          "scope": "template",
+          "version": "01a3979a"
+        },
+        {
+          "path": "project-template/template/AGENTS.md",
+          "section": "§4 開発フロー and profiles",
+          "scope": "template",
+          "version": "01a3979a"
+        },
+        {
+          "path": "policy/checks.json",
+          "section": "relationship sdd-tdd; stable_invariant sdd-protocol-coverage",
+          "scope": "contract/map",
+          "version": "01a3979a"
+        },
+        {
+          "path": "project-template/docs/rule-overlap-map.md",
+          "section": "対応関係 row sdd-tdd",
+          "scope": "contract/map",
+          "version": "01a3979a"
+        }
+      ],
+      "shared_result": [
+        "For meaningful implementation changes, maintain traceability among specification/source, acceptance result, affected changes, and relevant verification; preserve truthful reporting of unverified work."
+      ],
+      "global_only": [
+        "Scale records and checks to impact; no fixed tiers, artifact counts, approvals, IDs, or Red-Green-Refactor sequence; preserve explicit user scope and stop boundary."
+      ],
+      "template_only": [
+        "The copied starter recommends SDD/TDD, a detailed checklist, and stronger standard/strict profile conventions; minimal can omit IDs and use lightweight acceptance notes."
+      ],
+      "old_contract_delta": "Current shared invariant says implementation changes are tested and current global_only correctly rejects fixed gates. However template_globs omit template/AGENTS.md, whose §4 still imposes specification-first, Red-Green-Refactor, and a checklist at the always-on entrypoint. Old review rationale's 'global4ファイル' also does not match the current two-file global_globs. The scope difference is legitimate, but the contract does not currently track the root entrypoint that carries the template obligation.",
+      "proposal": {
+        "target_files": [
+          "policy/checks.json",
+          "project-template/docs/rule-overlap-map.md"
+        ],
+        "change": "template/AGENTS.mdをrelationship template_globsとsdd-protocol-coverage.files.templateに追加。shared_invariantsは、変更する振る舞い・契約の期待結果検証と再現可能な不具合の回帰確認、記録が必要な変更での仕様ソース・受け入れ条件・変更箇所・関連検証の追跡、未検証の明示とする。global_onlyの影響比例、固定ゲート不強制、明示された作業範囲と停止境界を維持。mapはglobalの固定ゲート不強制とtemplateのprofile別SDD/TDD初期慣例を記載。本文は維持。",
+        "contract_text": {
+          "shared_invariants": [
+            "変更する振る舞い・契約を期待結果に合う検証で確認し、再現可能な不具合には回帰確認を設ける。記録が必要な変更では仕様ソース・受け入れ条件・変更箇所・関連検証を追跡できるようにし、未検証を明示する。"
+          ],
+          "global_only": [
+            "記録と確認の深さは影響に応じて選ぶ。固定Tier・成果物数・承認・ID・Red-Green-Refactor順を課さず、明示された作業範囲と停止境界を守る。"
+          ],
+          "template_only": [
+            "SDD/TDD詳細checklistとstandard/strict profileの強い初期慣例を提供する。minimalでは軽量記録を使え、採用しない規約は項目ごと外せる。"
+          ],
+          "retention_note": "既存のsource/受け入れ/テスト/変更追跡とscope・停止境界を維持。固定ゲートを共有義務へ移さない。",
+          "mode": "scoped_adaptation",
+          "forbidden_transfer": [
+            "グローバルの構造化ゲート全文を template の全プロファイルへ必須転記しない。"
+          ]
+        },
+        "owner": "契約/対応表実装担当1名（全対象を直列編集）"
+      },
+      "decision_reason": "The root template AGENTS is a live copy-target entrypoint with explicit SDD/TDD mandates and must be part of the registered comparison. The actual common result is risk-appropriate verification, not a universal test-first sequence. template/AGENTS.md §3の規約除外方針とdevelopment §2/3の原則・軽微例外が、プロファイル調整可能性を支えるため解釈保留は不要。",
+      "proposed_target_files": [
+        "policy/checks.json",
+        "project-template/docs/rule-overlap-map.md"
+      ],
+      "affected_ids": [
+        "sdd-tdd"
+      ],
+      "unresolved_from_first_pass": [],
+      "decision_passes": {
+        "initial": 1,
+        "recheck": 0
+      },
+      "review": {
+        "status": "not_performed",
+        "result": null,
+        "reviewer": null,
+        "normal_proposal_review": {
+          "status": "completed",
+          "result": "acceptable",
+          "scope": "具体案全体の通常レビュー。意味判断の再確認回数には加算しない。",
+          "evidence_file": "<redacted-local-path>"
+        }
+      },
+      "final_digests": null,
+      "proposed_decision": "intentional_difference",
+      "specific_change": "template/AGENTS.mdをrelationship template_globsとsdd-protocol-coverage.files.templateに追加。shared_invariantsは、変更する振る舞い・契約の期待結果検証と再現可能な不具合の回帰確認、記録が必要な変更での仕様ソース・受け入れ条件・変更箇所・関連検証の追跡、未検証の明示とする。global_onlyの影響比例、固定ゲート不強制、明示された作業範囲と停止境界を維持。mapはglobalの固定ゲート不強制とtemplateのprofile別SDD/TDD初期慣例を記載。本文は維持。",
+      "owner": "契約/対応表実装担当1名（全対象を直列編集）",
+      "current_contract_summary": {
+        "mode": "scoped_adaptation",
+        "shared_invariants": [
+          "For meaningful implementation changes, maintain traceability among specification/source, acceptance result, affected changes, and relevant verification; preserve truthful reporting of unverified work."
+        ],
+        "global_only": [
+          "Scale records and checks to impact; no fixed tiers, artifact counts, approvals, IDs, or Red-Green-Refactor sequence; preserve explicit user scope and stop boundary."
+        ],
+        "template_only": [
+          "The copied starter recommends SDD/TDD, a detailed checklist, and stronger standard/strict profile conventions; minimal can omit IDs and use lightweight acceptance notes."
+        ],
+        "forbidden_transfer": []
+      },
+      "proposal_status": "具体案。未承認・未実装",
+      "unresolved_status": "現提案上の未決なし",
+      "proposed_contract_text": {
+        "shared_invariants": [
+          "変更する振る舞い・契約を期待結果に合う検証で確認し、再現可能な不具合には回帰確認を設ける。記録が必要な変更では仕様ソース・受け入れ条件・変更箇所・関連検証を追跡できるようにし、未検証を明示する。"
+        ],
+        "global_only": [
+          "記録と確認の深さは影響に応じて選ぶ。固定Tier・成果物数・承認・ID・Red-Green-Refactor順を課さず、明示された作業範囲と停止境界を守る。"
+        ],
+        "template_only": [
+          "SDD/TDD詳細checklistとstandard/strict profileの強い初期慣例を提供する。minimalでは軽量記録を使え、採用しない規約は項目ごと外せる。"
+        ],
+        "retention_note": "既存のsource/受け入れ/テスト/変更追跡とscope・停止境界を維持。固定ゲートを共有義務へ移さない。",
+        "mode": "scoped_adaptation",
+        "forbidden_transfer": [
+          "グローバルの構造化ゲート全文を template の全プロファイルへ必須転記しない。"
+        ]
+      },
+      "current_contract_summary_source": {
+        "path": "policy/checks.json",
+        "section": "cross_scope_checks.relationships[id=sdd-tdd].contract",
+        "revision": "01a3979a01b67d4b4f4b6e2e40b5e72fe8e82529",
+        "representation": "調査担当による要約。契約原文は指定版のpath/sectionを参照する。modeのみ現行契約値を記録。"
+      },
+      "current_digests": {
+        "global": "d74ddac9354462d68f4cae514d16f488a9ecf8bef7607509698eca8079a589d1",
+        "template": "6d81b92e4cef20f132692ad0abb47f348577ad1c9602fddc5ae2fa4f3af35689"
+      }
+    },
+    {
+      "id": "doc-lifecycle",
+      "evidence_version": "01a3979a01b67d4b4f4b6e2e40b5e72fe8e82529",
+      "sources": [
+        {
+          "path": "topics/dev/doc-lifecycle.md",
+          "section": "記録とcommitの選別; adopted content to source of truth; scratch default and permission-sensitive persistence",
+          "scope": "global",
+          "version": "01a3979a"
+        },
+        {
+          "path": "project-template/template/docs/conventions/documentation.md",
+          "section": "§1 three layers and placement; §2 Live boundary; §3 reference constraints; §6 update and scratch check",
+          "scope": "template",
+          "version": "01a3979a"
+        },
+        {
+          "path": "project-template/template/AGENTS.md",
+          "section": "§6 template placement/profile instructions",
+          "scope": "template",
+          "version": "01a3979a"
+        },
+        {
+          "path": "project-template/template/docs/spec/README.md",
+          "section": "spec as persistent docs; no history; optional deletion",
+          "scope": "template",
+          "version": "01a3979a"
+        },
+        {
+          "path": "project-template/template/docs/design/README.md",
+          "section": "current design vs ADR; optional deletion",
+          "scope": "template",
+          "version": "01a3979a"
+        },
+        {
+          "path": "project-template/template/docs/operation/README.md",
+          "section": "current runbooks and index; optional deletion",
+          "scope": "template",
+          "version": "01a3979a"
+        },
+        {
+          "path": "policy/checks.json",
+          "section": "relationship doc-lifecycle; stable_invariant doc-lifecycle-file-coverage",
+          "scope": "contract/map",
+          "version": "01a3979a"
+        },
+        {
+          "path": "project-template/docs/rule-overlap-map.md",
+          "section": "対応関係 row doc-lifecycle",
+          "scope": "contract/map",
+          "version": "01a3979a"
+        }
+      ],
+      "shared_result": [
+        "Separate current persistent documentation, decision records, and temporary records; keep Live documents to adopted current-state claims; move progress/history to suitable tracking; evaluate explicit change units at their final state; ensure accepted policy is reflected in its source of truth."
+      ],
+      "global_only": [
+        "Allow useful intermediate records and choose persistence/commit by user authorization and purpose; do not impose a fixed artifact taxonomy or exclude explicit handoff records by label."
+      ],
+      "template_only": [
+        "Provide concrete docs/spec, design, operation, conventions, ADR, docs/scratch, .superpowers, and tmp placement and copy-target link rules; projects can prune optional layers."
+      ],
+      "old_contract_delta": "The current contract and map already distinguish shared layer/Live semantics from template's concrete directories. A practical distinction remains: global says temporary work is personal tmp/.superpowers by default and allows explicit shared records, while template makes docs/scratch commit-capable for cross-session handoff. This is already captured as scoped adaptation and is not a protection gap. ただし旧shared_invariantsの文面は、三層分類・Live境界そのものをglobalにも要求するように読める。global doc-lifecycle本文は3層名を共通必須モデルとして定義せず、記録の目的に応じた配置、Live/decision/tempの区別、scratch等への既定と明示許可による例外を扱う。したがって共有意味は「採用された現在状態と履歴/一時記録を混同しない」「現在の正本を更新し、進行記録等を目的に応じて分ける」に限定し、template固有の厳密な3層体系やフォルダ配置をglobal invariantに含めないのが適切。",
+      "proposal": {
+        "target_files": [
+          "policy/checks.json",
+          "project-template/docs/rule-overlap-map.md"
+        ],
+        "change": "shared_invariantsを「採用された現在状態を示す文書と意思決定・進行履歴・一時記録の役割を混同せず、採用内容を正本へ反映する」と置換。template_onlyへ「3層分類、Live文書の詳細、コピー先固有の文書分類・配置」を明記。mapも同じ共有結果とtemplate固有3層・配置に修正。stable coverageは維持。",
+        "contract_text": {
+          "shared_invariants": [
+            "採用された現在状態を示す文書と、意思決定・進行履歴・一時記録の役割を混同せず、採用内容を正本へ反映する。"
+          ],
+          "template_only": [
+            "3層分類、Live文書の詳細、コピー先固有の文書分類・配置を定める。"
+          ],
+          "retention_note": "global_onlyの記録作成・許可/目的に合うcommit選択と、forbidden_transferの具体配置のglobal転記禁止を維持。stable coverageは維持。",
+          "mode": "scoped_adaptation",
+          "global_only": [
+            "中間記録の作成を許容し、許可と目的に合うcommit対象を選ぶ。明示保存・再開に必要な記録を分類だけで除外しない。"
+          ],
+          "forbidden_transfer": [
+            "template の具体的ディレクトリを全プロジェクト共通の global default として転記しない。"
+          ]
+        },
+        "owner": "契約/対応表実装担当1名（doc-lifecycleを直列編集）"
+      },
+      "decision_reason": "global本文にはtemplate固有の3層分類を全プロジェクト共通として義務化する根拠がなく、templateはコピー先で使う詳細な分類体系を持つため。",
+      "proposed_target_files": [
+        "policy/checks.json",
+        "project-template/docs/rule-overlap-map.md"
+      ],
+      "affected_ids": [
+        "doc-lifecycle"
+      ],
+      "unresolved_from_first_pass": [],
+      "decision_passes": {
+        "initial": 1,
+        "recheck": 0
+      },
+      "review": {
+        "status": "not_performed",
+        "result": null,
+        "reviewer": null,
+        "normal_proposal_review": {
+          "status": "completed",
+          "result": "acceptable",
+          "scope": "具体案全体の通常レビュー。意味判断の再確認回数には加算しない。",
+          "evidence_file": "<redacted-local-path>"
+        }
+      },
+      "final_digests": null,
+      "proposed_decision": "intentional_difference",
+      "specific_change": "shared_invariantsを「採用された現在状態を示す文書と意思決定・進行履歴・一時記録の役割を混同せず、採用内容を正本へ反映する」と置換。template_onlyへ「3層分類、Live文書の詳細、コピー先固有の文書分類・配置」を明記。mapも同じ共有結果とtemplate固有3層・配置に修正。stable coverageは維持。",
+      "owner": "契約/対応表実装担当1名（doc-lifecycleを直列編集）",
+      "current_contract_summary": {
+        "mode": "scoped_adaptation",
+        "shared_invariants": [
+          "Separate current persistent documentation, decision records, and temporary records; keep Live documents to adopted current-state claims; move progress/history to suitable tracking; evaluate explicit change units at their final state; ensure accepted policy is reflected in its source of truth."
+        ],
+        "global_only": [
+          "Allow useful intermediate records and choose persistence/commit by user authorization and purpose; do not impose a fixed artifact taxonomy or exclude explicit handoff records by label."
+        ],
+        "template_only": [
+          "Provide concrete docs/spec, design, operation, conventions, ADR, docs/scratch, .superpowers, and tmp placement and copy-target link rules; projects can prune optional layers."
+        ],
+        "forbidden_transfer": []
+      },
+      "proposal_status": "具体案。未承認・未実装",
+      "unresolved_status": "現提案上の未決なし",
+      "current_contract_summary_source": {
+        "path": "policy/checks.json",
+        "section": "cross_scope_checks.relationships[id=doc-lifecycle].contract",
+        "revision": "01a3979a01b67d4b4f4b6e2e40b5e72fe8e82529",
+        "representation": "調査担当による要約。契約原文は指定版のpath/sectionを参照する。modeのみ現行契約値を記録。"
+      },
+      "current_digests": {
+        "global": "0f0c902af5f6deddd1f61d0cba0e83c1fd0db7a5841593a03af87515ac0e4344",
+        "template": "83728f2ffa83837cd2aa5fa39bc60a46a9463fd66ac3dfec03f0a34f78267737"
+      },
+      "proposed_contract_text": {
+        "shared_invariants": [
+          "採用された現在状態を示す文書と、意思決定・進行履歴・一時記録の役割を混同せず、採用内容を正本へ反映する。"
+        ],
+        "template_only": [
+          "3層分類、Live文書の詳細、コピー先固有の文書分類・配置を定める。"
+        ],
+        "retention_note": "global_onlyの記録作成・許可/目的に合うcommit選択と、forbidden_transferの具体配置のglobal転記禁止を維持。stable coverageは維持。",
+        "mode": "scoped_adaptation",
+        "global_only": [
+          "中間記録の作成を許容し、許可と目的に合うcommit対象を選ぶ。明示保存・再開に必要な記録を分類だけで除外しない。"
+        ],
+        "forbidden_transfer": [
+          "template の具体的ディレクトリを全プロジェクト共通の global default として転記しない。"
+        ]
+      }
+    },
+    {
+      "id": "review",
+      "evidence_version": "01a3979a01b67d4b4f4b6e2e40b5e72fe8e82529",
+      "sources": [
+        {
+          "path": "topics/dev/review.md",
+          "section": "Review scope; evidence and claim boundaries; practical findings; no fixed severity/report fields; proportional blocking",
+          "scope": "global",
+          "version": "01a3979a"
+        },
+        {
+          "path": "project-template/template/docs/conventions/review.md",
+          "section": "§1 three review layers; §2 severity scale; §3 as-built evidence and change unit; §4 acceptance; §5 fixed human summary",
+          "scope": "template",
+          "version": "01a3979a"
+        },
+        {
+          "path": "project-template/template/docs/conventions/git.md",
+          "section": "§6 PR review summary and important-change review references",
+          "scope": "template",
+          "version": "01a3979a"
+        },
+        {
+          "path": "project-template/template/AGENTS.md",
+          "section": "§3 profiles; §4 review default",
+          "scope": "template",
+          "version": "01a3979a"
+        },
+        {
+          "path": "policy/checks.json",
+          "section": "relationship review; stable_invariant human-review-severity",
+          "scope": "contract/map",
+          "version": "01a3979a"
+        },
+        {
+          "path": "project-template/docs/rule-overlap-map.md",
+          "section": "対応関係 row review",
+          "scope": "contract/map",
+          "version": "01a3979a"
+        }
+      ],
+      "shared_result": [
+        "Make human-facing conclusions evidence-based, show relevant scope and unresolved/unchecked matters, assess claims against the evidence appropriate to their state, and judge issues by real impact and explicit completion conditions."
+      ],
+      "global_only": [
+        "Choose review depth and reporting structure proportionately; do not mandate severity labels, fixed fields, delegation, or permanent evidence artifacts."
+      ],
+      "template_only": [
+        "Offer a copied-project default of independent review, executed verification, and wiring trace for important changes, plus a fixed human severity scale and summary form; project profiles may simplify review depth."
+      ],
+      "old_contract_delta": "Current policy captures human reporting and as-built semantics, but does not explicitly name the template's fixed severity/report convention. The root AGENTS also makes important-change multi-layer review a top-level template default. Existing registered files cover the detail document and Git handoff, but omit that entrypoint.",
+      "proposal": {
+        "target_files": [
+          "policy/checks.json",
+          "project-template/docs/rule-overlap-map.md"
+        ],
+        "change": "template/AGENTS.mdをreview.template_globsに追加。template_onlyに「重要変更の多層レビュー、重大度尺度、人向けサマリ形式をコピー先の初期値として提供。適用範囲はプロファイル/プロジェクト判断に従う」と追加。shared meaningは根拠に合う主張、範囲・未確認の明示、実影響と完了条件。stable human-review-severityを維持。",
+        "contract_text": {
+          "shared_invariants": [
+            "人向け結論は根拠に合う主張とし、対象範囲・未確認事項を示し、問題を実影響と明示した完了条件で評価する。"
+          ],
+          "global_only": [
+            "レビュー深度と報告形式は影響に応じて選び、重大度ラベル、固定欄、委譲、恒久証跡を必須にしない。"
+          ],
+          "template_only": [
+            "重要変更の多層レビュー、重大度尺度、人向けsummaryをコピー先の初期値として提供し、適用範囲はprofile/プロジェクト判断に従う。"
+          ],
+          "retention_note": "human-review-severity stable invariantと、agent内部記録/委譲プロトコルのtemplate必須転記禁止を維持。",
+          "mode": "scoped_adaptation",
+          "forbidden_transfer": [
+            "エージェント内部の構造化記録と委譲プロトコルを template の必須規約へ転記しない。"
+          ]
+        },
+        "owner": "契約/対応表実装担当1名（全対象を直列編集）"
+      },
+      "decision_reason": "The template entrypoint itself creates review expectations and must be tracked. The present stable invariant intentionally checks template human severity; global review explicitly avoids that fixed format, so exact parity is not appropriate.",
+      "proposed_target_files": [
+        "policy/checks.json",
+        "project-template/docs/rule-overlap-map.md"
+      ],
+      "affected_ids": [
+        "review"
+      ],
+      "unresolved_from_first_pass": [],
+      "decision_passes": {
+        "initial": 1,
+        "recheck": 0
+      },
+      "review": {
+        "status": "not_performed",
+        "result": null,
+        "reviewer": null,
+        "normal_proposal_review": {
+          "status": "completed",
+          "result": "acceptable",
+          "scope": "具体案全体の通常レビュー。意味判断の再確認回数には加算しない。",
+          "evidence_file": "<redacted-local-path>"
+        }
+      },
+      "final_digests": null,
+      "proposed_decision": "intentional_difference",
+      "specific_change": "template/AGENTS.mdをreview.template_globsに追加。template_onlyに「重要変更の多層レビュー、重大度尺度、人向けサマリ形式をコピー先の初期値として提供。適用範囲はプロファイル/プロジェクト判断に従う」と追加。shared meaningは根拠に合う主張、範囲・未確認の明示、実影響と完了条件。stable human-review-severityを維持。",
+      "owner": "契約/対応表実装担当1名（全対象を直列編集）",
+      "current_contract_summary": {
+        "mode": "scoped_adaptation",
+        "shared_invariants": [
+          "Make human-facing conclusions evidence-based, show relevant scope and unresolved/unchecked matters, assess claims against the evidence appropriate to their state, and judge issues by real impact and explicit completion conditions."
+        ],
+        "global_only": [
+          "Choose review depth and reporting structure proportionately; do not mandate severity labels, fixed fields, delegation, or permanent evidence artifacts."
+        ],
+        "template_only": [
+          "Offer a copied-project default of independent review, executed verification, and wiring trace for important changes, plus a fixed human severity scale and summary form; project profiles may simplify review depth."
+        ],
+        "forbidden_transfer": []
+      },
+      "proposal_status": "具体案。未承認・未実装",
+      "unresolved_status": "現提案上の未決なし",
+      "current_contract_summary_source": {
+        "path": "policy/checks.json",
+        "section": "cross_scope_checks.relationships[id=review].contract",
+        "revision": "01a3979a01b67d4b4f4b6e2e40b5e72fe8e82529",
+        "representation": "調査担当による要約。契約原文は指定版のpath/sectionを参照する。modeのみ現行契約値を記録。"
+      },
+      "current_digests": {
+        "global": "535e79970bcbc2f5b3e95916fcb9cecaa66760609d333a5a005c1b724e0419b4",
+        "template": "705c18d80430e3dc1ea056b4ab4ae461b4f5edda0884172a6b0f1da4ad7a3966"
+      },
+      "proposed_contract_text": {
+        "shared_invariants": [
+          "人向け結論は根拠に合う主張とし、対象範囲・未確認事項を示し、問題を実影響と明示した完了条件で評価する。"
+        ],
+        "global_only": [
+          "レビュー深度と報告形式は影響に応じて選び、重大度ラベル、固定欄、委譲、恒久証跡を必須にしない。"
+        ],
+        "template_only": [
+          "重要変更の多層レビュー、重大度尺度、人向けsummaryをコピー先の初期値として提供し、適用範囲はprofile/プロジェクト判断に従う。"
+        ],
+        "retention_note": "human-review-severity stable invariantと、agent内部記録/委譲プロトコルのtemplate必須転記禁止を維持。",
+        "mode": "scoped_adaptation",
+        "forbidden_transfer": [
+          "エージェント内部の構造化記録と委譲プロトコルを template の必須規約へ転記しない。"
+        ]
+      }
+    },
+    {
+      "id": "safety",
+      "evidence_version": "01a3979a01b67d4b4f4b6e2e40b5e72fe8e82529",
+      "sources": [
+        {
+          "path": "topics/agent/safety.md",
+          "section": "Unexpected state and scope mismatch; stop dependent state-changing action, continue bounded read-only investigation",
+          "scope": "global",
+          "version": "01a3979a"
+        },
+        {
+          "path": "project-template/template/docs/conventions/development.md",
+          "section": "§4 unexpected conditions and confirmation",
+          "scope": "template",
+          "version": "01a3979a"
+        },
+        {
+          "path": "policy/checks.json",
+          "section": "relationship safety",
+          "scope": "contract/map",
+          "version": "01a3979a"
+        },
+        {
+          "path": "project-template/docs/rule-overlap-map.md",
+          "section": "対応関係 row safety",
+          "scope": "contract/map",
+          "version": "01a3979a"
+        }
+      ],
+      "shared_result": [
+        "When unexpected state could alter target, safety, irreversibility, or task interpretation, stop dependent state changes; bounded read-only fact-finding can continue, then report the ambiguity and resume only with a valid resolution."
+      ],
+      "global_only": [
+        "Handle authentication, noisy input, secrets, authority scope, and other general agent safety topics."
+      ],
+      "template_only": [
+        "Provide a development-level stop-and-investigate guardrail for projects using the copied template."
+      ],
+      "old_contract_delta": "The contract's shared invariant and current text support semantic parity for this narrow unexpected-state behavior. The old review rationale claims the template also preserves the global prohibition on echoing input-noise fragments; development.md has no such clause, so that rationale is inaccurate and appears to conflate a separate global safety concern with this relationship.",
+      "proposal": {
+        "target_files": [
+          "policy/checks.json"
+        ],
+        "change": "共有の想定外状態停止・限定read-only調査を維持し、review.rationaleだけを両側の該当根拠に即して訂正。globalの認証・入力ノイズ等をtemplateへ要求しないと記載。",
+        "contract_text": "現行契約本文を維持。提案はchange記載の登録/対応表/rationale変更のみ。",
+        "owner": "契約実装担当1名"
+      },
+      "decision_reason": "The actual registered shared invariant matches both bodies. Do not widen the template into an agent protocol by transferring unrelated input-noise controls.",
+      "proposed_target_files": [
+        "policy/checks.json"
+      ],
+      "affected_ids": [
+        "safety"
+      ],
+      "unresolved_from_first_pass": [],
+      "decision_passes": {
+        "initial": 1,
+        "recheck": 0
+      },
+      "review": {
+        "status": "not_performed",
+        "result": null,
+        "reviewer": null,
+        "normal_proposal_review": {
+          "status": "completed",
+          "result": "acceptable",
+          "scope": "具体案全体の通常レビュー。意味判断の再確認回数には加算しない。",
+          "evidence_file": "<redacted-local-path>"
+        }
+      },
+      "final_digests": null,
+      "proposed_decision": "no_change_needed",
+      "specific_change": "共有の想定外状態停止・限定read-only調査を維持し、review.rationaleだけを両側の該当根拠に即して訂正。globalの認証・入力ノイズ等をtemplateへ要求しないと記載。",
+      "owner": "契約実装担当1名",
+      "current_contract_summary": {
+        "mode": "semantic_parity",
+        "shared_invariants": [
+          "When unexpected state could alter target, safety, irreversibility, or task interpretation, stop dependent state changes; bounded read-only fact-finding can continue, then report the ambiguity and resume only with a valid resolution."
+        ],
+        "global_only": [
+          "Handle authentication, noisy input, secrets, authority scope, and other general agent safety topics."
+        ],
+        "template_only": [
+          "Provide a development-level stop-and-investigate guardrail for projects using the copied template."
+        ],
+        "forbidden_transfer": []
+      },
+      "proposal_status": "具体案。未承認・未実装",
+      "unresolved_status": "現提案上の未決なし",
+      "current_contract_summary_source": {
+        "path": "policy/checks.json",
+        "section": "cross_scope_checks.relationships[id=safety].contract",
+        "revision": "01a3979a01b67d4b4f4b6e2e40b5e72fe8e82529",
+        "representation": "調査担当による要約。契約原文は指定版のpath/sectionを参照する。modeのみ現行契約値を記録。"
+      },
+      "current_digests": {
+        "global": "4c8c203b5b4287eac29c1b4dcf785f35f9888956511b66212cd0898c78da8fe1",
+        "template": "20af25bc745f1f00f79588cdba1dffd45421f66ea7c0009dff93fb332bba2043"
+      }
+    },
+    {
+      "id": "sensitive-information",
+      "evidence_version": "01a3979a01b67d4b4f4b6e2e40b5e72fe8e82529",
+      "sources": [
+        {
+          "path": "topics/agent/safety.md",
+          "section": "Credentials, personal/internal information, public artifacts and external-output boundaries",
+          "scope": "global",
+          "version": "01a3979a"
+        },
+        {
+          "path": "project-template/template/AGENTS.md",
+          "section": "§4 persistent artifacts and scratch secrecy; §6 local secret ignore/include handling",
+          "scope": "template",
+          "version": "01a3979a"
+        },
+        {
+          "path": "project-template/template/docs/conventions/documentation.md",
+          "section": "§1 definition and docs/scratch boundary",
+          "scope": "template",
+          "version": "01a3979a"
+        },
+        {
+          "path": "project-template/template/docs/conventions/security.md",
+          "section": "§7 secrets, env files and placeholders",
+          "scope": "template",
+          "version": "01a3979a"
+        },
+        {
+          "path": "project-template/template/docs/conventions/git.md",
+          "section": "§3 environment files, secret files and .worktreeinclude boundaries",
+          "scope": "template",
+          "version": "01a3979a"
+        },
+        {
+          "path": "policy/checks.json",
+          "section": "relationship sensitive-information",
+          "scope": "contract/map",
+          "version": "01a3979a"
+        },
+        {
+          "path": "project-template/docs/rule-overlap-map.md",
+          "section": "対応関係 row sensitive-information",
+          "scope": "contract/map",
+          "version": "01a3979a"
+        }
+      ],
+      "shared_result": [
+        "Keep credentials, keys, tokens, personal data, and internal-only material out of commit-capable deliverables; use placeholders or relative references for environment-specific values."
+      ],
+      "global_only": [
+        "Apply the safety boundary to AI-created or edited artifacts broadly, including external posts and planning/review documents."
+      ],
+      "template_only": [
+        "Define concrete copy-target storage boundaries for code, docs, ADR, shared scratch, environment files, and worktree inclusion."
+      ],
+      "old_contract_delta": "The current shared invariants are consistent. But template_globs omit conventions/git.md, which contains concrete secret-bearing environment file exclusion and .worktreeinclude restrictions. This is relevant evidence for the registered sensitive-information contract, even though it also relates to Git/local-instruction handling.",
+      "proposal": {
+        "target_files": [
+          "policy/checks.json"
+        ],
+        "change": "template_globsへproject-template/template/docs/conventions/git.mdを追加。新coverage invariantは追加しない（任意の将来強化）。共有秘匿境界は維持。",
+        "contract_text": "現行契約本文を維持。提案はchange記載の登録/対応表/rationale変更のみ。",
+        "coverage_invariant_status": "今回不採用（任意監視強化）。現時点で必須と示された受皿ではない。",
+        "owner": "契約実装担当1名"
+      },
+      "decision_reason": "The Git convention establishes whether local secret-bearing files can enter commit or worktree copies. Omitting it hides a current copy-target safeguard from this relationship's review snapshot.",
+      "proposed_target_files": [
+        "policy/checks.json"
+      ],
+      "affected_ids": [
+        "sensitive-information",
+        "local-project-instructions",
+        "git-workflow"
+      ],
+      "unresolved_from_first_pass": [],
+      "decision_passes": {
+        "initial": 1,
+        "recheck": 0
+      },
+      "review": {
+        "status": "not_performed",
+        "result": null,
+        "reviewer": null,
+        "normal_proposal_review": {
+          "status": "completed",
+          "result": "acceptable",
+          "scope": "具体案全体の通常レビュー。意味判断の再確認回数には加算しない。",
+          "evidence_file": "<redacted-local-path>"
+        }
+      },
+      "final_digests": null,
+      "proposed_decision": "no_change_needed",
+      "specific_change": "template_globsへproject-template/template/docs/conventions/git.mdを追加。新coverage invariantは追加しない（任意の将来強化）。共有秘匿境界は維持。",
+      "owner": "契約実装担当1名",
+      "current_contract_summary": {
+        "mode": "semantic_parity",
+        "shared_invariants": [
+          "Keep credentials, keys, tokens, personal data, and internal-only material out of commit-capable deliverables; use placeholders or relative references for environment-specific values."
+        ],
+        "global_only": [
+          "Apply the safety boundary to AI-created or edited artifacts broadly, including external posts and planning/review documents."
+        ],
+        "template_only": [
+          "Define concrete copy-target storage boundaries for code, docs, ADR, shared scratch, environment files, and worktree inclusion."
+        ],
+        "forbidden_transfer": []
+      },
+      "proposal_status": "具体案。未承認・未実装",
+      "unresolved_status": "現提案上の未決なし",
+      "current_contract_summary_source": {
+        "path": "policy/checks.json",
+        "section": "cross_scope_checks.relationships[id=sensitive-information].contract",
+        "revision": "01a3979a01b67d4b4f4b6e2e40b5e72fe8e82529",
+        "representation": "調査担当による要約。契約原文は指定版のpath/sectionを参照する。modeのみ現行契約値を記録。"
+      },
+      "current_digests": {
+        "global": "4c8c203b5b4287eac29c1b4dcf785f35f9888956511b66212cd0898c78da8fe1",
+        "template": "4a38718c6785a1d82eff5ee1d4e627b1bb4dd7ca9cd7a77d53db5806a89ede3b"
+      }
+    },
+    {
+      "id": "deploy",
+      "evidence_version": "01a3979a01b67d4b4f4b6e2e40b5e72fe8e82529",
+      "sources": [
+        {
+          "path": "topics/ops/deploy.md",
+          "section": "Target/identity match; official plan/diff; stop on unknown or unexpected change; permission, recovery, post-apply verification",
+          "scope": "global",
+          "version": "01a3979a"
+        },
+        {
+          "path": "project-template/template/docs/operation/runbook-template.md",
+          "section": "expected environment; official read-only target check; preflight comparison; success condition; rollback and escalation fields",
+          "scope": "template",
+          "version": "01a3979a"
+        },
+        {
+          "path": "project-template/template/docs/operation/README.md",
+          "section": "Runbook index, current procedure scope, deployed/evidence claims",
+          "scope": "template",
+          "version": "01a3979a"
+        },
+        {
+          "path": "policy/checks.json",
+          "section": "relationship deploy",
+          "scope": "contract/map",
+          "version": "01a3979a"
+        },
+        {
+          "path": "project-template/docs/rule-overlap-map.md",
+          "section": "対応関係 row deploy",
+          "scope": "contract/map",
+          "version": "01a3979a"
+        }
+      ],
+      "shared_result": [
+        "Before a state-changing operation, compare the intended environment with values obtained through an official read-only identity/context method; stop if values mismatch or cannot be established."
+      ],
+      "global_only": [
+        "The agent-level deploy process also requires a suitable platform plan/diff, approval, recovery assessment, recheck after unexpected drift, and evidence-appropriate post-deploy reporting."
+      ],
+      "template_only": [
+        "The copy-target supplies a Runbook frame for project-specific environment, preconditions, execution steps, success evidence, rollback, and escalation."
+      ],
+      "old_contract_delta": "Contract and map state the common target check accurately. Global has additional agent-execution safeguards; the template provides a configurable operational artifact. The registered glob selects the runbook template but not operation/README; that README references the runbook and carries the live/deployed-claim rule, which is more directly tracked by doc-lifecycle/review, not necessary to the narrow deploy-target relationship.",
+      "proposal": {
+        "target_files": [],
+        "change": "変更なし。意図した環境を公式read-only方法で照合する共有結果と、global実行手順/template runbookのscope固有責務を維持。",
+        "contract_text": "現行契約本文を維持。",
+        "owner": "変更なし"
+      },
+      "decision_reason": "The current shared invariant is directly present in both bodies, and the additional global operation gates and template runbook fields are valid scope-specific duties.",
+      "proposed_target_files": [],
+      "affected_ids": [
+        "deploy",
+        "doc-lifecycle",
+        "review"
+      ],
+      "unresolved_from_first_pass": [],
+      "decision_passes": {
+        "initial": 1,
+        "recheck": 0
+      },
+      "review": {
+        "status": "not_performed",
+        "result": null,
+        "reviewer": null,
+        "normal_proposal_review": {
+          "status": "completed",
+          "result": "acceptable",
+          "scope": "具体案全体の通常レビュー。意味判断の再確認回数には加算しない。",
+          "evidence_file": "<redacted-local-path>"
+        }
+      },
+      "final_digests": null,
+      "proposed_decision": "synchronized",
+      "specific_change": "変更なし。意図した環境を公式read-only方法で照合する共有結果と、global実行手順/template runbookのscope固有責務を維持。",
+      "owner": "変更なし",
+      "current_contract_summary": {
+        "mode": "semantic_parity",
+        "shared_invariants": [
+          "Before a state-changing operation, compare the intended environment with values obtained through an official read-only identity/context method; stop if values mismatch or cannot be established."
+        ],
+        "global_only": [
+          "The agent-level deploy process also requires a suitable platform plan/diff, approval, recovery assessment, recheck after unexpected drift, and evidence-appropriate post-deploy reporting."
+        ],
+        "template_only": [
+          "The copy-target supplies a Runbook frame for project-specific environment, preconditions, execution steps, success evidence, rollback, and escalation."
+        ],
+        "forbidden_transfer": []
+      },
+      "proposal_status": "具体案。未承認・未実装",
+      "unresolved_status": "現提案上の未決なし",
+      "current_contract_summary_source": {
+        "path": "policy/checks.json",
+        "section": "cross_scope_checks.relationships[id=deploy].contract",
+        "revision": "01a3979a01b67d4b4f4b6e2e40b5e72fe8e82529",
+        "representation": "調査担当による要約。契約原文は指定版のpath/sectionを参照する。modeのみ現行契約値を記録。"
+      },
+      "current_digests": {
+        "global": "8b4860b833cab7e7e02ff208f7b707a5eb0036726c3da5070181437b4e3538ed",
+        "template": "6a79c1ce986fa998c723599cc1ecaaafbe757b28e73e27056337b401d7b78011"
+      }
+    },
+    {
+      "id": "security-deps",
+      "evidence_version": "01a3979a01b67d4b4f4b6e2e40b5e72fe8e82529",
+      "sources": [
+        {
+          "path": "topics/ops/security-deps.md",
+          "section": "Public-after 72h UTC quarantine; official source; lock diff and provenance; emergency approval; exact pins and install protections",
+          "scope": "global",
+          "version": "01a3979a"
+        },
+        {
+          "path": "project-template/template/docs/conventions/security.md",
+          "section": "§1 approval; §2 configurable <quarantine-hours> and publication-time basis; §3-4 pin/hash/script protections; §5 official sources and emergency exception",
+          "scope": "template",
+          "version": "01a3979a"
+        },
+        {
+          "path": "project-template/template/docs/conventions/supply-chain/README.md",
+          "section": "ecosystem instructions and configurable quarantine placeholder",
+          "scope": "template",
+          "version": "01a3979a"
+        },
+        {
+          "path": "project-template/template/docs/conventions/supply-chain/*.md",
+          "section": "ecosystem-specific package/action/image publication-time and implementation steps",
+          "scope": "template",
+          "version": "01a3979a"
+        },
+        {
+          "path": "policy/checks.json",
+          "section": "relationship security-deps; stable_invariant dependency-quarantine-hours",
+          "scope": "contract/map",
+          "version": "01a3979a"
+        },
+        {
+          "path": "project-template/docs/rule-overlap-map.md",
+          "section": "対応関係 row security-deps",
+          "scope": "contract/map",
+          "version": "01a3979a"
+        }
+      ],
+      "shared_result": [
+        "For newly adopted dependency releases, use an explicit publication-time-based quarantine, verify timing and provenance from authoritative ecosystem sources, and require an approved exception for an urgent security fix."
+      ],
+      "global_only": [
+        "The agent-level default is specifically 72 hours UTC and includes cross-ecosystem approval and install prohibitions."
+      ],
+      "template_only": [
+        "The copy-target policy exposes a project-configurable quarantine-hours value and ecosystem-specific pin, hash, script, and acquisition instructions."
+      ],
+      "old_contract_delta": "Existing shared_invariants states the 72-hour criterion is shared, but the template deliberately leaves duration as <quarantine-hours>. The stable invariant only checks the global 72-hour text and that template names 72h/3 days as an example. Therefore the invariant protects a suggested baseline/example, not equality of adopted thresholds after copy-time configuration. Current map wording '72時間基準を共有' overstates parity.",
+      "proposal": {
+        "target_files": [
+          "policy/checks.json",
+          "project-template/docs/rule-overlap-map.md"
+        ],
+        "change": "依存追加・更新の適用承認、公開時刻ベース検疫、一次情報で公開時刻/出所確認、緊急修正の承認済み例外を共有結果とする。global_onlyは既定72時間UTCと既存cross-ecosystem承認・厳密pin・lock差分/出所確認・install/script保護を維持。template_onlyは設定可能な<quarantine-hours>とecosystem別手順。mapの「72時間基準を共有」を同様に修正。dependency-quarantine-hours invariantはglobal既定とtemplate例を守るため維持。",
+        "contract_text": {
+          "shared_invariants": [
+            "依存追加・更新は適用される承認を得て行い、リリース公開時刻に基づく検疫を適用する。一次情報で公開時刻と出所を確認し、検疫中の重要な修正は承認済み例外とする。"
+          ],
+          "global_only": [
+            "global既定の検疫期間は72時間（UTC）。既存のcross-ecosystem承認、厳密なpin、lock差分/出所確認、install/script保護を維持する。"
+          ],
+          "template_only": [
+            "検疫期間は<quarantine-hours>としてプロジェクトで設定し、ecosystem別のpin/hash/script/取得手順を適用する。"
+          ],
+          "retention_note": "依存の追加・更新許可とlock/provenance/install保護を維持。72時間はglobal既定であり、template設定値に固定しない。",
+          "mode": "scoped_adaptation",
+          "forbidden_transfer": [
+            "エコシステム別コマンドを全環境共通の global 手順として転記しない。"
+          ]
+        },
+        "owner": "契約/対応表実装担当1名（全対象を直列編集）"
+      },
+      "decision_reason": "The current texts preserve the same threat mitigation concept while using distinct defaults appropriate to global guidance versus a reusable starter. Stating exact 72h as shared meaning can mislead users into treating the placeholder as immutable.",
+      "proposed_target_files": [
+        "policy/checks.json",
+        "project-template/docs/rule-overlap-map.md"
+      ],
+      "affected_ids": [
+        "security-deps"
+      ],
+      "unresolved_from_first_pass": [],
+      "decision_passes": {
+        "initial": 1,
+        "recheck": 0
+      },
+      "review": {
+        "status": "not_performed",
+        "result": null,
+        "reviewer": null,
+        "normal_proposal_review": {
+          "status": "completed",
+          "result": "acceptable",
+          "scope": "具体案全体の通常レビュー。意味判断の再確認回数には加算しない。",
+          "evidence_file": "<redacted-local-path>"
+        }
+      },
+      "final_digests": null,
+      "proposed_decision": "intentional_difference",
+      "specific_change": "依存追加・更新の適用承認、公開時刻ベース検疫、一次情報で公開時刻/出所確認、緊急修正の承認済み例外を共有結果とする。global_onlyは既定72時間UTCと既存cross-ecosystem承認・厳密pin・lock差分/出所確認・install/script保護を維持。template_onlyは設定可能な<quarantine-hours>とecosystem別手順。mapの「72時間基準を共有」を同様に修正。dependency-quarantine-hours invariantはglobal既定とtemplate例を守るため維持。",
+      "owner": "契約/対応表実装担当1名（全対象を直列編集）",
+      "current_contract_summary": {
+        "mode": "scoped_adaptation",
+        "shared_invariants": [
+          "For newly adopted dependency releases, use an explicit publication-time-based quarantine, verify timing and provenance from authoritative ecosystem sources, and require an approved exception for an urgent security fix."
+        ],
+        "global_only": [
+          "The agent-level default is specifically 72 hours UTC and includes cross-ecosystem approval and install prohibitions."
+        ],
+        "template_only": [
+          "The copy-target policy exposes a project-configurable quarantine-hours value and ecosystem-specific pin, hash, script, and acquisition instructions."
+        ],
+        "forbidden_transfer": []
+      },
+      "proposal_status": "具体案。未承認・未実装",
+      "unresolved_status": "現提案上の未決なし",
+      "proposed_contract_text": {
+        "shared_invariants": [
+          "依存追加・更新は適用される承認を得て行い、リリース公開時刻に基づく検疫を適用する。一次情報で公開時刻と出所を確認し、検疫中の重要な修正は承認済み例外とする。"
+        ],
+        "global_only": [
+          "global既定の検疫期間は72時間（UTC）。既存のcross-ecosystem承認、厳密なpin、lock差分/出所確認、install/script保護を維持する。"
+        ],
+        "template_only": [
+          "検疫期間は<quarantine-hours>としてプロジェクトで設定し、ecosystem別のpin/hash/script/取得手順を適用する。"
+        ],
+        "retention_note": "依存の追加・更新許可とlock/provenance/install保護を維持。72時間はglobal既定であり、template設定値に固定しない。",
+        "mode": "scoped_adaptation",
+        "forbidden_transfer": [
+          "エコシステム別コマンドを全環境共通の global 手順として転記しない。"
+        ]
+      },
+      "current_contract_summary_source": {
+        "path": "policy/checks.json",
+        "section": "cross_scope_checks.relationships[id=security-deps].contract",
+        "revision": "01a3979a01b67d4b4f4b6e2e40b5e72fe8e82529",
+        "representation": "調査担当による要約。契約原文は指定版のpath/sectionを参照する。modeのみ現行契約値を記録。"
+      },
+      "current_digests": {
+        "global": "fb05eb3a1d674f497080c233d34c882be39cb0f08ddbc4792d2124595960d350",
+        "template": "ce226f0b390b68f5019f8195687f56664549b5e675ac6b65436cdb0c9e929238"
+      }
+    }
+  ],
+  "cross_cutting": {
+    "global_text_policy": "global本文は全件維持。契約・対応表・template側の提案のみ。",
+    "stable_invariants": "quality-priority-order, local-project-instructions-coverage, doc-lifecycle-file-coverage, local-project-instructions-markers, human-review-severity, dependency-quarantine-hours, sdd-protocol-coverage は削除しない。sdd-protocol-coverage.files.templateへtemplate/AGENTS.mdを追加する提案。",
+    "glob_coverage": "確認済み全globは展開可能。追加対象: sdd-tddとreviewのtemplate/AGENTS.md、sensitive-informationのtemplate/docs/conventions/git.md。",
+    "new_monitoring": "新規任意監視基盤・coverage invariantは今回追加しない。",
+    "manifest_retirement_sequence": [
+      "全本文確定",
+      "影響IDの意味再確認を1回",
+      "paired digest記録",
+      "通常snapshot errors=0かつpending=0",
+      "フラグなしscripts/check-all.sh exit=0",
+      "限定manifestだけ削除し運用説明を同期",
+      "通常check-all再実行"
+    ],
+    "partial_resolution": "一部未解決の間は限定manifestを退役させない。template変更後は旧manifestへ依存せず既存allow-pendingフラグを使い実exitを保存。",
+    "out_of_scope": [
+      "main/push",
+      "baseline更新",
+      "依存追加",
+      "R49受皿",
+      "既存コピー先"
+    ],
+    "rollback": "承認単位の差分を単位として戻す。別checkoutに作用させない。",
+    "implementation_owners": [
+      {
+        "unit": "project-template/template/docs/conventions/git.md §1, §5, §6",
+        "owner": "git/PR統合担当1名",
+        "ids": [
+          "git-workflow",
+          "pr-workflow"
+        ]
+      },
+      {
+        "unit": "policy/checks.json の12 relationship/glob/coverageとrule-overlap-map.md",
+        "owner": "契約・対応表担当1名。共通ファイルは他担当と並行編集しない",
+        "ids": [
+          "quality-priority",
+          "communication",
+          "git-workflow",
+          "local-project-instructions",
+          "pr-workflow",
+          "sdd-tdd",
+          "doc-lifecycle",
+          "review",
+          "safety",
+          "sensitive-information",
+          "deploy",
+          "security-deps"
+        ]
+      },
+      {
+        "unit": "scripts/check-project-template.py / fixture回帰",
+        "owner": "検査担当1名。coverage対象変更のみに限定",
+        "ids": [
+          "sdd-tdd",
+          "review",
+          "sensitive-information"
+        ]
+      },
+      {
+        "unit": "manifest退役・運用説明と最終check",
+        "owner": "運用説明/manifest実装担当1名（全件解消条件成立後のみ）",
+        "ids": [
+          "quality-priority",
+          "communication",
+          "git-workflow",
+          "local-project-instructions",
+          "pr-workflow",
+          "sdd-tdd",
+          "doc-lifecycle",
+          "review",
+          "safety",
+          "sensitive-information",
+          "deploy",
+          "security-deps"
+        ]
+      }
+    ]
+  },
+  "checks": {
+    "baseline_observations": [
+      {
+        "command": "python3 scripts/check-project-template.py --json",
+        "exit": 1,
+        "result": "errors=0; review_pending=12（通常snapshotは保留を示す仕様）"
+      },
+      {
+        "command": "./scripts/check-all.sh --defer-global-review policy/global-rules-detox-deferred.json（当初runtime）",
+        "exit": 1,
+        "result": "cross-scope defer通過後、tiktoken不足で停止。履歴として保持"
+      },
+      {
+        "command": "./scripts/check-all.sh",
+        "exit": 1,
+        "result": "review_pending=12による想定失敗。履歴として保持"
+      },
+      {
+        "command": "primary既存runtime経由の限定check-all（uv shim、同期/依存追加なし）",
+        "exit": 0,
+        "result": "全check通過。12関係は明示保留、footprintはdetox差分の想定WARN"
+      }
+    ],
+    "implementation_checks": "未実施。規約本文/contract/map/policy/検査コードの実装は未承認・未開始。",
+    "ordinary_final_check": "未実施。実装後、全解消条件成立時のみフラグなしsnapshotとcheck-allを実行。",
+    "evidence_files": [
+      "tmp/template-semantic/baseline.json",
+      "tmp/template-semantic/snapshot-existing-runtime.json",
+      "tmp/template-semantic/check-all-deferred-existing-runtime.log",
+      "<redacted-local-path>",
+      "tmp/template-semantic/proposal-check.json",
+      "<redacted-local-path>"
+    ],
+    "runtime_disclosure": "既存runtimeを利用、依存追加なし。evidence_filesとevidence_logはローカル一時検証資料の所在であり、検査成功の主張は各観測時点に限定する。",
+    "artifact_writer_observations": [
+      {
+        "command": "文書成果物作成後: PATHに既存runtime shimを指定し、UV_NO_SYNC=1 UV_OFFLINE=1 ./scripts/check-all.sh --defer-global-review policy/global-rules-detox-deferred.json",
+        "exit": 0,
+        "result": "全検査通過。12件はDEFERREDで保留のまま。footprint WARNは想定範囲。",
+        "evidence_log": "<redacted-local-path>",
+        "applies_to": "writer実行時の成果物。今回のJSON整合修正の保存後検査ではない。"
+      }
+    ],
+    "post_repair_artifact_check": {
+      "status": "completed",
+      "scope": "具体案保存後チェック",
+      "evidence_file": "tmp/template-semantic/proposal-check.json",
+      "checks": {
+        "json_valid": true,
+        "relationship_ids_exact_once": true,
+        "decision_values_allowed": true,
+        "final_digests_all_null": true,
+        "proposal_and_summary_targets_match": true,
+        "target_lists_have_no_internal_duplicates": true,
+        "source_snapshot_matches_current": true,
+        "shared_target_file_owners_consistent": true,
+        "public_forbidden_patterns_clear": true,
+        "only_three_expected_artifacts_changed": true,
+        "protected_rules_and_policy_unchanged": true,
+        "tracked_diff_check_clean": true,
+        "all_artifacts_trailing_whitespace_clear": true
+      },
+      "commands": {
+        "snapshot": {
+          "command": "既存runtimeのpython scripts/check-project-template.py --json",
+          "exit": 1,
+          "errors": 0,
+          "review_pending_count": 12,
+          "log": "tmp/template-semantic/snapshot-proposal-check.json"
+        },
+        "normal_check_all": {
+          "command": "既存runtime経由 ./scripts/check-all.sh",
+          "exit": 1,
+          "reason": "review_pending 12件をERRORとして保持",
+          "log": "tmp/template-semantic/check-all-proposal-normal.log"
+        },
+        "limited_check_all": {
+          "command": "既存runtime経由 ./scripts/check-all.sh --defer-global-review policy/global-rules-detox-deferred.json",
+          "exit": 0,
+          "result": "全工程通過、12件はDEFERREDのまま、想定footprint WARN",
+          "log": "tmp/template-semantic/check-all-proposal-limited.log"
+        }
+      },
+      "dependency_install_or_sync": false,
+      "applies_to": "検査担当が観測した保存時点の3成果物。この後の検査・レビュー記録統合自体の最終検査は含めない。"
+    },
+    "integration_record_save_check": {
+      "status": "not_performed",
+      "exit": null,
+      "scope": "今回のレビュー/検査記録同期後の最終検査。成功を先取りしない。"
+    }
+  },
+  "review": {
+    "independent_review": "未実施",
+    "result": null,
+    "reviewer": null,
+    "normal_review": {
+      "status": "completed",
+      "result": "acceptable",
+      "reviewer": "Luna通常レビュー担当",
+      "scope": "保存された具体案の通常レビュー。初回意味比較の全面やり直し・規約実装後レビューではない。",
+      "must_fix": [],
+      "evidence_file": "<redacted-local-path>"
+    }
+  },
+  "final_digests": null,
+  "resume_point": {
+    "commit": "01a3979a01b67d4b4f4b6e2e40b5e72fe8e82529",
+    "branch": "codex/template-semantic-reconciliation",
+    "approval_stage": "具体案の人間承認待ち",
+    "last_accepted_unit": null,
+    "next_action": "通常レビュー通過・保存後検査済み。次は具体案をcommitし、別Sol独立レビューを受けてから5群の承認要約をユーザーへ提出。具体案採否は未承認、12関係は保留継続。",
+    "remaining_ids": [
+      "quality-priority",
+      "communication",
+      "git-workflow",
+      "local-project-instructions",
+      "pr-workflow",
+      "sdd-tdd",
+      "doc-lifecycle",
+      "review",
+      "safety",
+      "sensitive-information",
+      "deploy",
+      "security-deps"
+    ],
+    "commit_role": "調査・具体案の起点。次commitに本成果物を保存し、保存commitの自己hashを本文へ埋め込まない。"
+  }
+}
