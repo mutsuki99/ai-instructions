@@ -1,6 +1,6 @@
 {
   "phase": 6,
-  "status": "verification-branch proposal; no primary switch, CLI session, task, or main merge performed",
+  "status": "Shared-source files applied on the dedicated verification branch; new CLI and real task wait for the next ordinary user request. Phase 6 is not complete.",
   "objective": "Apply accepted lightweight rules through the existing shared source route on an isolated primary checkout branch, then observe a real task for pre-task reading, decisions, and steps.",
   "proposal": {
     "supersedes": {
@@ -11,7 +11,7 @@
       "active_old_operation_instructions": "removed; prior history remains in Git"
     },
     "distribution_base_commit": "c2edefa62b11304c0c14ef012cbbc65142615ffb",
-    "application_revision": "The submitted approval commit containing these two proposal artifacts; identify its commit hash when presented. It must include the distribution base and preserve its global distribution tree.",
+    "application_revision": "bc4b86619fe59af7f8a4ac0bd680d949178b4600",
     "primary_preflight": {
       "expected_branch": "main",
       "expected_head": "577f63db577e2a19528090a65d01898dd3e6f8e1",
@@ -19,7 +19,8 @@
       "read_only_observation": "main is at the expected HEAD and clean; the verification branch is absent from refs and worktrees.",
       "verification_branch": "codex/global-rules-detox-phase-6-live",
       "branch_collision_or_other_worktree_use": "stop without overwriting or reusing",
-      "read_only_status_source": "prior route findings; recheck immediately before switching"
+      "read_only_status_source": "prior route findings; recheck immediately before switching",
+      "observation_scope": "Before the approved branch switch; not the current primary branch state."
     },
     "distribution_integrity": "The submitted application revision must descend from/include c2edefa and have an identical core.md/topics/entrypoints tree. Four candidate hashes and the 26-file global tree were previously found equal across 641f61fd, ec0e19c, e503e71, and c2edefa. This static evidence is not a runtime activation result.",
     "change_size": {
@@ -45,7 +46,8 @@
         "template inspection or edits",
         "baseline/threshold/paired-digest changes"
       ]
-    }
+    },
+    "application_revision_definition": "The proposal commit explicitly approved by the user. Later progress-record commits in the assigned worktree do not change the primary applied revision."
   },
   "approval_bundle": {
     "single_approval_covers": [
@@ -85,7 +87,10 @@
     ],
     "unclear_or_unavailable": "unverified",
     "claim_limit": "No matched old-version control; describe candidate-version observations only and make no causal reduction claim.",
-    "transcript_or_extra_task": "none"
+    "transcript_or_extra_task": "none",
+    "tasks_observed": 0,
+    "rechecks_used": 0,
+    "current_state": "No actual task/project selected yet; input waiting. No failure or unobservable slot has been consumed."
   },
   "protections": {
     "scope": "Observe only protections applicable to each real task and at its necessary timing; do not create a task to exercise every protection.",
@@ -129,26 +134,6 @@
     "prior_temporary_cache_check_exit_code": 0,
     "prior_limited_check_note": "12 relationships deferred; R49 unresolved"
   },
-  "current_proposal_review_and_check": {
-    "normal_review": "Luna High final re-review: no mandatory findings; static review only.",
-    "independent_review": "Separate Sol Middle final re-review: no mandatory findings; static review only.",
-    "check": {
-      "command": "UV_CACHE_DIR=<redacted-local-path> scripts/check-all.sh --defer-global-review policy/global-rules-detox-deferred.json",
-      "exit_code": 0,
-      "target": "codex/global-rules-detox-phase-6 at c2edefa62b11304c0c14ef012cbbc65142615ffb; only the two Phase 6 proposal artifacts are modified",
-      "result": "Limited global check passed. Twelve template cross-scope relationships are deferred and R49 remains unresolved; no template semantic comparison is claimed. Baseline, thresholds, and paired digests are unchanged.",
-      "runtime_scope": "No primary branch switch, new CLI session, real task, return to main, or main merge was performed."
-    },
-    "commit": "The approval revision is the submitted commit containing these two proposal artifacts; identify its hash when presented.",
-    "not_performed": [
-      "primary branch switch",
-      "new CLI session",
-      "real task",
-      "return to main",
-      "main merge",
-      "user application approval"
-    ]
-  },
   "holds": {
     "template_relationships": "12 deferred",
     "R49": "deferred/unresolved",
@@ -182,12 +167,70 @@
       "primary_main_status": "clean",
       "verification_branch": "codex/global-rules-detox-phase-6-live",
       "verification_branch_refs_and_worktree": "absent",
-      "global_distribution_tree": "26 markdown files identical across c2edefa, 641f61f, ec0e19c, and e503e71"
+      "global_distribution_tree": "26 markdown files identical across c2edefa, 641f61f, ec0e19c, and e503e71",
+      "observation_scope": "Proposal/preflight evidence before switching; see application for the current primary state."
     }
   },
   "resume": {
-    "next_step": "Submit these two artifacts in the approval commit and present its hash; after the single bundle approval, run primary preflight then switch to verification branch.",
+    "next_step": "Wait for the next ordinary user request and its project root; then start the approved new CLI and observe the first real task without an additional phase approval. Do not repeat branch creation.",
     "approval_boundary": "No main merge permission is included. Separate explicit user permission is required after all results are reviewed.",
-    "parent_report": "Only after final user approval (or confirmed cancellation) is recorded and committed, send to the explicitly authorized parent chat from the launch instructions on host local; verify delivery. If unavailable, record unsent and retain a forwarding summary. This never authorizes merging to main."
+    "parent_report": "Only after final user approval (or confirmed cancellation) is recorded and committed, send to the explicitly authorized parent chat from the launch instructions on host local; verify delivery. If unavailable, record unsent and retain a forwarding summary. This never authorizes merging to main.",
+    "current_stage": "Physical-source application and post-apply check complete; input waiting for a real task. Phase 6 is not complete and no final-result approval or parent report is due."
+  },
+  "approval_record": {
+    "status": "approved",
+    "approved_revision": "bc4b86619fe59af7f8a4ac0bd680d949178b4600",
+    "user_confirmation": "承認します。次に進みましょう。",
+    "scope": "The approved switch/session/first-real-task/conditional-return bundle only.",
+    "main_merge_permission": false,
+    "final_result_acceptance": "not yet requested or granted"
+  },
+  "approved_proposal_review_and_check": {
+    "normal_review": "Luna High final re-review: no mandatory findings; static review only.",
+    "independent_review": "Separate Sol Middle final re-review: no mandatory findings; static review only.",
+    "check": {
+      "command": "UV_CACHE_DIR=<redacted-local-path> scripts/check-all.sh --defer-global-review policy/global-rules-detox-deferred.json",
+      "exit_code": 0,
+      "target": "codex/global-rules-detox-phase-6 at c2edefa62b11304c0c14ef012cbbc65142615ffb; only the two Phase 6 proposal artifacts are modified",
+      "result": "Limited global check passed. Twelve template cross-scope relationships are deferred and R49 remains unresolved; no template semantic comparison is claimed. Baseline, thresholds, and paired digests are unchanged.",
+      "runtime_scope": "No primary branch switch, new CLI session, real task, return to main, or main merge was performed."
+    },
+    "commit": "bc4b86619fe59af7f8a4ac0bd680d949178b4600; explicitly approved by the user. This historical proposal evidence does not refer to the later progress-record commit.",
+    "historical_scope": "Evidence for the approved proposal only. Application checks are recorded separately."
+  },
+  "application": {
+    "status": "Branch switch complete; full physical-source and route checks passed. New CLI and real task are not started.",
+    "applied_revision": "bc4b86619fe59af7f8a4ac0bd680d949178b4600",
+    "primary_branch": "codex/global-rules-detox-phase-6-live",
+    "switch_command": "git -C <primary-checkout> switch -c codex/global-rules-detox-phase-6-live bc4b86619fe59af7f8a4ac0bd680d949178b4600",
+    "switch_exit_code": 0,
+    "pre_main_ref": "577f63db577e2a19528090a65d01898dd3e6f8e1",
+    "post_main_ref": "577f63db577e2a19528090a65d01898dd3e6f8e1",
+    "initial_root_postcheck": "Expected verification branch and exact applied HEAD; primary clean; main ref unchanged.",
+    "private_backup": "Preflight HEAD/status/main-ref/worktree/link/source-hash details saved locally in a mode-700 directory and mode-600 file; not committed.",
+    "preflight": "Luna High checked all approval preconditions, c2 ancestry and full global tree equality, unused verification branch, and preserved Codex/Claude routes. All passed.",
+    "record_checkout": "Progress artifacts are updated on codex/global-rules-detox-phase-6 in its assigned worktree; the primary live branch remains pinned to the approved revision.",
+    "main_merge_performed": false,
+    "return_to_main_performed": false,
+    "new_cli_session_started": false,
+    "post_apply_verification": {
+      "checker": "Luna High; read-only except temporary check outputs",
+      "primary_branch": "codex/global-rules-detox-phase-6-live",
+      "primary_head": "bc4b86619fe59af7f8a4ac0bd680d949178b4600",
+      "primary_status": "clean, including tracked and untracked files",
+      "main_ref_unchanged": true,
+      "full_repository_tree": "matches the approved bc4b866 revision exactly",
+      "global_distribution": "all 26 file hashes match the approved revision and fixed distribution base",
+      "routes": "Codex and Claude symlink literals and resolved paths, plus core/import routes, match the private preflight record",
+      "limited_check": {
+        "working_directory": "primary checkout",
+        "command": "UV_CACHE_DIR=<redacted-local-path> scripts/check-all.sh --defer-global-review policy/global-rules-detox-deferred.json",
+        "exit_code": 0,
+        "template_relationships_deferred": 12,
+        "R49": "unresolved/deferred",
+        "baseline_threshold_paired_digests": "unchanged"
+      },
+      "runtime_claim": "Physical-source and route verification only; does not establish effective instructions or behavior in a fresh CLI session."
+    }
   }
 }
