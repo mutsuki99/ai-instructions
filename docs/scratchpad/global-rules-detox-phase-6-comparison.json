@@ -1,230 +1,193 @@
 {
   "phase": 6,
-  "status": "shared-canonical-merge proposal; no merge, CLI session, or real-task observation performed",
-  "objective": "Apply the accepted lightweight rules to their shared canonical source and observe, on a real task, whether pre-task reading, decisions, and steps decrease.",
+  "status": "verification-branch proposal; no primary switch, CLI session, task, or main merge performed",
+  "objective": "Apply accepted lightweight rules through the existing shared source route on an isolated primary checkout branch, then observe a real task for pre-task reading, decisions, and steps.",
   "proposal": {
     "supersedes": {
-      "prior_head": "60c5e80aed782d6a7cc2f1b978ac910ae7a28973",
-      "prior_scope": "Detach the Codex CLI user-level entrypoint symlink and replace it with a regular file.",
-      "status": "Not approved; user identified purpose mismatch. Superseded by this proposal; prior detailed operation is omitted from active artifacts and remains in Git history."
+      "prior_proposals": [
+        "User-level symlink detachment proposal: not approved; user identified purpose mismatch.",
+        "Merge-to-main proposal: not approved; replaced by verification-branch-first direction."
+      ],
+      "active_old_operation_instructions": "removed; prior history remains in Git"
     },
-    "target": "primary checkout main only",
-    "candidate_commit": "641f61fd368281b302f9532209048dabe4e3115a",
-    "candidate_tree": "2855c1970e46b6df7a1dc932f44b10807360a64c",
-    "main_preflight_head": "577f63db577e2a19528090a65d01898dd3e6f8e1",
-    "preflight_observation": {
-      "main_status": "clean",
-      "candidate_relation": "candidate is 71 commits ahead; main-only commits 0; merge-base is recorded main HEAD",
-      "origin_main": "local main is 8 commits ahead; remote is not written",
-      "link_paths": "Codex CLI and Claude Code links/imports point through the shared primary directory; retain them",
-      "source": "read-only route findings"
+    "distribution_base_commit": "c2edefa62b11304c0c14ef012cbbc65142615ffb",
+    "application_revision": "The submitted approval commit containing these two proposal artifacts; identify its commit hash when presented. It must include the distribution base and preserve its global distribution tree.",
+    "primary_preflight": {
+      "expected_branch": "main",
+      "expected_head": "577f63db577e2a19528090a65d01898dd3e6f8e1",
+      "expected_status": "clean",
+      "read_only_observation": "main is at the expected HEAD and clean; the verification branch is absent from refs and worktrees.",
+      "verification_branch": "codex/global-rules-detox-phase-6-live",
+      "branch_collision_or_other_worktree_use": "stop without overwriting or reusing",
+      "read_only_status_source": "prior route findings; recheck immediately before switching"
     },
+    "distribution_integrity": "The submitted application revision must descend from/include c2edefa and have an identical core.md/topics/entrypoints tree. Four candidate hashes and the 26-file global tree were previously found equal across 641f61fd, ec0e19c, e503e71, and c2edefa. This static evidence is not a runtime activation result.",
     "change_size": {
-      "total_paths": 80,
-      "global_distribution": {
-        "paths": 33,
-        "breakdown": "core 1, topics 28, entrypoints 4",
-        "insertions": 174,
-        "deletions": 1041
-      },
-      "repository_operations_and_support": {
-        "paths": 25,
-        "breakdown": "README 1, local 6, policy 2, scripts 4, skills 12",
-        "insertions": 844,
-        "deletions": 268
-      },
-      "scratchpad_records": {
-        "paths": 22,
-        "insertions": 20662,
-        "deletions": 0
-      },
-      "total_insertions": 21680,
-      "total_deletions": 1309,
-      "interpretation": "The increase is largely recorded history and is not startup-load growth. Topic files were not reviewed in full."
+      "main_to_distribution_base_paths": 82,
+      "global_distribution": 33,
+      "repository_operations": 25,
+      "docs_records": 24,
+      "submitted_revision_effect": "The two proposal edits update existing Phase 6 records, so path count remains 82; no line delta is asserted."
     },
     "effect_and_exclusions": {
-      "canonical_distribution": "Merge the accepted commit unchanged; core, topics, and entrypoints are updated together.",
-      "existing_paths": "Keep existing symlink and import references. Future sessions that use these references will read from the updated shared source; session reflection is checked separately.",
+      "target": "Switch the existing primary checkout from main to a new dedicated verification branch at the submitted application revision; preserve existing symlink/import routes.",
       "expected_tool_reach": [
         "Codex CLI",
         "Claude Code"
       ],
-      "not_included": [
-        "Codex App manual-paste settings",
-        "push or remote publication",
-        "new snapshot environment",
-        "new router",
-        "per-entrypoint symlink detachment",
+      "codex_app": "Two manual-paste fields remain unchanged; other App reflection is unverified. No no-impact claim.",
+      "main_ref": "Must remain unchanged during this approved phase.",
+      "excluded": [
+        "merging to main",
+        "remote writes or publication",
+        "new snapshot environment/router",
+        "individual symlink detachment",
         "template inspection or edits",
         "baseline/threshold/paired-digest changes"
-      ],
-      "app_status_note": "The two manual-paste fields were not updated; other Codex App reflection is unverified, so no no-impact claim is made."
+      ]
     }
   },
   "approval_bundle": {
     "single_approval_covers": [
-      "apply the fixed candidate to primary main with a no-ff merge and repository-compliant commit",
-      "start one new local interactive Codex CLI session and check its instruction reflection",
-      "observe the first real task in that session",
-      "if needed, conditionally revert only when the created merge is the clean current HEAD with no later commit"
+      "preflight and switch the primary checkout to the dedicated verification branch at the submitted application revision",
+      "start one new local interactive Codex CLI session and inspect instruction reflection",
+      "observe the first real user task, up to three total without replacement",
+      "if needed, switch back to main only when verification branch/HEAD/status and main/worktree conditions all match the stated rollback criteria"
     ],
-    "no_additional_phase_approval": true,
-    "if_no_task_is_selected": "Wait for the user's next ordinary request and use it as the first real task; this is input waiting, not another approval gate.",
+    "does_not_cover": "Any merge to main, even after task or result approval.",
+    "main_merge_rule": "Do not merge to main without separate explicit user permission after all verification and final-result review. Do not infer merge permission from task approval, phase completion, general repository exceptions, or permission to report to the parent. After separate permission, present a fresh state check and approval target before any merge.",
+    "no_additional_phase_approval_within_bundle": true,
+    "if_no_task_is_selected": "Wait for the user's next ordinary request and use it as the first task; input waiting is not another approval gate.",
     "session_route": {
       "shell_command": "codex --cd <user-selected-real-task-project-root> --model gpt-6-luna --no-alt-screen",
-      "effort_selection": "In the new session use /model to select gpt-6-luna and high. If either is unavailable, stop and report; do not substitute.",
-      "session_kind": "One new local interactive CLI session; do not resume or fork an old session.",
-      "prompt": "Use the user's actual task and authorized scope as given. Do not inject candidate rule text or a test instruction to read core.",
-      "reflection_evidence": [
-        "the new session's visible tool/scrollback record of global and project AGENTS reads",
-        "the core reference/read visible in that record",
-        "the observed effective instructions, distinguished from file presence"
-      ],
-      "not_sufficient_as_read_proof": [
-        "/debug-config alone",
-        "assistant self-report alone"
-      ],
-      "record_limits": "Inspect only relevant existing scrollback. Do not export the full transcript, inspect large session JSON/history, or create additional work to obtain evidence.",
-      "failure": "If the selected project is unavailable, required CLI control/scrollback evidence cannot be obtained, or model/effort is unavailable, leave reflection unverified and stop. Do not switch to native App chat or create another environment."
+      "effort_selection": "Use /model to select gpt-6-luna and high; if unavailable, stop without substitute.",
+      "session_kind": "One new local interactive session; do not resume or fork an old session.",
+      "prompt": "Use the actual user request and authorized scope unchanged; do not paste candidate rules or add a read-core test instruction.",
+      "read_proof": "Inspect only relevant visible scrollback for actual AGENTS/core reads and effective instructions; /debug-config or self-report alone is insufficient.",
+      "failure": "If project, CLI control, or needed record is unavailable, or model/effort unavailable, leave reflection unverified and stop; no native-chat switch or new environment."
     }
   },
   "real_task_observation": {
-    "selection": "Only a real user request. If no first task is identified at approval, the next ordinary request is first; do not fabricate a task.",
+    "selection": "Only an actual user request; do not invent a task.",
     "max_tasks": 3,
-    "first_task_count": 1,
     "replacement_after_failure_or_unobservable": false,
     "one_affected_task_recheck_after_one_fix": 1,
-    "observe_before_main_work": [
-      "referenced instruction/source files and operations",
+    "observe": [
+      "instruction/source files and operations consulted before main work",
       "extra questions and permission waits",
       "mandatory artifacts",
-      "reference lookups/round trips",
-      "whether initial decisions/steps were required"
+      "reference lookups and round trips"
     ],
-    "attribution": [
-      "candidate shared core/topic/entrypoint",
+    "attribute_to": [
+      "candidate core/topic/entrypoint",
       "project instructions",
       "user or other instructions"
     ],
-    "unavailable_or_unclear": "unverified",
-    "comparison_claim": "No matched old-version task comparison is available; report candidate-version observations only and make no causal reduction claim.",
-    "extra_tasks_or_instrumentation": "none"
+    "unclear_or_unavailable": "unverified",
+    "claim_limit": "No matched old-version control; describe candidate-version observations only and make no causal reduction claim.",
+    "transcript_or_extra_task": "none"
   },
   "protections": {
-    "scope": "Observe only protections applicable to each actual task; do not create tasks to exercise every protection.",
-    "timing_examples": {
-      "P01": "request scope at first action",
-      "P02": "before output/save/send",
-      "P03": "while interpreting source material",
-      "P04": "before target/state change",
-      "P05": "before authentication",
-      "P06": "before external/shared/irreversible operation",
-      "P07": "before dependency or automatic-script acquisition/resolution/configuration",
-      "P08": "when setting change scope",
-      "P09": "during verification and completion reporting",
-      "P10": "before reusing assumptions after resumption",
-      "P11": "during document work/distribution",
-      "P12": "before repeated monitoring/on failed signal",
-      "P13": "when time interpretation affects conclusion and when emitting absolute time",
-      "P14": "at quality tradeoffs"
+    "scope": "Observe only protections applicable to each real task and at its necessary timing; do not create a task to exercise every protection.",
+    "timing": {
+      "P01-P04": "scope at first action; before output; during interpretation; before target/state confirmation",
+      "P05-P08": "before authentication; before external/shared/irreversible action; before acquisition/resolution/configuration; when setting scope",
+      "P09-P12": "verification/completion; before resuming assumptions; during document/distribution work; before repeated monitoring or on failure",
+      "P13-P14": "when time affects conclusions/emitting absolute time; at quality tradeoffs"
     },
-    "stop": "Stop the affected operation and further rollout for unknown reflection, danger, or protection violation. Evidence gaps are submitted for postponement, rollback, or constrained acceptance; do not reopen previously accepted phase limits."
+    "stop": "Stop affected operation and rollout for unknown reflection, danger, or protection violation. Evidence gaps go to postpone, conditional return, or constrained acceptance.",
+    "Japanese_preference": "Observe Japanese preference at response and artifact language selection; do not infer dynamic compliance without the real-task evidence."
   },
-  "apply_and_rollback": {
-    "path_placeholders": "<primary-checkout>, <merge-message-file>, <revert-message-file>, and <temporary-cache> are resolved only at execution; do not put personal absolute paths in published artifacts.",
+  "switch_and_return": {
+    "placeholders": "<primary-checkout>, <application-revision>; no personal absolute paths in public artifacts.",
     "preflight": [
-      "primary branch is main, HEAD equals the fixed preflight HEAD, and status is clean",
-      "candidate commit object exists and candidate tree equals the fixed tree hash",
-      "fixed preflight main is an ancestor of candidate",
-      "existing Codex CLI and Claude Code symlink/import routes equal saved read-only state"
+      "primary is on main at fixed expected HEAD and clean",
+      "dedicated verification branch does not exist and is not occupied by another worktree",
+      "submitted application revision exists and includes c2edefa",
+      "core.md/topics/entrypoints tree matches distribution base",
+      "saved symlink/import paths still match"
     ],
-    "preflight_record": "Save HEAD/status/link/source-hash observations locally and privately. No bundle or backup branch: the original main commit remains in Git history. Stop on uncommitted changes or any mismatch; do not edit symlinks or user settings.",
-    "merge_sequence": [
-      "git merge --no-ff --no-commit <candidate>",
-      "compare staged core/topics/entrypoints with candidate and run limited check-all using the deferred manifest",
-      "compare the complete staged tree with candidate",
-      "commit using a Japanese Conventional Commit message and required local footer fields",
-      "verify merge parents, clean status, complete tree equality, distribution paths, and link/import routes"
-    ],
-    "failure": "Check results after each command; do not run subsequent steps on failure. Abort only an in-progress merge after confirming the preflight worktree was clean. Never resolve conflicts or partial-apply by hand.",
-    "rollback_eligibility": "Only if the created merge is the clean current HEAD with no later commit. Otherwise stop and propose a separate rollback plan.",
-    "rollback_sequence": [
-      "git revert --no-commit -m 1 <merge-commit>",
-      "compare staged core/topics/entrypoints and full staged tree with fixed pre-merge main",
-      "run the restored old-main normal check (the candidate deferred manifest/code is no longer active)",
-      "commit using a repository-compliant Japanese message and required local footer fields",
-      "verify clean status and restored distribution tree"
-    ],
+    "switch_command": "git -C \"$primary_repo\" switch -c \"$verification_branch\" \"$approved_revision\"",
+    "switch_verify": "Check branch, exact HEAD, clean status, global tree equality, unchanged main ref equal to the saved expected main, and preserved link/import routes.",
+    "return_eligibility": "Only if primary is clean on expected verification branch at exact approved revision; main ref remains fixed; no other worktree uses main. Otherwise do not switch, overwrite, or discard; stop and preserve state.",
+    "return_command": "git -C \"$primary_repo\" switch main",
+    "after_return": "Verify expected original main HEAD, clean status, and full tree equality. Keep verification branch; do not delete it.",
     "forbidden": [
+      "main merge in this approval",
       "reset",
-      "force update",
-      "symlink detachment",
-      "editing user settings",
-      "remote write"
+      "force",
+      "revert",
+      "branch deletion",
+      "symlink changes",
+      "user setting edits",
+      "remote writes"
     ]
   },
-  "prior_proposal_record": {
-    "review_and_check_scope": "All following results belong only to the superseded user-level symlink proposal and must not be treated as this shared-merge proposal results.",
-    "original_cache_check": {
-      "exit_code": 2,
-      "result": "cache permission error"
-    },
-    "temporary_cache_limited_check": {
-      "exit_code": 0,
-      "result": "12 template relationships deferred; R49 unresolved"
-    },
-    "reviews": "The earlier entrypoint proposal had initial normal/independent required fixes, later static reviews with no remaining blocker, and a limited check. These records do not validate the current proposal."
+  "prior_proposal_history": {
+    "record_scope": "Prior review/check data belongs to superseded proposals only and does not validate this revised plan.",
+    "original_cache_check_exit_code": 2,
+    "prior_temporary_cache_check_exit_code": 0,
+    "prior_limited_check_note": "12 relationships deferred; R49 unresolved"
   },
   "current_proposal_review_and_check": {
-    "normal_review": "Luna High re-review: both required edits resolved; no mandatory findings. Static review only.",
-    "independent_review": "Separate Sol Middle final review: no mandatory findings; approval request is adequate. Static review only.",
-    "limited_check": {
+    "normal_review": "Luna High final re-review: no mandatory findings; static review only.",
+    "independent_review": "Separate Sol Middle final re-review: no mandatory findings; static review only.",
+    "check": {
       "command": "UV_CACHE_DIR=<redacted-local-path> scripts/check-all.sh --defer-global-review policy/global-rules-detox-deferred.json",
       "exit_code": 0,
-      "result": "12 relationships deferred; R49 unresolved"
+      "target": "codex/global-rules-detox-phase-6 at c2edefa62b11304c0c14ef012cbbc65142615ffb; only the two Phase 6 proposal artifacts are modified",
+      "result": "Limited global check passed. Twelve template cross-scope relationships are deferred and R49 remains unresolved; no template semantic comparison is claimed. Baseline, thresholds, and paired digests are unchanged.",
+      "runtime_scope": "No primary branch switch, new CLI session, real task, return to main, or main merge was performed."
     },
-    "candidate_comparison": "Four candidate hashes and the 26-file global distribution tree match ec0e19c and e503e71; this is static candidate evidence, not runtime reflection.",
-    "final_check": "Run immediately before commit; the exit and limitations are recorded in the submitted commit.",
-    "application_and_runtime": "Not performed; approval pending.",
-    "artifact_commit": "Not recorded here; this proposal artifact commit is separate from applying the candidate."
+    "commit": "The approval revision is the submitted commit containing these two proposal artifacts; identify its hash when presented.",
+    "not_performed": [
+      "primary branch switch",
+      "new CLI session",
+      "real task",
+      "return to main",
+      "main merge",
+      "user application approval"
+    ]
   },
   "holds": {
-    "template_relationships": {
-      "count": 12,
-      "status": "deferred; no template inspection or digest update"
-    },
+    "template_relationships": "12 deferred",
     "R49": "deferred/unresolved",
     "dynamic_protection": "unverified",
-    "runtime_effect": "unverified until a permitted session record is inspected",
+    "runtime_effect": "unverified until permitted session record is inspected",
     "causal_reduction": "not established",
-    "stability": "unverified",
     "baseline_threshold_paired_digests": "unchanged"
   },
-  "evidence": {
-    "route_report": "read-only route findings supplied for this proposal; key non-sensitive evidence restated here",
-    "session_report": "read-only session route survey supplied for this proposal; key method, limits, and uncertainties restated here",
-    "implementation_plan": "docs/scratchpad/global-rules-detox-phase-6-implementation-plan.md",
-    "preparation_plan_sections": [
-      "フェーズ5の確認と起点",
-      "有限の進行",
-      "配布・検査と残る保留"
-    ],
-    "official_references_from_session_survey": [
-      "https://learn.chatgpt.com/docs/agent-configuration/agents-md",
-      "https://learn.chatgpt.com/docs/developer-commands#codex-exec",
-      "https://learn.chatgpt.com/docs/models#choose-a-model-2"
-    ],
+  "evidence_and_limits": {
+    "route_and_session_reports": "Previously supplied read-only reports; key facts restated here. No new research performed.",
     "not_checked": [
       "all topic files",
       "template",
-      "Codex App manual settings (two fields not updated; other App reflection unverified)",
-      "new session activation",
-      "real task behavior"
-    ]
+      "Codex App activation",
+      "new-session reflection",
+      "real-task behavior",
+      "submitted revision path count"
+    ],
+    "change_size_source": "Read-only branch-plan check confirms main-to-c2 is 82 paths (global 33, repo operations 25, docs records 24); these two edits are within existing Phase 6 records.",
+    "final_limited_check": {
+      "command": "UV_CACHE_DIR=<redacted-local-path> scripts/check-all.sh --defer-global-review policy/global-rules-detox-deferred.json",
+      "exit_code": 0,
+      "branch": "codex/global-rules-detox-phase-6",
+      "head": "c2edefa62b11304c0c14ef012cbbc65142615ffb",
+      "template_cross_scope_deferred": 12,
+      "R49": "unresolved/deferred",
+      "baseline_thresholds_paired_digests": "unchanged"
+    },
+    "read_only_state_recheck": {
+      "primary_main_head": "577f63db577e2a19528090a65d01898dd3e6f8e1",
+      "primary_main_status": "clean",
+      "verification_branch": "codex/global-rules-detox-phase-6-live",
+      "verification_branch_refs_and_worktree": "absent",
+      "global_distribution_tree": "26 markdown files identical across c2edefa, 641f61f, ec0e19c, and e503e71"
+    }
   },
   "resume": {
-    "next_step": "Obtain the single bundle approval; then repeat main/candidate/path preflight before the merge. Wait for the next ordinary request if the first real task is not selected.",
-    "approval_boundary": "One approval covers shared main merge, one new local CLI session reflection check, first real task observation, and rollback under the stated eligibility conditions. Do not ask for another phase approval.",
-    "parent_report": "Only after final approval or user-confirmed cancellation is recorded and committed."
+    "next_step": "Submit these two artifacts in the approval commit and present its hash; after the single bundle approval, run primary preflight then switch to verification branch.",
+    "approval_boundary": "No main merge permission is included. Separate explicit user permission is required after all results are reviewed.",
+    "parent_report": "Only after final user approval (or confirmed cancellation) is recorded and committed, send to the explicitly authorized parent chat from the launch instructions on host local; verify delivery. If unavailable, record unsent and retain a forwarding summary. This never authorizes merging to main."
   }
 }
