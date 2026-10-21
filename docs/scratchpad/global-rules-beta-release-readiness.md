@@ -1,7 +1,7 @@
 # ベータ適用とリリース判断資料
 
 `0e3fe7c` をprimaryの `codex/global-rules-beta` へ適用した。mainは未変更。
-macOS・Colima固有ガイダンスの必要性と配置は未決。先取りした確定判断を撤回し、検討準備へ戻す。
+macOS＋Colimaの継続利用により、ガイダンスの必要性はユーザーが確認済み。内容の整理と配置は未決。
 承認済み配布本文に合わせて監視baselineを更新した。mainへのリリースは別途ユーザーが判断する。
 
 ## 今回の結果
@@ -11,7 +11,7 @@ macOS・Colima固有ガイダンスの必要性と配置は未決。先取りし
 | ベータ適用 | primaryを `bc4b866` / `codex/global-rules-detox-phase-6-live` から `0e3fe7ca2d35a080ad53aa40edff0c5440913484` / `codex/global-rules-beta` へ切替。切替前後clean。元branchを保持 |
 | 適用内容 | global配布物は前適用版と同一。template・契約・検査・記録を含む承認済み最終版へ進めた。既存コピー先へのコピーは行わない |
 | template比較 | 全12関係解消、通常検査を親側でも再実行してexit 0。最終版は担当チャットでユーザー承認済み |
-| macOS・Colima固有ガイダンス | 必要性・保護の重複・具体手順の受皿は未決。[検討準備](colima-guidance-review-plan.md)を保存。規約本文は現状維持 |
+| macOS・Colima固有ガイダンス | 必要性はユーザー確認済み。項目ごとの保護の重複・具体手順の受皿は未決。[検討準備](colima-guidance-review-plan.md)を保存。規約本文は現状維持 |
 | baseline | `policy/global-footprint-baseline.json` を既存スクリプトで再生成。tokenizer、測定対象、閾値は変更しない |
 | main | `577f63db577e2a19528090a65d01898dd3e6f8e1` のまま。merge・push・公開は未実施 |
 
