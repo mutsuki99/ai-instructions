@@ -205,10 +205,10 @@
     "first_task_private_records": "Project-specific task results and key-evidence review retained only in non-public local reports; no private project identifiers, issue numbers, or URLs are committed."
   },
   "resume": {
-    "next_step": "Phase 6 approved scope is complete. Parent report was rejected by automatic approval review; obtain direct user authorization for the fixed destination before resending. Do not merge main or add observations.",
+    "next_step": "No remaining work in the accepted Phase 6 scope. Completion report delivered to the authorized parent chat. Do not add observations or merge main without separate authorization.",
     "approval_boundary": "No main merge permission is included. Separate explicit user permission is required after all results are reviewed.",
     "parent_report": "Only after final user approval (or confirmed cancellation) is recorded and committed, send to the explicitly authorized parent chat from the launch instructions on host local; verify delivery. If unavailable, record unsent and retain a forwarding summary. This never authorizes merging to main.",
-    "current_stage": "Final bounded acceptance committed at f511406. Parent report attempted but not delivered: automatic approval review rejected it for insufficient direct authorization evidence for the specific destination. Main merge remains unauthorized and unperformed."
+    "current_stage": "User accepted the bounded result; acceptance committed at f511406. After direct user authorization, completion report successfully delivered. Main merge remains unauthorized and unperformed."
   },
   "approval_record": {
     "status": "approved",
@@ -300,10 +300,13 @@
     }
   },
   "parent_report_delivery": {
-    "status": "not_sent",
+    "status": "sent",
     "acceptance_commit": "f511406aa4d6bde652787ee43b1e3a6d872d3a0f",
-    "attempt_result": "Automatic approval review rejected the send because explicit user authorization for the specific destination could not be verified in this conversation.",
-    "next_action": "Request direct user authorization for the previously fixed parent chat before retrying.",
-    "main_merge_permission": false
+    "next_action": "None within the accepted Phase 6 scope.",
+    "main_merge_permission": false,
+    "prior_attempt_result": "Automatic approval review rejected the send because explicit user authorization for the specific destination could not be verified in this conversation.",
+    "authorization": "User directly requested completion reporting if no remaining tasks; no tasks remain in the accepted scope.",
+    "send_result": "send_message_to_thread returned the fixed parent thread identity with isError false.",
+    "reported_record_head": "69506fed12ac1d086013989eff0bc6f489bfeefa"
   }
 }
