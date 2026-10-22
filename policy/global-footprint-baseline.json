@@ -51,7 +51,7 @@
     },
     "topics/env/macos-colima.md": {
       "lines": 9,
-      "token_count": 349
+      "token_count": 461
     },
     "topics/git/branching.md": {
       "lines": 21,
@@ -115,7 +115,7 @@
     "topics": {
       "file_count": 21,
       "lines": 255,
-      "token_count": 9648
+      "token_count": 9760
     },
     "entrypoints": {
       "file_count": 4,
@@ -125,8 +125,8 @@
     "all": {
       "file_count": 26,
       "lines": 315,
-      "token_count": 11383
+      "token_count": 11495
     }
   },
-  "generated_at": "2026-10-21T12:35:24.041755+00:00"
+  "generated_at": "2026-10-22T03:32:02.473546+00:00"
 }
