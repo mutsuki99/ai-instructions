@@ -4,13 +4,13 @@ macOS＋Colimaの継続利用を前提に、必要な注意事項・手順を整
 ガイダンスの必要性はユーザー確認済み。現在の全文・配置・旧レシピの復活は承認されていない。
 最初は調査・具体案の保存とレビューまで進め、ユーザーが具体案を承認してから実装する。
 
-状態：担当チャットで具体案承認・実装・最終結果承認・終了報告まで完了。担当最終版 `4d2454d` / `codex/colima-guidance-reorganization`（clean）。親側の確認・未取り込み範囲は[リリース判断資料](global-rules-beta-release-readiness.md)を参照。以下は担当時の手順であり、新規起動・再実装の指示ではない。
+状態：担当チャットで具体案承認・実装・最終結果承認・終了報告まで完了。担当最終版 `4d2454d` / `codex/colima-guidance-reorganization`（clean）。親側の確認・反映状況は[リリース判断資料](global-rules-beta-release-readiness.md)を参照。以下は担当時の手順であり、新規起動・再実装の指示ではない。
 
 ## 起点と担当
 
 起動時に指定する、本書を含む準備branchの最終commitから専用worktreeを作る。現時点の準備branchは `codex/beta-release-preparation`。HEAD・branch・statusを確認し、必要なら専用branch `codex/colima-guidance-reorganization` を作る。既存同名branchを上書きしない。primary・親checkout・mainを編集しない。
 
-primaryは `codex/global-rules-beta` / `0e3fe7c`、更新済みbaselineは準備branchにある。担当開始時には配布本文が `0e3fe7c` と同一、通常検査が成功することを確認する。不一致は黙って復元せず、影響を報告する。
+担当開始時のprimaryは `codex/global-rules-beta` / `0e3fe7c`、更新済みbaselineは準備branchにあった。担当開始時には配布本文が `0e3fe7c` と同一、通常検査が成功することを確認する。不一致は黙って復元せず、影響を報告する。
 
 適用指示の後に本書と[検討計画](colima-guidance-review-plan.md)を読む。必要箇所だけ担当へ渡し、過去チャット・全Topic・全フェーズの成果物を一括読込しない。`806d396` の配置判断は撤回済み。必要性は後のユーザー発言で確認済みだが、配置は未決である。
 

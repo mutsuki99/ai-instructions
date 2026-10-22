@@ -2,14 +2,14 @@
 
 Colima担当最終版 `4d2454d` を準備branchへ取り込み、承認済み本文に合わせてbaselineを更新した。
 総量は11,495 tokens、coreは1,040 tokens。mainは変更しない。
-ベータ反映は今回のユーザー指示で許可済み。検査後に適用し、実績を追記する。
+ベータ反映済み。primaryの本文・baseline一致とcleanを確認した。mainは引き続き未マージ。
 
 ## 現在の版と採用内容
 
 | 項目 | 状態 |
 |---|---|
 | 準備branch | `codex/beta-release-preparation`。Colima担当最終版 `4d2454dbac09dfe0f816deec84df64b53eb0e17c` を取り込み |
-| ベータ | `codex/global-rules-beta` / `0e3fe7c` から今回の検証済みcommitへ進める。まだ適用前 |
+| ベータ | `codex/global-rules-beta` へ統合commit `1a2b1dd18d800004eeffff07275bfcf7f900567b` を適用済み。本記録commitは同じ本文・baselineを持つ後続版 |
 | main | `577f63db577e2a19528090a65d01898dd3e6f8e1` のまま。merge・push・公開は未実施 |
 | template比較 | 全12関係を解消済み。Colima変更は登録関係に影響せず、paired digests等は変更しない |
 | Colima配置 | 既存 `topics/env/macos-colima.md` を共通オンデマンド入口として維持。本repo保守者が管理し、core→Topic→一般安全規約・公式資料へ到達 |
@@ -34,7 +34,7 @@ Colima担当最終版 `4d2454d` を準備branchへ取り込み、承認済み本
 
 - 担当版は具体案・最終結果をユーザー承認済み。担当checkoutはcleanで、終了報告も受領済み。終了commitは記録のみで、実装版 `6b41206` から配布本文は不変。
 - 親側で担当最終版の通常検査exit 0、当時はbaseline差分+112 tokensのWARN 2件。担当記録にはLuna通常レビュー・別Sol最終確認で必須残件なし。親は独立レビューをやり直していない。
-- 今回の取り込み後、更新baselineと配布本文の一致・通常検査・適用結果を確認する。失敗を成功として記録しない。
+- 統合版のフラグなし通常検査はexit 0。primaryをfast-forwardし、担当承認本文との完全一致、再計測値とbaseline全項目の一致、clean、main ref不変を確認した。
 
 取り消す必要がある場合は、作業差分を再確認した上で、適用前の `0e3fe7c` から別branchを作り切り替えられる。既存履歴や他worktreeをreset・削除しない。
 
