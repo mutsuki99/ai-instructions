@@ -1,8 +1,8 @@
 # macOS・Colimaガイダンス整理の実施結果
 
-**決定・実装:** 承認済み本文を `topics/env/macos-colima.md` へ反映し、権限・socket・症状起点の監視に関する保護を維持した。
-**配置・適用:** Topicを既存core導線から読む共通のオンデマンド入口として維持。project固有文書・実環境設定には適用していない。
-**検証・状態:** 実装後 `check-all` はexit 0、footprint WARN 2件（topics 9,648→9,760、+112 tokens / all 11,383→11,495、+112 tokens）、baseline不変更。通常レビュー重大所見なし・別Sol初回レビュー実害所見なし。commit版確認と最終結果承認待ち。
+**決定・終了:** ユーザー最終結果承認済み（2026-10-22 JST）。実装commit `6b412062a7eb5f00cbb63c2aa0e54c48efce4267` の本文は承認文と一致し、別Solが同一性・保護維持・追加所見なしを確認した。
+**配置・適用:** `topics/env/macos-colima.md` を共通オンデマンド入口として維持し、既存core導線を使用。project固有文書・primary・実環境には適用していない。
+**検証・報告:** `check-all` は実装開始時・実装後ともexit 0。実装後のfootprint WARN 2件はtopics 9,648→9,760（+112 tokens）、all 11,383→11,495（+112 tokens）で、baseline不変更。終了記録commit後に指定親へ報告予定（未送信）。
 
 ## 判断用要約
 
@@ -58,7 +58,7 @@ file watch、ファイル同期、timestampによる再ビルドの問題は、�
 - Docker公式資料は、daemon socketがDockerへのアクセス経路であることと、bind mountがhost filesystemへ変更を及ぼし得ることを説明している。Topicでは一般的なsocket保護と仕様確認を再定義せず、既存の `safety.md` / `doc-lookup.md` を参照する。
 - `policy/checks.json` の cross-scope relationship に本Topicの登録は見当たらない。今回の実装ではtemplate側への移送・同期は行わない。
 
-## 未決・限界
+## 未適用・確認範囲
 
 - 実利用中のColima版・profile・mount構成は確認していない。Topic本文は特定のsocket path・UID/GID・mount方式を指定しない。個別操作の採用判断では、その時点の版・構成を確認する。
 - 他projectの環境文書、担当者、配置先は探索・確認していない。必要なら利用projectとその保守主体を別途特定し、移管は別の具体案・許可として扱う。
@@ -69,13 +69,13 @@ file watch、ファイル同期、timestampによる再ビルドの問題は、�
 
 `topics/env/macos-colima.md` を承認済み本文で置換した。core indexには既にこのTopicの入口があり、READMEにもTopicへの導線があるため、導線の追加変更は不要だった。`policy/checks.json` に本Topicのglobal配布対象登録があり、cross-scope relationshipの登録はないことを確認した。今回の変更では既存登録の変更、template同期、digest更新は不要であり、policy・テストの変更も行っていない。共通注意はglobal Topicを管理する本リポジトリ保守者が維持し、個別環境の値や手順は適用projectの責務に残す。
 
-通常レビューでは重大所見なし。承認本文とTopicのバイト一致、安全保護の維持、導線・policy・テスト同期不要という判断が確認され、軽微な見出し指摘を「根拠資料」へ反映した。別Solの最終レビュー一次確認では実装提出可能・実害所見なし。commit版の確認は未了である。
+通常レビューでは重大所見なし。承認本文とTopicのバイト一致、安全保護の維持、導線・policy・テスト同期不要という判断が確認され、軽微な見出し指摘を「根拠資料」へ反映した。別Solは実装commit `6b412062a7eb5f00cbb63c2aa0e54c48efce4267` の内容同一性と承認本文の完全一致を確認し、追加所見なしと返却した。
 
 実装開始時の通常 `scripts/check-all.sh` は exit 0、WARNなし。実装後も exit 0 で、footprint WARN 2件が出た（topics 9,648→9,760、+112 tokens / all 11,383→11,495、+112 tokens）。baselineは変更していない。footprint WARNは今回の配布文書増加を示す。
 
 提案作成段階の開始時・提案変更区切り・commit前の通常検査は、いずれも exit 0、WARNなし。これらは実装前の検査結果として記録する。
 
-最終結果のユーザー承認を待つ。実装commitの記録とcommit版確認はオーケストレーターが管理する。撤回する場合はこの変更単位だけを戻す。実環境適用、他project文書への移管、primaryへの適用、merge、pushは今回の承認に含めない。
+最終結果はユーザー承認済み。終了記録のcommitと指定親への報告はオーケストレーターが行う。報告はまだ送信していない。撤回する場合はこの変更単位だけを戻す。実環境適用、他project文書への移管、primaryへの適用、merge、pushは実施していない。
 
 ## 実施記録
 
@@ -83,4 +83,4 @@ file watch、ファイル同期、timestampによる再ビルドの問題は、�
 - ガイダンスの必要性と上記本文案はユーザー承認済み。Topic本文は実装済み。core/README導線・policy・cross-scope digest・テストは既存状態を確認し、同期不要と判断して変更していない。
 - 通常レビュー所見を反映し、全症状への一律確認と読める箇所を問題別の必要確認に限定した。再確認で所見解消・追加指摘なし。
 - 実装後の通常検査・通常レビュー結果とfootprint差分は「実装範囲・配置・最終承認」に記録した。
-- 別Solによる最終レビュー一次確認は実装提出可能・実害所見なし。commit版確認前。
+- 別Solは実装commit `6b412062a7eb5f00cbb63c2aa0e54c48efce4267` と文書の同一性、承認本文との完全一致、安全保護の維持を確認し、追加所見なしとした。
