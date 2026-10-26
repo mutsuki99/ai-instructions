@@ -219,13 +219,15 @@
         "contract": {
           "mode": "scoped_adaptation",
           "shared_invariants": [
-            "編集前に対象branchとworktree境界を確認し、許可範囲・対象・副作用を確かめる。自動生成branch名は目的を説明できるものにする。commit内容とshell引数は安全に渡す。read-only操作の固定prefix・単一コマンド形式は要求しない。"
+            "編集前に対象branchとworktree境界を確認し、許可範囲・対象・副作用を確かめる。自動生成branch名は目的を説明できるものにする。commit内容とshell引数は安全に渡す。read-only操作の固定prefix・単一コマンド形式は要求しない。",
+            "Conventional Commitsと日本語本文で目的・変更を伝え、破壊的変更やテスト・共同作成者の情報を示す。"
           ],
           "global_only": [
-            "実checkout・branch・remote・base・差分・共有状態・許可境界を確認し、自己作成・未共有ローカルbranchの初回renameだけを確認条件下で既定許可する。"
+            "実checkout・branch・remote・base・差分・共有状態・許可境界を確認し、自己作成・未共有ローカルbranchの初回renameだけを確認条件下で既定許可する。",
+            "コミットの説明要件を実際の破壊的変更・検証失敗/未実施に応じて適用し、影響・移行や理由・既存追跡先を示す。Conventional Commits・日本語本文・Breaking/Tests結果・AI帰属表示はユーザー・プロジェクト規約を優先する既定とする。"
           ],
           "template_only": [
-            "コピー先のbranch命名・Conventional Commit・ignore/includeの初期規約とコマンド例を提供する。固定prefixや複合コマンド分割はコピー先が採用する任意の実行慣例とする。"
+            "コピー先のbranch命名・ignore/includeの初期規約とコマンド例を提供する。footerは該当時とし、Testsは追加/変更/なし＋理由という方針欄を使う。固定prefixや複合コマンド分割はコピー先が採用する任意の実行慣例とする。"
           ],
           "forbidden_transfer": [
             "Claude Code や Codex の固有 UI・承認機構を template の必須手順へ転記しない。"
@@ -233,9 +235,9 @@
         },
         "review": {
           "decision": "intentional_difference",
-          "rationale": "最終template §5は固定prefix/複合分割を結果基準へ置換し、§1のbranch削除条件も許可、共有/長期/未完了依存、状態不明時の保持を明記する。globalのbranching/write操作規則は対応する保護を満たす。残るbranch/commitの初期規約はコピー先に限る意図的なscope差で、globalへ戻す理由はない。glob展開4件（branching, commit-messages, workflow, write-operations）を確認し、coverageに必要な対象漏れは見当たらない。",
+          "rationale": "現行の用途別正本と参照導線に合わせ、commit-messagesへ説明要件と既定書式を集約した。破壊的変更と検証失敗/未実施の説明はfooter名に依存させず、追跡先未設定も明記する。templateのAGENTSとgit.mdを確認し、Conventional・日本語本文・破壊的変更等の情報は共有するが、templateの該当時footerとTests方針欄はproject規約として優先する意図的な差を維持するため本文変更は不要。Appは正本を参照し、許可・stage・shell安全と検証選択は既存のwrite-operationsとtddへ委ねる。branch/worktreeの保護と既存のscope差は維持する。",
           "digests": {
-            "global": "5cd4aaa18a06f8af201d9f74c866fea70ec28e36fd97423f3b0c82e48c0b86c6",
+            "global": "b32df9a1e08e3fb2e8766b886e6821234368a0f6963f9cefca1b68eab1857d75",
             "template": "57958c9742bd85c03256c986c86e51b95c45ff013100bc4318b2cccb38334267"
           }
         }
@@ -933,6 +935,28 @@
         "topics/dev/sdd.md",
         "期待結果と検証"
       ]
+    },
+    {
+      "name": "コミット: 説明要件と既定書式",
+      "file": "topics/git/commit-messages.md",
+      "patterns": [
+        "既定",
+        "規約を優先",
+        "Conventional Commits",
+        "type(scope): 件名",
+        "日本語本文",
+        "Breaking: yes/no",
+        "Tests: pass/fail/skip",
+        "Co-authored-by:",
+        "破壊的変更がある場合",
+        "BREAKING CHANGE:",
+        "移行手順",
+        "検証が失敗または未実施の場合",
+        "理由",
+        "追跡先",
+        "Tests: fail/skip",
+        "topics/git/write-operations.md"
+      ]
     }
   ],
   "codex_app_sync": [
@@ -961,7 +985,8 @@
         "topics/git/commit-messages.md": [
           "目的",
           "影響",
-          "検証"
+          "検証",
+          "既定"
         ]
       },
       "required_keywords": [
@@ -978,7 +1003,9 @@
         "タスク外差分",
         "明示保存",
         "初回",
-        "共有"
+        "共有",
+        "topics/git/commit-messages.md",
+        "優先"
       ]
     },
     {
@@ -1008,7 +1035,8 @@
         "復旧",
         "共有",
         "削除",
-        "--body-file"
+        "--body-file",
+        "PR本文"
       ]
     }
   ],

@@ -27,11 +27,8 @@
 
 ## このリポジトリのコミット表記
 
-Conventional Commitsの `type(scope): 件名` と日本語の本文を使い、目的・変更・影響と検証結果を記す。
-本文末尾に `Breaking: yes/no`、`Tests: pass/fail/skip`、作成AIを示す `Co-authored-by:` を置く。
+このリポジトリでは `topics/git/commit-messages.md` の既定書式を採用する。
 Codexの共同作成表記は `Co-authored-by: Codex <codex@openai.com>`。
-破壊的変更は影響・移行、検証失敗/未実施は理由を明記する。本文は安全なfile/stdin経由で渡す。
-これらの表記規約はこのリポジトリだけに適用し、保存・commit許可を外部投稿やmergeへ広げない。
 
 ## 編集時の基本フロー
 1. `README.md` で全体構成を確認する。
