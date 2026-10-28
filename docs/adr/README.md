@@ -37,6 +37,7 @@
 | 2026-07-23 | [generating-project-docs の template 規約評価](2026-07-23-generating-project-docs-template-adoption.md) | Accepted | オプトイン評価・矛盾保留・非コミット Scratch |
 | 2026-07-31 | [ポーリング/監視 arming 前のシグナル有効性チェック](2026-07-31-monitoring-signal-precheck-design.md) | Accepted | 実装済み |
 | 2026-08-13 | [日時のタイムゾーン明示の必須化](2026-08-13-timezone-explicitness-design.md) | Accepted | 実装済み |
+| 2026-10-28 | [global / project-template 同期保守の変更点追跡](2026-10-28-template-sync-maintenance.md) | Accepted | 単位1の管理運用を記録。後続のtemplate規約改修は別単位 |
 
 ## Maintenance
 

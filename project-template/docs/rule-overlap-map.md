@@ -17,10 +17,12 @@
 
 ## 変更時の確認
 
-下表に登録された片側の規約を変更するときは、同じ ID の反対側と本表を確認し、
-`local/repo-maintenance.md` §「グローバル規約と template 規約の cross-scope 確認」に従って
-`synchronized` / `no_change_needed` / `intentional_difference` の判断、理由、最新 digest を
-`policy/checks.json` に記録する。
+変更差分と比較基準を既存の Git 履歴・作業記録から辿り、関係する登録済みの契約と反対側の対象ファイルを確認する。
+追加・移動・削除などにより未登録の関連対象が見つかった場合は、relationship と coverage の追加・変更・削除が必要か判断する。
+全関係や全 template の再点検、反対側の一律編集は求めない。
+`local/repo-maintenance.md` §「グローバル規約と template 規約の cross-scope 確認」に従い、
+`synchronized` / `no_change_needed` / `intentional_difference` の判断と理由を記録し、確認後に最新 digest を更新する。
+digest は変更検知用であり、意味確認の代替ではない。新しい台帳・記録欄は設けない。
 
 ## 対応関係
 
