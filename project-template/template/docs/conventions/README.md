@@ -7,8 +7,8 @@
 | [documentation.md](documentation.md) | ドキュメント 3 層分類・参照禁則・置き場・命名・更新 | `minimal` でも残す |
 | [communication.md](communication.md) | 言語・表記（技術用語の機械的直訳を避ける） | `standard` 以上で推奨。`minimal` では本ファイルを削除し、要点のみ AGENTS.md §4 に残してよい |
 | [git.md](git.md) | ブランチ運用・コミットメッセージ・参照系コマンド | `minimal` でも残す |
-| [development.md](development.md) | 仕様先行・TDD・品質優先度・コードコメント方針・変更時チェックリスト | `minimal` でも残す。軽微な変更は軽量運用可 |
-| [review.md](review.md) | 多層レビュー手順・受け入れ条件 | `standard` 以上で推奨。`minimal` では任意 |
+| [development.md](development.md) | 影響に応じた仕様記録・検証、期待結果に沿う確認とTDD等の手法例・品質優先度・コードコメント方針 | `minimal` でも残す。軽微な変更は軽量運用可 |
+| [review.md](review.md) | 必要なレビュー観点の選択例・重大度尺度・人向け報告例 | `standard` 以上で推奨。`minimal` では任意 |
 | [security.md](security.md) | サプライチェーンセキュリティの原則ハブ（承認・検疫・ハッシュ一致・調査手順） | `strict` では残す。依存追加が少ない小規模では任意 |
 | [supply-chain/](supply-chain/README.md) | エコシステム別の具体手順（npm / Python / Ruby / GitHub Actions / Docker） | 使う言語・基盤のファイルのみ残す。他は削除可 |
 

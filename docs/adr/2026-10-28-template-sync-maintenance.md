@@ -19,10 +19,27 @@
 
 - 変更影響の追跡は既存のGit差分・commitとrelationshipの判断記録を使い、別の記録体系へ重複させない。
 - 機械検査は登録済み対象の変更・coverageを検出するが、未登録の意味関係や自然言語上の同期は人が確認する。
-- 本ADRは同期保守の単位1を扱う。後続のtemplate規約改修の実施状態を示すものではない。
+- 本ADRは同期保守の管理運用と、記録選別・仕様/検証・レビューの3領域で共有する原則とtemplate初期値の境界を扱う。main/betaへの適用済みを示すものではない。
+
+## Why These Principles Are Shared
+
+記録の保存判断、仕様・検証の比例性、レビューの深度と報告は、ツールやコピー先の構成にかかわらず誤った一律義務を避け、必要な判断を行うため共通原則として共有する。一方、3層分類と配置、profile別の仕様・検証例、重大度尺度や確認観点・報告形式の例は、templateが調整可能な初期値として保持する。
+
+- **記録選別**: 明示保存・再開に必要な記録を分類だけで除外せず、作成だけで保存・commit・削除を一律に要求しない。反映先: project-template/template/AGENTS.md、project-template/template/docs/conventions/documentation.md、project-template/template/docs/README.md、project-template/template/docs/scratch/README.md。
+- **仕様・検証**: 深さを意味・影響・リスクに合わせ、必要な期待結果・追跡・回帰確認・未検証開示を共有する。反映先: project-template/template/AGENTS.md、project-template/template/docs/conventions/development.md、project-template/template/docs/spec/README.md。
+- **レビュー**: 深度・観点・報告内容を目的・実影響・完了条件に合わせる。独立レビュー・実測・配線追跡、重大度尺度・summaryは初期例として残す。反映先: project-template/template/AGENTS.md、project-template/template/docs/conventions/review.md、project-template/template/docs/conventions/git.md §6。
 
 ## Reflected In
 
 - local/repo-maintenance.md — cross-scope確認手順
-- project-template/docs/rule-overlap-map.md — 人向けの変更確認導線
+- project-template/docs/rule-overlap-map.md — 人向けの変更確認導線と3領域の共有/初期値の境界
+- project-template/template/AGENTS.md — 記録選別、比例的な仕様/検証、レビューの常駐要約
+- project-template/template/docs/conventions/documentation.md — 記録選別の詳細
+- project-template/template/docs/README.md — 文書分類と配置案内
+- project-template/template/docs/scratch/README.md — scratchの記録選別
+- project-template/template/docs/conventions/development.md — 仕様・検証の比例性
+- project-template/template/docs/spec/README.md — 仕様・検証案内
+- project-template/template/docs/conventions/review.md — レビュー観点例、重大度尺度、報告例
+- project-template/template/docs/conventions/git.md §6 — PRの確認・報告案内
+- policy/checks.json — 3領域の共有契約とtemplate固有初期値
 - docs/adr/README.md — 本ADRの索引

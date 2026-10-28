@@ -166,10 +166,10 @@
         },
         "review": {
           "decision": "no_change_needed",
-          "rationale": "AGENTS/developmentの記録・検証を比例化したが、セキュリティ＞正しさ＞保守性＞速度の順位と常駐要約は変更していない。global coreとtemplateの優先順位は一致し、保護を維持する。",
+          "rationale": "AGENTSのレビュー要約のみを変更した。セキュリティ＞正しさ＞保守性＞速度の品質優先順位と、core/developmentの意味は変わらず、常駐要約も一致する。",
           "digests": {
             "global": "22e542a0afdb69a6f17974d3620621f36a7778a5b8a1f515167ec5aff42cf984",
-            "template": "3e81f5cab946cbd140ca369eff8016361c226c162e7d4081f3a619cac6c69017"
+            "template": "748bebafbe215fc1007aab2ba053a9bb4ebc77aa306dce30a935463550104191"
           }
         }
       },
@@ -200,10 +200,10 @@
         },
         "review": {
           "decision": "no_change_needed",
-          "rationale": "AGENTSの開発フロー要約を比例化したが、技術用語を自然に表す共有原則は変更していない。globalの応答方針とtemplateの文書・コメント向け表記例のscope差を維持する。",
+          "rationale": "AGENTSのレビュー要約とgit.md §6のレビュー案内のみが対象で、技術用語の自然な表現、global応答方針、templateの文書・コメント向け初期例は変わらない。",
           "digests": {
             "global": "d7e5950edf58e8c10b167f5b049029791b8ee48d2f02ca8f94c8d288cdcca332",
-            "template": "b832db04b80295d6023c2a36164bbe1f108fe79e9a8124a32cd87e1e433f3243"
+            "template": "f779810dc8555c2cebd8313521f9f3a16daef2f95e179be82158ac15ac44578f"
           }
         }
       },
@@ -235,10 +235,10 @@
         },
         "review": {
           "decision": "no_change_needed",
-          "rationale": "今回の開発・spec更新にGit規約の変更は含まない。globalの最新書式既定とtemplateの該当時footer/Tests方針欄、branch・worktree保護を照合し、scope差を維持する。",
+          "rationale": "git.md §6はレビューサマリを記入例にし、確認を実影響・完了条件に沿わせた。最新globalのcommit既定・説明要件、templateの該当時footer/Tests方針欄、branch/worktreeと許可・安全の保護は維持する。",
           "digests": {
             "global": "b32df9a1e08e3fb2e8766b886e6821234368a0f6963f9cefca1b68eab1857d75",
-            "template": "f7d15621c7ba0052c1b4c0ba183badff164e871d2857a478c10eab768a4c115e"
+            "template": "986b6a4ee661aab8f5777d8c13ba1ebebc6612f35015e52bfb993ab23c8db63a"
           }
         }
       },
@@ -275,10 +275,10 @@
         },
         "review": {
           "decision": "no_change_needed",
-          "rationale": "AGENTSの開発フローを更新したが、CLAUDE.local.mdの探索・read-only・推測禁止・秘匿境界とtemplateの.gitignore/.worktreeinclude初期値は維持する。",
+          "rationale": "AGENTSのレビュー要約だけが変わり、CLAUDE.local.mdの探索・read-only・推測禁止・秘匿境界と.gitignore/.worktreeinclude初期値は維持する。",
           "digests": {
             "global": "5e967cd03edb812b706f28d3b3fcca70e55dbea43dd3a9d332a3e1838dd07b1a",
-            "template": "2604a1e082ae8527f33b195c395bcf7871d2ed3781ea7fc825ae95adbe41e0c1"
+            "template": "5bdff8789f85c81ad6092617ff674df4ca59b5c7cd70c3b02b35239a82d899e9"
           }
         }
       },
@@ -307,10 +307,10 @@
         },
         "review": {
           "decision": "intentional_difference",
-          "rationale": "template §6は欄の一覧を全PR必須とせず適用時のチェック例とし、branch削除を明示した保護条件に結びつけている。global PR/merge/ref削除規則も操作単位の許可と対象/依存状態の確認を維持する。templateの初期欄例という意図的scope差は適切。",
+          "rationale": "git.md §6はreview.mdのサマリを任意の記入例として参照する。PRの目的・範囲・影響・根拠・検証・未確認の説明とbranch削除の保護条件は維持し、templateの欄は該当時の初期チェック例とするscope差を保つ。",
           "digests": {
             "global": "4e8948e093a3577a4281903159530d123e7ac6724dc604511d98e787f67bf2c2",
-            "template": "e71fbdfaa52c151c3f5f8877e230401bb400f81f7cfc6fda46c788baf328d82e"
+            "template": "bfa53ee5e45b34596961b3dd13f149ad7652594cc95f135366fb5ac092347cf0"
           }
         }
       },
@@ -342,11 +342,11 @@
           ]
         },
         "review": {
-          "decision": "intentional_difference",
-          "rationale": "比例的な記録・検証、期待結果に合う確認、再現可能な不具合の回帰、未検証の明示を共有契約と本文へ反映した。安定IDやRed-Green-Refactorはtemplateのprofile別・有用時の初期手法例として残すscope差であり、globalの一律ゲートにはしない。",
+          "decision": "no_change_needed",
+          "rationale": "AGENTSのレビュー要約とgit.md §6の報告案内のみを変更した。期待結果に沿う検証、再現可能な不具合の回帰、影響に応じた記録・確認とprofile別初期例は維持する。",
           "digests": {
             "global": "d74ddac9354462d68f4cae514d16f488a9ecf8bef7607509698eca8079a589d1",
-            "template": "df1265ca7531bf8b94d4e9a752c7a8a95c3c83789d1e9a75ef2a9e73faedf240"
+            "template": "2b1ce50e91117e68ffea67e65d40b44c5ed2ec168a6f2a776b2f11f75f652246"
           }
         }
       },
@@ -380,10 +380,10 @@
         },
         "review": {
           "decision": "no_change_needed",
-          "rationale": "spec READMEとdevelopmentを目的・影響に沿う記録選別へ更新し、誤記訂正に新規specを求めない一方、現在状態と理由/履歴/一時記録の分離、3層配置と参照境界は維持する。",
+          "rationale": "AGENTSのレビュー要約のみを変更し、採用内容の正本反映、現在状態/履歴/一時記録の分離、目的・許可・必要性に沿う保存選別、3層配置・参照境界は維持する。",
           "digests": {
             "global": "0f0c902af5f6deddd1f61d0cba0e83c1fd0db7a5841593a03af87515ac0e4344",
-            "template": "e5b5916e6da814ca0f1f4100c07634e923033f1ab298faa53092cbc1abde5f1f"
+            "template": "de69488a59407ae148f6de9ac3b84c07f3bccd4f36f3f102dcf8d8d8012f730d"
           }
         }
       },
@@ -400,24 +400,25 @@
         "contract": {
           "mode": "scoped_adaptation",
           "shared_invariants": [
-            "人向け結論は根拠に合う主張とし、対象範囲・未確認事項を示し、問題を実影響と明示した完了条件で評価する。"
+            "人向け結論は根拠に合う主張とし、対象範囲・未確認事項を示し、問題を実影響と明示した完了条件で評価する。",
+            "レビュー深度・観点・報告内容は、目的・実影響・明示された完了条件に応じて選ぶ。判断に必要な根拠・未確認・残件を人向けに伝え、固定層・固定欄を一律に要求しない。"
           ],
           "global_only": [
-            "レビュー深度と報告形式は影響に応じて選び、重大度ラベル、固定欄、委譲、恒久証跡を必須にしない。"
+            "確認の委譲は範囲と判断を保てて確認効果が見込める場合に使う。固定severity表現・報告欄・恒久証跡を一律に要求しない。"
           ],
           "template_only": [
-            "重要変更の多層レビュー、重大度尺度、人向けsummaryをコピー先の初期値として提供し、適用範囲はprofile/プロジェクト判断に従う。"
+            "独立レビュー・実測・配線追跡の観点例、重大度尺度、人向けsummary例を初期値として提供し、適用範囲はprofile/プロジェクト判断に従う。"
           ],
           "forbidden_transfer": [
             "エージェント内部の構造化記録と委譲プロトコルを template の必須規約へ転記しない。"
           ]
         },
         "review": {
-          "decision": "no_change_needed",
-          "rationale": "AGENTSとdevelopmentの検証要約は比例化したが、templateの重要変更向け多層レビュー、重大度/summary初期例とglobalの根拠・未確認表示は変更していない。適用範囲の差を維持する。",
+          "decision": "intentional_difference",
+          "rationale": "globalの実影響・完了条件に応じた必要確認と、人向けに判断に必要な情報を伝える原則をAGENTS/review.md/git.md §6へ反映した。独立レビュー・実測・配線追跡と重大度尺度・summaryはtemplateの初期例として維持し、必要確認を省かず、未解決事項は実影響・完了条件で判断する。as-builtの証拠段階と中間状態の評価も維持した。",
           "digests": {
             "global": "535e79970bcbc2f5b3e95916fcb9cecaa66760609d333a5a005c1b724e0419b4",
-            "template": "539f723ce2df4178dff2a2dbebe36e7281f472812a591b6e447b6833fed9dc57"
+            "template": "650762c03a4f9f79e53b8da91a8947a8e795253fe63e0842fbdcd29751389f23"
           }
         }
       },
@@ -482,10 +483,10 @@
         },
         "review": {
           "decision": "no_change_needed",
-          "rationale": "文書とspecの記録選別を比例化したが、秘密・個人情報をcommit可能な成果物へ混入させない境界、環境値の抽象化、scratchの秘匿は維持した。",
+          "rationale": "AGENTSのレビュー要約とgit.md §6の案内のみが変わり、認証情報・秘密鍵・個人情報の混入禁止、例の抽象化、scratchの秘匿境界は維持する。",
           "digests": {
             "global": "4c8c203b5b4287eac29c1b4dcf785f35f9888956511b66212cd0898c78da8fe1",
-            "template": "fb0aed74dcd41825c31dc320bec347e5347cbdd2601ececcb8b455abebf2fb05"
+            "template": "2b5397c8242dd10684621f6f8323039b06964a1b8b60f513c7196ccc35bbe267"
           }
         }
       },
