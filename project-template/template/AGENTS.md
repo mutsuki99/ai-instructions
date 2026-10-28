@@ -49,7 +49,7 @@ AI が最初に参照する正規コマンドをここに集約する。
 
 - **品質優先度**（トレードオフ時の順位）: セキュリティ ＞ 正しさ ＞ 保守性 ＞ 速度。
   → 詳細: [docs/conventions/development.md](docs/conventions/development.md)
-- **ドキュメント**: 3 層分類（永続化 / 意思決定 / 一時記録）に従って配置し、層をまたぐ参照禁則を守る。
+- **ドキュメント**: 3 層分類（永続化 / 意思決定 / 一時記録）に従って必要な記録を配置し、層をまたぐ参照禁則を守る。保存・commit・削除は分類だけで決めず、目的・許可・必要性に合わせる。
   → 詳細: [docs/conventions/documentation.md](docs/conventions/documentation.md)
 - **言語・表記**: 技術用語を機械的に直訳しない（定着訳 → 説明訳 → カタカナ → 原語併記の順で選ぶ）。
   → 詳細: [docs/conventions/communication.md](docs/conventions/communication.md)

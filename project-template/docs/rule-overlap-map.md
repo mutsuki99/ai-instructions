@@ -37,7 +37,7 @@ digest は変更検知用であり、意味確認の代替ではない。新し�
 | `local-project-instructions` | 非公開ローカル指示の探索・worktree 可用性 | `scoped_adaptation` | 読込・秘匿の原則を共有。globalは探索/競合手順、templateはCLAUDE.local.mdを.gitignoreと.worktreeincludeで管理する初期値を保持 |
 | `pr-workflow` | PR 運用 | `scoped_adaptation` | PRで目的・範囲・影響・根拠・検証と未確認を伝える。templateは欄の初期チェック例を示す。branch削除は保護条件を満たす場合のみ |
 | `sdd-tdd` | SDD / TDD | `scoped_adaptation` | globalは影響に応じた仕様/契約/許可/検証を扱い、固定ゲートを課さない。templateはprofile別SDD/TDD初期慣例を提供する |
-| `doc-lifecycle` | 3 層ドキュメント分類 | `scoped_adaptation` | 現在状態と履歴/一時記録の役割分離を共有し、templateは3層分類と配置を具体化する |
+| `doc-lifecycle` | 文書記録と配置 | `scoped_adaptation` | 現在状態と判断/一時記録の役割分離、目的・許可・必要性に沿う記録選別を共有し、templateは3層分類・配置・参照禁則を具体化する |
 | `review` | レビュー | `scoped_adaptation` | 根拠に合う結論と未確認/実影響を共有し、templateは初期レビュー手順と重大度/summary形式を提供する。globalは固定報告protocolを要求しない |
 | `safety` | 想定外時の安全行動 | `semantic_parity` | 状態変更停止と read-only 調査の境界を共有 |
 | `sensitive-information` | 秘匿情報 | `semantic_parity` | コミット可能な成果物への混入禁止と抽象化を共有 |
