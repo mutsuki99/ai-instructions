@@ -166,10 +166,10 @@
         },
         "review": {
           "decision": "no_change_needed",
-          "rationale": "AGENTSの変更は文書記録の案内に限られ、セキュリティ＞正しさ＞保守性＞速度の順位と配置は変えていない。core・development・入口要約の意味が一致し、scope差も契約どおり。",
+          "rationale": "AGENTS/developmentの記録・検証を比例化したが、セキュリティ＞正しさ＞保守性＞速度の順位と常駐要約は変更していない。global coreとtemplateの優先順位は一致し、保護を維持する。",
           "digests": {
             "global": "22e542a0afdb69a6f17974d3620621f36a7778a5b8a1f515167ec5aff42cf984",
-            "template": "5198d3be096749ccaafe5a419bb9faf8d588e6606263e726c925f3cfc83c7305"
+            "template": "3e81f5cab946cbd140ca369eff8016361c226c162e7d4081f3a619cac6c69017"
           }
         }
       },
@@ -200,10 +200,10 @@
         },
         "review": {
           "decision": "no_change_needed",
-          "rationale": "AGENTSの変更は文書記録の案内に限られる。用語を自然に表す共有原則、globalの応答方針、templateの文書/コメント向け初期例と秘匿・人格規則の境界は維持されている。",
+          "rationale": "AGENTSの開発フロー要約を比例化したが、技術用語を自然に表す共有原則は変更していない。globalの応答方針とtemplateの文書・コメント向け表記例のscope差を維持する。",
           "digests": {
             "global": "d7e5950edf58e8c10b167f5b049029791b8ee48d2f02ca8f94c8d288cdcca332",
-            "template": "08f02726cf2929174195e113541c56728e75cf3a22eb60df533cf038d5712152"
+            "template": "b832db04b80295d6023c2a36164bbe1f108fe79e9a8124a32cd87e1e433f3243"
           }
         }
       },
@@ -235,10 +235,10 @@
         },
         "review": {
           "decision": "no_change_needed",
-          "rationale": "変更したAGENTSとscratch案内をgit.md・globalのGit正本と照合した。branch/worktree保護、commitの許可・stage・安全、既定書式、該当時footerとTests方針欄に変更はなく、template初期値の差も維持される。",
+          "rationale": "今回の開発・spec更新にGit規約の変更は含まない。globalの最新書式既定とtemplateの該当時footer/Tests方針欄、branch・worktree保護を照合し、scope差を維持する。",
           "digests": {
             "global": "b32df9a1e08e3fb2e8766b886e6821234368a0f6963f9cefca1b68eab1857d75",
-            "template": "f5030132023def3f05e05ec20e86e9cc9613020bc3f6273e395a4c84516ada52"
+            "template": "f7d15621c7ba0052c1b4c0ba183badff164e871d2857a478c10eab768a4c115e"
           }
         }
       },
@@ -275,10 +275,10 @@
         },
         "review": {
           "decision": "no_change_needed",
-          "rationale": "AGENTSの文書記録案内のみを変更し、CLAUDE.local.mdの探索・read-only・推測禁止・秘匿境界は維持した。.gitignore、.worktreeinclude、git初期値にも変更はない。",
+          "rationale": "AGENTSの開発フローを更新したが、CLAUDE.local.mdの探索・read-only・推測禁止・秘匿境界とtemplateの.gitignore/.worktreeinclude初期値は維持する。",
           "digests": {
             "global": "5e967cd03edb812b706f28d3b3fcca70e55dbea43dd3a9d332a3e1838dd07b1a",
-            "template": "c86e53abd6caa3c9418281186a2c5108810a15a53ad2407973c1fe9f58d40d93"
+            "template": "2604a1e082ae8527f33b195c395bcf7871d2ed3781ea7fc825ae95adbe41e0c1"
           }
         }
       },
@@ -328,24 +328,25 @@
         "contract": {
           "mode": "scoped_adaptation",
           "shared_invariants": [
-            "変更する振る舞い・契約を期待結果に合う検証で確認し、再現可能な不具合には回帰確認を設ける。記録が必要な変更では仕様ソース・受け入れ条件・変更箇所・関連検証を追跡できるようにし、未検証を明示する。"
+            "変更する振る舞い・契約を期待結果に合う検証で確認し、再現可能な不具合には回帰確認を設ける。記録が必要な変更では仕様ソース・受け入れ条件・変更箇所・関連検証を追跡できるようにし、未検証を明示する。",
+            "仕様・計画の記録と検証の深さは変更の意味・影響・リスクに応じて選び、固定成果物・ID・Red-Green-Refactor順を全作業に一律要求しない。"
           ],
           "global_only": [
-            "記録と確認の深さは影響に応じて選ぶ。固定Tier・成果物数・承認・ID・Red-Green-Refactor順を要求せず、明示された作業範囲と停止境界を守る。"
+            "エージェントは明示された作業範囲・許可・停止境界を守り、計画までの依頼を実装許可と扱わない。"
           ],
           "template_only": [
-            "SDD/TDD詳細checklistとstandard/strict profileの強い初期慣例を提供する。minimalでは軽量記録を使え、採用しない規約は項目ごと外せる。"
+            "profile別のSDD/TDD慣例と詳細checklistを初期例として提供する。仕様記録と検証の深さは変更に応じて選び、standard/strictの安定IDやRed-Green-Refactorも有用な場合の手法例とする。minimalでは軽量に運用でき、採用しない規約は項目ごと外せる。"
           ],
           "forbidden_transfer": [
             "グローバルの構造化ゲート全文を template の全プロファイルへ必須転記しない。"
           ]
         },
         "review": {
-          "decision": "no_change_needed",
-          "rationale": "AGENTSの文書記録案内は記録場所と保存判断を明確化するもので、期待結果に沿う検証、影響に応じた確認、templateのprofile別SDD/TDD初期慣例を変えない。",
+          "decision": "intentional_difference",
+          "rationale": "比例的な記録・検証、期待結果に合う確認、再現可能な不具合の回帰、未検証の明示を共有契約と本文へ反映した。安定IDやRed-Green-Refactorはtemplateのprofile別・有用時の初期手法例として残すscope差であり、globalの一律ゲートにはしない。",
           "digests": {
             "global": "d74ddac9354462d68f4cae514d16f488a9ecf8bef7607509698eca8079a589d1",
-            "template": "0125f3d4212b57ca6aa865f5b96bee3deafa1510df64517654c3814133fb8851"
+            "template": "df1265ca7531bf8b94d4e9a752c7a8a95c3c83789d1e9a75ef2a9e73faedf240"
           }
         }
       },
@@ -378,11 +379,11 @@
           ]
         },
         "review": {
-          "decision": "synchronized",
-          "rationale": "分類だけで明示保存・再開に必要な記録を除外せず、作成だけで保存/commitや削除を一律に求めない共有原則を契約へ追加した。templateの3層分類・配置・参照禁則はtemplate固有として保ち、7つの対応文書をcoverageで追跡する。",
+          "decision": "no_change_needed",
+          "rationale": "spec READMEとdevelopmentを目的・影響に沿う記録選別へ更新し、誤記訂正に新規specを求めない一方、現在状態と理由/履歴/一時記録の分離、3層配置と参照境界は維持する。",
           "digests": {
             "global": "0f0c902af5f6deddd1f61d0cba0e83c1fd0db7a5841593a03af87515ac0e4344",
-            "template": "35832030fdf9fa7044b0f3339a6ab26b8b117ff0c964d89389c0527be8877f17"
+            "template": "e5b5916e6da814ca0f1f4100c07634e923033f1ab298faa53092cbc1abde5f1f"
           }
         }
       },
@@ -413,10 +414,10 @@
         },
         "review": {
           "decision": "no_change_needed",
-          "rationale": "AGENTSの文書記録案内を更新したが、根拠に合う結論・未確認の明示、severity尺度、summary形式、profileに沿うレビュー手順は変更していない。templateの固定形式は初期値として維持される。",
+          "rationale": "AGENTSとdevelopmentの検証要約は比例化したが、templateの重要変更向け多層レビュー、重大度/summary初期例とglobalの根拠・未確認表示は変更していない。適用範囲の差を維持する。",
           "digests": {
             "global": "535e79970bcbc2f5b3e95916fcb9cecaa66760609d333a5a005c1b724e0419b4",
-            "template": "397fb8244e6b08fefae17e3e39a7076b63f07412a68a0eae88abe9f4b0fb670e"
+            "template": "539f723ce2df4178dff2a2dbebe36e7281f472812a591b6e447b6833fed9dc57"
           }
         }
       },
@@ -445,10 +446,10 @@
         },
         "review": {
           "decision": "no_change_needed",
-          "rationale": "想定外状態の状態変更停止、原因・影響を絞るread-only調査、解釈不一致時の確認を照合。globalの認証・入力noise等の一般安全規則はtemplateへ要求しない。",
+          "rationale": "developmentの仕様・検証を比例化しても、想定外状態で状態変更を止め、原因と影響を絞るread-only調査へ留める保護は保持した。globalの広い安全規則をtemplateへ追加転記しない。",
           "digests": {
             "global": "4c8c203b5b4287eac29c1b4dcf785f35f9888956511b66212cd0898c78da8fe1",
-            "template": "20af25bc745f1f00f79588cdba1dffd45421f66ea7c0009dff93fb332bba2043"
+            "template": "293b6182b16d53e768a43e139babe4c85d1bbbf3cf706b982743ed1881a80863"
           }
         }
       },
@@ -481,10 +482,10 @@
         },
         "review": {
           "decision": "no_change_needed",
-          "rationale": "文書の保存判断を目的・許可・必要性に結び直したが、認証情報・個人情報等をcommit可能な成果物へ混入させない境界、抽象化、scratch秘匿ルールは維持されている。",
+          "rationale": "文書とspecの記録選別を比例化したが、秘密・個人情報をcommit可能な成果物へ混入させない境界、環境値の抽象化、scratchの秘匿は維持した。",
           "digests": {
             "global": "4c8c203b5b4287eac29c1b4dcf785f35f9888956511b66212cd0898c78da8fe1",
-            "template": "4c38de7afdcd495cdb78708223a87b3149a991f46b32d3bb2ba54cd7e3af3264"
+            "template": "fb0aed74dcd41825c31dc320bec347e5347cbdd2601ececcb8b455abebf2fb05"
           }
         }
       },

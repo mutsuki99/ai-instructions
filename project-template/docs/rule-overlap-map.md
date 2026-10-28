@@ -36,7 +36,7 @@ digest は変更検知用であり、意味確認の代替ではない。新し�
 | `git-workflow` | Git ブランチ・コミット・参照系コマンド | `scoped_adaptation` | 対象・許可・副作用の確認とConventional Commits・日本語本文を共有。globalは実際の変更・検証状態に応じる説明と上書き可能な書式既定を定義し、templateの該当時footer・Tests方針欄との差を維持する。固定prefix/複合分割はtemplateの任意例とし、branch削除は共有/依存状態と許可を確認する |
 | `local-project-instructions` | 非公開ローカル指示の探索・worktree 可用性 | `scoped_adaptation` | 読込・秘匿の原則を共有。globalは探索/競合手順、templateはCLAUDE.local.mdを.gitignoreと.worktreeincludeで管理する初期値を保持 |
 | `pr-workflow` | PR 運用 | `scoped_adaptation` | PRで目的・範囲・影響・根拠・検証と未確認を伝える。templateは欄の初期チェック例を示す。branch削除は保護条件を満たす場合のみ |
-| `sdd-tdd` | SDD / TDD | `scoped_adaptation` | globalは影響に応じた仕様/契約/許可/検証を扱い、固定ゲートを課さない。templateはprofile別SDD/TDD初期慣例を提供する |
+| `sdd-tdd` | SDD / TDD | `scoped_adaptation` | 期待結果に沿う検証、再現可能な不具合の回帰確認、未検証の明示、記録/検証の比例性を共有する。globalは作業範囲・許可・停止境界と固有プロトコルを扱い、templateはprofile別の初期慣例と安定ID・Red-Green-Refactor等の手法例を提供する |
 | `doc-lifecycle` | 文書記録と配置 | `scoped_adaptation` | 現在状態と判断/一時記録の役割分離、目的・許可・必要性に沿う記録選別を共有し、templateは3層分類・配置・参照禁則を具体化する |
 | `review` | レビュー | `scoped_adaptation` | 根拠に合う結論と未確認/実影響を共有し、templateは初期レビュー手順と重大度/summary形式を提供する。globalは固定報告protocolを要求しない |
 | `safety` | 想定外時の安全行動 | `semantic_parity` | 状態変更停止と read-only 調査の境界を共有 |
