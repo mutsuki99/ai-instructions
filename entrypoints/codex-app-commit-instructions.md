@@ -1,26 +1,10 @@
 # Codex App: Git Commit Instructions
 
-Codex App の Commit 指示欄向け短縮ルール。正本は `~/.ai-instructions/topics/git/` と
-`~/.ai-instructions/topics/dev/doc-lifecycle.md`。
+正本は `~/.ai-instructions/topics/git/` と `~/.ai-instructions/topics/dev/doc-lifecycle.md`。
 
-## 安全規約
-> 本節は `[invariant]` 扱い。
-- 編集前に `git branch --show-current` を確認し、`main` / `master` または今回タスクと不一致なら作業ブランチへ切り替える。
-- ブランチ名だけで今回のタスクを説明できなければ、自動採番名として `git branch -m` でリネームしてから編集・push へ進む。
-- `git add` / `git commit` / `git push` 等は、対象とコマンドを示して承認を得てから実行する。`git push` は明示指示時のみ。
-- `git add` 前に `git status -sb` または `git diff --name-only` で対象を確認する。
-- コミット前にテストを実行し、結果を本文へ残す。
-- `.md` / `.rst` を含む操作前は `doc-lifecycle.md` §4 の 3 層分類を行い、一時記録は `git restore --staged` で除外する。
-- バッククォートを含む本文は `git commit -F - <<'EOF'` のように展開を止めて渡す。
-
-## 環境確認後に適用
-> 本節は `[verify-first]` 扱い。
-- 作業ブランチは確認済みの基準ブランチから作る。必要な場合は `git fetch <remote> --prune` と `git pull --ff-only <remote> <base>` で同期する。
-- push 前に上流更新を確認し、更新があれば rebase・再テストする。
-
-## 既定のメッセージ規約
-> 本節は `[default]` 扱い。
-- `type(scope): 件名` の Conventional Commits 形式とし、本文に目的・変更・影響を書く。
-- 本文末尾に `Breaking: yes/no`、`Tests: pass/fail/skip`、適切な `Co-authored-by:` を置く。
-- `Breaking: yes` なら `BREAKING CHANGE:`、影響、移行手順を本文へ記載する。
-- ローカル直接マージでは、プロジェクト規約等がなければ `--no-ff` を第一選択とする。
+- 編集前に `git branch --show-current` と対象checkoutを確認し、許可範囲とプロジェクト方針に合う作業先を使う。
+- 初回renameの既定許可は自己作成・未共有など `branching.md` の全条件を確認できる場合だけ。不明・共有・明示禁止なら保留する。
+- `git add` / commitは既存許可の範囲で行い、対象差分を確認する。追加操作だけ許可を求め、commit許可をremoteへのpush・投稿・履歴変更へ広げない。
+- 記録は `doc-lifecycle.md` に従い、明示保存と必要な記録を保持する。タスク外差分を無断でstage・unstage・復元・削除しない。
+- 説明は目的・変更・影響と検証結果、未検証を必要な範囲で示す。書式・footer・AI表示と条件付きの記載は `topics/git/commit-messages.md` の既定に従い、ユーザー指定・採用projectの規約を優先する。merge方式は採用projectの方針に従う。
+- shell展開を防ぐため、複数行の本文は安全なfile/stdinから渡す。コマンドへの許可は本文の安全確認を代替しない。

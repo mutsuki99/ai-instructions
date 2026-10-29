@@ -1,38 +1,9 @@
-# macOS × Docker（colima）運用指針
+# macOSとColima
 
-> 本ファイルの全節は `[verify-first]` 扱い（OS / コンテナ環境に依存）。
+このガイダンスは、対象repo・projectの環境がmacOSとColimaを実際に使うと確認できた場合に適用する。問題の種類に応じて必要なColimaの版、利用profile、実際のsocket pathやmount設定を確認し、別の環境・版・projectの値を前提にしない。
 
-## macOS × Docker（colima）運用指針
-**目的：** よくある権限問題やソケット周りの落とし穴を事前に回避します。
+権限、所有者、Docker socketまたはmount設定を変更する前に、問題、変更の必要性、対象範囲、副作用、操作の許可を確認する。権限と共有範囲は必要最小限とし、socketを共有する場合は利用主体と期間を限定する。一般の許可・安全境界は `topics/agent/safety.md` に従う。
 
-### 権限（ボリューム・ファイル所有者）
-- 原則：コンテナを**ホストと同一 UID/GID** で実行します。`docker-compose.yml` 例：
-  ```yaml
-  services:
-    app:
-      user: "${UID}:${GID}"
-      volumes:
-        - .:/workspace
-  ```
-- イメージのビルド段階での大量 `chown` / `chmod -R` は避ける（キャッシュ悪化・権限破壊の原因）。
-- 権限調整が必要な場合は、**起動時エントリポイントで最小限**にとどめる。
-- `COPY --chown=<uid>:<gid>` の活用を検討（必要な場合のみ）。
-- **アンチパターン**：`chmod -R 777` の常用、root 前提の開発コンテナ、ホストと無関係な UID/GID 固定。
+Docker接続やsocketの問題では、対象版の[Colima公式FAQ](https://github.com/abiosoft/colima/blob/main/docs/FAQ.md)と実際の状態を確認する。FAQの版別情報と `colima status` を照合して実socket pathを確かめ、固定socket path、恒久symlink、固定 `DOCKER_HOST` を他の環境にも適用できる既定手順とみなさない。対象版に合う根拠が確認できない場合、その挙動に依存する変更を保留する。仕様確認の一般原則は `topics/agent/doc-lookup.md` に従う。
 
-### Docker ソケット（docker.sock）
-- `DOCKER_HOST` を明示し、環境に応じて適切なソケットを使用：
-  - `unix://$HOME/.colima/default/docker.sock`（**colima** 既定）
-  - `unix:///var/run/docker.sock`（環境によりシンボリックリンクの場合あり）
-- ソケットをコンテナへ渡す必要があるときは**最小権限**・**一時的**に。恒久的なマウントは避ける。
-- 影響範囲の大きさを理解し、利用者を限定する。
-
-### ファイル監視／同期まわり
-- 双方向同期や大量監視は不具合の温床。まずは**監視対象の絞り込み**で切り分け：
-  - 例：`node_modules` や生成物ディレクトリを監視対象から除外。
-- 変更検知の遅延・取りこぼしが疑われる場合は、まず監視設定を見直す。
-
-### colima 特有の注意
-- colima のバージョン差で挙動が変わる場合があるため、**プロジェクト側で推奨バージョンを明示**する。
-- ホスト・ゲスト間のタイムスタンプ差異によりリビルド判定が狂うケースに注意（`touch` で強制更新などで回避）。
-
----
+file watch、ファイル同期、timestampによる再ビルドの問題は、症状が確認された場合に影響経路を調べる。対象版・VM種別・mount方式に合う[Colimaの設定資料](https://github.com/abiosoft/colima/blob/main/embedded/defaults/colima.yaml)を確認して対処を選び、特定directoryの監視除外や `touch` による時刻変更を全projectの既定手順にしない。根拠が不明な設定変更は保留する。

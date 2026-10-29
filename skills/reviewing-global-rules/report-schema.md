@@ -1,15 +1,11 @@
-# Review Report v1 拡張スキーマ（reviewing-global-rules Skill 用）
+# reviewing-global-rules Skill 用スキーマ
 
-`topics/dev/review-report.md` の `[Review Report v1]` を**基底とする派生スキーマ**として、
+本skill専用の構造化スキーマとして、
 本 Skill 向けに以下のフィールドを軸サブエージェントが返す。
 
-> **派生関係**: 基底の Review Report v1 は `trigger` / `scope` / `target_kind` /
-> `perspectives_applied` / `delegation` / `findings` / `resolved` / `residual` /
-> `unresolved` を持つテンプレ。本 Skill は定期見直し用途のため、
-> 必須最小フィールドを `axis` / `findings` 中心へ簡素化し、Skill 固有の補助フィールド
-> （`adr_candidate` / `escalate` / `out_of_scope_marker` / `related` 等）を追加する。
-> 基底スキーマと互換性が必要な場合は `unresolved` / `delegation` を optional
-> に追加してよい。
+> 定期見直し用途の必須最小フィールドは `axis` / `findings`。
+> `adr_candidate` / `escalate` / `out_of_scope_marker` / `related` 等はSkill固有の補助情報。
+> 引継ぎに必要な場合は `unresolved` / `delegation` を optional に追加してよい。
 
 ## スキーマ
 

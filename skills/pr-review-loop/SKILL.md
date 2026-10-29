@@ -20,8 +20,8 @@ description: Use when two AI agents take turns on a pull request - one reviewing
 
 ## When NOT to Use
 
-- 単発のレビュー結果だけが欲しい（`topics/dev/review.md` の T-4 を直接適用する）
-- 対象 PR が未作成、または対象が自分の直前の変更のみ（T-1 / T-3 で足りる）
+- 単発のレビュー結果だけが欲しい（`topics/dev/review.md` に従って会話報告する）
+- 対象 PR が未作成、または対象が自分の直前の変更のみ（通常の変更確認で足りる）
 - 人間のレビュアーが主体で、AI の往復が議論を妨げる場合
 - 片方のエージェントしか稼働できない場合（往復が成立しない）
 
@@ -31,12 +31,12 @@ description: Use when two AI agents take turns on a pull request - one reviewing
 
 | 対象 | 正本 |
 |---|---|
-| レビュー観点・トリガー・指摘の範囲と受領 | `topics/dev/review.md`（T-4 / C-1〜C-6 / 原則 6・7） |
-| 結果の提示形式 | `topics/dev/review-summary.md` |
-| AI 作成の明記・PR コメント運用・URL 報告 | `topics/ops/pr-issue.md` |
+| レビュー範囲・根拠・指摘の受領 | `topics/dev/review.md` |
+| 結果の提示形式 | `topics/dev/review.md` |
+| PR操作の許可・説明・URL報告 | `topics/ops/pr-issue.md` |
 | 監視 arming 前の検証・停止境界・未達通知 | `topics/agent/monitoring-signal-precheck.md` |
-| 想定外時の中断・報告 | `topics/agent/safety.md` C |
-| 必要十分な実装の判断基準 | `topics/dev/sdd.md`（YAGNI / KISS） |
+| 想定外時の中断・報告 | `topics/agent/safety.md` |
+| 必要十分な実装の判断基準 | `topics/dev/sdd.md`（目的と必要な変更） |
 
 ## 最小限の改修ゲート
 
@@ -60,8 +60,7 @@ blocking な要求にしない。
 1. 対象 PR 番号を確認する。未指定ならユーザーへ確認する。
 2. 自分の役割を決める。ユーザー指示があればそれに従う。無ければ **その PR の変更を実装した
    エージェントを responder、もう一方を reviewer** とする。判断できなければユーザーへ確認する。
-3. 自分の AI 署名を確認する（`topics/ops/pr-issue.md` §AI 作成の明記）。これが自分の投稿の
-   識別子になるため、全コメントに必ず付ける。
+3. 本スキルで参加者を区別できるAI署名を決める。従来の `🤖 Generated with Codex` / `🤖 Generated with Claude Code` 等を利用できる。これを自分の投稿識別子として全コメントに付ける。
 4. 相手側へ渡すキックオフ文を出力する（§キックオフ文）。
 5. 役割別手順を読む。reviewer は `reviewer-prompt.md`、responder は `responder-prompt.md`。
 
@@ -81,7 +80,7 @@ blocking な要求にしない。
 - 両エージェントが同一の GitHub アカウントで投稿する場合、投稿者では区別できない。
   識別には AI 署名だけを使う。
 - AI 署名が無い（＝人間の）コメントが最新の場合は **ループを止めてユーザーの指示を待つ**。
-  宛先を推測して往復を続けない（`topics/agent/safety.md` C）。
+  宛先を推測して往復を続けない（`topics/agent/safety.md`）。
 
 ### ターン完了の合図
 
@@ -153,4 +152,4 @@ digraph pr_review_loop {
 
 - reviewer は Green を出したうえでユーザーへ通知する。
 - responder は Green を観測したらループを終了し、対応内容の要約をユーザーへ報告する。
-- 双方とも PR の URL を応答に含める（`topics/ops/pr-issue.md` §完了報告）。
+- 双方とも PR の URL を応答に含める（`topics/ops/pr-issue.md`）。

@@ -10,21 +10,14 @@
     "topics/git/branching.md",
     "topics/git/write-operations.md",
     "topics/git/commit-messages.md",
-    "topics/git/prefix-rules.md",
     "topics/dev/sdd.md",
-    "topics/dev/sdd-tier.md",
-    "topics/dev/sdd-artifacts.md",
     "topics/dev/tdd.md",
     "topics/dev/context-integrity.md",
     "topics/dev/review.md",
-    "topics/dev/review-summary.md",
-    "topics/dev/review-report.md",
     "topics/dev/doc-lifecycle.md",
-    "topics/dev/scope-contamination-heuristics.md",
     "topics/ops/pr-issue.md",
     "topics/ops/deploy.md",
     "topics/ops/security-deps.md",
-    "topics/ops/superpowers.md",
     "topics/agent/tool-exec-report.md",
     "topics/agent/safety.md",
     "topics/agent/rule-scope.md",
@@ -173,10 +166,10 @@
         },
         "review": {
           "decision": "no_change_needed",
-          "rationale": "core.md の日本語既定言語の明確化と個人用スポットルールの任意読込を確認。品質順位は不変で、template 側の同順位も確認して変更不要と判断。",
+          "rationale": "AGENTSのレビュー要約のみを変更した。セキュリティ＞正しさ＞保守性＞速度の品質優先順位と、core/developmentの意味は変わらず、常駐要約も一致する。",
           "digests": {
-            "global": "119a7b4e9b810c89b2107e174e4902235e63c1680e3eb8962ae91fa048894bc3",
-            "template": "61d1ed80a8e1d7252b609ec6eaaa7ab52d26301be619422144f7f0c7347cfc59"
+            "global": "22e542a0afdb69a6f17974d3620621f36a7778a5b8a1f515167ec5aff42cf984",
+            "template": "748bebafbe215fc1007aab2ba053a9bb4ebc77aa306dce30a935463550104191"
           }
         }
       },
@@ -195,7 +188,8 @@
             "技術用語を機械的に直訳せず、文脈で意味が伝わる自然な表現を選ぶ。"
           ],
           "global_only": [
-            "エージェントの応答言語、口調、訳注、中国語語形の混入防止を扱う。"
+            "日本語を標準とし、ユーザー指定・成果物要件に合う理解可能な応答をする。",
+            "口調・訳注・語形検査の固定方式を全タスクに要求しない。"
           ],
           "template_only": [
             "コピー先の文書とコードコメント向けに短縮した表記規約と代表例を持つ。"
@@ -205,11 +199,11 @@
           ]
         },
         "review": {
-          "decision": "intentional_difference",
-          "rationale": "global の応答既定言語を明確化し、英語入力だけで英語へ切り替えない規則を追加。template は文書・コメント用の規約として維持し、応答言語の詳細を転記しない。自然な訳語選択の共有意味も維持。",
+          "decision": "no_change_needed",
+          "rationale": "AGENTSのレビュー要約とgit.md §6のレビュー案内のみが対象で、技術用語の自然な表現、global応答方針、templateの文書・コメント向け初期例は変わらない。",
           "digests": {
-            "global": "fc6a6eb8c9cf65c617de1117db7459710cb4c4e964d761934ad24f86692d5171",
-            "template": "7ceae841f846e00d4d76fac26fc1251bc02c690a0284a3a786a5c04b21bf0d69"
+            "global": "d7e5950edf58e8c10b167f5b049029791b8ee48d2f02ca8f94c8d288cdcca332",
+            "template": "f779810dc8555c2cebd8313521f9f3a16daef2f95e179be82158ac15ac44578f"
           }
         }
       },
@@ -225,15 +219,15 @@
         "contract": {
           "mode": "scoped_adaptation",
           "shared_invariants": [
-            "編集前のブランチ確認、worktree 内編集境界、コミット時のシェル安全を維持する。",
-            "作業ブランチ名がタスク内容を説明していることを確認し、説明できない自動生成名はリネームする。",
-            "read-only コマンドは固定 prefix から開始し、複合コマンドを分割する。"
+            "編集前に対象branchとworktree境界を確認し、許可範囲・対象・副作用を確かめる。自動生成branch名は目的を説明できるものにする。commit内容とshell引数は安全に渡す。read-only操作の固定prefix・単一コマンド形式は要求しない。",
+            "Conventional Commitsと日本語本文で目的・変更を伝え、破壊的変更やテスト・共同作成者の情報を示す。"
           ],
           "global_only": [
-            "AI ツール固有ブランチ、承認、remote 判定、push/rebase 手順を扱う。"
+            "実checkout・branch・remote・base・差分・共有状態・許可境界を確認し、自己作成・未共有ローカルbranchの初回renameだけを確認条件下で既定許可する。",
+            "コミットの説明要件を実際の破壊的変更・検証失敗/未実施に応じて適用し、影響・移行や理由・既存追跡先を示す。Conventional Commits・日本語本文・Breaking/Tests結果・AI帰属表示はユーザー・プロジェクト規約を優先する既定とする。"
           ],
           "template_only": [
-            "コピー先が調整するブランチ、Conventional Commits、PR の初期既定を持つ。"
+            "コピー先のbranch命名・ignore/includeの初期規約とコマンド例を提供する。footerは該当時とし、Testsは追加/変更/なし＋理由という方針欄を使う。固定prefixや複合コマンド分割はコピー先が採用する任意の実行慣例とする。"
           ],
           "forbidden_transfer": [
             "Claude Code や Codex の固有 UI・承認機構を template の必須手順へ転記しない。"
@@ -241,10 +235,10 @@
         },
         "review": {
           "decision": "no_change_needed",
-          "rationale": "全git topicとtemplateを確認。ブランチ確認・意味による命名・worktree境界・固定prefix・シェル安全は不変。承認/remote/push固有規律は転記せずtemplate変更不要。",
+          "rationale": "git.md §6はレビューサマリを記入例にし、確認を実影響・完了条件に沿わせた。最新globalのcommit既定・説明要件、templateの該当時footer/Tests方針欄、branch/worktreeと許可・安全の保護は維持する。",
           "digests": {
-            "global": "cdceb01dc948e0434a8bb4785cd8fac30b8456eb5994fe5fdee9cf3a2114d31d",
-            "template": "5f1e50032253f1a85267bf29745f826d6cc742e3d5d651a38060111baf558f70"
+            "global": "b32df9a1e08e3fb2e8766b886e6821234368a0f6963f9cefca1b68eab1857d75",
+            "template": "986b6a4ee661aab8f5777d8c13ba1ebebc6612f35015e52bfb993ab23c8db63a"
           }
         }
       },
@@ -281,10 +275,10 @@
         },
         "review": {
           "decision": "no_change_needed",
-          "rationale": "core.md の日本語既定言語と個人用スポットルール読込は CLAUDE.local.md の探索契約に影響しない。詳細topicとtemplateの関連ファイルを確認し、探索タイミング・primary不在確認・read-only・秘匿/推測禁止の変更は不要と判断。",
+          "rationale": "AGENTSのレビュー要約だけが変わり、CLAUDE.local.mdの探索・read-only・推測禁止・秘匿境界と.gitignore/.worktreeinclude初期値は維持する。",
           "digests": {
-            "global": "516873564f4fbdb681ec14ddb79dd2590b500de2384d6bbe3748c9ee51cdd908",
-            "template": "098f2dbace58e1da483c8ee9ccd14ebd78bf2f240e5eb6510b13d538a09703ee"
+            "global": "5e967cd03edb812b706f28d3b3fcca70e55dbea43dd3a9d332a3e1838dd07b1a",
+            "template": "5bdff8789f85c81ad6092617ff674df4ca59b5c7cd70c3b02b35239a82d899e9"
           }
         }
       },
@@ -299,26 +293,24 @@
         "contract": {
           "mode": "scoped_adaptation",
           "shared_invariants": [
-            "PR を目的・論理単位でレビュー可能な大きさに保ち、本文に背景、変更、影響、検証結果を残す。",
-            "マージ後に不要なリモート作業ブランチを削除する。",
-            "PR 作成前に作業ブランチ名が PR の目的を説明していることを確認する。"
+            "PRは目的を説明できる論理単位とし、branch名も作業目的を説明する。目的・範囲・影響・根拠・検証の実態と未確認事項をレビュー可能な形で伝える。branch削除は許可され、共有・長期・未完了の依存作業がないと確認できた場合に限り、対象・状態不明時は保持する。"
           ],
           "global_only": [
-            "AI 作成表示、投稿 URL 報告、gh を使うエージェント実行手順を扱う。"
+            "投稿単位の許可、投稿成功後のURL報告、必要なagent操作手順を扱う。固定AI表示は一律要求しない。"
           ],
           "template_only": [
-            "コピー先が仕様ソース、受け入れ基準、多層レビューを PR 本文へ接続する初期規約を持つ。"
+            "仕様ソース、受け入れ条件、review summary等のPR欄を、該当時の初期チェック例として示す。"
           ],
           "forbidden_transfer": [
             "AI ツール固有の投稿表示や操作方法を template の全利用者へ必須転記しない。"
           ]
         },
         "review": {
-          "decision": "no_change_needed",
-          "rationale": "両scopeの目的単位・背景/仕様/変更/影響/検証・ブランチ名・マージ後整理を確認。本文template順序とAI表示・URL報告を維持し反対側変更不要。",
+          "decision": "intentional_difference",
+          "rationale": "git.md §6はreview.mdのサマリを任意の記入例として参照する。PRの目的・範囲・影響・根拠・検証・未確認の説明とbranch削除の保護条件は維持し、templateの欄は該当時の初期チェック例とするscope差を保つ。",
           "digests": {
-            "global": "f36c787713fc90adda787680b7687308faa2650231e50f82f5c7b87b7bb592eb",
-            "template": "f0f3ab289a6d42368a53c7c131a4f653448042abe1495f3ec9449fae0408e212"
+            "global": "4e8948e093a3577a4281903159530d123e7ac6724dc604511d98e787f67bf2c2",
+            "template": "bfa53ee5e45b34596961b3dd13f149ad7652594cc95f135366fb5ac092347cf0"
           }
         }
       },
@@ -326,36 +318,35 @@
         "id": "sdd-tdd",
         "global_globs": [
           "topics/dev/sdd.md",
-          "topics/dev/sdd-tier.md",
-          "topics/dev/sdd-artifacts.md",
           "topics/dev/tdd.md"
         ],
         "template_globs": [
+          "project-template/template/AGENTS.md",
           "project-template/template/docs/conventions/development.md",
           "project-template/template/docs/spec/README.md"
         ],
         "contract": {
           "mode": "scoped_adaptation",
           "shared_invariants": [
-            "仕様ソース、受け入れ条件、テスト、変更箇所を追跡し、実装変更はテストで検証する。"
+            "変更する振る舞い・契約を期待結果に合う検証で確認し、再現可能な不具合には回帰確認を設ける。記録が必要な変更では仕様ソース・受け入れ条件・変更箇所・関連検証を追跡できるようにし、未検証を明示する。",
+            "仕様・計画の記録と検証の深さは変更の意味・影響・リスクに応じて選び、固定成果物・ID・Red-Green-Refactor順を全作業に一律要求しない。"
           ],
           "global_only": [
-            "Implementation Gate、Post-Change Evidence、AC/TEST ID、および YAGNI / KISS による仕様外実装抑止のエージェント実行プロトコルを扱う。",
-            "対応難易度 Tier の判定・通知、作業用成果物の配置、段階承認と引き継ぎを AI 実行規律として扱う。"
+            "エージェントは明示された作業範囲・許可・停止境界を守り、計画までの依頼を実装許可と扱わない。"
           ],
           "template_only": [
-            "minimal、standard、strict の導入プロファイルに応じた軽量運用を許容する。"
+            "profile別のSDD/TDD慣例と詳細checklistを初期例として提供する。仕様記録と検証の深さは変更に応じて選び、standard/strictの安定IDやRed-Green-Refactorも有用な場合の手法例とする。minimalでは軽量に運用でき、採用しない規約は項目ごと外せる。"
           ],
           "forbidden_transfer": [
             "グローバルの構造化ゲート全文を template の全プロファイルへ必須転記しない。"
           ]
         },
         "review": {
-          "decision": "intentional_difference",
-          "rationale": "global4ファイルとtemplate development/specを確認。仕様/AC/検証/変更追跡とテスト先行を維持。globalのTier・通知・成果物・各承認/スキップ・限定保留とtemplateの導入プロファイルの差を保ち、coverage invariantも維持。",
+          "decision": "no_change_needed",
+          "rationale": "AGENTSのレビュー要約とgit.md §6の報告案内のみを変更した。期待結果に沿う検証、再現可能な不具合の回帰、影響に応じた記録・確認とprofile別初期例は維持する。",
           "digests": {
-            "global": "8f280af3cb0aba05cc8f1e85e7069527e0cbc0925f02b9a8606b1c03249be1d5",
-            "template": "6d81b92e4cef20f132692ad0abb47f348577ad1c9602fddc5ae2fa4f3af35689"
+            "global": "d74ddac9354462d68f4cae514d16f488a9ecf8bef7607509698eca8079a589d1",
+            "template": "2b1ce50e91117e68ffea67e65d40b44c5ed2ec168a6f2a776b2f11f75f652246"
           }
         }
       },
@@ -369,58 +360,54 @@
           "project-template/template/docs/conventions/documentation.md",
           "project-template/template/docs/design/README.md",
           "project-template/template/docs/operation/README.md",
-          "project-template/template/docs/spec/README.md"
+          "project-template/template/docs/spec/README.md",
+          "project-template/template/docs/README.md",
+          "project-template/template/docs/scratch/README.md"
         ],
         "contract": {
           "mode": "scoped_adaptation",
           "shared_invariants": [
-            "永続化ドキュメント、意思決定記録、一時記録の3層と層間移送の意味を共有する。",
-            "Liveドキュメントは採用される現在状態だけを示し、実装ステータス、進捗、作業履歴を進行管理先または別層へ分離する。",
-            "完了条件と最終再確認を持つ明示的な変更単位は、単一 PR に限定せず同じ文書更新単位として扱える。"
+            "採用された現在状態を示す文書と、意思決定・進行履歴・一時記録の役割を混同せず、採用内容を正本へ反映する。",
+            "保存・commitは目的・許可・必要性に沿って選び、分類だけで明示保存や再開に必要な記録を除外しない。記録を作成しただけで一律に保存・commitを求めず、不要な記録の削除も一律に要求しない。"
           ],
-          "global_only": [
-            "エージェントが文書作成前とコミット前に行う分類手順を扱う。"
-          ],
+          "global_only": [],
           "template_only": [
-            "docs/spec、docs/design、docs/operation、docs/scratch などコピー先の具体的配置を定義する。"
+            "3層分類、Live文書の詳細、コピー先固有の文書分類・配置を定める。"
           ],
           "forbidden_transfer": [
             "template の具体的ディレクトリを全プロジェクト共通の global default として転記しない。"
           ]
         },
         "review": {
-          "decision": "intentional_difference",
-          "rationale": "両scopeの三層・双方向移送・Live内容境界・非Live履歴・コミット前分類を確認。globalのSDD tmp既定とtemplate固有のdocs/共有scratch配置は上位規約で調整する差として維持。",
+          "decision": "no_change_needed",
+          "rationale": "AGENTSのレビュー要約のみを変更し、採用内容の正本反映、現在状態/履歴/一時記録の分離、目的・許可・必要性に沿う保存選別、3層配置・参照境界は維持する。",
           "digests": {
-            "global": "8723a2c98ad30bc3c99e57dd8b5ec87f13ca693e3b98f21140a8cbd04619cece",
-            "template": "83728f2ffa83837cd2aa5fa39bc60a46a9463fd66ac3dfec03f0a34f78267737"
+            "global": "0f0c902af5f6deddd1f61d0cba0e83c1fd0db7a5841593a03af87515ac0e4344",
+            "template": "de69488a59407ae148f6de9ac3b84c07f3bccd4f36f3f102dcf8d8d8012f730d"
           }
         }
       },
       {
         "id": "review",
         "global_globs": [
-          "topics/dev/review.md",
-          "topics/dev/review-summary.md"
+          "topics/dev/review.md"
         ],
         "template_globs": [
+          "project-template/template/AGENTS.md",
           "project-template/template/docs/conventions/git.md",
           "project-template/template/docs/conventions/review.md"
         ],
         "contract": {
           "mode": "scoped_adaptation",
           "shared_invariants": [
-            "人向け重大度と、確認内容・未確認事項・次アクションを自足的に報告する原則を共有する。",
-            "指摘への対応可否を技術的根拠で判断し、形式的な同意で済ませない。",
-            "as-built は Liveドキュメントの不要情報を先に分離し、残った主張を状態に応じた証拠で判定する。",
-            "完了条件と最終再確認を持つ明示的な変更単位では、期間の長さだけで blocking にせず最終状態を評価する。"
+            "人向け結論は根拠に合う主張とし、対象範囲・未確認事項を示し、問題を実影響と明示した完了条件で評価する。",
+            "レビュー深度・観点・報告内容は、目的・実影響・明示された完了条件に応じて選ぶ。判断に必要な根拠・未確認・残件を人向けに伝え、固定層・固定欄を一律に要求しない。"
           ],
           "global_only": [
-            "Review Report v1、T-1〜T-4、委譲、軸別構造化記録を扱う。",
-            "共通観点の必要十分性（C-6）と指摘範囲の限定を扱う。"
+            "確認の委譲は範囲と判断を保てて確認効果が見込める場合に使う。固定severity表現・報告欄・恒久証跡を一律に要求しない。"
           ],
           "template_only": [
-            "独立レビュー、実測、配線追跡から成る多層レビューをコピー先の既定として持つ。"
+            "独立レビュー・実測・配線追跡の観点例、重大度尺度、人向けsummary例を初期値として提供し、適用範囲はprofile/プロジェクト判断に従う。"
           ],
           "forbidden_transfer": [
             "エージェント内部の構造化記録と委譲プロトコルを template の必須規約へ転記しない。"
@@ -428,10 +415,10 @@
         },
         "review": {
           "decision": "intentional_difference",
-          "rationale": "両scopeで人向け重大度・指摘受領・配置から真偽への順序・四状態の証拠・明示変更単位の条件を確認。globalのトリガー/委譲/構造化記録とtemplateの独立/実測/配線レビューは別責務として維持。",
+          "rationale": "globalの実影響・完了条件に応じた必要確認と、人向けに判断に必要な情報を伝える原則をAGENTS/review.md/git.md §6へ反映した。独立レビュー・実測・配線追跡と重大度尺度・summaryはtemplateの初期例として維持し、必要確認を省かず、未解決事項は実影響・完了条件で判断する。as-builtの証拠段階と中間状態の評価も維持した。",
           "digests": {
-            "global": "8fd9080f56d3639b90cab57660a9c6031706a4a18374b6fd9fab0f8cc2604de7",
-            "template": "705c18d80430e3dc1ea056b4ab4ae461b4f5edda0884172a6b0f1da4ad7a3966"
+            "global": "535e79970bcbc2f5b3e95916fcb9cecaa66760609d333a5a005c1b724e0419b4",
+            "template": "650762c03a4f9f79e53b8da91a8947a8e795253fe63e0842fbdcd29751389f23"
           }
         }
       },
@@ -460,10 +447,10 @@
         },
         "review": {
           "decision": "no_change_needed",
-          "rationale": "globalとtemplateの想定外時の状態変更停止・read-only追加調査・指示後再開を確認。入力ノイズ断片のエコー禁止も旧globalの意味を復元して維持。",
+          "rationale": "developmentの仕様・検証を比例化しても、想定外状態で状態変更を止め、原因と影響を絞るread-only調査へ留める保護は保持した。globalの広い安全規則をtemplateへ追加転記しない。",
           "digests": {
-            "global": "a53b603f081a4ce053048fc0ce4da9a38315ceda39be4927c48e33cb12fa131c",
-            "template": "20af25bc745f1f00f79588cdba1dffd45421f66ea7c0009dff93fb332bba2043"
+            "global": "4c8c203b5b4287eac29c1b4dcf785f35f9888956511b66212cd0898c78da8fe1",
+            "template": "293b6182b16d53e768a43e139babe4c85d1bbbf3cf706b982743ed1881a80863"
           }
         }
       },
@@ -475,7 +462,8 @@
         "template_globs": [
           "project-template/template/AGENTS.md",
           "project-template/template/docs/conventions/documentation.md",
-          "project-template/template/docs/conventions/security.md"
+          "project-template/template/docs/conventions/security.md",
+          "project-template/template/docs/conventions/git.md"
         ],
         "contract": {
           "mode": "semantic_parity",
@@ -495,10 +483,10 @@
         },
         "review": {
           "decision": "no_change_needed",
-          "rationale": "globalのAI生成/編集成果物全般とtemplateのコード/文書/ADR等の機密境界を照合。内部情報の混入禁止と相対パス/placeholder化を保持し具体配置を転記しない。",
+          "rationale": "AGENTSのレビュー要約とgit.md §6の案内のみが変わり、認証情報・秘密鍵・個人情報の混入禁止、例の抽象化、scratchの秘匿境界は維持する。",
           "digests": {
-            "global": "a53b603f081a4ce053048fc0ce4da9a38315ceda39be4927c48e33cb12fa131c",
-            "template": "4a38718c6785a1d82eff5ee1d4e627b1bb4dd7ca9cd7a77d53db5806a89ede3b"
+            "global": "4c8c203b5b4287eac29c1b4dcf785f35f9888956511b66212cd0898c78da8fe1",
+            "template": "2b5397c8242dd10684621f6f8323039b06964a1b8b60f513c7196ccc35bbe267"
           }
         }
       },
@@ -527,9 +515,9 @@
         },
         "review": {
           "decision": "synchronized",
-          "rationale": "期待環境と公式 read-only コマンドの実値を照合する原則を共有する。",
+          "rationale": "共通対象確認の文言がglobal本文とRunbookの双方に具体的にあり、契約・対応表とも整合する。追加のglobal実行ゲートとtemplate記入欄は適切なscope固有責務。",
           "digests": {
-            "global": "5d16a86d9247e2f363e6408a214fa2579f08bcaa91a060b0184ffdc982b61fd3",
+            "global": "8b4860b833cab7e7e02ff208f7b707a5eb0036726c3da5070181437b4e3538ed",
             "template": "6a79c1ce986fa998c723599cc1ecaaafbe757b28e73e27056337b401d7b78011"
           }
         }
@@ -546,13 +534,13 @@
         "contract": {
           "mode": "scoped_adaptation",
           "shared_invariants": [
-            "依存追加・更新の承認、公開後72時間の検疫、一次情報確認、緊急修正の例外承認を共有する。"
+            "依存追加・更新は適用される承認を得て行い、リリース公開時刻に基づく検疫を適用する。一次情報で公開時刻と出所を確認し、検疫中の重要な修正は承認済み例外とする。"
           ],
           "global_only": [
-            "複数エコシステムに共通するエージェント承認フローと実行禁止事項を扱う。"
+            "既定72時間（UTC）の検疫、複数エコシステムに共通するエージェント承認フロー、厳密pin、lock差分・出所確認、install/script保護を扱う。"
           ],
           "template_only": [
-            "調整可能な検疫プレースホルダ、ロック・ハッシュ方針、エコシステム別手順を持つ。"
+            "検疫期間は<quarantine-hours>としてプロジェクトで設定し、ecosystem別のpin/hash/script/取得手順を適用する。"
           ],
           "forbidden_transfer": [
             "エコシステム別コマンドを全環境共通の global 手順として転記しない。"
@@ -560,9 +548,9 @@
         },
         "review": {
           "decision": "intentional_difference",
-          "rationale": "72 時間の基準は共有し、template は調整可能なプレースホルダとエコシステム別手順を持つ。",
+          "rationale": "脅威緩和の考え方は共有するが、再利用templateは期間を構成可能にする。公開時刻の確認・出所・例外承認をsharedに置き、72時間UTCはglobal_onlyへ分けた契約が両本文と安定invariantに合う。ecosystem固有コマンドはtemplate側に残す。",
           "digests": {
-            "global": "c593c3d7c4501f2eba13ca2eceac375067cc385ac1fdc627a315fca03999d7ca",
+            "global": "fb05eb3a1d674f497080c233d34c882be39cb0f08ddbc4792d2124595960d350",
             "template": "ce226f0b390b68f5019f8195687f56664549b5e675ac6b65436cdb0c9e929238"
           }
         }
@@ -622,7 +610,9 @@
             "project-template/template/docs/conventions/documentation.md",
             "project-template/template/docs/design/README.md",
             "project-template/template/docs/operation/README.md",
-            "project-template/template/docs/spec/README.md"
+            "project-template/template/docs/spec/README.md",
+            "project-template/template/docs/README.md",
+            "project-template/template/docs/scratch/README.md"
           ]
         }
       },
@@ -632,12 +622,12 @@
         "type": "ordered_markers",
         "files": {
           "core.md": [
+            "最初のプロジェクト固有の調査・判断・操作の前",
             "CLAUDE.local.md",
-            "最初の実質的アクション前",
             "read-only"
           ],
           "topics/agent/local-project-instructions.md": [
-            "最初の実質的アクション前",
+            "最初のプロジェクト固有の調査・判断・操作の前",
             ".worktreeinclude",
             "primary worktree",
             "自動 discovery",
@@ -665,14 +655,16 @@
         "relationship_id": "review",
         "type": "ordered_markers",
         "files": {
-          "topics/dev/review-summary.md": [
-            "重要度は `緊急 / 要対応 / 要検討 / 情報`"
-          ],
           "project-template/template/docs/conventions/review.md": [
             "| Critical / 重大 | 緊急 |",
             "| High / 高 | 要対応 |",
             "| Medium / 中 | 要検討 |",
             "| Low / 低 | 情報 |"
+          ],
+          "topics/dev/review.md": [
+            "完了条件",
+            "実影響",
+            "未確認事項"
           ]
         }
       },
@@ -682,8 +674,8 @@
         "type": "ordered_markers",
         "files": {
           "topics/ops/security-deps.md": [
-            "公開から 72 時間",
-            "判定基準は 72 時間（UTC）"
+            "公開から72時間以上（UTC）",
+            "lockfileの更新差分"
           ],
           "project-template/template/docs/conventions/security.md": [
             "例: 72h / 3 日"
@@ -697,11 +689,10 @@
         "files": {
           "global": [
             "topics/dev/sdd.md",
-            "topics/dev/sdd-tier.md",
-            "topics/dev/sdd-artifacts.md",
             "topics/dev/tdd.md"
           ],
           "template": [
+            "project-template/template/AGENTS.md",
             "project-template/template/docs/conventions/development.md",
             "project-template/template/docs/spec/README.md"
           ]
@@ -715,16 +706,14 @@
       "file": "core.md",
       "patterns": [
         "git branch --show-current",
-        "main` / `master` または今回タスクと不一致"
+        "今回の許可・プロジェクト方針"
       ]
     },
     {
       "name": "グローバル: コミットメッセージ必須項目ルール",
-      "file": "core.md",
+      "file": "topics/git/workflow.md",
       "patterns": [
-        "`git commit` 実行前",
-        "topics/git/commit-messages.md",
-        "本文必須項目を満たす"
+        "topics/git/commit-messages.md"
       ]
     },
     {
@@ -736,42 +725,36 @@
       ]
     },
     {
-      "name": "トピック: AI 作成の明記ルール",
+      "name": "トピック: 外部投稿の許可と説明",
       "file": "topics/ops/pr-issue.md",
       "patterns": [
-        "AI 作成の明記（PR / Issue / コメント共通）",
-        "Generated with [Claude Code]",
-        "Generated with Codex",
-        "レビューコメント・一般コメントすべてを含む"
+        "許可",
+        "検証"
       ]
     },
     {
-      "name": "トピック: マージ後のリモートブランチ削除ルール",
+      "name": "トピック: ref削除の対象確認",
       "file": "topics/ops/pr-issue.md",
       "patterns": [
-        "マージ後のリモートブランチ削除",
-        "一連の作業として計画",
-        "残すべき理由がないことを read-only で確認",
-        "gh pr merge --delete-branch",
-        "保持要否を判断できない場合は削除せず",
-        "リモート ref が存在しないことを確認"
+        "削除",
+        "共有"
       ]
     },
     {
       "name": "トピック: ブランチ事前確認ルール",
       "file": "topics/git/workflow.md",
       "patterns": [
-        "今回タスクと無関係なトピックブランチ",
-        "作業ブランチを作成または切り替えてから着手"
+        "git branch --show-current",
+        "worktree"
       ]
     },
     {
-      "name": "トピック: マージ済みブランチ整理ルール",
+      "name": "トピック: 初回renameと共有refの保護",
       "file": "topics/git/branching.md",
       "patterns": [
-        "作業完了後のブランチ整理",
-        "git branch --merged main",
-        "git branch -d <branch>"
+        "初回rename",
+        "共有",
+        "削除"
       ]
     },
     {
@@ -786,9 +769,10 @@
       "name": "トピック: デプロイ差分確認ルール",
       "file": "topics/ops/deploy.md",
       "patterns": [
-        "公式の diff/plan",
-        "想定外差分がある場合、**デプロイは実行しない**",
-        "cdk diff"
+        "公式",
+        "取得不能",
+        "想定外",
+        "許可"
       ]
     },
     {
@@ -802,20 +786,13 @@
       "name": "グローバル: CLAUDE.local.md ローカル追加指示",
       "file": "core.md",
       "patterns": [
+        "最初のプロジェクト固有の調査・判断・操作の前",
         "CLAUDE.local.md",
         "非公開ローカル指示",
         "read-only",
-        "最初の実質的アクション前",
         "現在の worktree に無いだけで不在と判定しない",
         "topics/agent/local-project-instructions.md",
         "[verify-first]"
-      ]
-    },
-    {
-      "name": "Codex CLI 入口: ブランチ事前確認（安全ルール）",
-      "file": "entrypoints/codex-AGENTS.md",
-      "patterns": [
-        "git branch --show-current"
       ]
     },
     {
@@ -837,7 +814,7 @@
       "file": "entrypoints/codex-app-commit-instructions.md",
       "patterns": [
         "git branch --show-current",
-        "main` / `master` または今回タスクと不一致"
+        "許可範囲とプロジェクト方針"
       ]
     },
     {
@@ -845,7 +822,7 @@
       "file": "entrypoints/codex-app-pr-instructions.md",
       "patterns": [
         "git branch --show-current",
-        "main` / `master` または今回タスクと不一致"
+        "許可範囲とプロジェクト方針"
       ]
     },
     {
@@ -876,13 +853,12 @@
       ]
     },
     {
-      "name": "トピック: ルール適用範囲カテゴリ定義",
+      "name": "トピック: 指示権限と分類の区別",
       "file": "topics/agent/rule-scope.md",
       "patterns": [
-        "[invariant]",
-        "[default]",
-        "[verify-first]",
-        "ルール適用の解決順位"
+        "プラットフォームの制約",
+        "ユーザーの直接指示",
+        "指示の権限を変えない"
       ]
     },
     {
@@ -903,12 +879,12 @@
       ]
     },
     {
-      "name": "トピック: CLAUDE.local.md verify-first 分類",
+      "name": "トピック: 分類は許可の根拠にしない",
       "file": "topics/agent/rule-scope.md",
       "patterns": [
-        "CLAUDE.local.md",
-        "ローカル指示ファイル",
-        "[verify-first]"
+        "[verify-first]",
+        "新たな義務や許可を作らない",
+        "事実を確認"
       ]
     },
     {
@@ -934,7 +910,7 @@
         ".superpowers/",
         "docs/adr/",
         "tmp/<task_name>/",
-        "topics/dev/sdd-artifacts.md"
+        "topics/dev/doc-lifecycle.md"
       ]
     },
     {
@@ -946,55 +922,45 @@
       ]
     },
     {
-      "name": "SDD: 詳細規約の必読導線",
+      "name": "SDD: 目的・許可・検証の対応",
       "file": "topics/dev/sdd.md",
       "patterns": [
-        "topics/dev/sdd-tier.md",
-        "topics/dev/sdd-artifacts.md",
-        "ユーザー承認",
-        "Implementation Gate",
-        "Post-Change Evidence"
-      ]
-    },
-    {
-      "name": "SDD: Tier と限定保留",
-      "file": "topics/dev/sdd-tier.md",
-      "patterns": [
-        "対応難易度 Tier:",
-        "Touch Points",
-        "Contract Changes",
-        "Uncertainty",
-        "Dependencies",
-        "後方互換",
-        "未判定",
-        "最大値・平均",
-        "実行リスク・検証は別管理",
-        "初回調査後・仕様作成前",
-        "各成果物の承認依頼"
-      ]
-    },
-    {
-      "name": "SDD: 作業成果物と段階承認",
-      "file": "topics/dev/sdd-artifacts.md",
-      "patterns": [
-        "<active-checkout-root>/tmp/<task_name>/",
-        "requirements.md",
-        "design-spec.md",
-        "implementation-plan.md",
-        "tasks.md",
-        "明示的なスキップ指示がない限り必須",
-        "次のファイルを下書きも含め作成しない",
-        "一件終了するたび次へ進む前に",
-        "200",
-        "400"
+        "仕様ソースと目的",
+        "対象と非対象",
+        "許可された操作と停止境界",
+        "検証方法と結果",
+        "旧版だけで行った検証",
+        "topics/dev/doc-lifecycle.md"
       ]
     },
     {
       "name": "SDD: 常駐導線",
       "file": "core.md",
       "patterns": [
-        "対応難易度 Tier",
-        "topics/dev/sdd.md"
+        "topics/dev/sdd.md",
+        "期待結果と検証"
+      ]
+    },
+    {
+      "name": "コミット: 説明要件と既定書式",
+      "file": "topics/git/commit-messages.md",
+      "patterns": [
+        "既定",
+        "規約を優先",
+        "Conventional Commits",
+        "type(scope): 件名",
+        "日本語本文",
+        "Breaking: yes/no",
+        "Tests: pass/fail/skip",
+        "Co-authored-by:",
+        "破壊的変更がある場合",
+        "BREAKING CHANGE:",
+        "移行手順",
+        "検証が失敗または未実施の場合",
+        "理由",
+        "追跡先",
+        "Tests: fail/skip",
+        "topics/git/write-operations.md"
       ]
     }
   ],
@@ -1013,35 +979,38 @@
           "git branch --show-current"
         ],
         "topics/git/branching.md": [
-          "git fetch",
-          "git pull --ff-only",
-          "rebase"
+          "初回",
+          "共有",
+          "remote"
         ],
         "topics/git/write-operations.md": [
           "git add",
-          "承認"
+          "許可"
         ],
         "topics/git/commit-messages.md": [
-          "Conventional Commits",
-          "Breaking:",
-          "Tests:",
-          "Co-authored-by:",
-          "<<'"
+          "目的",
+          "影響",
+          "検証",
+          "既定"
         ]
       },
       "required_keywords": [
         "git branch --show-current",
-        "fetch",
-        "pull --ff-only",
         "git add",
-        "Conventional Commits",
-        "Breaking:",
-        "Tests:",
-        "Co-authored-by:",
-        "<<'",
+        "許可",
+        "目的",
+        "影響",
+        "検証",
+        "未検証",
+        "shell",
+        "file/stdin",
         "doc-lifecycle.md",
-        "3 層分類",
-        "git restore --staged"
+        "タスク外差分",
+        "明示保存",
+        "初回",
+        "共有",
+        "topics/git/commit-messages.md",
+        "優先"
       ]
     },
     {
@@ -1053,17 +1022,8 @@
       ],
       "source_markers": {
         "topics/ops/pr-issue.md": [
-          "1つの目的",
-          "概要",
-          "背景",
-          "仕様",
-          "変更点",
-          "影響範囲",
-          "破壊的変更",
-          "動作確認",
-          "残すべき理由",
-          "リモート ref",
-          "Generated with Codex"
+          "許可",
+          "検証"
         ],
         "topics/git/workflow.md": [
           "git branch --show-current"
@@ -1071,19 +1031,17 @@
       },
       "required_keywords": [
         "git branch --show-current",
-        "1つの目的",
-        "Conventional Commits",
-        "概要",
-        "背景",
-        "仕様",
-        "変更点",
-        "影響範囲",
-        "破壊的変更",
-        "動作確認",
-        "残すべき理由",
-        "リモート ref",
+        "許可",
+        "目的",
+        "影響",
+        "検証",
+        "未検証",
+        "移行",
+        "復旧",
+        "共有",
+        "削除",
         "--body-file",
-        "Generated with Codex"
+        "PR本文"
       ]
     }
   ],
@@ -1381,8 +1339,6 @@
         "core.md",
         "entrypoints/codex-AGENTS.md",
         "topics/dev/sdd.md",
-        "topics/dev/sdd-tier.md",
-        "topics/dev/sdd-artifacts.md",
         "topics/dev/tdd.md",
         "topics/dev/review.md"
       ],
@@ -1399,11 +1355,8 @@
         "core.md",
         "entrypoints/codex-AGENTS.md",
         "topics/dev/sdd.md",
-        "topics/dev/sdd-tier.md",
-        "topics/dev/sdd-artifacts.md",
         "topics/dev/tdd.md",
         "topics/dev/review.md",
-        "topics/dev/review-summary.md",
         "topics/dev/doc-lifecycle.md"
       ],
       "soft": {

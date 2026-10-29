@@ -22,7 +22,13 @@
 - `scripts/check-all.sh` の forbidden_patterns チェックと `.githooks/pre-commit` が検出を支援する。
 
 ## マージポリシー（ローカル例外）
+- このリポジトリでは編集前にbranchを確認し、main/masterまたはタスク不一致なら作業branchへ切り替える。専用worktreeの対象を確認し、primaryへ差分を誤適用しない。
 - このリポジトリでは main への直接マージは `--no-ff` に限り許可する（単独メンテナーのため PR レビューは不要）。fast-forward マージは禁止する。
+
+## このリポジトリのコミット表記
+
+このリポジトリでは `topics/git/commit-messages.md` の既定書式を採用する。
+Codexの共同作成表記は `Co-authored-by: Codex <codex@openai.com>`。
 
 ## 編集時の基本フロー
 1. `README.md` で全体構成を確認する。
@@ -47,14 +53,13 @@
 `project-template/docs/rule-overlap-map.md` を人向けの関係説明とする。登録されたグローバル側または
 template 側の規約を変更するときは、必ず次を同じ変更内で行う。
 
-1. relationship の `contract` と、反対側にある全ファイル、対応表の該当行を確認する。
-2. `shared_invariants` / `global_only` / `template_only` / `forbidden_transfer` に照らし、
-   反対側も変更するか、変更不要か、差分を意図的に維持するかを判断する。
-3. `review.decision` を次のいずれかにし、`rationale` と両 scope の最新 `digests` を記録する。
-   - `synchronized`: 共有する意味を両側へ反映した。
-   - `no_change_needed`: 反対側を確認したが、適用範囲の違いにより変更は不要だった。
-   - `intentional_difference`: 適用範囲に合わせて差分を意図的に維持または追加した。
-4. 対応関係自体を追加・削除・変更した場合は、`rule-overlap-map.md` の同じ ID の行も更新する。
+1. 変更差分と比較基準を既存の Git 履歴・作業記録から確認し、変更された意味に関係する relationship、その contract、反対側の登録ファイル、対応表を調べる。追加・移動・削除・責務変更を含む差分では、登録対象の追加・変更・削除が必要かも判断する。未登録の関連対象は差分や隣接する索引から見つかった範囲で確認し、全 relationship や全 template の総点検は要求しない。
+2. shared_invariants / global_only / template_only / forbidden_transfer に照らし、反対側を編集する必要があるかを判断する。編集は一律必須ではない。
+3. review.decision を次のいずれかにし、判断理由と両 scope の最新 digests を記録する。理由には変更差分の意味、反対側を編集したか、変更不要または意図的差分とした根拠を含め、比較基準と対象差分を既存の Git 履歴・作業記録から辿れるようにする。新しい必須記録欄や台帳は設けない。
+   - synchronized: 共有する意味を両側へ反映した。
+   - no_change_needed: 反対側を確認したが、適用範囲の違いにより変更は不要だった。
+   - intentional_difference: 適用範囲に合わせて差分を意図的に維持または追加した。
+4. relationship の対象を追加・変更・削除した場合は、policy/checks.json の glob と必要な relationship_file_coverage / 回帰テストを整え、rule-overlap-map.md の同じ ID の行も更新する。
 
 digest は relationship に登録したファイルの相対パスと内容を対象とする。未レビュー変更時の
 `scripts/check-project-template.py` のエラーに現在値を表示するため、その値を記録する。
@@ -79,6 +84,21 @@ relationship から監視対象ファイルが脱落すること自体を防ぐ�
 `relationship_file_coverage` を使う。`files.global` / `files.template` に必須のリポジトリ相対パスを列挙し、
 relationship の展開結果が全パスを含むことを検証する。共有規約の新規登録時は、意味の安定性が
 ファイル対応の維持に依存するか確認し、依存する場合は同じ変更で coverage invariant と回帰テストを追加する。
+
+### 承認済みglobal単独変更の限定保留
+
+人間がtemplateの調査・設計・変更を対象外とした変更では、その意味比較を保留する。
+既存の`review.decision`・paired digestsを未確認で更新せず、通常の意味レビュー成功とも扱わない。
+`scripts/check-all.sh --defer-global-review <manifest.json>`で、明示登録した変更だけのglobal検査を実施できる。
+広いpending許容flagとの併用は認めない。
+
+manifestには着手`base_revision`、変更単位`unit`、global側確認`global_checks`、後日未確認の
+`unreviewed_template_comparison`、対象`relationships`の`id`と現在`global_digest`、着手版から
+変更した配布物の完全な`global_files`一覧と各内容hash（削除はnull）を記録する。指定外の変更・digest変化・別relationshipの
+pending・template側drift・無変更指定・不正指定は失敗する。通常の独立検査と保護検査は免除しない。
+採用差分ごとにglobalの確認根拠とmanifestを更新し、結果には意味比較保留を明示する。
+後日の通常意味レビューで両scopeを確認して保留を解消するまで、恒久免除として流用しない。
+通常意味レビューで保留を解消し、通常snapshotとフラグなしの`check-all`が成功した後は、当該変更専用のmanifestを退役させ、以降は通常snapshotと`check-all`を使う。
 
 ## project-template コンポーネント
 
@@ -129,7 +149,6 @@ relationship の展開結果が全パスを含むことを検証する。共有�
   - 日本語応答
   - ブランチ確認
   - 依存追加禁止
-  - AWS CLI 形式
 
 ## Git hooks のセットアップ
 - リポジトリクローン後に以下を実行する:

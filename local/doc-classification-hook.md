@@ -1,10 +1,10 @@
-# Doc Classification Pre-Commit Hook（ai-instructions 固有）
+# Document Selection Pre-Commit Hook（ai-instructions 固有）
 
-`topics/dev/doc-lifecycle.md` §4 のコミット前チェックリスト適用を Claude Code 環境で機械的に起動させるための運用ドキュメント。
+`topics/dev/doc-lifecycle.md` の許可範囲・commit対象選別の確認を Claude Code 環境で機械的に起動させるための運用ドキュメント。
 
 ## 背景
 
-AI コーディングエージェントは自律開発時、ドキュメント作成・コミットのタイミングで `topics/dev/doc-lifecycle.md` を読みに行かないことが多い。グローバルルールには起動契機（Always-on rules `[invariant]`）が常駐し、Codex App には貼り付け型 entrypoint で同期されているが、Claude Code では PreToolUse hook で機械的にも起動させる四重化を行う。
+AI コーディングエージェントは自律開発時、ドキュメント作成・コミットのタイミングで `topics/dev/doc-lifecycle.md` を読みに行かないことが多い。coreには記録・commit選別への導線があり、Codex App には貼り付け型 entrypoint で同期されているが、Claude Code では PreToolUse hook で機械的にも起動させる四重化を行う。
 
 Codex CLI / Cursor / Cline 等 hook 非対応のエージェントは `core.md` / `entrypoints/` 経由でカバーされる。
 
@@ -12,8 +12,8 @@ Codex CLI / Cursor / Cline 等 hook 非対応のエージェントは `core.md` 
 
 | 要素 | 配置 | 役割 |
 |---|---|---|
-| canonical | `topics/dev/doc-lifecycle.md` §4 | コミット前チェックリスト本体 |
-| 常駐起動 | `core.md` Always-on rules `[invariant]` | エージェント中立な起動契機 |
+| canonical | `topics/dev/doc-lifecycle.md` | 記録・commit選別の原則 |
+| 常駐起動 | `core.md` 記録・commit選別の導線 | エージェント中立な起動契機 |
 | Codex App 同期 | `entrypoints/codex-app-commit-instructions.md` 基本方針 + `policy/checks.json` required_keywords | 貼り付け型エージェント向け同期 + 検出 |
 | 機械的起動 | `scripts/hooks/doc-classify-precommit.sh` + `~/.claude/settings.json` | Claude Code 専用の条件付きブロック |
 
@@ -34,7 +34,7 @@ Codex CLI / Cursor / Cline 等 hook 非対応のエージェントは `core.md` 
 
 ### ack marker による再実行
 
-コマンドの **先頭行** に `DOC_CLASS_ACK=<value>` を前置すると hook は透過する。先頭行の exact prefix のみが対象であり、commit message / heredoc 本文 / echo 等への文字列混入では透過しない。AI / 人は doc-lifecycle.md §4 の判定を済ませた後、以下のように再実行できる:
+コマンドの **先頭行** に `DOC_CLASS_ACK=<value>` を前置すると hook は透過する。先頭行の exact prefix のみが対象であり、commit message / heredoc 本文 / echo 等への文字列混入では透過しない。AI / 人は doc-lifecycle.md の対象選別を済ませた後、以下のように再実行できる。markerは確認済みの記録であり、追加の人間承認ではない。明示された保存・commit対象を分類だけで除外しない:
 
 ```
 DOC_CLASS_ACK=1 git commit -F - <<'END'
@@ -124,7 +124,7 @@ jq --arg hook_path "$AI_INSTRUCTIONS_PATH/scripts/hooks/doc-classify-precommit.s
 
 ## 関連
 
-- `topics/dev/doc-lifecycle.md` §4 — canonical
+- `topics/dev/doc-lifecycle.md` — canonical
 - `core.md` Always-on rules — 起動契機（ツール中立）
 - `entrypoints/codex-app-commit-instructions.md` — Codex App 向け同期
 - `policy/checks.json` `codex_app_sync` — 同期検査

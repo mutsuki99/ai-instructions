@@ -14,6 +14,18 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 CHECKER = ROOT / "scripts" / "check-project-template.py"
+DOC_LIFECYCLE_REQUIRED_FILES = {
+    "global": ["topics/dev/doc-lifecycle.md"],
+    "template": [
+        "project-template/template/AGENTS.md",
+        "project-template/template/docs/README.md",
+        "project-template/template/docs/conventions/documentation.md",
+        "project-template/template/docs/design/README.md",
+        "project-template/template/docs/operation/README.md",
+        "project-template/template/docs/scratch/README.md",
+        "project-template/template/docs/spec/README.md",
+    ],
+}
 
 
 def scope_digest(root: Path, patterns: list[str]) -> str:
@@ -193,6 +205,59 @@ def run_checker(
         env=env,
         check=False,
     )
+
+
+def init_git_baseline(root: Path) -> str:
+    subprocess.run(["git", "init", "-q"], cwd=root, check=True)
+    subprocess.run(["git", "config", "user.name", "Fixture"], cwd=root, check=True)
+    subprocess.run(
+        ["git", "config", "user.email", "fixture@example.invalid"],
+        cwd=root,
+        check=True,
+    )
+    subprocess.run(["git", "add", "."], cwd=root, check=True)
+    subprocess.run(["git", "commit", "-qm", "fixture baseline"], cwd=root, check=True)
+    return subprocess.run(
+        ["git", "rev-parse", "HEAD"],
+        cwd=root,
+        check=True,
+        capture_output=True,
+        text=True,
+    ).stdout.strip()
+
+
+def write_defer_manifest(root: Path, base_revision: str) -> Path:
+    config = json.loads((root / "policy" / "checks.json").read_text(encoding="utf-8"))
+    relationship = config["cross_scope_checks"]["relationships"][0]
+    files = ["core.md"]
+    manifest = {
+        "base_revision": base_revision,
+        "unit": "fixture change unit",
+        "global_checks": "Global checker and security checks were reviewed.",
+        "unreviewed_template_comparison": "Template semantic comparison remains pending.",
+        "relationships": [
+            {
+                "id": relationship["id"],
+                "global_digest": scope_digest(root, relationship["global_globs"]),
+            }
+        ],
+        "global_files": {
+            path: hashlib.sha256((root / path).read_bytes()).hexdigest()
+            for path in files
+        },
+    }
+    path = root / "defer-manifest.json"
+    path.write_text(json.dumps(manifest), encoding="utf-8")
+    return path
+
+
+def prepare_deferred_fixture(root: Path) -> tuple[Path, bytes]:
+    write_fixture(root)
+    original_policy = (root / "policy" / "checks.json").read_bytes()
+    base_revision = init_git_baseline(root)
+    core = root / "core.md"
+    core.write_text(core.read_text(encoding="utf-8") + "\nGlobal implementation change.\n")
+    return write_defer_manifest(root, base_revision), original_policy
 
 
 def assert_result(
@@ -564,7 +629,7 @@ def test_unknown_stable_invariant_relationship() -> None:
 
 
 def test_sdd_protocol_coverage_survives_review_update() -> None:
-    """SDD 詳細が監視から脱落した場合、digest 更新でも免除されない。"""
+    """SDD/TDDのcoverage脱落は、digestを更新しても検出される。"""
     production = json.loads((ROOT / "policy" / "checks.json").read_text())
     relations = production["cross_scope_checks"]["relationships"]
     invariants = production["cross_scope_checks"]["stable_invariants"]
@@ -572,7 +637,13 @@ def test_sdd_protocol_coverage_survives_review_update() -> None:
     coverage = next(
         item for item in invariants if item["id"] == "sdd-protocol-coverage"
     )
-    for omitted in (None, "topics/dev/sdd-tier.md", "topics/dev/sdd-artifacts.md"):
+    omissions = [None]
+    omissions.extend(
+        (scope, filename)
+        for scope in ("global", "template")
+        for filename in coverage["files"][scope]
+    )
+    for omission in omissions:
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             write_fixture(root)
@@ -584,8 +655,9 @@ def test_sdd_protocol_coverage_survives_review_update() -> None:
                     target = root / filename
                     target.parent.mkdir(parents=True, exist_ok=True)
                     target.write_text("# SDD fixture\n")
-            if omitted:
-                relation["global_globs"].remove(omitted)
+            if omission:
+                scope, filename = omission
+                relation[f"{scope}_globs"].remove(filename)
             relation["review"]["digests"] = {
                 scope: scope_digest(root, relation[f"{scope}_globs"])
                 for scope in ("global", "template")
@@ -597,10 +669,68 @@ def test_sdd_protocol_coverage_survives_review_update() -> None:
             overlap.write_text(overlap.read_text() + "| `sdd-tdd` | SDD |\n")
             assert_result(
                 run_checker(root),
-                succeeds=omitted is None,
-                contains="relationship coverage が不足" if omitted else "[OK]",
+                succeeds=omission is None,
+                contains="relationship coverage が不足" if omission else "[OK]",
             )
 
+
+def test_doc_lifecycle_coverage_survives_review_update() -> None:
+    """文書記録の対応ファイル脱落は、digest更新後も検出する。"""
+    production = json.loads((ROOT / "policy" / "checks.json").read_text())
+    cross_scope = production["cross_scope_checks"]
+    source = next(
+        (item for item in cross_scope["relationships"] if item["id"] == "doc-lifecycle"),
+        None,
+    )
+    coverage = next(
+        (item for item in cross_scope["stable_invariants"] if item["id"] == "doc-lifecycle-file-coverage"),
+        None,
+    )
+    assert source is not None, "doc-lifecycle relationship must remain registered"
+    assert coverage is not None, "doc-lifecycle coverage must remain registered"
+    for scope, files in DOC_LIFECYCLE_REQUIRED_FILES.items():
+        assert set(files) <= set(source[f"{scope}_globs"]), f"doc-lifecycle {scope} globs lost a required path"
+        assert set(files) <= set(coverage["files"][scope]), f"doc-lifecycle {scope} coverage lost a required path"
+
+    omissions = [None]
+    omissions.extend(
+        (scope, filename)
+        for scope, files in DOC_LIFECYCLE_REQUIRED_FILES.items()
+        for filename in files
+    )
+    for omission in omissions:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            write_fixture(root)
+            for files in DOC_LIFECYCLE_REQUIRED_FILES.values():
+                for filename in files:
+                    target = root / filename
+                    target.parent.mkdir(parents=True, exist_ok=True)
+                    target.write_text("# doc lifecycle fixture\n", encoding="utf-8")
+
+            config_path = root / "policy" / "checks.json"
+            config = json.loads(config_path.read_text(encoding="utf-8"))
+            relation = json.loads(json.dumps(source))
+            if omission:
+                scope, filename = omission
+                relation[f"{scope}_globs"].remove(filename)
+            relation["review"]["digests"] = {
+                scope: scope_digest(root, relation[f"{scope}_globs"])
+                for scope in ("global", "template")
+            }
+            config["cross_scope_checks"]["relationships"].append(relation)
+            config["cross_scope_checks"]["stable_invariants"].append(coverage)
+            config_path.write_text(json.dumps(config, ensure_ascii=False), encoding="utf-8")
+            overlap = root / "project-template" / "docs" / "rule-overlap-map.md"
+            overlap.write_text(
+                overlap.read_text(encoding="utf-8") + "| `doc-lifecycle` | 文書記録 |\n",
+                encoding="utf-8",
+            )
+            assert_result(
+                run_checker(root),
+                succeeds=omission is None,
+                contains="relationship coverage が不足" if omission else "[OK]",
+            )
 
 def test_json_snapshot() -> None:
     with tempfile.TemporaryDirectory() as tmp:
@@ -645,6 +775,212 @@ def test_allow_review_pending() -> None:
         assert len(payload["review_pending"]) == 1
 
 
+def test_defer_global_review_success() -> None:
+    with tempfile.TemporaryDirectory() as tmp:
+        root = Path(tmp)
+        manifest, original_policy = prepare_deferred_fixture(root)
+        result = run_checker(root, "--json", "--defer-global-review", str(manifest.relative_to(root)))
+        assert result.returncode == 0, result.stdout + result.stderr
+        payload = json.loads(result.stdout)
+        assert payload["status"] == "deferred_global_review"
+        assert len(payload["review_pending"]) == 1
+        assert payload["deferred_global_review"]["unit"] == "fixture change unit"
+        assert payload["deferred_global_review"]["global_files"] == {
+            "core.md": hashlib.sha256((root / "core.md").read_bytes()).hexdigest()
+        }
+        assert (root / "policy" / "checks.json").read_bytes() == original_policy
+
+        extra = root / "topics" / "agent" / "unregistered.md"
+        extra.parent.mkdir(parents=True)
+        extra.write_text("explicitly recorded global check target\n", encoding="utf-8")
+        manifest_data = json.loads(manifest.read_text())
+        manifest_data["global_files"]["topics/agent/unregistered.md"] = hashlib.sha256(
+            extra.read_bytes()
+        ).hexdigest()
+        manifest.write_text(json.dumps(manifest_data), encoding="utf-8")
+        explicit_extra = run_checker(root, "--defer-global-review", manifest.name)
+        assert explicit_extra.returncode == 0, explicit_extra.stdout + explicit_extra.stderr
+
+
+def test_defer_global_review_records_both_sides_of_staged_rename() -> None:
+    for omitted_path in (None, "topics/agent/old.md", "topics/agent/new.md"):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            write_fixture(root)
+            old_path = root / "topics" / "agent" / "old.md"
+            old_path.parent.mkdir(parents=True)
+            old_path.write_text("rename fixture\n", encoding="utf-8")
+            base_revision = init_git_baseline(root)
+            subprocess.run(
+                ["git", "mv", "topics/agent/old.md", "topics/agent/new.md"],
+                cwd=root,
+                check=True,
+            )
+            core = root / "core.md"
+            core.write_text(core.read_text(encoding="utf-8") + "global change\n")
+            manifest_path = write_defer_manifest(root, base_revision)
+            manifest = json.loads(manifest_path.read_text())
+            manifest["global_files"]["topics/agent/old.md"] = None
+            manifest["global_files"]["topics/agent/new.md"] = hashlib.sha256(
+                (root / "topics" / "agent" / "new.md").read_bytes()
+            ).hexdigest()
+            if omitted_path:
+                del manifest["global_files"][omitted_path]
+            manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
+            result = run_checker(
+                root,
+                "--json",
+                "--defer-global-review",
+                manifest_path.name,
+            )
+            if omitted_path:
+                assert result.returncode == 1, result.stdout + result.stderr
+                assert "global変更path/contentと一致しません" in (result.stdout + result.stderr)
+                continue
+            assert result.returncode == 0, result.stdout + result.stderr
+            payload = json.loads(result.stdout)
+            recorded = payload["deferred_global_review"]["global_files"]
+            assert recorded["topics/agent/old.md"] is None
+            assert recorded["topics/agent/new.md"] == hashlib.sha256(
+                (root / "topics" / "agent" / "new.md").read_bytes()
+            ).hexdigest()
+
+
+def test_defer_global_review_rejects_other_relationship_and_bad_manifest() -> None:
+    for mutate in (
+        lambda manifest: manifest["relationships"].__setitem__(0, {"id": "unknown", "global_digest": "0" * 64}),
+        lambda manifest: manifest["relationships"].__setitem__(0, {"id": "quality-priority"}),
+    ):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            manifest_path, _ = prepare_deferred_fixture(root)
+            manifest = json.loads(manifest_path.read_text())
+            mutate(manifest)
+            manifest_path.write_text(json.dumps(manifest))
+            result = run_checker(root, "--defer-global-review", manifest_path.name)
+            assert result.returncode == 1, result.stdout + result.stderr
+            assert "manifest" in (result.stdout + result.stderr)
+
+    with tempfile.TemporaryDirectory() as tmp, tempfile.TemporaryDirectory() as outside:
+        root = Path(tmp)
+        manifest_path, _ = prepare_deferred_fixture(root)
+        external_manifest = Path(outside) / "manifest.json"
+        external_manifest.write_bytes(manifest_path.read_bytes())
+        manifest_path.unlink()
+        manifest_path.symlink_to(external_manifest)
+        result = run_checker(root, "--defer-global-review", manifest_path.name)
+        assert result.returncode == 1, result.stdout + result.stderr
+        assert "リポジトリ内に存在しません" in (result.stdout + result.stderr)
+
+    with tempfile.TemporaryDirectory() as tmp, tempfile.TemporaryDirectory() as outside:
+        root = Path(tmp)
+        manifest_path, _ = prepare_deferred_fixture(root)
+        external_file = Path(outside) / "rule.md"
+        external_file.write_text("external\n", encoding="utf-8")
+        escaped_global = root / "topics" / "agent" / "escaped.md"
+        escaped_global.parent.mkdir(parents=True)
+        escaped_global.symlink_to(external_file)
+        result = run_checker(root, "--defer-global-review", manifest_path.name)
+        assert result.returncode == 1, result.stdout + result.stderr
+        assert "global変更pathがリポジトリ外を指しています" in (result.stdout + result.stderr)
+
+
+def test_defer_global_review_rejects_template_and_unregistered_global_changes() -> None:
+    with tempfile.TemporaryDirectory() as tmp:
+        root = Path(tmp)
+        manifest_path, _ = prepare_deferred_fixture(root)
+        template_file = root / "project-template" / "template" / "docs" / "development.md"
+        template_file.write_text(
+            template_file.read_text(encoding="utf-8") + "\ntemplate changed\n",
+            encoding="utf-8",
+        )
+        result = run_checker(root, "--defer-global-review", manifest_path.name)
+        assert result.returncode == 1, result.stdout + result.stderr
+        assert "template scopeにも未レビュー変更" in (result.stdout + result.stderr)
+
+    with tempfile.TemporaryDirectory() as tmp:
+        root = Path(tmp)
+        manifest_path, _ = prepare_deferred_fixture(root)
+        extra = root / "topics" / "agent" / "unregistered.md"
+        extra.parent.mkdir(parents=True)
+        extra.write_text("unregistered global path\n", encoding="utf-8")
+        result = run_checker(root, "--defer-global-review", manifest_path.name)
+        assert result.returncode == 1, result.stdout + result.stderr
+        assert "global変更path/contentと一致しません" in (result.stdout + result.stderr)
+
+
+def test_defer_global_review_rejects_no_change_and_digest_mismatch() -> None:
+    with tempfile.TemporaryDirectory() as tmp:
+        root = Path(tmp)
+        write_fixture(root)
+        base_revision = init_git_baseline(root)
+        manifest_path = write_defer_manifest(root, base_revision)
+        manifest = json.loads(manifest_path.read_text())
+        manifest["global_files"] = {}
+        manifest_path.write_text(json.dumps(manifest))
+        result = run_checker(root, "--defer-global-review", manifest_path.name)
+        assert result.returncode == 1, result.stdout + result.stderr
+        assert "global_files は無変更指定を避けるため空にできません" in (result.stdout + result.stderr)
+
+    with tempfile.TemporaryDirectory() as tmp:
+        root = Path(tmp)
+        manifest_path, _ = prepare_deferred_fixture(root)
+        manifest = json.loads(manifest_path.read_text())
+        manifest["relationships"][0]["global_digest"] = "0" * 64
+        manifest_path.write_text(json.dumps(manifest))
+        result = run_checker(root, "--defer-global-review", manifest_path.name)
+        assert result.returncode == 1, result.stdout + result.stderr
+        assert "global_digest が現在値と一致しません" in (result.stdout + result.stderr)
+
+    with tempfile.TemporaryDirectory() as tmp:
+        root = Path(tmp)
+        manifest_path, _ = prepare_deferred_fixture(root)
+        core = root / "core.md"
+        core.write_text(core.read_text(encoding="utf-8") + "changed after manifest\n")
+        result = run_checker(root, "--defer-global-review", manifest_path.name)
+        assert result.returncode == 1, result.stdout + result.stderr
+        assert "global変更path/contentと一致しません" in (result.stdout + result.stderr)
+
+
+def test_defer_global_review_requires_targeted_mode() -> None:
+    with tempfile.TemporaryDirectory() as tmp:
+        root = Path(tmp)
+        manifest_path, _ = prepare_deferred_fixture(root)
+        result = run_checker(root)
+        assert result.returncode == 1, result.stdout + result.stderr
+        combined = run_checker(
+            root,
+            "--allow-review-pending",
+            "--defer-global-review",
+            manifest_path.name,
+        )
+        assert combined.returncode == 2, combined.stdout + combined.stderr
+        duplicate = run_checker(
+            root,
+            "--defer-global-review",
+            manifest_path.name,
+            "--defer-global-review",
+            manifest_path.name,
+        )
+        assert duplicate.returncode == 2, duplicate.stdout + duplicate.stderr
+
+    check_all = (ROOT / "scripts" / "check-all.sh").read_text(encoding="utf-8")
+    assert 'check-project-template.py" --defer-global-review "$DEFER_GLOBAL_REVIEW_MANIFEST"' in check_all
+    assert "cannot be combined" in check_all
+    rejected = subprocess.run(
+        [
+            str(ROOT / "scripts" / "check-all.sh"),
+            "--allow-cross-scope-review-pending",
+            "--defer-global-review",
+            "manifest.json",
+        ],
+        text=True,
+        capture_output=True,
+        check=False,
+    )
+    assert rejected.returncode == 2, rejected.stdout + rejected.stderr
+
+
 def main() -> int:
     tests = [
         test_valid_fixture,
@@ -672,9 +1008,16 @@ def main() -> int:
         test_relationship_file_coverage,
         test_relationship_file_coverage_drift,
         test_sdd_protocol_coverage_survives_review_update,
+        test_doc_lifecycle_coverage_survives_review_update,
         test_unknown_stable_invariant_relationship,
         test_json_snapshot,
         test_allow_review_pending,
+        test_defer_global_review_success,
+        test_defer_global_review_records_both_sides_of_staged_rename,
+        test_defer_global_review_rejects_other_relationship_and_bad_manifest,
+        test_defer_global_review_rejects_template_and_unregistered_global_changes,
+        test_defer_global_review_rejects_no_change_and_digest_mismatch,
+        test_defer_global_review_requires_targeted_mode,
     ]
     for test in tests:
         test()

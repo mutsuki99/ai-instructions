@@ -33,7 +33,7 @@
 - 増減したファイルが意図した責務分割に一致しているか。
 - `README.md` と `core.md` の index 同期が完了しているか。
 - Codex App 向け短縮指示の同期が必要な変更かどうか。
-- グローバル配布物（`core.md` / `topics/**/*.md` / `entrypoints/*.md`）にプロジェクト固有事実が混入していないか（`local/scope-contamination-review.md` の D-7 チェックを実施）。
+- グローバル配布物（`core.md` / `topics/**/*.md` / `entrypoints/*.md`）にプロジェクト固有事実が混入していないか（`local/scope-contamination-review.md` のチェックを実施）。
 - `reviewing-global-rules` の cross-scope 軸で、登録済み relationship の共有意味、
   scope 固有詳細、転記禁止事項、未登録重複を確認したか。
 - project-template は global footprint に含めず、意味境界のレビューだけを別に実施したか。
@@ -44,11 +44,11 @@
 
 - セット定義（`files`）の変更は本ファイルでの意図記録と `policy/checks.json` の同時編集を必須とする。
 - **Bootstrap 最大セット**: 最大の tool entrypoint と `core.md`。常駐量を表す。
-- **標準実装セット**: Bootstrap + SDD（入口・Tier・成果物）+ TDD + review。通常のコード変更で同時参照する範囲。
-- **コード・文書変更セット**: 標準実装 + doc lifecycle + review summary。
+- **標準実装セット**: Bootstrap + SDD + TDD + review。通常のコード変更で同時参照する範囲。
+- **コード・文書変更セット**: 標準実装 + doc-lifecycle。
 - dependency / deploy / context resync / structured report は発火時だけ読む補助topicとし、個別上限とtopics合算で監視する。
-- SDD 詳細二topicを標準実装とコード・文書変更の両セットへ含める。入口の必読導線があるため、同時参照量の監視から除外しない。
-- セット変更時は `docs/adr/2026-07-20-global-rules-refactoring-design.md` の読み込みクラスと同期する。
+- SDDとTDDの現行実体を標準実装とコード・文書変更の両セットへ含める。削除済みのTier・成果物文書は含めず、監視する結果を入口で確認する。
+- セット変更時は現行の必読導線と同時参照の意図を同期する。旧読み込みクラスは `docs/adr/2026-07-20-global-rules-refactoring-design.md` の歴史的判断として保持する。
 
 ## `policy/global-footprint-baseline.json` の `model` フィールド運用
 

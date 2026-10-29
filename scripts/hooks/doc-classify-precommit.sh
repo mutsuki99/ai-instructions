@@ -59,9 +59,9 @@ if ! printf '%s\n' "$files" | grep -Eq '\.(md|rst)([[:space:]]|$)'; then
 fi
 
 # .md / .rst を含む。permissionDecision: deny で reason を返す
-reason='検知: このコマンドは .md / .rst ファイルを対象に含みます。実行前に `~/.ai-instructions/topics/dev/doc-lifecycle.md` §4 のチェックリストを適用し、3 層分類（永続化／意思決定／一時記録）を判定してください。
-- 一時記録: `git restore --staged <file>` で除外してから再実行。
-- 永続化／意思決定／判定済み: `DOC_CLASS_ACK=1` を前置して再実行（例: `DOC_CLASS_ACK=1 git commit -F - <<'\''END'\'' ... END`）。'
+reason='検知: このコマンドは .md / .rst ファイルを対象に含みます。現在checkoutの `topics/dev/doc-lifecycle.md` に従い、許可範囲・今回の対象・公開先への秘密混入を確認してください。
+明示保存・commitが許可された記録や必要な再開記録を、一時記録という分類だけで除外しないでください。タスク外差分を無断でunstage・復元・削除しないでください。
+確認済みなら `DOC_CLASS_ACK=1` をコマンド先頭に前置して再実行できます。このmarkerは選別確認の記録であり、追加の人間承認を要求しません。'
 
 jq -n --arg reason "$reason" '{
   hookSpecificOutput: {
