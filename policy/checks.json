@@ -166,9 +166,9 @@
         },
         "review": {
           "decision": "no_change_needed",
-          "rationale": "2e0939eからのフェーズ1差分はcoreの日本語標準と言語確認への導線のみ。templateのAGENTSとdevelopmentを確認し、セキュリティ＞正しさ＞保守性＞速度の順序に変化はないためtemplateは変更しない。",
+          "rationale": "bfd7ed9からのフェーズ2でcoreの文書規約導線に一時ファイルの配置を加えた。templateのAGENTSとdevelopmentにある品質順位を確認し、品質優先度の本文に変更はないためtemplateは変更しない。",
           "digests": {
-            "global": "4eb2baf43b58b0231fe0c7d9a82168e45b51889703edd6bb47d534e172000926",
+            "global": "3d4151a88ae79f869b853ed8c27a09c7bb4a4d279584812ed3ea971f2d86ddc6",
             "template": "748bebafbe215fc1007aab2ba053a9bb4ebc77aa306dce30a935463550104191"
           }
         }
@@ -276,9 +276,9 @@
         },
         "review": {
           "decision": "no_change_needed",
-          "rationale": "2e0939eからのフェーズ1でcoreの言語既定のみを補強した。探索topicとtemplateのAGENTS、README、git、ignore/includeを確認し、ローカル指示の探索、read-only、機密保護、引継ぎ初期値は変わらないためtemplateは変更しない。",
+          "rationale": "bfd7ed9からのフェーズ2は一時領域の既定とcoreの導線のみ。templateのローカル指示探索・read-only・機密保護とignore/includeの契約に影響せず、確認済みの探索規約と初期値を維持するためtemplateは変更しない。",
           "digests": {
-            "global": "8c9c9457d62aa160bb17edf9190b5f1fccb033697d9b1d5027f2ca8ae71f1876",
+            "global": "0acc763d81a50614a6eb6e273beaace1512ba88d0599863997ffc6fd5e8a4c74",
             "template": "5bdff8789f85c81ad6092617ff674df4ca59b5c7cd70c3b02b35239a82d899e9"
           }
         }
@@ -371,7 +371,9 @@
             "採用された現在状態を示す文書と、意思決定・進行履歴・一時記録の役割を混同せず、採用内容を正本へ反映する。",
             "保存・commitは目的・許可・必要性に沿って選び、分類だけで明示保存や再開に必要な記録を除外しない。記録を作成しただけで一律に保存・commitを求めず、不要な記録の削除も一律に要求しない。"
           ],
-          "global_only": [],
+          "global_only": [
+            "プロジェクトの配置規約を優先し、指定がなければ作業ルートの./tmp/<task_name>/を一時領域の既定とする。OS一時領域は非推奨とし、ツールや書込制約による例外を認める。"
+          ],
           "template_only": [
             "3層分類、Live文書の詳細、コピー先固有の文書分類・配置を定める。"
           ],
@@ -381,9 +383,9 @@
         },
         "review": {
           "decision": "no_change_needed",
-          "rationale": "AGENTSのレビュー要約のみを変更し、採用内容の正本反映、現在状態/履歴/一時記録の分離、目的・許可・必要性に沿う保存選別、3層配置・参照境界は維持する。",
+          "rationale": "bfd7ed9からのフェーズ2で、ユーザー指定に基づくcheckout直下の作業別tmp既定、Git除外確認、OS一時領域の例外をglobalへ追加した。templateのAGENTS、documentation、docs索引とspec/design/operation/scratchを確認した。共有する正本反映・保存選別は不変で、globalはプロジェクト配置規約を優先するため、templateの3層配置や共有scratchを上書きしない。templateからの転記や一括移動・削除を求めず、templateは変更しない。",
           "digests": {
-            "global": "0f0c902af5f6deddd1f61d0cba0e83c1fd0db7a5841593a03af87515ac0e4344",
+            "global": "f2dd5b6acf38697747dcb709775d7fef72c6b77a2e983e6f8fb32927efdfd2e1",
             "template": "de69488a59407ae148f6de9ac3b84c07f3bccd4f36f3f102dcf8d8d8012f730d"
           }
         }
