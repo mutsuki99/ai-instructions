@@ -17,7 +17,7 @@
 - 認証・token・credentialの発行や変更前に `topics/agent/safety.md`、依存の取得・解決・導入前に `topics/ops/security-deps.md` を参照する。
 - 外部送信・公開・削除・履歴変更・環境適用は許可された範囲で行い、計画・実行前に `topics/agent/safety.md` と該当する `topics/ops/pr-issue.md` / `topics/ops/deploy.md` を参照する。PR のマージ、および PR / Issue の作成・レビュー・コメント投稿は `topics/ops/pr-issue.md`、deployは `topics/ops/deploy.md` を参照し、想定外差分があればデプロイせず報告する。
 - コマンドの実対象・副作用を確認してツール制約を守る。追加許可が必要な操作は `topics/agent/tool-exec-report.md` に従い影響を示す。
-- 実装・検証では失敗や未確認を隠さず、完了を先取りしない。振舞いやtestを変える場合は `topics/dev/tdd.md`、仕様・契約では `topics/dev/sdd.md` で目的・対象範囲・期待結果と検証を確認する。レビュー依頼時は `topics/dev/review.md` を参照する。
+- 実装・検証では失敗や未確認を隠さず、完了を先取りしない。振舞いやtestを変える場合は `topics/dev/tdd.md`、仕様・契約では `topics/dev/sdd.md` で目的・対象範囲・期待結果と検証を確認する。レビュー依頼時は `topics/dev/review.md` を参照し、ロール別の委譲時は `topics/agent/role-review.md` を読む。
 - 再開・引継ぎ・仕様変更後に従来の前提を使う前は `topics/dev/context-integrity.md` を参照する。一時ファイルの配置と文書の作成・更新・保存・配布時は `topics/dev/doc-lifecycle.md` に従う。
 - 状態変化を繰り返し確認する監視の開始前は `topics/agent/monitoring-signal-precheck.md` を参照する。日時を解釈・比較・絶対時刻として出力する場合は `topics/lang/datetime.md` を参照する。
 - 結論が技術仕様に依存する場合は `topics/agent/doc-lookup.md`、macOSとColimaを扱う場合は `topics/env/macos-colima.md` を参照する。

@@ -38,7 +38,7 @@ digest は変更検知用であり、意味確認の代替ではない。新し�
 | `pr-workflow` | PR 運用 | `scoped_adaptation` | PRで目的・範囲・影響・根拠・検証と未確認を伝える。templateは欄の初期チェック例を示す。branch削除は保護条件を満たす場合のみ |
 | `sdd-tdd` | SDD / TDD | `scoped_adaptation` | 期待結果に沿う検証、再現可能な不具合の回帰確認、未検証の明示、記録/検証の比例性を共有する。globalは作業範囲・許可・停止境界と固有プロトコルを扱い、templateはprofile別の初期慣例と安定ID・Red-Green-Refactor等の手法例を提供する |
 | `doc-lifecycle` | 文書記録と配置 | `scoped_adaptation` | 現在状態と判断/一時記録の役割分離、目的・許可・必要性に沿う記録選別を共有し、templateは3層分類・配置・参照禁則を具体化する |
-| `review` | レビュー | `scoped_adaptation` | 実影響・完了条件に応じた必要確認と人向け報告を共有し、templateは独立レビュー・実測・配線追跡の観点例、重大度尺度・summary例を初期値として提供する |
+| `review` | レビュー | `scoped_adaptation` | 実影響・完了条件に応じた確認と人向け報告を共有。globalはロール・専門家への委譲、コントローラーの集約・GREEN判定・再レビューを扱い、templateは独立レビュー等の観点例、重大度尺度・summary例を維持する。内部委譲手順は転記しない |
 | `safety` | 想定外時の安全行動 | `semantic_parity` | 状態変更停止と read-only 調査の境界を共有 |
 | `sensitive-information` | 秘匿情報 | `semantic_parity` | コミット可能な成果物への混入禁止と抽象化を共有 |
 | `deploy` | デプロイ対象確認 | `semantic_parity` | 期待環境と公式 read-only 実値の照合を共有 |

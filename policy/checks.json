@@ -22,6 +22,7 @@
     "topics/agent/safety.md",
     "topics/agent/rule-scope.md",
     "topics/agent/task-routing.md",
+    "topics/agent/role-review.md",
     "topics/agent/local-project-instructions.md",
     "topics/agent/doc-lookup.md",
     "topics/agent/monitoring-signal-precheck.md",
@@ -167,9 +168,9 @@
         },
         "review": {
           "decision": "no_change_needed",
-          "rationale": "b4bf25fからのフェーズ4でcoreに難易度別委譲と必要時の新規セッション切替の導線を追加した。templateのAGENTSとdevelopmentを確認し、セキュリティ＞正しさ＞保守性＞速度は不変。新規task-routingはAI内部の担当・モデル・履歴の運用で、対応表の非同期領域に該当し、品質順位の共有契約へ対象を追加する必要はない。templateは変更しない。",
+          "rationale": "3270c78からのロール別レビュー変更でcoreへ内部手順の読込導線を追加した。templateのAGENTSとdevelopmentを照合し、セキュリティ＞正しさ＞保守性＞速度は不変。委譲・専門家・集約はreviewの内部規約として扱い、品質順位の契約へ対象を追加せず、templateも変更しない。",
           "digests": {
-            "global": "c8e86a5ba681162b063a580152c72be2f0e1515377117a422301ff6b98b4e38f",
+            "global": "5d44145549c41af8eaa2a726b76cf7a439756e990ce473c4fcbdf06632616123",
             "template": "748bebafbe215fc1007aab2ba053a9bb4ebc77aa306dce30a935463550104191"
           }
         }
@@ -278,9 +279,9 @@
         },
         "review": {
           "decision": "no_change_needed",
-          "rationale": "b4bf25fからのフェーズ4はcoreのtask-routing導線と新規の内部振分け規約。探索topicとtemplateのAGENTS、README、git、ignore/includeを確認し、ローカル指示の探索・read-only・機密保護・引継ぎ初期値は不変。新規担当にも現行規約の再確認を求め、実体の転記や広いincludeを追加しない。内部委譲は対応表の非同期領域のため新規relationship・対象追加は不要で、templateは変更しない。",
+          "rationale": "3270c78からの変更はcoreのロール別レビュー導線とreview規約の拡張。探索topicとtemplateのAGENTS、README、git、ignore/includeを確認し、ローカル指示の探索・read-only・秘匿・引継ぎ初期値は不変。別担当にも現行規約を適用し、機密情報の複製やinclude拡大を求めないためtemplateは変更しない。",
           "digests": {
-            "global": "1041cfd5bf057ade2012b6b949700c49beb192d6e3becde13be78cb485a28193",
+            "global": "fa30f74aff0f05980f5b80baa1341997fcdf2ffc2eb787b79c566f244ff5889a",
             "template": "5bdff8789f85c81ad6092617ff674df4ca59b5c7cd70c3b02b35239a82d899e9"
           }
         }
@@ -395,7 +396,8 @@
       {
         "id": "review",
         "global_globs": [
-          "topics/dev/review.md"
+          "topics/dev/review.md",
+          "topics/agent/role-review.md"
         ],
         "template_globs": [
           "project-template/template/AGENTS.md",
@@ -409,7 +411,8 @@
             "レビュー深度・観点・報告内容は、目的・実影響・明示された完了条件に応じて選ぶ。判断に必要な根拠・未確認・残件を人向けに伝え、固定層・固定欄を一律に要求しない。"
           ],
           "global_only": [
-            "確認の委譲は範囲と判断を保てて確認効果が見込める場合に使う。固定severity表現・報告欄・恒久証跡を一律に要求しない。"
+            "確認の委譲は範囲と判断を保てて確認効果が見込める場合に使う。固定severity表現・報告欄・恒久証跡を一律に要求しない。",
+            "必要なロールと専門家へレビューを委譲し、コントローラーが根拠を集約してGREEN・要対応・判定不能を判断する。対象版の照合、重複・矛盾の整理と修正後の再確認は内部手順として定義する。"
           ],
           "template_only": [
             "独立レビュー・実測・配線追跡の観点例、重大度尺度、人向けsummary例を初期値として提供し、適用範囲はprofile/プロジェクト判断に従う。"
@@ -420,9 +423,9 @@
         },
         "review": {
           "decision": "intentional_difference",
-          "rationale": "globalの実影響・完了条件に応じた必要確認と、人向けに判断に必要な情報を伝える原則をAGENTS/review.md/git.md §6へ反映した。独立レビュー・実測・配線追跡と重大度尺度・summaryはtemplateの初期例として維持し、必要確認を省かず、未解決事項は実影響・完了条件で判断する。as-builtの証拠段階と中間状態の評価も維持した。",
+          "rationale": "3270c78を基準に、globalのreviewへロール・専門家への委譲とコントローラーの集約・GREEN判定を追加し、role-reviewを同じrelationshipへ登録した。templateのAGENTS、git、reviewを確認し、目的・実影響・完了条件に応じた確認、証拠に見合う結論、未確認の明示と比例性は維持する。固定人数や全ロール通過は要求せず、内部委譲はforbidden_transferに従いtemplateへ転記しない。templateの独立レビュー等の観点例・重大度・summary初期例を変更せず、意図したscope差を維持する。対応表と両global正本・既存template対象のcoverageを更新し、脱落防止の回帰確認を追加した。",
           "digests": {
-            "global": "535e79970bcbc2f5b3e95916fcb9cecaa66760609d333a5a005c1b724e0419b4",
+            "global": "04e0c5d1c246655e5d6a63513f923989c2b505ea3cc04e4441f83fdaebab52dc",
             "template": "650762c03a4f9f79e53b8da91a8947a8e795253fe63e0842fbdcd29751389f23"
           }
         }
@@ -618,6 +621,22 @@
             "project-template/template/docs/spec/README.md",
             "project-template/template/docs/README.md",
             "project-template/template/docs/scratch/README.md"
+          ]
+        }
+      },
+      {
+        "id": "review-file-coverage",
+        "relationship_id": "review",
+        "type": "relationship_file_coverage",
+        "files": {
+          "global": [
+            "topics/dev/review.md",
+            "topics/agent/role-review.md"
+          ],
+          "template": [
+            "project-template/template/AGENTS.md",
+            "project-template/template/docs/conventions/git.md",
+            "project-template/template/docs/conventions/review.md"
           ]
         }
       },

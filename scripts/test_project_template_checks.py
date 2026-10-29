@@ -732,6 +732,65 @@ def test_doc_lifecycle_coverage_survives_review_update() -> None:
                 contains="relationship coverage が不足" if omission else "[OK]",
             )
 
+
+def test_role_review_relationship_coverage_survives_review_update() -> None:
+    """role-reviewはrelationshipとcoverageの両方から脱落できない。"""
+    production = json.loads((ROOT / "policy" / "checks.json").read_text())
+    cross_scope = production["cross_scope_checks"]
+    source = next(
+        item for item in cross_scope["relationships"] if item["id"] == "review"
+    )
+    coverage = next(
+        item
+        for item in cross_scope["stable_invariants"]
+        if item["id"] == "review-file-coverage"
+    )
+    role_review = "topics/agent/role-review.md"
+    global_files = ["topics/dev/review.md", role_review]
+    template_files = [
+        "project-template/template/AGENTS.md",
+        "project-template/template/docs/conventions/git.md",
+        "project-template/template/docs/conventions/review.md",
+    ]
+    assert role_review in source["global_globs"]
+    assert set(global_files) <= set(coverage["files"]["global"])
+    assert set(template_files) <= set(source["template_globs"])
+    assert set(template_files) <= set(coverage["files"]["template"])
+
+    omissions = [None, role_review]
+    for omission in omissions:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            write_fixture(root)
+            for filename in [*global_files, *template_files]:
+                target = root / filename
+                target.parent.mkdir(parents=True, exist_ok=True)
+                target.write_text("# review fixture\n", encoding="utf-8")
+
+            config_path = root / "policy" / "checks.json"
+            config = json.loads(config_path.read_text(encoding="utf-8"))
+            relation = json.loads(json.dumps(source))
+            invariant = json.loads(json.dumps(coverage))
+            if omission:
+                relation["global_globs"].remove(omission)
+            relation["review"]["digests"] = {
+                scope: scope_digest(root, relation[f"{scope}_globs"])
+                for scope in ("global", "template")
+            }
+            config["cross_scope_checks"]["relationships"].append(relation)
+            config["cross_scope_checks"]["stable_invariants"].append(invariant)
+            config_path.write_text(json.dumps(config, ensure_ascii=False), encoding="utf-8")
+            overlap = root / "project-template" / "docs" / "rule-overlap-map.md"
+            overlap.write_text(
+                overlap.read_text(encoding="utf-8") + "| `review` | review rules |\n",
+                encoding="utf-8",
+            )
+            assert_result(
+                run_checker(root),
+                succeeds=omission is None,
+                contains="relationship coverage が不足" if omission else "[OK]",
+            )
+
 def test_json_snapshot() -> None:
     with tempfile.TemporaryDirectory() as tmp:
         root = Path(tmp)
@@ -1009,6 +1068,7 @@ def main() -> int:
         test_relationship_file_coverage_drift,
         test_sdd_protocol_coverage_survives_review_update,
         test_doc_lifecycle_coverage_survives_review_update,
+        test_role_review_relationship_coverage_survives_review_update,
         test_unknown_stable_invariant_relationship,
         test_json_snapshot,
         test_allow_review_pending,
