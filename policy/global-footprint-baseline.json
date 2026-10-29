@@ -58,8 +58,8 @@
       "token_count": 592
     },
     "topics/git/commit-messages.md": {
-      "lines": 5,
-      "token_count": 197
+      "lines": 11,
+      "token_count": 328
     },
     "topics/git/workflow.md": {
       "lines": 9,
@@ -99,11 +99,11 @@
     },
     "entrypoints/codex-app-commit-instructions.md": {
       "lines": 10,
-      "token_count": 319
+      "token_count": 357
     },
     "entrypoints/codex-app-pr-instructions.md": {
       "lines": 10,
-      "token_count": 323
+      "token_count": 325
     }
   },
   "groups": {
@@ -114,19 +114,19 @@
     },
     "topics": {
       "file_count": 21,
-      "lines": 255,
-      "token_count": 9760
+      "lines": 261,
+      "token_count": 9891
     },
     "entrypoints": {
       "file_count": 4,
       "lines": 26,
-      "token_count": 695
+      "token_count": 735
     },
     "all": {
       "file_count": 26,
-      "lines": 315,
-      "token_count": 11495
+      "lines": 321,
+      "token_count": 11666
     }
   },
-  "generated_at": "2026-10-22T03:32:02.473546+00:00"
+  "generated_at": "2026-10-29T02:54:33.570253+00:00"
 }
