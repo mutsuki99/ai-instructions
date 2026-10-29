@@ -24,20 +24,21 @@
 | 2026-04-02 | [削除テストへのコード規模チェック統合](2026-04-02-code-size-gate-design.md) | Accepted (implemented) | `8f426ce`, `d8cf8a8` |
 | 2026-04-07 | [generating-project-docs 改修](2026-04-07-generating-project-docs-improvement-design.md) | Accepted (implemented) | `beba0dc` ほか |
 | 2026-04-07 | [generating-project-docs 品質安定化](2026-04-07-stabilize-generating-project-docs-design.md) | Accepted (implemented) | `90c79fd` ほか |
-| 2026-05-19 | [core.md 常駐肥大対策](2026-05-19-core-md-footprint-reduction-design.md) | Accepted; partially superseded | 今回 ADR で追加縮約 |
-| 2026-05-19 | [review/doc-lifecycle SSOT 整理](2026-05-19-review-doc-lifecycle-ssot-design.md) | Accepted | 参照ドリフトは今回修正 |
+| 2026-05-19 | [core.md 常駐肥大対策](2026-05-19-core-md-footprint-reduction-design.md) | Accepted; partially superseded | 常駐分類・詳細導線の旧提案の一部を [2026-10-29 ADR](2026-10-29-global-rules-detox.md) が置換 |
+| 2026-05-19 | [review/doc-lifecycle SSOT 整理](2026-05-19-review-doc-lifecycle-ssot-design.md) | Accepted; partially superseded | 専用scope判定Topicへの分割提案など一部を [2026-10-29 ADR](2026-10-29-global-rules-detox.md) が置換 |
 | 2026-05-19 | [safety.md 入力ノイズ整理](2026-05-19-safety-md-english-section-design.md) | Accepted | 実装済み |
 | 2026-05-20 | [aggregate_limits 再構成](2026-05-20-aggregate-limits-restructure-design.md) | Accepted; partially superseded | セット定義を今回再評価 |
 | 2026-05-20 | [core.md トークン予算](2026-05-20-core-md-token-budget-design.md) | Accepted; partially superseded | 閾値は維持、本文を追加縮約 |
 | 2026-05-20 | [Superpowers optional 化](2026-05-20-superpowers-optional-design.md) | Accepted; partially superseded | 固定出力先の global default を撤回 |
 | 2026-05-20 | [entrypoint / ツール非依存条項整理](2026-05-20-tool-neutral-conventions-design.md) | Accepted; partially superseded | 能力ベース fallback を強化 |
 | 2026-07-20 | [project-template モノリポジトリ取り込み](2026-07-20-project-template-monorepo-import.md) | Accepted | コンポーネント境界を維持 |
-| 2026-07-20 | [グローバルルール再設計](2026-07-20-global-rules-refactoring-design.md) | Accepted | 今回の監査と実装計画 |
+| 2026-07-20 | [グローバルルール再設計](2026-07-20-global-rules-refactoring-design.md) | Accepted; partially superseded | 完全Snapshot・Tier/成果物別読込の一部を [2026-10-29 ADR](2026-10-29-global-rules-detox.md) が置換 |
 | 2026-07-23 | [cross-scope 規約レビューの意味契約](2026-07-23-cross-scope-rule-review-design.md) | Accepted | global/template の意味境界を定期レビュー |
 | 2026-07-23 | [generating-project-docs の template 規約評価](2026-07-23-generating-project-docs-template-adoption.md) | Accepted | オプトイン評価・矛盾保留・非コミット Scratch |
 | 2026-07-31 | [ポーリング/監視 arming 前のシグナル有効性チェック](2026-07-31-monitoring-signal-precheck-design.md) | Accepted | 実装済み |
 | 2026-08-13 | [日時のタイムゾーン明示の必須化](2026-08-13-timezone-explicitness-design.md) | Accepted | 実装済み |
 | 2026-10-28 | [global / project-template 同期保守の変更点追跡](2026-10-28-template-sync-maintenance.md) | Accepted | 単位1の管理運用と単位2〜4の3領域へのtemplate反映を追記 |
+| 2026-10-29 | [グローバルルールのデトックスと限定評価](2026-10-29-global-rules-detox.md) | Accepted | 保護を維持した一律義務の整理、静的比較、評価限界を記録 |
 
 ## Maintenance
 
