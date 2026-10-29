@@ -32,7 +32,7 @@ digest は変更検知用であり、意味確認の代替ではない。新し�
 | ID | 領域 | 契約 mode | 現状の関係 |
 |---|---|---|---|
 | `quality-priority` | 品質優先度 | `semantic_parity` | 順位は同等。スコープごとに保持 |
-| `communication` | 技術用語の直訳回避 | `scoped_adaptation` | template は文書・コメント向け短縮版 |
+| `communication` | 言語・表記と読みやすさ | `scoped_adaptation` | 自然な技術用語を共有。globalは日本語標準、委譲成果物の確認、人向けの構成・承認依頼時の要約を扱い、templateは文書・コメント向け短縮版を維持する |
 | `git-workflow` | Git ブランチ・コミット・参照系コマンド | `scoped_adaptation` | 対象・許可・副作用の確認とConventional Commits・日本語本文を共有。globalは実際の変更・検証状態に応じる説明と上書き可能な書式既定を定義し、templateの該当時footer・Tests方針欄との差を維持する。固定prefix/複合分割はtemplateの任意例とし、branch削除は共有/依存状態と許可を確認する |
 | `local-project-instructions` | 非公開ローカル指示の探索・worktree 可用性 | `scoped_adaptation` | 読込・秘匿の原則を共有。globalは探索/競合手順、templateはCLAUDE.local.mdを.gitignoreと.worktreeincludeで管理する初期値を保持 |
 | `pr-workflow` | PR 運用 | `scoped_adaptation` | PRで目的・範囲・影響・根拠・検証と未確認を伝える。templateは欄の初期チェック例を示す。branch削除は保護条件を満たす場合のみ |

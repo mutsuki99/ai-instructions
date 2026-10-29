@@ -166,9 +166,9 @@
         },
         "review": {
           "decision": "no_change_needed",
-          "rationale": "bfd7ed9からのフェーズ2でcoreの文書規約導線に一時ファイルの配置を加えた。templateのAGENTSとdevelopmentにある品質順位を確認し、品質優先度の本文に変更はないためtemplateは変更しない。",
+          "rationale": "22a68efからのフェーズ3でcoreに重要点を先に示す既定を加えた。templateの品質順位とcoreの該当節は不変で、セキュリティ＞正しさ＞保守性＞速度の共有意味を維持するためtemplateは変更しない。",
           "digests": {
-            "global": "3d4151a88ae79f869b853ed8c27a09c7bb4a4d279584812ed3ea971f2d86ddc6",
+            "global": "04c309cb4b82958d57b02c111c454daee59975df8b88f74ba186ee8ed817c46b",
             "template": "748bebafbe215fc1007aab2ba053a9bb4ebc77aa306dce30a935463550104191"
           }
         }
@@ -190,7 +190,8 @@
           "global_only": [
             "日本語を標準とし、ユーザー指定・成果物要件に合う理解可能な応答をする。",
             "口調・訳注・語形検査の固定方式を全タスクに要求しない。",
-            "サブエージェントへの出力言語の指定と、親による採用・提出前の言語確認を定める。"
+            "サブエージェントへの出力言語の指定と、親による採用・提出前の言語確認を定める。",
+            "人間向け成果物の重要点を先に示し、表・図・強調等を内容に応じて選び、承認依頼では具体案と判断材料を要約する。固定書式や追加承認段階は一律に要求しない。"
           ],
           "template_only": [
             "コピー先の文書とコードコメント向けに短縮した表記規約と代表例を持つ。"
@@ -201,9 +202,9 @@
         },
         "review": {
           "decision": "no_change_needed",
-          "rationale": "2e0939eを基準とするフェーズ1で、保存する文章への日本語標準の適用、委譲時の言語指定、採用・提出前確認と原表記の例外をglobalへ追加した。templateのAGENTSと言語・表記規約を確認し、自然な技術用語という共有原則は維持されている。言語選好と委譲の内部手順はglobal_onlyであり、コピー先向けの短縮表記規約へは転記せず、templateは変更しない。",
+          "rationale": "22a68efを基準とするフェーズ3で、重要点を先に示す構成、内容に応じた表・図・強調等の選択、承認対象の具体案と判断材料の要約、親による可読性確認をglobalへ追加した。templateのAGENTS、communicationと隣接するdocumentation/reviewを確認し、自然な技術用語と既存の人向け報告は整合する。AIの提出・承認依頼時の動作はglobal_onlyでありtemplateへ固定の出力形式を追加しない。template本文は変更せず、対応表の領域説明を更新した。",
           "digests": {
-            "global": "49c439133bb01a23bc251caca4e950f5d62e0d8d71bfb91d08097f0e8d99bc96",
+            "global": "92cb949a5dcf80f2ac0d2da7527762ad4cd2e005eb31cda15f30892a9afdd840",
             "template": "f779810dc8555c2cebd8313521f9f3a16daef2f95e179be82158ac15ac44578f"
           }
         }
@@ -276,9 +277,9 @@
         },
         "review": {
           "decision": "no_change_needed",
-          "rationale": "bfd7ed9からのフェーズ2は一時領域の既定とcoreの導線のみ。templateのローカル指示探索・read-only・機密保護とignore/includeの契約に影響せず、確認済みの探索規約と初期値を維持するためtemplateは変更しない。",
+          "rationale": "22a68efからのフェーズ3は人向け構成の規約とcoreの言語・可読性要約のみ。ローカル指示の探索・read-only・機密保護、templateのignore/includeと配置には影響せず、templateは変更しない。",
           "digests": {
-            "global": "0acc763d81a50614a6eb6e273beaace1512ba88d0599863997ffc6fd5e8a4c74",
+            "global": "6c657f9e51545a222f6fd98cba71321d679e27ce43dcf96e6a20434d26ef910b",
             "template": "5bdff8789f85c81ad6092617ff674df4ca59b5c7cd70c3b02b35239a82d899e9"
           }
         }
