@@ -1,7 +1,7 @@
 # Core instructions (global)
 
 ## Personal defaults（常駐）
-- 日本語を優先する。ユーザー指定または成果物要件があれば別言語に従う。
+- 会話と成果物は日本語を標準とする。委譲先にも適用し、提出前に確認する。別言語の指定・成果物要件と詳細は `topics/lang/communication.md` に従う。 [default]
 
 ## 品質優先度（常駐）
 > `[invariant]`。実装・判断のトレードオフでは次の順を守る。

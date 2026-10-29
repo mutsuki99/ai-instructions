@@ -166,9 +166,9 @@
         },
         "review": {
           "decision": "no_change_needed",
-          "rationale": "AGENTSのレビュー要約のみを変更した。セキュリティ＞正しさ＞保守性＞速度の品質優先順位と、core/developmentの意味は変わらず、常駐要約も一致する。",
+          "rationale": "2e0939eからのフェーズ1差分はcoreの日本語標準と言語確認への導線のみ。templateのAGENTSとdevelopmentを確認し、セキュリティ＞正しさ＞保守性＞速度の順序に変化はないためtemplateは変更しない。",
           "digests": {
-            "global": "22e542a0afdb69a6f17974d3620621f36a7778a5b8a1f515167ec5aff42cf984",
+            "global": "4eb2baf43b58b0231fe0c7d9a82168e45b51889703edd6bb47d534e172000926",
             "template": "748bebafbe215fc1007aab2ba053a9bb4ebc77aa306dce30a935463550104191"
           }
         }
@@ -189,7 +189,8 @@
           ],
           "global_only": [
             "日本語を標準とし、ユーザー指定・成果物要件に合う理解可能な応答をする。",
-            "口調・訳注・語形検査の固定方式を全タスクに要求しない。"
+            "口調・訳注・語形検査の固定方式を全タスクに要求しない。",
+            "サブエージェントへの出力言語の指定と、親による採用・提出前の言語確認を定める。"
           ],
           "template_only": [
             "コピー先の文書とコードコメント向けに短縮した表記規約と代表例を持つ。"
@@ -200,9 +201,9 @@
         },
         "review": {
           "decision": "no_change_needed",
-          "rationale": "AGENTSのレビュー要約とgit.md §6のレビュー案内のみが対象で、技術用語の自然な表現、global応答方針、templateの文書・コメント向け初期例は変わらない。",
+          "rationale": "2e0939eを基準とするフェーズ1で、保存する文章への日本語標準の適用、委譲時の言語指定、採用・提出前確認と原表記の例外をglobalへ追加した。templateのAGENTSと言語・表記規約を確認し、自然な技術用語という共有原則は維持されている。言語選好と委譲の内部手順はglobal_onlyであり、コピー先向けの短縮表記規約へは転記せず、templateは変更しない。",
           "digests": {
-            "global": "d7e5950edf58e8c10b167f5b049029791b8ee48d2f02ca8f94c8d288cdcca332",
+            "global": "49c439133bb01a23bc251caca4e950f5d62e0d8d71bfb91d08097f0e8d99bc96",
             "template": "f779810dc8555c2cebd8313521f9f3a16daef2f95e179be82158ac15ac44578f"
           }
         }
@@ -275,9 +276,9 @@
         },
         "review": {
           "decision": "no_change_needed",
-          "rationale": "AGENTSのレビュー要約だけが変わり、CLAUDE.local.mdの探索・read-only・推測禁止・秘匿境界と.gitignore/.worktreeinclude初期値は維持する。",
+          "rationale": "2e0939eからのフェーズ1でcoreの言語既定のみを補強した。探索topicとtemplateのAGENTS、README、git、ignore/includeを確認し、ローカル指示の探索、read-only、機密保護、引継ぎ初期値は変わらないためtemplateは変更しない。",
           "digests": {
-            "global": "5e967cd03edb812b706f28d3b3fcca70e55dbea43dd3a9d332a3e1838dd07b1a",
+            "global": "8c9c9457d62aa160bb17edf9190b5f1fccb033697d9b1d5027f2ca8ae71f1876",
             "template": "5bdff8789f85c81ad6092617ff674df4ca59b5c7cd70c3b02b35239a82d899e9"
           }
         }
