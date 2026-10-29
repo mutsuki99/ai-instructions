@@ -2,8 +2,8 @@
   "model": "gpt-5",
   "files": {
     "core.md": {
-      "lines": 34,
-      "token_count": 1040
+      "lines": 35,
+      "token_count": 1161
     },
     "topics/agent/doc-lookup.md": {
       "lines": 7,
@@ -17,6 +17,10 @@
       "lines": 9,
       "token_count": 387
     },
+    "topics/agent/role-review.md": {
+      "lines": 36,
+      "token_count": 1077
+    },
     "topics/agent/rule-scope.md": {
       "lines": 17,
       "token_count": 355
@@ -24,6 +28,10 @@
     "topics/agent/safety.md": {
       "lines": 19,
       "token_count": 696
+    },
+    "topics/agent/task-routing.md": {
+      "lines": 36,
+      "token_count": 1193
     },
     "topics/agent/tool-exec-report.md": {
       "lines": 9,
@@ -34,12 +42,12 @@
       "token_count": 414
     },
     "topics/dev/doc-lifecycle.md": {
-      "lines": 11,
-      "token_count": 462
+      "lines": 13,
+      "token_count": 680
     },
     "topics/dev/review.md": {
       "lines": 15,
-      "token_count": 657
+      "token_count": 718
     },
     "topics/dev/sdd.md": {
       "lines": 13,
@@ -70,8 +78,8 @@
       "token_count": 345
     },
     "topics/lang/communication.md": {
-      "lines": 5,
-      "token_count": 140
+      "lines": 26,
+      "token_count": 723
     },
     "topics/lang/datetime.md": {
       "lines": 9,
@@ -109,13 +117,13 @@
   "groups": {
     "core": {
       "file_count": 1,
-      "lines": 34,
-      "token_count": 1040
+      "lines": 35,
+      "token_count": 1161
     },
     "topics": {
-      "file_count": 21,
-      "lines": 261,
-      "token_count": 9891
+      "file_count": 23,
+      "lines": 356,
+      "token_count": 13023
     },
     "entrypoints": {
       "file_count": 4,
@@ -123,10 +131,10 @@
       "token_count": 735
     },
     "all": {
-      "file_count": 26,
-      "lines": 321,
-      "token_count": 11666
+      "file_count": 28,
+      "lines": 417,
+      "token_count": 14919
     }
   },
-  "generated_at": "2026-10-29T02:54:33.570253+00:00"
+  "generated_at": "2026-10-29T14:18:06.656702+00:00"
 }

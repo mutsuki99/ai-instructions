@@ -21,6 +21,8 @@
     "topics/agent/tool-exec-report.md",
     "topics/agent/safety.md",
     "topics/agent/rule-scope.md",
+    "topics/agent/task-routing.md",
+    "topics/agent/role-review.md",
     "topics/agent/local-project-instructions.md",
     "topics/agent/doc-lookup.md",
     "topics/agent/monitoring-signal-precheck.md",
@@ -166,9 +168,9 @@
         },
         "review": {
           "decision": "no_change_needed",
-          "rationale": "AGENTSのレビュー要約のみを変更した。セキュリティ＞正しさ＞保守性＞速度の品質優先順位と、core/developmentの意味は変わらず、常駐要約も一致する。",
+          "rationale": "3270c78からのロール別レビュー変更でcoreへ内部手順の読込導線を追加した。templateのAGENTSとdevelopmentを照合し、セキュリティ＞正しさ＞保守性＞速度は不変。委譲・専門家・集約はreviewの内部規約として扱い、品質順位の契約へ対象を追加せず、templateも変更しない。",
           "digests": {
-            "global": "22e542a0afdb69a6f17974d3620621f36a7778a5b8a1f515167ec5aff42cf984",
+            "global": "5d44145549c41af8eaa2a726b76cf7a439756e990ce473c4fcbdf06632616123",
             "template": "748bebafbe215fc1007aab2ba053a9bb4ebc77aa306dce30a935463550104191"
           }
         }
@@ -189,7 +191,9 @@
           ],
           "global_only": [
             "日本語を標準とし、ユーザー指定・成果物要件に合う理解可能な応答をする。",
-            "口調・訳注・語形検査の固定方式を全タスクに要求しない。"
+            "口調・訳注・語形検査の固定方式を全タスクに要求しない。",
+            "サブエージェントへの出力言語の指定と、親による採用・提出前の言語確認を定める。",
+            "人間向け成果物の重要点を先に示し、表・図・強調等を内容に応じて選び、承認依頼では具体案と判断材料を要約する。固定書式や追加承認段階は一律に要求しない。"
           ],
           "template_only": [
             "コピー先の文書とコードコメント向けに短縮した表記規約と代表例を持つ。"
@@ -200,9 +204,9 @@
         },
         "review": {
           "decision": "no_change_needed",
-          "rationale": "AGENTSのレビュー要約とgit.md §6のレビュー案内のみが対象で、技術用語の自然な表現、global応答方針、templateの文書・コメント向け初期例は変わらない。",
+          "rationale": "22a68efを基準とするフェーズ3で、重要点を先に示す構成、内容に応じた表・図・強調等の選択、承認対象の具体案と判断材料の要約、親による可読性確認をglobalへ追加した。templateのAGENTS、communicationと隣接するdocumentation/reviewを確認し、自然な技術用語と既存の人向け報告は整合する。AIの提出・承認依頼時の動作はglobal_onlyでありtemplateへ固定の出力形式を追加しない。template本文は変更せず、対応表の領域説明を更新した。",
           "digests": {
-            "global": "d7e5950edf58e8c10b167f5b049029791b8ee48d2f02ca8f94c8d288cdcca332",
+            "global": "92cb949a5dcf80f2ac0d2da7527762ad4cd2e005eb31cda15f30892a9afdd840",
             "template": "f779810dc8555c2cebd8313521f9f3a16daef2f95e179be82158ac15ac44578f"
           }
         }
@@ -275,9 +279,9 @@
         },
         "review": {
           "decision": "no_change_needed",
-          "rationale": "AGENTSのレビュー要約だけが変わり、CLAUDE.local.mdの探索・read-only・推測禁止・秘匿境界と.gitignore/.worktreeinclude初期値は維持する。",
+          "rationale": "3270c78からの変更はcoreのロール別レビュー導線とreview規約の拡張。探索topicとtemplateのAGENTS、README、git、ignore/includeを確認し、ローカル指示の探索・read-only・秘匿・引継ぎ初期値は不変。別担当にも現行規約を適用し、機密情報の複製やinclude拡大を求めないためtemplateは変更しない。",
           "digests": {
-            "global": "5e967cd03edb812b706f28d3b3fcca70e55dbea43dd3a9d332a3e1838dd07b1a",
+            "global": "fa30f74aff0f05980f5b80baa1341997fcdf2ffc2eb787b79c566f244ff5889a",
             "template": "5bdff8789f85c81ad6092617ff674df4ca59b5c7cd70c3b02b35239a82d899e9"
           }
         }
@@ -370,7 +374,9 @@
             "採用された現在状態を示す文書と、意思決定・進行履歴・一時記録の役割を混同せず、採用内容を正本へ反映する。",
             "保存・commitは目的・許可・必要性に沿って選び、分類だけで明示保存や再開に必要な記録を除外しない。記録を作成しただけで一律に保存・commitを求めず、不要な記録の削除も一律に要求しない。"
           ],
-          "global_only": [],
+          "global_only": [
+            "プロジェクトの配置規約を優先し、指定がなければ作業ルートの./tmp/<task_name>/を一時領域の既定とする。OS一時領域は非推奨とし、ツールや書込制約による例外を認める。"
+          ],
           "template_only": [
             "3層分類、Live文書の詳細、コピー先固有の文書分類・配置を定める。"
           ],
@@ -380,9 +386,9 @@
         },
         "review": {
           "decision": "no_change_needed",
-          "rationale": "AGENTSのレビュー要約のみを変更し、採用内容の正本反映、現在状態/履歴/一時記録の分離、目的・許可・必要性に沿う保存選別、3層配置・参照境界は維持する。",
+          "rationale": "bfd7ed9からのフェーズ2で、ユーザー指定に基づくcheckout直下の作業別tmp既定、Git除外確認、OS一時領域の例外をglobalへ追加した。templateのAGENTS、documentation、docs索引とspec/design/operation/scratchを確認した。共有する正本反映・保存選別は不変で、globalはプロジェクト配置規約を優先するため、templateの3層配置や共有scratchを上書きしない。templateからの転記や一括移動・削除を求めず、templateは変更しない。",
           "digests": {
-            "global": "0f0c902af5f6deddd1f61d0cba0e83c1fd0db7a5841593a03af87515ac0e4344",
+            "global": "f2dd5b6acf38697747dcb709775d7fef72c6b77a2e983e6f8fb32927efdfd2e1",
             "template": "de69488a59407ae148f6de9ac3b84c07f3bccd4f36f3f102dcf8d8d8012f730d"
           }
         }
@@ -390,7 +396,8 @@
       {
         "id": "review",
         "global_globs": [
-          "topics/dev/review.md"
+          "topics/dev/review.md",
+          "topics/agent/role-review.md"
         ],
         "template_globs": [
           "project-template/template/AGENTS.md",
@@ -404,7 +411,8 @@
             "レビュー深度・観点・報告内容は、目的・実影響・明示された完了条件に応じて選ぶ。判断に必要な根拠・未確認・残件を人向けに伝え、固定層・固定欄を一律に要求しない。"
           ],
           "global_only": [
-            "確認の委譲は範囲と判断を保てて確認効果が見込める場合に使う。固定severity表現・報告欄・恒久証跡を一律に要求しない。"
+            "確認の委譲は範囲と判断を保てて確認効果が見込める場合に使う。固定severity表現・報告欄・恒久証跡を一律に要求しない。",
+            "必要なロールと専門家へレビューを委譲し、コントローラーが根拠を集約してGREEN・要対応・判定不能を判断する。対象版の照合、重複・矛盾の整理と修正後の再確認は内部手順として定義する。"
           ],
           "template_only": [
             "独立レビュー・実測・配線追跡の観点例、重大度尺度、人向けsummary例を初期値として提供し、適用範囲はprofile/プロジェクト判断に従う。"
@@ -415,9 +423,9 @@
         },
         "review": {
           "decision": "intentional_difference",
-          "rationale": "globalの実影響・完了条件に応じた必要確認と、人向けに判断に必要な情報を伝える原則をAGENTS/review.md/git.md §6へ反映した。独立レビュー・実測・配線追跡と重大度尺度・summaryはtemplateの初期例として維持し、必要確認を省かず、未解決事項は実影響・完了条件で判断する。as-builtの証拠段階と中間状態の評価も維持した。",
+          "rationale": "3270c78を基準に、globalのreviewへロール・専門家への委譲とコントローラーの集約・GREEN判定を追加し、role-reviewを同じrelationshipへ登録した。templateのAGENTS、git、reviewを確認し、目的・実影響・完了条件に応じた確認、証拠に見合う結論、未確認の明示と比例性は維持する。固定人数や全ロール通過は要求せず、内部委譲はforbidden_transferに従いtemplateへ転記しない。templateの独立レビュー等の観点例・重大度・summary初期例を変更せず、意図したscope差を維持する。対応表と両global正本・既存template対象のcoverageを更新し、脱落防止の回帰確認を追加した。",
           "digests": {
-            "global": "535e79970bcbc2f5b3e95916fcb9cecaa66760609d333a5a005c1b724e0419b4",
+            "global": "04e0c5d1c246655e5d6a63513f923989c2b505ea3cc04e4441f83fdaebab52dc",
             "template": "650762c03a4f9f79e53b8da91a8947a8e795253fe63e0842fbdcd29751389f23"
           }
         }
@@ -613,6 +621,22 @@
             "project-template/template/docs/spec/README.md",
             "project-template/template/docs/README.md",
             "project-template/template/docs/scratch/README.md"
+          ]
+        }
+      },
+      {
+        "id": "review-file-coverage",
+        "relationship_id": "review",
+        "type": "relationship_file_coverage",
+        "files": {
+          "global": [
+            "topics/dev/review.md",
+            "topics/agent/role-review.md"
+          ],
+          "template": [
+            "project-template/template/AGENTS.md",
+            "project-template/template/docs/conventions/git.md",
+            "project-template/template/docs/conventions/review.md"
           ]
         }
       },
