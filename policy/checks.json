@@ -21,6 +21,7 @@
     "topics/agent/tool-exec-report.md",
     "topics/agent/safety.md",
     "topics/agent/rule-scope.md",
+    "topics/agent/task-routing.md",
     "topics/agent/local-project-instructions.md",
     "topics/agent/doc-lookup.md",
     "topics/agent/monitoring-signal-precheck.md",
@@ -166,9 +167,9 @@
         },
         "review": {
           "decision": "no_change_needed",
-          "rationale": "22a68efからのフェーズ3でcoreに重要点を先に示す既定を加えた。templateの品質順位とcoreの該当節は不変で、セキュリティ＞正しさ＞保守性＞速度の共有意味を維持するためtemplateは変更しない。",
+          "rationale": "b4bf25fからのフェーズ4でcoreに難易度別委譲と必要時の新規セッション切替の導線を追加した。templateのAGENTSとdevelopmentを確認し、セキュリティ＞正しさ＞保守性＞速度は不変。新規task-routingはAI内部の担当・モデル・履歴の運用で、対応表の非同期領域に該当し、品質順位の共有契約へ対象を追加する必要はない。templateは変更しない。",
           "digests": {
-            "global": "04c309cb4b82958d57b02c111c454daee59975df8b88f74ba186ee8ed817c46b",
+            "global": "c8e86a5ba681162b063a580152c72be2f0e1515377117a422301ff6b98b4e38f",
             "template": "748bebafbe215fc1007aab2ba053a9bb4ebc77aa306dce30a935463550104191"
           }
         }
@@ -277,9 +278,9 @@
         },
         "review": {
           "decision": "no_change_needed",
-          "rationale": "22a68efからのフェーズ3は人向け構成の規約とcoreの言語・可読性要約のみ。ローカル指示の探索・read-only・機密保護、templateのignore/includeと配置には影響せず、templateは変更しない。",
+          "rationale": "b4bf25fからのフェーズ4はcoreのtask-routing導線と新規の内部振分け規約。探索topicとtemplateのAGENTS、README、git、ignore/includeを確認し、ローカル指示の探索・read-only・機密保護・引継ぎ初期値は不変。新規担当にも現行規約の再確認を求め、実体の転記や広いincludeを追加しない。内部委譲は対応表の非同期領域のため新規relationship・対象追加は不要で、templateは変更しない。",
           "digests": {
-            "global": "6c657f9e51545a222f6fd98cba71321d679e27ce43dcf96e6a20434d26ef910b",
+            "global": "1041cfd5bf057ade2012b6b949700c49beb192d6e3becde13be78cb485a28193",
             "template": "5bdff8789f85c81ad6092617ff674df4ca59b5c7cd70c3b02b35239a82d899e9"
           }
         }
