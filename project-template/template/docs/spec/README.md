@@ -8,9 +8,10 @@
 - **採用される現在の姿**を書く（経緯・変更履歴は書かない。理由は ADR、履歴は Git が担う）。
   明示的な変更単位の評価は [`../conventions/documentation.md`](../conventions/documentation.md) と
   [`../conventions/review.md`](../conventions/review.md) に従う。
-- 各仕様には目的・非対象・制約・未確定事項と、**受け入れ基準（完了の定義）**を含める。
-- `standard` / `strict` では受け入れ基準に安定した ID（例: `AC-001`）を付け、テストや PR から
-  参照できるようにする。`minimal` では、対応関係が明瞭なら ID を省略してよい。
+- 仕様を記録する場合は、判断に必要な目的・対象・制約・未確定事項・期待結果や**受け入れ基準（完了の定義）**を選んで含める。
+  意味を変えない誤記訂正などに新規仕様書を一律に求めない。
+- `standard` / `strict` で長期の追跡に役立つ場合は、受け入れ基準に安定した ID（例: `AC-001`）を付け、テストや PR から
+  参照する方法として使える。対応関係が明瞭なら ID を省略してよい。
 - 設計判断の理由は本文に書かず、[`../adr/`](../adr/) へ切り出して参照する。
 - `docs/scratch/` を参照しない（[../conventions/documentation.md](../conventions/documentation.md) §3）。
 

@@ -49,7 +49,7 @@ AI が最初に参照する正規コマンドをここに集約する。
 
 - **品質優先度**（トレードオフ時の順位）: セキュリティ ＞ 正しさ ＞ 保守性 ＞ 速度。
   → 詳細: [docs/conventions/development.md](docs/conventions/development.md)
-- **ドキュメント**: 3 層分類（永続化 / 意思決定 / 一時記録）に従って配置し、層をまたぐ参照禁則を守る。
+- **ドキュメント**: 3 層分類（永続化 / 意思決定 / 一時記録）に従って必要な記録を配置し、層をまたぐ参照禁則を守る。保存・commit・削除は分類だけで決めず、目的・許可・必要性に合わせる。
   → 詳細: [docs/conventions/documentation.md](docs/conventions/documentation.md)
 - **言語・表記**: 技術用語を機械的に直訳しない（定着訳 → 説明訳 → カタカナ → 原語併記の順で選ぶ）。
   → 詳細: [docs/conventions/communication.md](docs/conventions/communication.md)
@@ -61,9 +61,9 @@ AI が最初に参照する正規コマンドをここに集約する。
   最初に見つけたものを通常のプロジェクト規約を置換しない非公開の補足指示として read-only で読む。
   不在時は内容を推測せず、ローカル固有値をコミット可能な成果物へ転記しない。
   → worktree への引継ぎと管理: [docs/conventions/git.md](docs/conventions/git.md)
-- **開発フロー**: 実装前に仕様を明文化（仕様先行）。バグ修正・機能追加はテスト駆動（Red→Green→Refactor）。変更時はチェックリストを通す。コードコメントは最小限にし「なぜ(WHY)」に限る（仕様・背景は `docs/` へ）。
+- **開発フロー**: 仕様・計画の記録と検証の深さは変更の意味・影響・リスクに合わせる。振る舞いや契約を変える場合は期待結果に合う検証を行い、再現可能なバグは修正前の再現確認と修正後の回帰確認を対応させる。未確認・未検証を成功扱いしない。軽微な誤記訂正に仕様書や実装テストを一律に求めない。コードコメントは最小限にし「なぜ(WHY)」に限る（仕様・背景は `docs/` へ）。
   → 詳細: [docs/conventions/development.md](docs/conventions/development.md)
-- **レビュー**: 重要変更は多層レビュー（独立レビュー / verify / 配線追跡）を適用する。
+- **レビュー**: 重要変更では実影響・リスク・完了条件に応じ必要な確認観点を選ぶ。独立レビュー・実測・配線追跡は観点例で、未確認・残件は根拠とともに報告する。重大度尺度やsummaryは初期例とし、未解決事項は実影響・完了条件に照らして判断する。固定欄や全層通過を一律に要求しない。
   → 詳細: [docs/conventions/review.md](docs/conventions/review.md)
 - **秘匿情報**（常駐・プロファイル不問）: 認証情報・秘密鍵・個人情報などを、コード・永続化ドキュメント・ADR・コミット可の `docs/scratch/` に混入させない。
   → 定義・詳細: [docs/conventions/documentation.md](docs/conventions/documentation.md)
