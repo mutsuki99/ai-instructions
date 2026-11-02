@@ -19,6 +19,7 @@ mkdir -p ~/.claude/skills
 ln -sf ~/.ai-instructions/skills/generating-project-docs ~/.claude/skills/
 ln -sf ~/.ai-instructions/skills/reconstructing-commits ~/.claude/skills/
 ln -sf ~/.ai-instructions/skills/pr-review-loop ~/.claude/skills/
+ln -sf ~/.ai-instructions/skills/reviewing-changes ~/.claude/skills/
 ```
 
 Claude Code は `~/.claude/skills/` 配下の各ディレクトリの `SKILL.md` を自動発見する。
@@ -41,6 +42,7 @@ mkdir -p ~/.codex/skills
 ln -sf ~/.ai-instructions/skills/generating-project-docs ~/.codex/skills/
 ln -sf ~/.ai-instructions/skills/reconstructing-commits ~/.codex/skills/
 ln -sf ~/.ai-instructions/skills/pr-review-loop ~/.codex/skills/
+ln -sf ~/.ai-instructions/skills/reviewing-changes ~/.codex/skills/
 ```
 
 `pr-review-loop` は 2 つのエージェントが役割を分担して使うため、Claude Code と Codex CLI の
@@ -85,6 +87,7 @@ ln -sf ../../skills/reviewing-global-rules .codex/skills/
 | generating-project-docs | `generating-project-docs` | グローバル可 | プロジェクト文書を生成・拡充し、任意で project-template 規約を評価・適応導入 |
 | reconstructing-commits | `reconstructing-commits` | グローバル可 | AI ツール起因の細切れコミットを目的単位へ再構成（前後の最終差分一致をハードガード） |
 | pr-review-loop | `pr-review-loop` | グローバル可 | 2 つの AI エージェントが PR 上でレビューと対応を往復し、reviewer 役が Green と判定するまで自走。役割はツール非固定 |
+| reviewing-changes | `reviewing-changes` | グローバル可 | commit・PR 作成・merge 前のコード/文書を専任担当で最終評価。承認後の自動再起動を抑止し、GREEN / RED / UNKNOWN を会話報告 |
 | reviewing-global-rules | `reviewing-global-rules` | **本プロジェクト専用** | グローバルルール（`core.md` / `topics/**/*.md` / `entrypoints/*.md`）を 7 軸で段階レビュー。他プロジェクトでの起動禁止。 |
 
 ## スキルの呼び出し方
