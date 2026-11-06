@@ -315,5 +315,6 @@ digraph phases {
 - `./investigator-prompt.md` -- Ph.1 調査サブエージェント
 - `./convention-evaluator-prompt.md` -- 任意の Ph.1.5 template 規約評価サブエージェント
 - `./designer-prompt.md` -- Ph.2 構造設計サブエージェント
+- [designer-output-format.md](designer-output-format.md) -- Ph.2 ディスパッチ前に designer-prompt.md へ全文を差し込む出力形式
 - `./writer-prompt.md` -- Ph.3 ドキュメント生成サブエージェント
 - `./reviewer-prompt.md` -- Ph.4 レビューサブエージェント
