@@ -1,13 +1,14 @@
 ---
 name: generating-project-docs
-description: Use when a project lacks documentation (no AGENTS.md, minimal README only) and needs docs generated from codebase, when existing docs need extending or refreshing, or when project-template conventions should be assessed and selectively adapted to the project
+description: Use when a new project needs language- and environment-independent conventions before implementation, when a project lacks documentation and needs docs generated from codebase, when existing docs need extending or refreshing, or when project-template conventions should be assessed and selectively adapted to the project
 ---
 
 # Generating Project Docs
 
-コードベースを解析し、AI エージェント向け (AGENTS.md) と人間向け (README.md) のドキュメント一式を日本語で生成・拡充するスキル。
+新規プロジェクトの技術に依存しない規約整備、またはコードベースを根拠とするドキュメントの生成・拡充を日本語で行うスキル。
 
-4 フェーズをサブエージェントで実行し、メインエージェントがオーケストレーションとユーザー承認ゲートを担う。
+`new-project` は [new-project-mode.md](new-project-mode.md) の専用フローを使う。
+通常の `generate` / `extend` / `refresh` は 4 フェーズをサブエージェントで実行し、メインエージェントがオーケストレーションとユーザー承認ゲートを担う。
 オプション有効時は Phase 1 と Phase 2 の間に template 規約評価を挟む。
 
 ## When to Use
@@ -15,10 +16,16 @@ description: Use when a project lacks documentation (no AGENTS.md, minimal READM
 - プロジェクトにドキュメントがない、または簡易 README のみ
 - 既存ドキュメントが古い、不完全、コードと乖離している
 - AI エージェントが初見で作業できる AGENTS.md が欲しい
+- 実装前の新規プロジェクトで、文書規約など言語・環境に依存しない規約だけ整えたい
 
 ## Mode Detection
 
 スキル起動時、対象プロジェクトのルートを検査してモードを決定する。
+まず依頼の目的を確認し、「実装前の規約整備」「言語・環境に依存しない規約だけ」などの指定があれば
+`new-project` を選び、専用フローへ進む。既存ファイルがあってもこの指定を優先する。
+空のプロジェクトで目的が不明な場合は `new-project` を候補として提示する。
+コードがないことだけを根拠に技術構成を補ったり、通常モードのコード調査を必須にしたりしない。
+コードに基づく文書生成・更新の依頼には、以下の通常モード判定を使う。
 
 ```dot
 digraph mode_detection {
@@ -45,7 +52,12 @@ digraph mode_detection {
 }
 ```
 
-モード確定後、ユーザーに報告して承認を得てからフェーズ 1 に進む。
+通常モード確定後、ユーザーに報告して承認を得てからフェーズ 1 に進む。
+
+## New Project Mode
+
+`new-project` 選択時だけ [new-project-mode.md](new-project-mode.md) を読む。
+以降の通常モード向けフェーズ・プロンプトは適用しない。同ファイルで参照する共通規則のみ使う。
 
 ## Optional Template Convention Adoption
 
@@ -312,6 +324,7 @@ digraph phases {
 
 ## Prompt Templates
 
+- `./new-project-mode.md` -- `new-project` 専用フロー（通常モードのプロンプトは使わない）
 - `./investigator-prompt.md` -- Ph.1 調査サブエージェント
 - `./convention-evaluator-prompt.md` -- 任意の Ph.1.5 template 規約評価サブエージェント
 - `./designer-prompt.md` -- Ph.2 構造設計サブエージェント
