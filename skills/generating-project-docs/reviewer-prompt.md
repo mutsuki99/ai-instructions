@@ -17,6 +17,10 @@ Task tool (general-purpose):
     ### Approved Structure Proposal
     [全文貼り付け]
 
+    ### Business Requirements Brief
+    [メインが確定した Brief を全文貼り付け。
+     各項目の内容・根拠、正本の配置先、新規作成・更新・保持の方針を含む]
+
     ### Approved Convention Decisions
     [template 規約評価が無効なら「該当なし」。
      有効なら全候補の approved / deferred / rejected / already-covered と導入先を貼り付け]
@@ -32,6 +36,8 @@ Task tool (general-purpose):
 
     以下の手順でドキュメントの記述を実コードベースと照合する。
     調査レポートの転記が正しいとは限らない。必ずツールで裏を取ること。
+    Business要件の意図・成功条件は Brief と根拠資料・ユーザー回答で照合する。
+    Business上の要求がコード上で実装済みであることは、要件の文書化の合格条件にしない。
 
     ### Step 1: パス収集と実在確認
     生成ドキュメントからファイルパス・ディレクトリパスを全て抽出し、
@@ -81,7 +87,14 @@ Task tool (general-purpose):
 
     #### 1d. 残存マーカー
     - [ ] `<!-- TODO: 要確認 -->` が残存していないか（残存は FAIL）
-    - [ ] 調査レポートに記載のない情報が追加されていないか
+    - [ ] 調査レポートと Business Requirements Brief に記載のない情報が追加されていないか
+
+    #### Business要件
+    - [ ] Brief が confirmed で、課題・対象者・目的・成功条件・範囲に具体的な内容があるか
+    - [ ] 各項目が人間向けの正本へ反映され、既存の十分な記載を重複作成していないか
+    - [ ] README の本文またはリンクから正本へ到達でき、AGENTS.md だけに閉じていないか
+    - [ ] 未回答、矛盾、空の雛形、TODO、コードから推測した Business上の意図が残っていないか
+    - [ ] 要求・成功条件を、実装済み機能や達成済みの成果として誤記していないか
 
     #### 1e. 手書きルールの処遇
     - [ ] 調査レポートの Hand-written rules に項目がある場合、以下を確認:
@@ -206,6 +219,7 @@ Task tool (general-purpose):
     ## 判定基準
 
     - 正確性に NG がある → FAIL (事実誤認は最優先で修正)
+    - Business要件の不足・未確定・正本への未反映、根拠と異なる記載がある → FAIL
     - approved / deferred / rejected の取り違え、conflict 解消変更の混入がある → FAIL
     - template の単純コピー、プレースホルダ、template 絶対パス参照がある → FAIL
     - `<!-- TODO: 要確認 -->` が残存している → FAIL (未解決の不確実性は出荷しない)
@@ -220,5 +234,5 @@ Task tool (general-purpose):
 
     - ドキュメントの内容を修正しない。レビュー結果の出力のみ行う
     - 修正指示は具体的・行動可能にする (「改善してください」ではなく具体的に)
-    - 調査レポートに記載のない基準で判定しない
+    - 調査レポートと Business Requirements Brief に記載のないプロジェクト固有の基準で判定しない
 ```

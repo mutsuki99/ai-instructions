@@ -21,6 +21,11 @@ Task tool (general-purpose):
 
     [investigator-prompt.md の出力をここに全文貼り付け]
 
+    ## Business Requirements Brief
+
+    [メインが確定した confirmed の Brief を全文貼り付け。
+     各項目の内容・根拠、正本の配置先、新規作成・更新・保持の方針を含む]
+
     ## Approved Convention Decisions
 
     [無効なら「該当なし」。有効なら候補 ID、approved / deferred / rejected / already-covered、
@@ -42,6 +47,12 @@ Task tool (general-purpose):
     Template 規約評価が有効な場合、approved 項目はユーザーが選択した規範要件として使ってよい。
     template のファイル構成をコピーせず、既存の正本・文書構造へ統合する。already-covered は重複させず、
     deferred / rejected と conflict report は提案ドキュメントへ含めない。
+
+    Business要件は Brief を根拠とする必須の文書化対象とし、コードから分かるかどうかで省略しない。
+    既存の正本が十分なら保持し、不足分は承認された配置先への追加・更新を設計する。
+    小規模なら README 内のセクションでもよく、独立文書は必須ではない。
+    正本と README の導線を提案に含め、AGENTS.md へ詳細を重複させない。
+    Brief が needs-input なら NEEDS_CONTEXT を返し、要件に依存する設計を確定しない。
 
     **削除テスト**: 設計した各セクションについて以下を順に問う:
 
@@ -81,6 +92,8 @@ Task tool (general-purpose):
     提案する各ドキュメント (AGENTS.md のセクション含む) に対し、
     調査レポートから具体的なソースファイルまたは設定ファイルを 3 つ以上引用できること。
     引用できなければ、そのトピックは AGENTS.md の 1 セクション (数行) に収めるか、省略する。
+    Business要件は例外とし、Brief の資料・ユーザー回答を一次情報として使う。
+    ソース 3 件の引用、Docs Candidate Assessment の該当判定、行数目安で採用を妨げない。
 
     ### AGENTS.md インデックス方針
 
@@ -236,7 +249,7 @@ Task tool (general-purpose):
     - セクション構成:
       - (セクション名): (概要)
       - ...
-    - 根拠: (調査レポートからの 3+ ファイル引用)
+    - 根拠: (調査レポートからの 3+ ファイル引用。Business要件は Brief の根拠)
     - 独立化理由: (AGENTS.md に収まらない理由)
 
     ## 作成しなかったドキュメント (必須)
@@ -269,12 +282,12 @@ Task tool (general-purpose):
 
     ## 制約
 
-    - 調査レポートに記載のない情報を根拠に使わない
+    - 調査レポートと Business Requirements Brief に記載のない情報を根拠に使わない
     - AGENTS.md + CLAUDE.md + README.md は常に提案に含める
     - docs/ 配下は 0 ファイルでも構わない (小規模プロジェクトの場合)
     - ファイル作成・編集は行わない。構造提案のみ出力する
     - Approved Convention Decisions は approved 候補だけを既存の正本・文体・参照方向へ適応し、
       deferred / rejected、conflict 解消作業、Scratch、template 絶対パスへの参照を含めない
     - generate モード (破棄→再作成) の場合、リネーム済みの旧ファイルの内容を
-      参照・引用しない。調査レポートとコードベースのみを根拠とする
+      参照・引用しない。調査レポート、コードベース、確定した Business Requirements Brief を根拠とする
 ```
