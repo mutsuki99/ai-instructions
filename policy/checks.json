@@ -168,9 +168,9 @@
         },
         "review": {
           "decision": "no_change_needed",
-          "rationale": "3270c78からのロール別レビュー変更でcoreへ内部手順の読込導線を追加した。templateのAGENTSとdevelopmentを照合し、セキュリティ＞正しさ＞保守性＞速度は不変。委譲・専門家・集約はreviewの内部規約として扱い、品質順位の契約へ対象を追加せず、templateも変更しない。",
+          "rationale": "fb6ee8bを基準にtask-routingへ専任担当の新規worktree既定を追加し、coreの作業振分け導線へ作業場所の選定を追記した。templateのAGENTSとdevelopment、対応表を照合し、セキュリティ＞正しさ＞保守性＞速度は不変。作業場所の選定はエージェント内部の起動規約であり、品質順位の契約への対象追加やtemplateの変更は不要と判断した。",
           "digests": {
-            "global": "5d44145549c41af8eaa2a726b76cf7a439756e990ce473c4fcbdf06632616123",
+            "global": "a479db4e393e7bc9c50f097eb9e2c770f978fd2424b867425034f2d182dc4b0a",
             "template": "748bebafbe215fc1007aab2ba053a9bb4ebc77aa306dce30a935463550104191"
           }
         }
@@ -279,9 +279,9 @@
         },
         "review": {
           "decision": "no_change_needed",
-          "rationale": "3270c78からの変更はcoreのロール別レビュー導線とreview規約の拡張。探索topicとtemplateのAGENTS、README、git、ignore/includeを確認し、ローカル指示の探索・read-only・秘匿・引継ぎ初期値は不変。別担当にも現行規約を適用し、機密情報の複製やinclude拡大を求めないためtemplateは変更しない。",
+          "rationale": "fb6ee8bを基準にtask-routingへ専任担当の新規worktree既定と共有例外を追加し、coreの導線へ作業場所の選定を追記した。探索topicとtemplateのAGENTS、README、git、ignore/include、対応表を確認し、新規worktreeでもローカル指示の探索・read-only・秘匿・引継ぎ初期値は維持される。内部起動規約はtemplateへ転記せず、機密情報の複製やinclude拡大も求めないため、登録対象とtemplate本文の変更は不要と判断した。",
           "digests": {
-            "global": "fa30f74aff0f05980f5b80baa1341997fcdf2ffc2eb787b79c566f244ff5889a",
+            "global": "d36a4a9b3c9b3879dd36f96361ddc2be3aa65a9cdae2b3f7390308935ee1590c",
             "template": "5bdff8789f85c81ad6092617ff674df4ca59b5c7cd70c3b02b35239a82d899e9"
           }
         }
