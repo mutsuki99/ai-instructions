@@ -1,13 +1,14 @@
 ---
 name: generating-project-docs
-description: Use when a project lacks documentation (no AGENTS.md, minimal README only) and needs docs generated from codebase, when existing docs need extending or refreshing, or when project-template conventions should be assessed and selectively adapted to the project
+description: Use when a new project needs language- and environment-independent conventions before implementation, when project documentation or business requirements need documenting or refreshing, or when project-template conventions should be assessed and selectively adapted to the project
 ---
 
 # Generating Project Docs
 
-コードベースを解析し、AI エージェント向け (AGENTS.md) と人間向け (README.md) のドキュメント一式を日本語で生成・拡充するスキル。
+新規プロジェクトの技術に依存しない規約整備、コードベースを根拠とする文書生成・拡充、全モードでの Business要件の確認・文書化を日本語で行うスキル。
 
-4 フェーズをサブエージェントで実行し、メインエージェントがオーケストレーションとユーザー承認ゲートを担う。
+`new-project` は [new-project-mode.md](new-project-mode.md) の専用フローと同ファイルが参照する共通規則を使い、通常モード向けフェーズ・プロンプトは適用しない。
+通常の `generate` / `extend` / `refresh` は 4 フェーズをサブエージェントで実行し、メインエージェントがオーケストレーションとユーザー承認ゲートを担う。
 オプション有効時は Phase 1 と Phase 2 の間に template 規約評価を挟む。
 
 ## When to Use
@@ -15,37 +16,33 @@ description: Use when a project lacks documentation (no AGENTS.md, minimal READM
 - プロジェクトにドキュメントがない、または簡易 README のみ
 - 既存ドキュメントが古い、不完全、コードと乖離している
 - AI エージェントが初見で作業できる AGENTS.md が欲しい
+- 実装前の新規プロジェクトで、文書規約など言語・環境に依存しない規約だけ整えたい
 
 ## Mode Detection
 
 スキル起動時、対象プロジェクトのルートを検査してモードを決定する。
+まず依頼の目的を確認し、「実装前の規約整備」「言語・環境に依存しない規約だけ」などの指定があれば
+`new-project` を選び、専用フローへ進む。既存ファイルがあってもこの指定を優先する。
+空のプロジェクトで目的が不明な場合は `new-project` を候補として提示する。
+コードがないことだけを根拠に技術構成を補ったり、通常モードのコード調査を必須にしたりしない。
+コードに基づく文書生成・更新の依頼には、以下の通常モード判定を使う。
 
-```dot
-digraph mode_detection {
-    "Check AGENTS.md exists?" [shape=diamond];
-    "Read content" [shape=box];
-    "Hand-written?" [shape=diamond];
-    "User: keep or discard?" [shape=diamond style=filled fillcolor=orange];
-    "extend mode" [shape=box style=filled fillcolor=lightyellow];
-    "refresh mode\n(confirm with user)" [shape=box style=filled fillcolor=lightyellow];
-    "generate mode\n(discard old, rename)" [shape=box style=filled fillcolor=lightyellow];
-    "Check README.md / docs/ exist?" [shape=diamond];
-    "generate mode\n(note existing files)" [shape=box style=filled fillcolor=lightyellow];
-    "generate mode\n(from scratch)" [shape=box style=filled fillcolor=lightyellow];
+| 対象ルートの状態 | 通常モード |
+|---|---|
+| AGENTS.md に手書き規約がある | 保持・破棄をユーザーに確認。保持なら `extend`（merge/import）、破棄なら下記の破棄確認ゲート後に `generate`（旧版をリネーム） |
+| AGENTS.md が自動生成 | `refresh` を提案して確認 |
+| AGENTS.md はなく README.md / docs/ がある | 既存ファイルを把握して `generate` |
+| AGENTS.md / README.md / docs/ がない | `generate` |
 
-    "Check AGENTS.md exists?" -> "Read content" [label="yes"];
-    "Read content" -> "Hand-written?";
-    "Hand-written?" -> "User: keep or discard?" [label="yes"];
-    "User: keep or discard?" -> "extend mode" [label="keep (merge/import)"];
-    "User: keep or discard?" -> "generate mode\n(discard old, rename)" [label="discard"];
-    "Hand-written?" -> "refresh mode\n(confirm with user)" [label="no / auto-generated"];
-    "Check AGENTS.md exists?" -> "Check README.md / docs/ exist?" [label="no"];
-    "Check README.md / docs/ exist?" -> "generate mode\n(note existing files)" [label="yes"];
-    "Check README.md / docs/ exist?" -> "generate mode\n(from scratch)" [label="no"];
-}
-```
+通常モード確定後、ユーザーに報告して承認を得てからフェーズ 1 に進む。
 
-モード確定後、ユーザーに報告して承認を得てからフェーズ 1 に進む。
+## Business Requirements（全モード共通）
+
+[business-requirements.md](business-requirements.md) を読み、Business要件の有無と不足を確認する。
+不足時はメインエージェントがユーザーへ質問し、回答を根拠に人間向け文書へ記載する。
+通常モードでは Phase 1 後・Phase 2 前、`new-project` では既存文書確認後に行う。
+確定した `Business Requirements Brief` を designer / writer / reviewer へ全文で渡す。
+未回答・矛盾・空の雛形を残したまま文書整備完了にしない。評価・提案のみでは書き込まない。
 
 ## Optional Template Convention Adoption
 
@@ -149,13 +146,13 @@ Scratch に `template-convention-conflicts.md` を出力する。
 3. A の場合: リネーム後のバックアップファイル先頭に経緯コメントを挿入してから Phase 1 に進む
 
 **破棄 (discard) → generate モード**: 旧 AGENTS.md をリネーム後、generate モードで進行する。
-旧ファイルの内容はサブエージェントに一切渡さない。コードベースのみを根拠とする。
+旧ファイルの内容はサブエージェントに一切渡さない。コードベースと、旧ファイル以外から確認した Business要件を根拠とする。
 リネーム後のバックアップファイル先頭には以下の経緯コメントを挿入する:
 
 ~~~html
 <!-- このファイルは YYYY-MM-DD にユーザー指示により引き継がずバックアップされました。
      生成モード: generate (破棄→再作成)
-     新しい AGENTS.md はコードベースのみを根拠に再作成されています。 -->
+     新しい AGENTS.md はコードベースと別途確認した Business要件を根拠に再作成されています。 -->
 ~~~
 
 ## Naming Conflict Resolution
@@ -172,7 +169,7 @@ Scratch に `template-convention-conflicts.md` を出力する。
 - リネーム後のファイル (`AGENTS.original.md` 等) の内容をサブエージェントに渡さない
 - モードを generate に切り替え、extend/refresh 固有の指示を適用しない
 - investigator の「既存ドキュメント」欄には旧 AGENTS.md を含めない
-- コードベースのみを根拠に新規作成する
+- コードベースと、旧ファイル以外から確認した Business要件を根拠に新規作成する
 
 **CLAUDE.md が既存 (`@AGENTS.md` 以外の内容あり)**:
 - A: 既存内容を保持し `@./AGENTS.md` を先頭に追加 (テキストファイル維持)
@@ -202,6 +199,7 @@ digraph phases {
         label="Ph.1 Investigation";
         "Dispatch investigator\n(./investigator-prompt.md)" [shape=box];
         "Receive investigation-report" [shape=box];
+        "Business requirements check + Q&A\n(./business-requirements.md)" [shape=box];
     }
 
     subgraph cluster_ph2 {
@@ -237,7 +235,8 @@ digraph phases {
     "Write files to disk" [shape=box style=filled fillcolor=lightgreen];
 
     "Dispatch investigator\n(./investigator-prompt.md)" -> "Receive investigation-report";
-    "Receive investigation-report" -> "Template option enabled?";
+    "Receive investigation-report" -> "Business requirements check + Q&A\n(./business-requirements.md)";
+    "Business requirements check + Q&A\n(./business-requirements.md)" -> "Template option enabled?";
     "Template option enabled?" -> "Dispatch convention evaluator\n(./convention-evaluator-prompt.md)" [label="yes"];
     "Template option enabled?" -> "Dispatch designer\n(./designer-prompt.md)" [label="no"];
     "Dispatch convention evaluator\n(./convention-evaluator-prompt.md)" -> "CONVENTION APPROVAL";
@@ -312,8 +311,10 @@ digraph phases {
 
 ## Prompt Templates
 
+- `./new-project-mode.md` -- `new-project` 専用フロー（通常モードのプロンプトは使わない）
 - `./investigator-prompt.md` -- Ph.1 調査サブエージェント
 - `./convention-evaluator-prompt.md` -- 任意の Ph.1.5 template 規約評価サブエージェント
 - `./designer-prompt.md` -- Ph.2 構造設計サブエージェント
+- [designer-output-format.md](designer-output-format.md) -- Ph.2 ディスパッチ前に designer-prompt.md へ全文を差し込む出力形式
 - `./writer-prompt.md` -- Ph.3 ドキュメント生成サブエージェント
 - `./reviewer-prompt.md` -- Ph.4 レビューサブエージェント

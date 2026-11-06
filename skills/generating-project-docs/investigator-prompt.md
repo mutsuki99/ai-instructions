@@ -17,7 +17,7 @@ Task tool (general-purpose / Explore):
     Template 規約評価: [enabled / disabled]
     <!-- generate モード (破棄→再作成) の場合:
          リネーム済みの旧ファイル (AGENTS.original.md 等) は「なし」扱いとし、
-         既存ドキュメントに含めない。コードベースのみを調査対象とする -->
+         既存ドキュメントに含めない。コードベースと破棄対象外の資料を調べる -->
 
     ## 調査手順
 
@@ -51,6 +51,10 @@ Task tool (general-purpose / Explore):
        - `tmp/`, `.scratch/`, `.superpowers/`
        - 各候補が Git 管理対象か、ignore 済みか
        この段階ではディレクトリやファイルを作成しない
+    12. README や要件・仕様文書から Business要件を調べる
+       - 背景・課題、対象者、目的・提供価値、成功条件、対象範囲の記載と根拠を集める
+       - ファイル名だけで有無を判定せず、不足・曖昧さ・資料間の矛盾を報告する
+       - コードから Business上の意図を確定しない。質問が必要な点はメインへ返す
 
     serena MCP が利用可能かつプロジェクトに .serena がコミットされている場合、symbolic tools を優先してください。
 
@@ -120,6 +124,19 @@ Task tool (general-purpose / Explore):
     - Missing topics: (ドキュメント化されていないが重要なトピック)
     - Outdated sections: (コードと乖離している箇所。具体的なエビデンス付き)
     - Redundant content: (不要または重複している箇所)
+
+    ## Business Requirements Evidence (all modes)
+
+    | 項目 | 既存の記載内容 | 根拠（相対パス・該当箇所） | 不足・矛盾・質問すべき点 |
+    |---|---|---|---|
+    | 背景・課題 | | | |
+    | 対象者 | | | |
+    | 目的・提供価値 | | | |
+    | 成功条件 | | | |
+    | 対象範囲 | | | |
+
+    - 既存の正本候補: (パス、または「なし」)
+    - 空欄で返さず、記載がなければ「未確認」と不足を明記する
 
     ## Complexity Assessment
     - Scope: small / medium / large
