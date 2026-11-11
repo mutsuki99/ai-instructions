@@ -20,6 +20,7 @@ ln -sf ~/.ai-instructions/skills/generating-project-docs ~/.claude/skills/
 ln -sf ~/.ai-instructions/skills/reconstructing-commits ~/.claude/skills/
 ln -sf ~/.ai-instructions/skills/pr-review-loop ~/.claude/skills/
 ln -sf ~/.ai-instructions/skills/reviewing-changes ~/.claude/skills/
+ln -sf ~/.ai-instructions/skills/orchestrate ~/.claude/skills/
 ```
 
 Claude Code は `~/.claude/skills/` 配下の各ディレクトリの `SKILL.md` を自動発見する。
@@ -43,6 +44,7 @@ ln -sf ~/.ai-instructions/skills/generating-project-docs ~/.codex/skills/
 ln -sf ~/.ai-instructions/skills/reconstructing-commits ~/.codex/skills/
 ln -sf ~/.ai-instructions/skills/pr-review-loop ~/.codex/skills/
 ln -sf ~/.ai-instructions/skills/reviewing-changes ~/.codex/skills/
+ln -sf ~/.ai-instructions/skills/orchestrate ~/.codex/skills/
 ```
 
 `pr-review-loop` は 2 つのエージェントが役割を分担して使うため、Claude Code と Codex CLI の
@@ -88,6 +90,7 @@ ln -sf ../../skills/reviewing-global-rules .codex/skills/
 | reconstructing-commits | `reconstructing-commits` | グローバル可 | AI ツール起因の細切れコミットを目的単位へ再構成（前後の最終差分一致をハードガード） |
 | pr-review-loop | `pr-review-loop` | グローバル可 | 2 つの AI エージェントが PR 上でレビューと対応を往復し、reviewer 役が Green と判定するまで自走。役割はツール非固定 |
 | reviewing-changes | `reviewing-changes` | グローバル可 | commit・PR 作成・merge 前のコード/文書を専任担当で最終評価。承認後の自動再起動を抑止し、GREEN / RED / UNKNOWN を会話報告 |
+| orchestrate | `orchestrate` | グローバル可 | 親をオーケストレータ役にし、単位タスクを委譲。Codex は Luna High / Sol High、Claude Code は Haiku を既定に Sonnet / Opus まで（対応時 high） |
 | reviewing-global-rules | `reviewing-global-rules` | **本プロジェクト専用** | グローバルルール（`core.md` / `topics/**/*.md` / `entrypoints/*.md`）を 7 軸で段階レビュー。他プロジェクトでの起動禁止。 |
 
 ## スキルの呼び出し方
@@ -102,6 +105,16 @@ ln -sf ../../skills/reviewing-global-rules .codex/skills/
 ### Codex CLI
 
 AGENTS.md やユーザー指示でスキル名を参照し、エージェントがスキルファイルを読み込む。
+
+### orchestrate の利用
+
+Codex では `$orchestrate <依頼内容>`、Claude Code では `/orchestrate <依頼内容>` で使う。
+スキル名またはオーケストレータ役の明示指定を適用条件とし、通常の実装・調査依頼には適用しない。
+共通本文は標準 frontmatter のみを使い、ツール固有の自動起動制御や fork 設定には依存しない。
+
+本リポジトリでの確認用に `.claude/skills/orchestrate → ../../skills/orchestrate` を追跡し、
+既存の `.agents/skills` 経由でも同じ正本を読める。全プロジェクトで使う配置は上記の
+ユーザーレベルの手順で別途行う。worktree の変更は、そのリンク先へ反映するまで全体には適用されない。
 
 ## 新規スキル追加時の手順
 
