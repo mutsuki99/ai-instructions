@@ -375,7 +375,7 @@
             "保存・commitは目的・許可・必要性に沿って選び、分類だけで明示保存や再開に必要な記録を除外しない。記録を作成しただけで一律に保存・commitを求めず、不要な記録の削除も一律に要求しない。"
           ],
           "global_only": [
-            "プロジェクトの配置規約を優先し、指定がなければ作業ルートの./tmp/<task_name>/を一時領域の既定とする。OS一時領域は非推奨とし、ツールや書込制約による例外を認める。"
+            "一時作業領域はプロジェクト直下の./tmp/を最優先とし、プロジェクトが存在しない作業では~/tmp/{AI_SaaS_or_Tool_Name}/を使う。/private/tmp・/tmpは使用禁止とし、ツールの保存先も設定する。従えない制約は報告し、禁止先へ自動的に切り替えない。"
           ],
           "template_only": [
             "3層分類、Live文書の詳細、コピー先固有の文書分類・配置を定める。"
@@ -386,9 +386,9 @@
         },
         "review": {
           "decision": "no_change_needed",
-          "rationale": "bfd7ed9からのフェーズ2で、ユーザー指定に基づくcheckout直下の作業別tmp既定、Git除外確認、OS一時領域の例外をglobalへ追加した。templateのAGENTS、documentation、docs索引とspec/design/operation/scratchを確認した。共有する正本反映・保存選別は不変で、globalはプロジェクト配置規約を優先するため、templateの3層配置や共有scratchを上書きしない。templateからの転記や一括移動・削除を求めず、templateは変更しない。",
+          "rationale": "c83eca8を基準に、一時作業領域をプロジェクト直下のtmp優先、プロジェクト不在時はツール別のホーム配下tmpとし、OS一時領域の非推奨・例外許容を使用禁止へ変更した。登録されたtemplateのAGENTS、documentation、docs索引とspec/design/operation/scratchを確認した。共有する正本反映・保存選別は不変で、templateの3層分類・共有記録・個人記録の配置は本変更の一時作業領域選定とは責務が異なる。ツール横断の配置方針はglobal_onlyに保ち、templateへの転記や変更は行わない。",
           "digests": {
-            "global": "f2dd5b6acf38697747dcb709775d7fef72c6b77a2e983e6f8fb32927efdfd2e1",
+            "global": "1da34c09a29cd550d97b8c9c90c05246b654752e22df7100913383bcde20f3ef",
             "template": "de69488a59407ae148f6de9ac3b84c07f3bccd4f36f3f102dcf8d8d8012f730d"
           }
         }
