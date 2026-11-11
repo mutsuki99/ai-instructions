@@ -34,13 +34,18 @@ hook 非対応のエージェント（Codex CLI 等）はプロンプト規約�
    メインチェックアウトや非 git ディレクトリでは透過）
 - 対象が worktree ルート（`git rev-parse --show-toplevel`）配下でなければ
   `hookSpecificOutput.permissionDecision: "deny"` + reason を出力
-- スクラッチパッド等の一時領域（`/tmp/*` / `/private/tmp/*` / `$HOME/tmp/*`）は許可
+- スクラッチパッド等の一時領域（`/tmp/*` / `/private/tmp/*` / `$HOME/tmp/*`）はこのhookの遮断対象外
 - 相対パスは `cwd` 起点で絶対化し、`.` / `..` と既存 symlink を解決してから判定
 - 解決不能な対象は、active な linked worktree 内では安全性を確認できないため deny
 - スクリプト自体の失敗（git / jq 不在等）は exit 0 で透過
 
 設計原則: hook 自体の失敗は透過する。ただし active な linked worktree で対象パスを安全に
 解決できない場合は、外部編集の可能性があるため deny する。
+
+hookの透過は一時領域の使用許可を意味しない。配置は `topics/dev/doc-lifecycle.md` に従い、
+プロジェクトの `./tmp/<task_name>/` を最優先とする。プロジェクトが存在しない作業では
+`~/tmp/{AI_SaaS_or_Tool_Name}/<task_name>/` を使い、作業ごとに分ける。
+`/private/tmp`・`/tmp` は使用しない。
 
 ### bypass（意図的な repo 外編集）
 
