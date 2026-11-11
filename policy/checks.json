@@ -168,10 +168,10 @@
         },
         "review": {
           "decision": "no_change_needed",
-          "rationale": "fb6ee8bを基準にtask-routingへ専任担当の新規worktree既定を追加し、coreの作業振分け導線へ作業場所の選定を追記した。templateのAGENTSとdevelopment、対応表を照合し、セキュリティ＞正しさ＞保守性＞速度は不変。作業場所の選定はエージェント内部の起動規約であり、品質順位の契約への対象追加やtemplateの変更は不要と判断した。",
+          "rationale": "8b2795fを基準にdevelopmentのSDD/TDD選択基準を具体化した。core、templateのAGENTSとdevelopment、対応表を照合し、セキュリティ＞正しさ＞保守性＞速度の順位と配置は不変。小さな変更でも権限・データ整合性・公開契約への影響に応じ必要なテストを行うため、globalの品質順位への変更は不要。登録対象の追加・削除もない。",
           "digests": {
             "global": "a479db4e393e7bc9c50f097eb9e2c770f978fd2424b867425034f2d182dc4b0a",
-            "template": "748bebafbe215fc1007aab2ba053a9bb4ebc77aa306dce30a935463550104191"
+            "template": "189a8e80900ee4a2119ece22d5524a6785d4925372eed7c76bd59ae87b234181"
           }
         }
       },
@@ -333,7 +333,8 @@
           "mode": "scoped_adaptation",
           "shared_invariants": [
             "変更する振る舞い・契約を期待結果に合う検証で確認し、再現可能な不具合には回帰確認を設ける。記録が必要な変更では仕様ソース・受け入れ条件・変更箇所・関連検証を追跡できるようにし、未検証を明示する。",
-            "仕様・計画の記録と検証の深さは変更の意味・影響・リスクに応じて選び、固定成果物・ID・Red-Green-Refactor順を全作業に一律要求しない。"
+            "仕様・計画の記録と検証の深さは変更の意味・影響・リスクに応じて選び、固定成果物・ID・Red-Green-Refactor順を全作業に一律要求しない。",
+            "AIは期待結果の明確さ・不確実性・影響・既存の確認手段から作業粒度を判断する。明確な依頼と既存仕様を再利用し、テスト追加は検出効果と保守負担で選ぶ。行数比やTDDの形式だけを採否基準にしない。"
           ],
           "global_only": [
             "エージェントは明示された作業範囲・許可・停止境界を守り、計画までの依頼を実装許可と扱わない。"
@@ -346,11 +347,11 @@
           ]
         },
         "review": {
-          "decision": "no_change_needed",
-          "rationale": "AGENTSのレビュー要約とgit.md §6の報告案内のみを変更した。期待結果に沿う検証、再現可能な不具合の回帰、影響に応じた記録・確認とprofile別初期例は維持する。",
+          "decision": "synchronized",
+          "rationale": "8b2795fを基準にsdd/tddとtemplateのdevelopmentへ、不確実性・影響・既存の仕様と確認手段からAIが粒度を判断する基準を反映した。依頼文と既存仕様の再利用、検出効果と保守負担によるテスト追加、明示的文言置換の差分確認、形式目的の字面テスト抑止を同期した。両global正本、templateのAGENTS・development・spec案内と対応表を照合し、期待結果・再現回帰・未検証の明示、許可境界とprofile別任意例は維持する。AGENTSとspec案内は既存の比例原則と整合し変更不要。登録対象の追加・削除や未登録の関連規約はなく、契約の共有原則を具体化した。対応表は記録/検証の比例性とscope別責務の既存要約を維持し、必要な検証を保つ条件が曖昧になる要約への置換を取り下げた。",
           "digests": {
-            "global": "d74ddac9354462d68f4cae514d16f488a9ecf8bef7607509698eca8079a589d1",
-            "template": "2b1ce50e91117e68ffea67e65d40b44c5ed2ec168a6f2a776b2f11f75f652246"
+            "global": "4a9a83467d9dbfdc903dfca4a91756c1047ccd159c15d97f158731db54e20fef",
+            "template": "7a7bc8caf3d3dea7a52ad09d511689a3f40d36d114912cded54f46489ae4c2d0"
           }
         }
       },
@@ -455,10 +456,10 @@
         },
         "review": {
           "decision": "no_change_needed",
-          "rationale": "developmentの仕様・検証を比例化しても、想定外状態で状態変更を止め、原因と影響を絞るread-only調査へ留める保護は保持した。globalの広い安全規則をtemplateへ追加転記しない。",
+          "rationale": "8b2795fを基準にdevelopmentのSDD/TDD選択基準を具体化した。globalのsafety、templateのdevelopment、対応表を照合し、想定外状態で状態変更を止め、原因と影響を絞るread-only調査へ留める保護は不変。AIによる粒度判断は安全上の停止境界を変更せず、globalの安全手順への変更やtemplateへの追加転記は不要。登録対象の追加・削除もない。",
           "digests": {
             "global": "4c8c203b5b4287eac29c1b4dcf785f35f9888956511b66212cd0898c78da8fe1",
-            "template": "293b6182b16d53e768a43e139babe4c85d1bbbf3cf706b982743ed1881a80863"
+            "template": "ae54bf7d1bdd5dd1de6eb1e18ee3505427e451252e5ea51547cf4aa5eb17e59f"
           }
         }
       },
