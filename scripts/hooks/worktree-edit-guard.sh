@@ -37,13 +37,11 @@ cwd="$(printf '%s' "$input" | jq -r '.cwd // empty' 2>/dev/null || true)"
 [ -n "$cwd" ] || exit 0
 [ -d "$cwd" ] || exit 0
 
-# linked worktree でなければ透過
-# （linked worktree では absolute-git-dir が .../.git/worktrees/<name> を指す）
-git_dir="$(git -C "$cwd" rev-parse --absolute-git-dir 2>/dev/null || true)"
-case "$git_dir" in
-  */worktrees/*) ;;
-  *) exit 0 ;;
-esac
+# 親パスの名前に依存せず、linked worktree 固有の管理ディレクトリを判別する。
+git_dir="$(git -C "$cwd" rev-parse --absolute-git-dir 2>/dev/null)" || exit 0
+common_dir="$(git -C "$cwd" rev-parse --path-format=absolute --git-common-dir 2>/dev/null)" || exit 0
+[ -n "$git_dir" ] && [ -n "$common_dir" ] || exit 0
+[ "$git_dir" != "$common_dir" ] || exit 0
 
 # worktree ルート
 wt_root="$(git -C "$cwd" rev-parse --show-toplevel 2>/dev/null || true)"

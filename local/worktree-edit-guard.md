@@ -30,8 +30,9 @@ hook 非対応のエージェント（Codex CLI 等）はプロンプト規約�
 - `tool_name` が `Edit` / `Write` / `NotebookEdit` の場合のみ動作（それ以外は透過）
 - 対象パスは `tool_input.file_path`（NotebookEdit は `tool_input.notebook_path`）
 - 入力 JSON の `cwd` が **linked worktree** のときのみ作動する
-  （`git rev-parse --absolute-git-dir` が `.../worktrees/<name>` を指すか否かで判定。
-   メインチェックアウトや非 git ディレクトリでは透過）
+  （`git rev-parse --absolute-git-dir` と `git rev-parse --path-format=absolute --git-common-dir` の
+   正規化された絶対パスが異なるかで判定する。[Git公式仕様](https://git-scm.com/docs/git-worktree#_details)を参照。
+   親パスに `worktrees` を含む場合も、メインチェックアウトや非 git ディレクトリでは透過）
 - 対象が worktree ルート（`git rev-parse --show-toplevel`）配下でなければ
   `hookSpecificOutput.permissionDecision: "deny"` + reason を出力
 - スクラッチパッド等の一時領域（`/tmp/*` / `/private/tmp/*` / `$HOME/tmp/*`）はこのhookの遮断対象外
@@ -114,7 +115,7 @@ jq --arg hook_path "$AI_INSTRUCTIONS_PATH/scripts/hooks/worktree-edit-guard.sh" 
 ./scripts/hooks/test-worktree-edit-guard.sh
 ```
 
-検証観点（16 件）:
+検証観点（18 件）:
 1. worktree → メインチェックアウトの Edit → deny
 2. worktree → worktree コピー（絶対パス）→ 透過
 3. worktree → 相対パス（cwd 起点で worktree 配下に解決）→ 透過
@@ -126,11 +127,13 @@ jq --arg hook_path "$AI_INSTRUCTIONS_PATH/scripts/hooks/worktree-edit-guard.sh" 
 9. worktree → メインチェックアウトの NotebookEdit → deny
 10. スクラッチパッド（`/private/tmp` / `/tmp`）→ 透過
 11. `$HOME/tmp`（`~/tmp/`）→ 透過
-12. メインチェックアウト内セッション（linked worktree でない）→ 透過（ガード非作動）
-13. `AI_WORKTREE_EDIT_ACK` bypass → 透過
-14. 対象外ツール（Bash）→ 透過
-15. 非 git ディレクトリ → 透過
-16. 不在 cwd → 透過
+12. 親パスに `worktrees` を含むメインチェックアウト → 透過（ガード非作動）
+13. メインチェックアウトのサブディレクトリ → 透過（ガード非作動）
+14. メインチェックアウトへの symlink 経由 → 透過（ガード非作動）
+15. `AI_WORKTREE_EDIT_ACK` bypass → 透過
+16. 対象外ツール（Bash）→ 透過
+17. 非 git ディレクトリ → 透過
+18. 不在 cwd → 透過
 
 ## 関連
 

@@ -628,14 +628,16 @@ def test_unknown_stable_invariant_relationship() -> None:
         )
 
 
-def test_sdd_protocol_coverage_survives_review_update() -> None:
-    """SDD/TDDのcoverage脱落は、digestを更新しても検出される。"""
+def assert_protocol_coverage_survives_review_update(
+    relationship_id: str, invariant_id: str
+) -> None:
+    """対応ファイルの脱落は、digestを更新しても検出される。"""
     production = json.loads((ROOT / "policy" / "checks.json").read_text())
     relations = production["cross_scope_checks"]["relationships"]
     invariants = production["cross_scope_checks"]["stable_invariants"]
-    source = next(item for item in relations if item["id"] == "sdd-tdd")
+    source = next(item for item in relations if item["id"] == relationship_id)
     coverage = next(
-        item for item in invariants if item["id"] == "sdd-protocol-coverage"
+        item for item in invariants if item["id"] == invariant_id
     )
     omissions = [None]
     omissions.extend(
@@ -654,7 +656,7 @@ def test_sdd_protocol_coverage_survives_review_update() -> None:
                 for filename in coverage["files"][scope]:
                     target = root / filename
                     target.parent.mkdir(parents=True, exist_ok=True)
-                    target.write_text("# SDD fixture\n")
+                    target.write_text("# Protocol fixture\n")
             if omission:
                 scope, filename = omission
                 relation[f"{scope}_globs"].remove(filename)
@@ -666,12 +668,22 @@ def test_sdd_protocol_coverage_survives_review_update() -> None:
             config["cross_scope_checks"]["stable_invariants"].append(coverage)
             path.write_text(json.dumps(config, ensure_ascii=False))
             overlap = root / "project-template" / "docs" / "rule-overlap-map.md"
-            overlap.write_text(overlap.read_text() + "| `sdd-tdd` | SDD |\n")
+            overlap.write_text(overlap.read_text() + f"| `{relationship_id}` | Protocol |\n")
             assert_result(
                 run_checker(root),
                 succeeds=omission is None,
                 contains="relationship coverage が不足" if omission else "[OK]",
             )
+
+
+def test_sdd_protocol_coverage_survives_review_update() -> None:
+    assert_protocol_coverage_survives_review_update("sdd-tdd", "sdd-protocol-coverage")
+
+
+def test_error_logging_coverage_survives_review_update() -> None:
+    assert_protocol_coverage_survives_review_update(
+        "error-logging", "error-logging-file-coverage"
+    )
 
 
 def test_doc_lifecycle_coverage_survives_review_update() -> None:
@@ -1067,6 +1079,7 @@ def main() -> int:
         test_relationship_file_coverage,
         test_relationship_file_coverage_drift,
         test_sdd_protocol_coverage_survives_review_update,
+        test_error_logging_coverage_survives_review_update,
         test_doc_lifecycle_coverage_survives_review_update,
         test_role_review_relationship_coverage_survives_review_update,
         test_unknown_stable_invariant_relationship,

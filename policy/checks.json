@@ -12,6 +12,7 @@
     "topics/git/commit-messages.md",
     "topics/dev/sdd.md",
     "topics/dev/tdd.md",
+    "topics/dev/error-logging.md",
     "topics/dev/context-integrity.md",
     "topics/dev/review.md",
     "topics/dev/doc-lifecycle.md",
@@ -168,10 +169,10 @@
         },
         "review": {
           "decision": "no_change_needed",
-          "rationale": "8b2795fを基準にdevelopmentのSDD/TDD選択基準を具体化した。core、templateのAGENTSとdevelopment、対応表を照合し、セキュリティ＞正しさ＞保守性＞速度の順位と配置は不変。小さな変更でも権限・データ整合性・公開契約への影響に応じ必要なテストを行うため、globalの品質順位への変更は不要。登録対象の追加・削除もない。",
+          "rationale": "9d34ccaを基準にcoreへerror-loggingの条件付き導線とtemplateのdevelopmentへ診断ログのガードレールを追加した。core・templateのAGENTS/development・対応表を照合し、セキュリティ＞正しさ＞保守性＞速度の順位は不変。追加した秘匿と診断の判断基準は順位変更を伴わず、本関係の登録対象・本文同期は不要。 診断情報とHTTPエラーBodyの原則保持への修正後も、秘密の項目単位保護と品質順位は維持する。",
           "digests": {
-            "global": "a479db4e393e7bc9c50f097eb9e2c770f978fd2424b867425034f2d182dc4b0a",
-            "template": "189a8e80900ee4a2119ece22d5524a6785d4925372eed7c76bd59ae87b234181"
+            "global": "b88d6a7456a8333b6f911327bb64ed3ad18bdc55bdd2a62383e8fc9c11596cd2",
+            "template": "bed09f10b3d5114397e140f1f6e13c78d5021cd7d383ccbb8284e82cd0ba0545"
           }
         }
       },
@@ -279,9 +280,9 @@
         },
         "review": {
           "decision": "no_change_needed",
-          "rationale": "fb6ee8bを基準にtask-routingへ専任担当の新規worktree既定と共有例外を追加し、coreの導線へ作業場所の選定を追記した。探索topicとtemplateのAGENTS、README、git、ignore/include、対応表を確認し、新規worktreeでもローカル指示の探索・read-only・秘匿・引継ぎ初期値は維持される。内部起動規約はtemplateへ転記せず、機密情報の複製やinclude拡大も求めないため、登録対象とtemplate本文の変更は不要と判断した。",
+          "rationale": "9d34ccaを基準とするcoreの変更はerror-loggingへの導線追加のみ。探索topic、templateのAGENTS・README・git・ignore/includeと対応表を照合し、ローカル指示の探索・read-only・秘匿・引継ぎの意味は不変。エラー処理の実装規約をローカル指示の配置規約へ転記せず、反対側と登録対象の変更は不要。",
           "digests": {
-            "global": "d36a4a9b3c9b3879dd36f96361ddc2be3aa65a9cdae2b3f7390308935ee1590c",
+            "global": "ea9ab1db344125dec39e8fa249bf10e59eb8be90a165c7c33ab9594ef41e80c6",
             "template": "5bdff8789f85c81ad6092617ff674df4ca59b5c7cd70c3b02b35239a82d899e9"
           }
         }
@@ -348,10 +349,45 @@
         },
         "review": {
           "decision": "synchronized",
-          "rationale": "8b2795fを基準にsdd/tddとtemplateのdevelopmentへ、不確実性・影響・既存の仕様と確認手段からAIが粒度を判断する基準を反映した。依頼文と既存仕様の再利用、検出効果と保守負担によるテスト追加、明示的文言置換の差分確認、形式目的の字面テスト抑止を同期した。両global正本、templateのAGENTS・development・spec案内と対応表を照合し、期待結果・再現回帰・未検証の明示、許可境界とprofile別任意例は維持する。AGENTSとspec案内は既存の比例原則と整合し変更不要。登録対象の追加・削除や未登録の関連規約はなく、契約の共有原則を具体化した。対応表は記録/検証の比例性とscope別責務の既存要約を維持し、必要な検証を保つ条件が曖昧になる要約への置換を取り下げた。",
+          "rationale": "9d34ccaを基準にsddのエラー処理・ログ計画の導線とtemplateのdevelopment §2を同期した。両global正本とtemplateのAGENTS・development・spec案内、対応表を照合し、回復・伝播・記録の境界、必要な診断情報とマスク根拠・確認方法を該当計画で選ぶ意味を共有する。記録と検証の比例性は維持し、AGENTSとspec案内は変更不要。実装時の詳細は新規error-logging関係に登録し、この関係の対象追加は不要。 実装側の標準診断情報・HTTPエラーBody保持を具体化したが、計画でマスク対象と根拠を選ぶ境界、比例した検証の原則は不変。",
           "digests": {
-            "global": "4a9a83467d9dbfdc903dfca4a91756c1047ccd159c15d97f158731db54e20fef",
-            "template": "7a7bc8caf3d3dea7a52ad09d511689a3f40d36d114912cded54f46489ae4c2d0"
+            "global": "214535a9db28dbde2e89238fe12db5742c22b1ca6973f5383e20c3d47155e350",
+            "template": "f3cb0c988471c63cdccb93b8ba766dc23dcb6338d45186c43ef19b7a04d48067"
+          }
+        }
+      },
+      {
+        "id": "error-logging",
+        "global_globs": [
+          "topics/dev/error-logging.md"
+        ],
+        "template_globs": [
+          "project-template/template/docs/conventions/development.md"
+        ],
+        "contract": {
+          "mode": "scoped_adaptation",
+          "shared_invariants": [
+            "エラー処理・ログの計画で、回復・伝播・記録の境界、必要な診断情報、マスク対象と根拠、出力先・閲覧範囲・保持方針、確認方法を選ぶ。",
+            "失敗を握り潰さず仕様に沿って回復・伝播し、診断境界でメッセージ・stack trace・causeなど原因情報と必要な文脈を保つ。",
+            "内部ログで記録が許容され調査に必要な社員ID・業務用メールアドレスを一律マスクしない。秘密は該当部分だけを除き、公開先への転載許可と区別する。",
+            "ドライバーの標準診断情報とHTTPエラーBodyは原則保持する。漏洩の推測だけで全体の出力を禁じず、認証ヘッダーや付随するリクエスト設定、Body中の具体的な秘密だけをマスクする。"
+          ],
+          "global_only": [
+            "エージェントが参照する計画・実装・検証の判断基準を独立topicとして定める。"
+          ],
+          "template_only": [
+            "コピー先の開発規約に計画・実装・ログ確認のガードレールを自己完結して提供する。"
+          ],
+          "forbidden_transfer": [
+            "特定組織の記録許可や社員の実値を持ち込まず、templateからglobalの実行時参照を作らない。"
+          ]
+        },
+        "review": {
+          "decision": "synchronized",
+          "rationale": "9d34ccaを基準に、globalの新規error-loggingとtemplateのdevelopment §2/§4へ、診断情報保持・握り潰し防止・出力先に応じた項目単位の秘匿を反映した。隣接するsafety、templateのAGENTS・documentation・securityの文書秘匿境界と照合し、内部ログへの記録許可を文書への転載許可に広げない。実値や組織固有の許可は追加せず、独立topicとコピー先ガードレールの配置差を維持する。新規relationshipを対応表とcoverage・脱落回帰へ登録した。 ユーザーの差分指摘を受け、エラー等の丸ごと出力を避ける広い文言を除き、ドライバーの標準診断情報・HTTP status/Bodyの原則保持と認証ヘッダー等の項目単位マスクを両本文へ反映した。接続設定の追加ダンプとは区別し、対応表と共有契約も同期した。",
+          "digests": {
+            "global": "b8681e4854fa7f282729c014c63892d22407914a52b9e2adc83c1f12c2727573",
+            "template": "7edabb6ae5d8fe42e034e9cc523cce0a19393d301b86c55438bb154f84a35097"
           }
         }
       },
@@ -456,10 +492,10 @@
         },
         "review": {
           "decision": "no_change_needed",
-          "rationale": "8b2795fを基準にdevelopmentのSDD/TDD選択基準を具体化した。globalのsafety、templateのdevelopment、対応表を照合し、想定外状態で状態変更を止め、原因と影響を絞るread-only調査へ留める保護は不変。AIによる粒度判断は安全上の停止境界を変更せず、globalの安全手順への変更やtemplateへの追加転記は不要。登録対象の追加・削除もない。",
+          "rationale": "9d34ccaを基準にtemplateのdevelopmentへ診断ログ規約を追加した。globalのsafety、templateのdevelopment、対応表を照合し、想定外の状態で状態変更を止めread-onlyで原因を調べる境界は不変。回復は仕様に沿う場合に限り、未知の状態の継続を許可しない。エラー処理の対応は新規error-logging関係に登録したため、本関係のglobal本文・対象変更は不要。 標準診断情報・HTTPエラーBodyの原則保持は状態変更の継続許可を変更せず、安全上の中断境界は維持する。",
           "digests": {
             "global": "4c8c203b5b4287eac29c1b4dcf785f35f9888956511b66212cd0898c78da8fe1",
-            "template": "ae54bf7d1bdd5dd1de6eb1e18ee3505427e451252e5ea51547cf4aa5eb17e59f"
+            "template": "7edabb6ae5d8fe42e034e9cc523cce0a19393d301b86c55438bb154f84a35097"
           }
         }
       },
@@ -720,6 +756,19 @@
             "project-template/template/AGENTS.md",
             "project-template/template/docs/conventions/development.md",
             "project-template/template/docs/spec/README.md"
+          ]
+        }
+      },
+      {
+        "id": "error-logging-file-coverage",
+        "relationship_id": "error-logging",
+        "type": "relationship_file_coverage",
+        "files": {
+          "global": [
+            "topics/dev/error-logging.md"
+          ],
+          "template": [
+            "project-template/template/docs/conventions/development.md"
           ]
         }
       }
