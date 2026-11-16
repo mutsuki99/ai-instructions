@@ -30,7 +30,7 @@ WT_ROOT=""
 setup_repo_with_worktree() {
   local base main_root wt_root
   base="$(mktemp -d "$TMPROOT/repo.XXXXXX")"
-  main_root="$base/main"
+  main_root="$base/worktrees/main"
   wt_root="$base/wt"
   mkdir -p "$main_root"
   ( cd "$main_root" \
@@ -145,12 +145,28 @@ if [ -n "$out" ]; then
 fi
 echo "PASS: \$HOME/tmp → transparent"
 
-# Case: メインチェックアウト内セッション（linked worktree でない）→ 透過
+# Regression: 親パスに worktrees を含むメインチェックアウト → 透過
 out=$(run_edit "$MAIN_ROOT" "$MAIN_ROOT/../elsewhere.md")
 if [ -n "$out" ]; then
   echo "FAIL: main checkout session should be transparent (guard inactive), got: $out"; exit 1
 fi
-echo "PASS: main-checkout session → transparent (guard inactive)"
+echo "PASS: main-checkout under worktrees → transparent (guard inactive)"
+
+# Regression: メインチェックアウトのサブディレクトリでも相対パスに影響されない
+mkdir -p "$MAIN_ROOT/nested"
+out=$(run_edit "$MAIN_ROOT/nested" "$MAIN_ROOT/../elsewhere.md")
+if [ -n "$out" ]; then
+  echo "FAIL: main checkout subdirectory should be transparent, got: $out"; exit 1
+fi
+echo "PASS: main-checkout subdirectory → transparent (guard inactive)"
+
+# Regression: メインチェックアウトへの symlink 経由でも同じ実体として判定する
+ln -s "$MAIN_ROOT" "$TMPROOT/main-link"
+out=$(run_edit "$TMPROOT/main-link" "$MAIN_ROOT/../elsewhere.md")
+if [ -n "$out" ]; then
+  echo "FAIL: symlink to main checkout should be transparent, got: $out"; exit 1
+fi
+echo "PASS: symlink to main-checkout → transparent (guard inactive)"
 
 # Case: bypass 環境変数 → 透過
 out=$(AI_WORKTREE_EDIT_ACK=1 run_edit "$WT_ROOT" "$MAIN_ROOT/core.md")

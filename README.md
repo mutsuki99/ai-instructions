@@ -58,7 +58,7 @@ Codex App には次の短縮指示を手動で設定します。
 |---|---|---|
 | `topics/lang/` | 言語・表記 | communication, datetime |
 | `topics/git/` | Git運用 | workflow, branching, write-operations, commit-messages |
-| `topics/dev/` | 開発・レビュー | sdd, tdd, context-integrity, review, doc-lifecycle |
+| `topics/dev/` | 開発・レビュー | sdd, tdd, error-logging, context-integrity, review, doc-lifecycle |
 | `topics/ops/` | プロセス | pr-issue, deploy, security-deps |
 | `topics/agent/` | エージェント動作 | tool-exec-report, safety, rule-scope, local-project-instructions, monitoring-signal-precheck, doc-lookup, task-routing, role-review |
 | `topics/env/` | 環境固有 | macos-colima |
