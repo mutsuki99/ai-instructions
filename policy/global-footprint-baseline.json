@@ -30,8 +30,8 @@
       "token_count": 696
     },
     "topics/agent/task-routing.md": {
-      "lines": 42,
-      "token_count": 1416
+      "lines": 52,
+      "token_count": 1996
     },
     "topics/agent/tool-exec-report.md": {
       "lines": 9,
@@ -126,8 +126,8 @@
     },
     "topics": {
       "file_count": 24,
-      "lines": 399,
-      "token_count": 15188
+      "lines": 409,
+      "token_count": 15768
     },
     "entrypoints": {
       "file_count": 4,
@@ -136,9 +136,9 @@
     },
     "all": {
       "file_count": 29,
-      "lines": 461,
-      "token_count": 17158
+      "lines": 471,
+      "token_count": 17738
     }
   },
-  "generated_at": "2026-11-16T09:50:04.963143+00:00"
+  "generated_at": "2026-11-19T03:58:23.588418+00:00"
 }
