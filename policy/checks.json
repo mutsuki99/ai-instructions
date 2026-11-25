@@ -301,7 +301,8 @@
             "PRは目的を説明できる論理単位とし、branch名も作業目的を説明する。目的・範囲・影響・根拠・検証の実態と未確認事項をレビュー可能な形で伝える。branch削除は許可され、共有・長期・未完了の依存作業がないと確認できた場合に限り、対象・状態不明時は保持する。"
           ],
           "global_only": [
-            "投稿単位の許可、投稿成功後のURL報告、必要なagent操作手順を扱う。固定AI表示は一律要求しない。"
+            "投稿単位の許可、投稿成功後のURL報告、必要なagent操作手順を扱う。固定AI表示は一律要求しない。",
+            "GitHub PRでは、許可があり保護条件を満たす場合に、マージ成功後のマージ元リモートブランチ削除を既定とする。"
           ],
           "template_only": [
             "仕様ソース、受け入れ条件、review summary等のPR欄を、該当時の初期チェック例として示す。"
@@ -311,10 +312,10 @@
           ]
         },
         "review": {
-          "decision": "no_change_needed",
-          "rationale": "90af211 を基準に template の登録パスをスキル配下へ移した。両側の登録ファイルと対応表を確認し、コピー相対パス・本文・意味契約を維持した。global 側の編集は不要。",
+          "decision": "intentional_difference",
+          "rationale": "622c03b を基準に、global の PR 運用へ、保持理由がない GitHub PR のマージ元リモートブランチ削除を既定として追加した。template の Git 運用も確認し、削除許可と依存作業などの保護条件は両側で維持した。template では削除の実施を採用プロジェクトが判断できるよう既存本文を維持した。",
           "digests": {
-            "global": "4e8948e093a3577a4281903159530d123e7ac6724dc604511d98e787f67bf2c2",
+            "global": "737ebe59099f8b42af0c7fb2123e00c1d5d6b8ce8bb19de8c0049386b8109a57",
             "template": "02307fa83863c0f583c6ce39a457d3014da519baefabd1a47771992ae13ec8fc"
           }
         }
@@ -1084,6 +1085,7 @@
         "初回",
         "共有",
         "topics/git/commit-messages.md",
+        "topics/ops/pr-issue.md",
         "優先"
       ]
     },
@@ -1097,7 +1099,9 @@
       "source_markers": {
         "topics/ops/pr-issue.md": [
           "許可",
-          "検証"
+          "検証",
+          "マージ元のリモートブランチ",
+          "stacked PR"
         ],
         "topics/git/workflow.md": [
           "git branch --show-current"
@@ -1114,6 +1118,8 @@
         "復旧",
         "共有",
         "削除",
+        "マージ元のリモートブランチ",
+        "stacked PR",
         "--body-file",
         "PR本文"
       ]
