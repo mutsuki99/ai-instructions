@@ -13,6 +13,7 @@ Task tool (general-purpose / Explore):
 
     パス: [プロジェクトルートの絶対パス]
     モード: [generate / extend / refresh]
+    依頼範囲: [ユーザーの目的。文書規約の整備・整理を含むかも明記]
     既存ドキュメント: [ファイル一覧、または「なし」]
     Template 規約評価: [enabled / disabled]
     <!-- generate モード (破棄→再作成) の場合:
@@ -32,6 +33,9 @@ Task tool (general-purpose / Explore):
     5. デプロイ関連ファイルを読む (Dockerfile, docker-compose, ansible, terraform 等)
     6. 設定ファイルの形式と主要パラメータを把握
     7. 既存の README.md やドキュメントを読み、意図・仕様を把握
+       文書規約の整備・整理を含む場合は、Template 規約評価の有無にかかわらず、
+       文書規約の正本、各条項の記載箇所、入口・参照方向、配置・命名の既存方針を確認する。
+       散在・重複・競合があれば該当箇所を記録する。実際の配置は明文化された規約と区別する。
     8. テスト構造を確認 (テストフレームワーク、ディレクトリ、カバレッジ設定)
     9. extend/refresh モードで既存 AGENTS.md が調査対象に含まれる場合、
        「人間が書いたルール・制約」を特定する
@@ -119,6 +123,8 @@ Task tool (general-purpose / Explore):
     - Quality: (正確性、最新性、完全性の評価)
     - Hand-written rules (AGENTS.md): (人間が定めた開発プロセスルール・禁止事項の一覧。
       コードベースの事実記述ではなく、規約・制約として書かれているもののみ。なければ「なし」)
+    - 文書規約の整備・整理が対象の場合: (既存の正本、条項の所在、入口とリンク、配置・命名の方針、
+      重複・競合。対象プロジェクト相対パスと該当箇所を示し、正本がなければ「なし」)
 
     ## Gap Analysis (extend/refresh mode only)
     - Missing topics: (ドキュメント化されていないが重要なトピック)

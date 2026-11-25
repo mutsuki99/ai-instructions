@@ -21,14 +21,22 @@ Task tool (general-purpose):
 
     [ユーザーが特に求めた内容、または「特になし」]
 
+    ## 今回の作業範囲
+
+    [依頼全体、または Business要件から独立した文書規約とその導線のみ。今回扱う対象を明記]
+
     ## Investigation Report
 
     [investigator-prompt.md の出力をここに全文貼り付け]
 
     ## Business Requirements Brief
 
-    [メインが確定した confirmed の Brief を全文貼り付け。
+    [confirmed / needs-input の Brief を全文貼り付け。
      各項目の内容・根拠、正本の配置先、新規作成・更新・保持の方針を含む]
+
+    ## 文書規約の推奨配置
+
+    [文書規約が対象なら documentation-placement.md の全文。それ以外は「該当なし」]
 
     ## Approved Convention Decisions
 
@@ -52,11 +60,17 @@ Task tool (general-purpose):
     template のファイル構成をコピーせず、既存の正本・文書構造へ統合する。already-covered は重複させず、
     deferred / rejected と conflict report は提案ドキュメントへ含めない。
 
+    文書規約の整備・整理が対象なら、推奨配置を使って既存の正本を優先し、不足分と配置を提案する。
+    同等の条項は維持し、追記・集約・保留の理由を示す。移動・削除と関連するリンク更新は明示する。
+    推奨配置に基づく条項は、プロジェクトが採用を判断する方針として提示する。
+    削除テスト、Docs Candidate Assessment、ソース 3 件引用、行数目安は、文書規約とその導線の採否条件にしない。
+
     Business要件は Brief を根拠とする必須の文書化対象とし、コードから分かるかどうかで省略しない。
     既存の正本が十分なら保持し、不足分は承認された配置先への追加・更新を設計する。
     小規模なら README 内のセクションでもよく、独立文書は必須ではない。
     正本と README の導線を提案に含め、AGENTS.md へ詳細を重複させない。
-    Brief が needs-input なら NEEDS_CONTEXT を返し、要件に依存する設計を確定しない。
+    Brief が needs-input の場合は、要件に依存する項目を保留し、今回の作業範囲にある
+    独立した文書規約とその導線だけを提案する。独立した作業がなければ NEEDS_CONTEXT を返す。
 
     **削除テスト**: 設計した各セクションについて以下を順に問う:
 
@@ -186,9 +200,9 @@ Task tool (general-purpose):
     NG: setup.md, guide.md, reference.md, overview.md, getting-started.md
     OK: deployment.md, s3-upload-flow.md, config-parameters.md, ansible-playbook.md
 
-    ### 不採用ドキュメントの明示 (必須)
+    ### 不採用ドキュメントの明示 (通常の構造提案では必須)
 
-    「作成しなかったドキュメント」セクションを必ず含め、
+    規約と導線だけの提案ではこのセクションを省いてよい。それ以外では必ず含め、
     最低 2 トピック以上の不採用理由を根拠付きで記載すること。
     不採用理由がない場合は、批判的に評価していない証拠とみなされ却下される。
 
@@ -196,12 +210,13 @@ Task tool (general-purpose):
 
     ## 制約
 
-    - 調査レポートと Business Requirements Brief に記載のない情報を根拠に使わない
-    - AGENTS.md + CLAUDE.md + README.md は常に提案に含める
+    - 現行プロジェクトの事実は調査レポートと Brief を根拠にする。新規の文書規約には推奨配置も使う
+    - ルートの入口は通常の構造提案に含める。文書規約とその導線だけを扱う場合や
+      ユーザーが編集対象を限定した場合は、作業範囲内で必要な入口だけを含める
     - docs/ 配下は 0 ファイルでも構わない (小規模プロジェクトの場合)
     - ファイル作成・編集は行わない。構造提案のみ出力する
     - Approved Convention Decisions は approved 候補だけを既存の正本・文体・参照方向へ適応し、
       deferred / rejected、conflict 解消作業、Scratch、template 絶対パスへの参照を含めない
     - generate モード (破棄→再作成) の場合、リネーム済みの旧ファイルの内容を
-      参照・引用しない。調査レポート、コードベース、確定した Business Requirements Brief を根拠とする
+      参照・引用しない。現行の事実は破棄対象外の資料・コードと確認済みの Brief を根拠とする
 ```

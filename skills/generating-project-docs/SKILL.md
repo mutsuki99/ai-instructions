@@ -1,6 +1,6 @@
 ---
 name: generating-project-docs
-description: Use when a new project needs language- and environment-independent conventions before implementation, when project documentation or business requirements need documenting or refreshing, or when project-template conventions should be assessed and selectively adapted to the project
+description: Use to set up or reorganize project documentation conventions, establish language- and environment-independent rules before implementation, generate or refresh codebase documentation and business requirements, or assess and selectively adopt project-template conventions.
 ---
 
 # Generating Project Docs
@@ -9,14 +9,13 @@ description: Use when a new project needs language- and environment-independent 
 
 `new-project` は [new-project-mode.md](new-project-mode.md) の専用フローと同ファイルが参照する共通規則を使い、通常モード向けフェーズ・プロンプトは適用しない。
 通常の `generate` / `extend` / `refresh` は 4 フェーズをサブエージェントで実行し、メインエージェントがオーケストレーションとユーザー承認ゲートを担う。
-オプション有効時は Phase 1 と Phase 2 の間に template 規約評価を挟む。
 
 ## When to Use
 
 - プロジェクトにドキュメントがない、または簡易 README のみ
 - 既存ドキュメントが古い、不完全、コードと乖離している
 - AI エージェントが初見で作業できる AGENTS.md が欲しい
-- 実装前の新規プロジェクトで、文書規約など言語・環境に依存しない規約だけ整えたい
+- 文書規約など技術に依存しない規約を整えたい、または既存の規約を整理したい
 
 ## Mode Detection
 
@@ -34,23 +33,27 @@ description: Use when a new project needs language- and environment-independent 
 | AGENTS.md はなく README.md / docs/ がある | 既存ファイルを把握して `generate` |
 | AGENTS.md / README.md / docs/ がない | `generate` |
 
-通常モード確定後、ユーザーに報告して承認を得てからフェーズ 1 に進む。
+通常モードを報告し、承認済みなら Phase 1 へ進む。ユーザーが明示したモードの選択は再確認しない。
+
+## 文書規約の推奨配置（全モード共通）
+
+文書規約が依頼範囲に含まれる場合は、template 評価の有無にかかわらず [推奨配置](documentation-placement.md) を使う。
+既存の正本と構造を優先する。通常モードでは Phase 1 で記載元と導線を調べ、Phase 2 で配置と差分を提案する。
 
 ## Business Requirements（全モード共通）
 
-[business-requirements.md](business-requirements.md) を読み、Business要件の有無と不足を確認する。
-不足時はメインエージェントがユーザーへ質問し、回答を根拠に人間向け文書へ記載する。
-通常モードでは Phase 1 後・Phase 2 前、`new-project` では既存文書確認後に行う。
-確定した `Business Requirements Brief` を designer / writer / reviewer へ全文で渡す。
-未回答・矛盾・空の雛形を残したまま文書整備完了にしない。評価・提案のみでは書き込まない。
+[business-requirements.md](business-requirements.md) に従い、通常モードは Phase 1 後、`new-project` は既存文書確認後に
+メインエージェントが Business要件を確認し、不足を質問する。Brief の全文と作業範囲を designer / writer / reviewer に渡す。
+`needs-input` の間は、要件から独立した文書規約とその導線だけを通常の承認・レビューを経て反映できる。
+要件が未確定の間は全体を未完了とし、規約の整備結果と要件の残件を報告する。評価・提案のみでは書き込まない。
 
 ## Optional Template Convention Adoption
 
 モード確認時に、`project-template` の規約候補も評価するかをユーザーへ確認する。
-既定は無効とし、無効時は従来の 4 フェーズを変更せず実行する。
+既定は無効とし、無効時は Phase 1.5 を省いて通常の 4 フェーズを実行する。
 
 有効時は Phase 1 の後、Phase 2 の前に **Phase 1.5 Convention Assessment** を実行する。
-ユーザーが評価・提案だけを求めた場合は `assessment-only` とし、Phase 1.5 の未承認 Proposal を
+ユーザーが template 規約候補の評価・提案だけを求めた場合は `assessment-only` とし、Phase 1.5 の未承認 Proposal を
 返して終了する。候補承認、Scratch 書き込み、Phase 2 以降は実行せず、mode は調査文脈としてのみ記録する。
 
 ### Template source
@@ -198,7 +201,6 @@ digraph phases {
     subgraph cluster_ph1 {
         label="Ph.1 Investigation";
         "Dispatch investigator\n(./investigator-prompt.md)" [shape=box];
-        "Receive investigation-report" [shape=box];
         "Business requirements check + Q&A\n(./business-requirements.md)" [shape=box];
     }
 
@@ -208,8 +210,7 @@ digraph phases {
         "Dispatch convention evaluator\n(./convention-evaluator-prompt.md)" [shape=box];
         "CONVENTION APPROVAL" [shape=diamond style=filled fillcolor=orange];
         "Write ignored conflict report\n(if needed)" [shape=box];
-        "Dispatch designer\n(./designer-prompt.md)" [shape=box];
-        "Receive structure-proposal" [shape=box];
+        "Dispatch designer\n(./designer-prompt.md)\nScope based on Brief status" [shape=box];
         "USER APPROVAL" [shape=diamond style=filled fillcolor=orange];
         "User feedback" [shape=box];
     }
@@ -234,19 +235,17 @@ digraph phases {
 
     "Write files to disk" [shape=box style=filled fillcolor=lightgreen];
 
-    "Dispatch investigator\n(./investigator-prompt.md)" -> "Receive investigation-report";
-    "Receive investigation-report" -> "Business requirements check + Q&A\n(./business-requirements.md)";
+    "Dispatch investigator\n(./investigator-prompt.md)" -> "Business requirements check + Q&A\n(./business-requirements.md)";
     "Business requirements check + Q&A\n(./business-requirements.md)" -> "Template option enabled?";
     "Template option enabled?" -> "Dispatch convention evaluator\n(./convention-evaluator-prompt.md)" [label="yes"];
-    "Template option enabled?" -> "Dispatch designer\n(./designer-prompt.md)" [label="no"];
+    "Template option enabled?" -> "Dispatch designer\n(./designer-prompt.md)\nScope based on Brief status" [label="no"];
     "Dispatch convention evaluator\n(./convention-evaluator-prompt.md)" -> "CONVENTION APPROVAL";
     "CONVENTION APPROVAL" -> "Write ignored conflict report\n(if needed)";
-    "Write ignored conflict report\n(if needed)" -> "Dispatch designer\n(./designer-prompt.md)";
-    "Dispatch designer\n(./designer-prompt.md)" -> "Receive structure-proposal";
-    "Receive structure-proposal" -> "USER APPROVAL";
+    "Write ignored conflict report\n(if needed)" -> "Dispatch designer\n(./designer-prompt.md)\nScope based on Brief status";
+    "Dispatch designer\n(./designer-prompt.md)\nScope based on Brief status" -> "USER APPROVAL";
     "USER APPROVAL" -> "For each doc in approved structure" [label="approved"];
     "USER APPROVAL" -> "User feedback" [label="rejected"];
-    "User feedback" -> "Dispatch designer\n(./designer-prompt.md)";
+    "User feedback" -> "Dispatch designer\n(./designer-prompt.md)\nScope based on Brief status";
 
     "For each doc in approved structure" -> "Dispatch writer\n(./writer-prompt.md)";
     "Dispatch writer\n(./writer-prompt.md)" -> "Collect generated doc";
@@ -270,7 +269,8 @@ digraph phases {
 1. **read-only 調査担当**: investigator / convention evaluator / reviewer は対象プロジェクトを
    read-only で参照してよい。ファイル作成・編集、Git 書き込み、外部状態変更は禁止する
 2. **生成担当は貼り付け入力のみ**: designer / writer に必要な情報を全てプロンプトへ貼り付ける。
-   writer には対象ファイルの既存全文も渡し、ファイルを直接読ませない
+   文書規約が対象なら designer へ推奨配置、writer / reviewer へ承認済みの条項と配置を渡す。
+   writer には対象ファイルの既存全文と、集約する場合は移動元の該当条項も渡し、ファイルを直接読ませない
 3. **書き込みはメインエージェントのみ**: サブエージェントの出力を確認し、承認ゲート通過後に書き込む。
    conflict report は Convention approval gate 後に限り、検証済みのコミット不可 Scratch へ書ける
 4. **モデル選択**:
