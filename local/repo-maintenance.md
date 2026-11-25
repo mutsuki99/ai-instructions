@@ -50,7 +50,7 @@ Codexの共同作成表記は `Co-authored-by: Codex <codex@openai.com>`。
 ### グローバル規約と template 規約の cross-scope 確認
 
 `policy/checks.json` の `cross_scope_checks.relationships` を対応関係の機械可読な正本とし、
-`project-template/docs/rule-overlap-map.md` を人向けの関係説明とする。登録されたグローバル側または
+`skills/generating-project-docs/project-template/docs/rule-overlap-map.md` を人向けの関係説明とする。登録されたグローバル側または
 template 側の規約を変更するときは、必ず次を同じ変更内で行う。
 
 1. 変更差分と比較基準を既存の Git 履歴・作業記録から確認し、変更された意味に関係する relationship、その contract、反対側の登録ファイル、対応表を調べる。追加・移動・削除・責務変更を含む差分では、登録対象の追加・変更・削除が必要かも判断する。未登録の関連対象は差分や隣接する索引から見つかった範囲で確認し、全 relationship や全 template の総点検は要求しない。
@@ -102,12 +102,14 @@ pending・template側drift・無変更指定・不正指定は失敗する。通
 
 ## project-template コンポーネント
 
-- コンポーネント保守文書は `project-template/AGENTS.md` / `project-template/README.md` / `project-template/docs/` に置く。
-- 新規プロジェクトへ配布する成果物は `project-template/template/` の内容だけとし、コンポーネント保守文書をコピーしない。
-- コピーは `cp -a project-template/template/. <destination>/` 相当で行い、symlink と dotfile を保持する。
-- `project-template/template/AGENTS.md` はコピー成果物であると同時に入れ子指示として作用するため、同ディレクトリ以下の編集では成果物としての自己完結性も確認する。
+- 正本は `skills/generating-project-docs/project-template/` に置く。ルートの `project-template` は旧パス互換用の symlink とする。
+- コンポーネント保守文書は `skills/generating-project-docs/project-template/AGENTS.md` / `skills/generating-project-docs/project-template/README.md` / `skills/generating-project-docs/project-template/docs/` に置く。
+- 新規プロジェクトへ配布する成果物は `skills/generating-project-docs/project-template/template/` の内容だけとし、コンポーネント保守文書をコピーしない。
+- [配備手順](../skills/generating-project-docs/template-workflow.md#そのまま配備) に従い、
+  直下エントリだけをコピーして、symlink、dotfile、配備先ルートのアクセス権を保持する。
+- `skills/generating-project-docs/project-template/template/AGENTS.md` はコピー成果物であると同時に入れ子指示として作用するため、同ディレクトリ以下の編集では成果物としての自己完結性も確認する。
 - template 内規約とグローバル規約の対応関係は上記 cross-scope 確認に従って管理し、意味の統廃合は別の意思決定として扱う。
-- 本コンポーネントを含むモノリポジトリ全体にはルート `LICENSE` の MIT License を適用する。コピー後のプロジェクトは `project-template/template/README.md` のライセンス欄を利用者が設定する。
+- 本コンポーネントを含むモノリポジトリ全体にはルート `LICENSE` の MIT License を適用する。コピー後のプロジェクトは `skills/generating-project-docs/project-template/template/README.md` のライセンス欄を利用者が設定する。
 - global footprint の対象は引き続き `core.md` / `topics/**/*.md` / `entrypoints/*.md` に限定し、project-template を混入させない。
 
 ### import 前履歴の調査

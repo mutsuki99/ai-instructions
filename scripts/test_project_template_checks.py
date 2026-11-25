@@ -14,16 +14,18 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 CHECKER = ROOT / "scripts" / "check-project-template.py"
+TEMPLATE_COMPONENT = "skills/generating-project-docs/project-template"
+TEMPLATE_COPY_ROOT = f"{TEMPLATE_COMPONENT}/template"
 DOC_LIFECYCLE_REQUIRED_FILES = {
     "global": ["topics/dev/doc-lifecycle.md"],
     "template": [
-        "project-template/template/AGENTS.md",
-        "project-template/template/docs/README.md",
-        "project-template/template/docs/conventions/documentation.md",
-        "project-template/template/docs/design/README.md",
-        "project-template/template/docs/operation/README.md",
-        "project-template/template/docs/scratch/README.md",
-        "project-template/template/docs/spec/README.md",
+        f"{TEMPLATE_COPY_ROOT}/AGENTS.md",
+        f"{TEMPLATE_COPY_ROOT}/docs/README.md",
+        f"{TEMPLATE_COPY_ROOT}/docs/conventions/documentation.md",
+        f"{TEMPLATE_COPY_ROOT}/docs/design/README.md",
+        f"{TEMPLATE_COPY_ROOT}/docs/operation/README.md",
+        f"{TEMPLATE_COPY_ROOT}/docs/scratch/README.md",
+        f"{TEMPLATE_COPY_ROOT}/docs/spec/README.md",
     ],
 }
 
@@ -70,7 +72,7 @@ def record_review(
 
 
 def write_fixture(root: Path) -> None:
-    component = root / "project-template"
+    component = root / TEMPLATE_COMPONENT
     template = component / "template"
     docs = template / "docs"
     docs.mkdir(parents=True)
@@ -115,8 +117,8 @@ def write_fixture(root: Path) -> None:
     policy.mkdir()
     config = {
         "project_template_checks": {
-            "component_root": "project-template",
-            "copy_root": "project-template/template",
+            "component_root": TEMPLATE_COMPONENT,
+            "copy_root": TEMPLATE_COPY_ROOT,
             "required_files": [
                 "AGENTS.md",
                 "template/.gitignore",
@@ -145,13 +147,13 @@ def write_fixture(root: Path) -> None:
                 "semantic_parity",
                 "scoped_adaptation",
             ],
-            "overlap_map": "project-template/docs/rule-overlap-map.md",
+            "overlap_map": f"{TEMPLATE_COMPONENT}/docs/rule-overlap-map.md",
             "relationships": [
                 {
                     "id": "quality-priority",
                     "global_globs": ["core.md"],
                     "template_globs": [
-                        "project-template/template/docs/development.md"
+                        f"{TEMPLATE_COPY_ROOT}/docs/development.md"
                     ],
                     "contract": {
                         "mode": "semantic_parity",
@@ -175,7 +177,7 @@ def write_fixture(root: Path) -> None:
                             "3. **保守性**",
                             "4. **速度**",
                         ],
-                        "project-template/template/docs/development.md": [
+                        f"{TEMPLATE_COPY_ROOT}/docs/development.md": [
                             "1. **セキュリティ**",
                             "2. **正しさ**",
                             "3. **保守性**",
@@ -280,7 +282,7 @@ def test_missing_required_file() -> None:
     with tempfile.TemporaryDirectory() as tmp:
         root = Path(tmp)
         write_fixture(root)
-        (root / "project-template" / "template" / "README.md").unlink()
+        (root / TEMPLATE_COPY_ROOT / "README.md").unlink()
         assert_result(run_checker(root), succeeds=False, contains="必須ファイル")
 
 
@@ -288,7 +290,7 @@ def test_missing_worktreeinclude_file() -> None:
     with tempfile.TemporaryDirectory() as tmp:
         root = Path(tmp)
         write_fixture(root)
-        (root / "project-template" / "template" / ".worktreeinclude").unlink()
+        (root / TEMPLATE_COPY_ROOT / ".worktreeinclude").unlink()
         assert_result(
             run_checker(root),
             succeeds=False,
@@ -300,7 +302,7 @@ def test_missing_worktreeinclude_entry() -> None:
     with tempfile.TemporaryDirectory() as tmp:
         root = Path(tmp)
         write_fixture(root)
-        include = root / "project-template" / "template" / ".worktreeinclude"
+        include = root / TEMPLATE_COPY_ROOT / ".worktreeinclude"
         include.write_text("# コメントのみ\n", encoding="utf-8")
         assert_result(
             run_checker(root),
@@ -313,7 +315,7 @@ def test_extra_worktreeinclude_entry() -> None:
     with tempfile.TemporaryDirectory() as tmp:
         root = Path(tmp)
         write_fixture(root)
-        include = root / "project-template" / "template" / ".worktreeinclude"
+        include = root / TEMPLATE_COPY_ROOT / ".worktreeinclude"
         include.write_text(
             "CLAUDE.local.md\n.env\n", encoding="utf-8"
         )
@@ -328,7 +330,7 @@ def test_worktreeinclude_entry_not_ignored() -> None:
     with tempfile.TemporaryDirectory() as tmp:
         root = Path(tmp)
         write_fixture(root)
-        gitignore = root / "project-template" / "template" / ".gitignore"
+        gitignore = root / TEMPLATE_COPY_ROOT / ".gitignore"
         gitignore.write_text(".env\n", encoding="utf-8")
         assert_result(
             run_checker(root),
@@ -341,7 +343,7 @@ def test_wrong_required_symlink() -> None:
     with tempfile.TemporaryDirectory() as tmp:
         root = Path(tmp)
         write_fixture(root)
-        link = root / "project-template" / "template" / "CLAUDE.md"
+        link = root / TEMPLATE_COPY_ROOT / "CLAUDE.md"
         link.unlink()
         link.symlink_to("README.md")
         assert_result(run_checker(root), succeeds=False, contains="symlink target")
@@ -351,7 +353,7 @@ def test_forbidden_local_path() -> None:
     with tempfile.TemporaryDirectory() as tmp:
         root = Path(tmp)
         write_fixture(root)
-        (root / "project-template" / ".serena").mkdir()
+        (root / TEMPLATE_COMPONENT / ".serena").mkdir()
         assert_result(run_checker(root), succeeds=False, contains="禁止パス")
 
 
@@ -359,7 +361,7 @@ def test_broken_markdown_link() -> None:
     with tempfile.TemporaryDirectory() as tmp:
         root = Path(tmp)
         write_fixture(root)
-        readme = root / "project-template" / "template" / "README.md"
+        readme = root / TEMPLATE_COPY_ROOT / "README.md"
         readme.write_text("[missing](docs/missing.md)\n", encoding="utf-8")
         assert_result(run_checker(root), succeeds=False, contains="リンク切れ")
 
@@ -368,7 +370,7 @@ def test_escaping_markdown_link() -> None:
     with tempfile.TemporaryDirectory() as tmp:
         root = Path(tmp)
         write_fixture(root)
-        readme = root / "project-template" / "template" / "README.md"
+        readme = root / TEMPLATE_COPY_ROOT / "README.md"
         readme.write_text("[outside](../../AGENTS.md)\n", encoding="utf-8")
         assert_result(run_checker(root), succeeds=False, contains="コピー範囲外")
 
@@ -377,7 +379,7 @@ def test_escaping_symlink() -> None:
     with tempfile.TemporaryDirectory() as tmp:
         root = Path(tmp)
         write_fixture(root)
-        (root / "project-template" / "template" / "escape").symlink_to(
+        (root / TEMPLATE_COPY_ROOT / "escape").symlink_to(
             "../../outside"
         )
         assert_result(run_checker(root), succeeds=False, contains="symlink がコピー範囲外")
@@ -387,7 +389,7 @@ def test_sensitive_content() -> None:
     with tempfile.TemporaryDirectory() as tmp:
         root = Path(tmp)
         write_fixture(root)
-        readme = root / "project-template" / "template" / "README.md"
+        readme = root / TEMPLATE_COPY_ROOT / "README.md"
         readme.write_text("local: /Users/example/project\n", encoding="utf-8")
         assert_result(run_checker(root), succeeds=False, contains="local path")
 
@@ -413,7 +415,7 @@ def test_synchronized_two_sided_change() -> None:
         write_fixture(root)
         for rel in (
             "core.md",
-            "project-template/template/docs/development.md",
+            f"{TEMPLATE_COPY_ROOT}/docs/development.md",
         ):
             path = root / rel
             path.write_text(
@@ -445,7 +447,7 @@ def test_stable_invariant_drift() -> None:
     with tempfile.TemporaryDirectory() as tmp:
         root = Path(tmp)
         write_fixture(root)
-        path = root / "project-template" / "template" / "docs" / "development.md"
+        path = root / TEMPLATE_COPY_ROOT / "docs" / "development.md"
         path.write_text(
             "1. **速度**\n"
             "2. **正しさ**\n"
@@ -477,7 +479,7 @@ def test_overlap_map_registration_drift() -> None:
     with tempfile.TemporaryDirectory() as tmp:
         root = Path(tmp)
         write_fixture(root)
-        (root / "project-template" / "docs" / "rule-overlap-map.md").write_text(
+        (root / TEMPLATE_COMPONENT / "docs" / "rule-overlap-map.md").write_text(
             "| ID | 領域 |\n|---|---|\n",
             encoding="utf-8",
         )
@@ -550,7 +552,7 @@ def test_scope_glob_boundary() -> None:
         config_path = root / "policy" / "checks.json"
         config = json.loads(config_path.read_text(encoding="utf-8"))
         config["cross_scope_checks"]["relationships"][0]["global_globs"] = [
-            "project-template/template/AGENTS.md"
+            f"{TEMPLATE_COPY_ROOT}/AGENTS.md"
         ]
         config_path.write_text(
             json.dumps(config, ensure_ascii=False), encoding="utf-8"
@@ -577,7 +579,7 @@ def add_relationship_coverage_invariant(
             "files": {
                 "global": ["core.md"],
                 "template": template_files
-                or ["project-template/template/docs/development.md"],
+                or [f"{TEMPLATE_COPY_ROOT}/docs/development.md"],
             },
         }
     )
@@ -600,7 +602,7 @@ def test_relationship_file_coverage_drift() -> None:
         write_fixture(root)
         add_relationship_coverage_invariant(
             root,
-            template_files=["project-template/template/AGENTS.md"],
+            template_files=[f"{TEMPLATE_COPY_ROOT}/AGENTS.md"],
         )
         assert_result(
             run_checker(root),
@@ -667,7 +669,7 @@ def assert_protocol_coverage_survives_review_update(
             config["cross_scope_checks"]["relationships"].append(relation)
             config["cross_scope_checks"]["stable_invariants"].append(coverage)
             path.write_text(json.dumps(config, ensure_ascii=False))
-            overlap = root / "project-template" / "docs" / "rule-overlap-map.md"
+            overlap = root / TEMPLATE_COMPONENT / "docs" / "rule-overlap-map.md"
             overlap.write_text(overlap.read_text() + f"| `{relationship_id}` | Protocol |\n")
             assert_result(
                 run_checker(root),
@@ -733,7 +735,7 @@ def test_doc_lifecycle_coverage_survives_review_update() -> None:
             config["cross_scope_checks"]["relationships"].append(relation)
             config["cross_scope_checks"]["stable_invariants"].append(coverage)
             config_path.write_text(json.dumps(config, ensure_ascii=False), encoding="utf-8")
-            overlap = root / "project-template" / "docs" / "rule-overlap-map.md"
+            overlap = root / TEMPLATE_COMPONENT / "docs" / "rule-overlap-map.md"
             overlap.write_text(
                 overlap.read_text(encoding="utf-8") + "| `doc-lifecycle` | 文書記録 |\n",
                 encoding="utf-8",
@@ -760,9 +762,9 @@ def test_role_review_relationship_coverage_survives_review_update() -> None:
     role_review = "topics/agent/role-review.md"
     global_files = ["topics/dev/review.md", role_review]
     template_files = [
-        "project-template/template/AGENTS.md",
-        "project-template/template/docs/conventions/git.md",
-        "project-template/template/docs/conventions/review.md",
+        f"{TEMPLATE_COPY_ROOT}/AGENTS.md",
+        f"{TEMPLATE_COPY_ROOT}/docs/conventions/git.md",
+        f"{TEMPLATE_COPY_ROOT}/docs/conventions/review.md",
     ]
     assert role_review in source["global_globs"]
     assert set(global_files) <= set(coverage["files"]["global"])
@@ -792,7 +794,7 @@ def test_role_review_relationship_coverage_survives_review_update() -> None:
             config["cross_scope_checks"]["relationships"].append(relation)
             config["cross_scope_checks"]["stable_invariants"].append(invariant)
             config_path.write_text(json.dumps(config, ensure_ascii=False), encoding="utf-8")
-            overlap = root / "project-template" / "docs" / "rule-overlap-map.md"
+            overlap = root / TEMPLATE_COMPONENT / "docs" / "rule-overlap-map.md"
             overlap.write_text(
                 overlap.read_text(encoding="utf-8") + "| `review` | review rules |\n",
                 encoding="utf-8",
@@ -960,7 +962,7 @@ def test_defer_global_review_rejects_template_and_unregistered_global_changes() 
     with tempfile.TemporaryDirectory() as tmp:
         root = Path(tmp)
         manifest_path, _ = prepare_deferred_fixture(root)
-        template_file = root / "project-template" / "template" / "docs" / "development.md"
+        template_file = root / TEMPLATE_COPY_ROOT / "docs" / "development.md"
         template_file.write_text(
             template_file.read_text(encoding="utf-8") + "\ntemplate changed\n",
             encoding="utf-8",
@@ -1052,9 +1054,19 @@ def test_defer_global_review_requires_targeted_mode() -> None:
     assert rejected.returncode == 2, rejected.stdout + rejected.stderr
 
 
+def test_legacy_template_copy_path() -> None:
+    legacy_component = ROOT / "project-template"
+    assert legacy_component.is_symlink(), "旧コンポーネントパスは互換 symlink"
+    assert os.readlink(legacy_component) == TEMPLATE_COMPONENT
+    legacy_copy_root = legacy_component / "template"
+    assert legacy_copy_root.is_dir()
+    assert legacy_copy_root.resolve() == (ROOT / TEMPLATE_COPY_ROOT).resolve()
+
+
 def main() -> int:
     tests = [
         test_valid_fixture,
+        test_legacy_template_copy_path,
         test_missing_required_file,
         test_missing_worktreeinclude_file,
         test_missing_worktreeinclude_entry,

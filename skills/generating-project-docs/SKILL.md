@@ -1,25 +1,25 @@
 ---
 name: generating-project-docs
-description: Use to set up or reorganize project documentation conventions, establish language- and environment-independent rules before implementation, generate or refresh codebase documentation and business requirements, or assess and selectively adopt project-template conventions.
+description: Use when setting up or reorganizing project documentation, generating or refreshing codebase docs and business requirements, or when comparing, adopting, deploying, or reassessing the bundled project-template.
 ---
 
 # Generating Project Docs
 
-新規プロジェクトの技術に依存しない規約整備、コードベースを根拠とする文書生成・拡充、全モードでの Business要件の確認・文書化を日本語で行うスキル。
+同梱の project-template を使った文書配置・規約の整備と、コードベースを根拠とする文書生成・拡充を日本語で行う。
 
 `new-project` は [new-project-mode.md](new-project-mode.md) の専用フローと同ファイルが参照する共通規則を使い、通常モード向けフェーズ・プロンプトは適用しない。
 通常の `generate` / `extend` / `refresh` は 4 フェーズをサブエージェントで実行し、メインエージェントがオーケストレーションとユーザー承認ゲートを担う。
 
-## When to Use
+## 依頼に応じた進め方
 
-- プロジェクトにドキュメントがない、または簡易 README のみ
-- 既存ドキュメントが古い、不完全、コードと乖離している
-- AI エージェントが初見で作業できる AGENTS.md が欲しい
-- 文書規約など技術に依存しない規約を整えたい、または既存の規約を整理したい
+対象プロジェクトのルートと依頼範囲を確認する。
+テンプレートの比較・選択導入・配備・再評価が目的なら [template-workflow.md](template-workflow.md) を読む。
+そのまま配備する場合は専用手順を使う。比較・再評価だけの依頼は読み取りで完了する。
+選択導入・移行だけの依頼は対象のパス・条項に絞って評価し、許可された差分を反映・検証する。
+これらの依頼では、無関係な文書生成や Business要件の聞き取りを追加しない。
 
-## Mode Detection
+新規の規約整備・コードに基づく文書生成が依頼範囲なら、次のモード判定を使う。
 
-スキル起動時、対象プロジェクトのルートを検査してモードを決定する。
 まず依頼の目的を確認し、「実装前の規約整備」「言語・環境に依存しない規約だけ」などの指定があれば
 `new-project` を選び、専用フローへ進む。既存ファイルがあってもこの指定を優先する。
 空のプロジェクトで目的が不明な場合は `new-project` を候補として提示する。
@@ -35,61 +35,44 @@ description: Use to set up or reorganize project documentation conventions, esta
 
 通常モードを報告し、承認済みなら Phase 1 へ進む。ユーザーが明示したモードの選択は再確認しない。
 
-## 文書規約の推奨配置（全モード共通）
+## 文書の推奨配置
 
-文書規約が依頼範囲に含まれる場合は、template 評価の有無にかかわらず [推奨配置](documentation-placement.md) を使う。
-既存の正本と構造を優先する。通常モードでは Phase 1 で記載元と導線を調べ、Phase 2 で配置と差分を提案する。
+新設・整理する文書の用途から、コピー成果物内の対応パスを推奨配置にする。
+既存文書がある場合は [配置の差分と移行](template-workflow.md#配置の差分と移行) に従い、
+現行パス・推奨パス・維持や移行の根拠を比較する。通常モードでは Phase 1 で記載元と導線を調べ、
+Phase 2 で配置と差分を提案する。文書規約そのものを整備する場合は
+[文書規約の基本セット](documentation-placement.md) も使う。ファイル配置の比較は、
+テンプレートの条項評価を選ばなくても行える。
 
-## Business Requirements（全モード共通）
+## Business Requirements（規約整備・文書生成モード）
 
 [business-requirements.md](business-requirements.md) に従い、通常モードは Phase 1 後、`new-project` は既存文書確認後に
 メインエージェントが Business要件を確認し、不足を質問する。Brief の全文と作業範囲を designer / writer / reviewer に渡す。
 `needs-input` の間は、要件から独立した文書規約とその導線だけを通常の承認・レビューを経て反映できる。
 要件が未確定の間は全体を未完了とし、規約の整備結果と要件の残件を報告する。評価・提案のみでは書き込まない。
 
-## Optional Template Convention Adoption
+## テンプレートの規約評価
 
-モード確認時に、`project-template` の規約候補も評価するかをユーザーへ確認する。
-既定は無効とし、無効時は Phase 1.5 を省いて通常の 4 フェーズを実行する。
+選択導入、条項差分の評価・再評価を求められた場合に行う。文書構成だけを扱う依頼では配置比較に絞る。
+通常モードと組み合わせる場合は Phase 1 後、Phase 2 前に **Phase 1.5 Convention Assessment** を行う。
+単独の `assessment-only` は指定範囲で必要な現行規約・実態を調べ、未承認の提案を返して終了する。
+採否確認、Scratch 書き込み、文書生成は後続の実施依頼で扱う。
 
-有効時は Phase 1 の後、Phase 2 の前に **Phase 1.5 Convention Assessment** を実行する。
-ユーザーが template 規約候補の評価・提案だけを求めた場合は `assessment-only` とし、Phase 1.5 の未承認 Proposal を
-返して終了する。候補承認、Scratch 書き込み、Phase 2 以降は実行せず、mode は調査文脈としてのみ記録する。
-
-### Template source
-
-1. ユーザーが明示した `project-template/template/` 相当のルート
-2. この skill の実体ディレクトリから `../../project-template/template` として解決したパス
-
-上記の順で探索し、実在する最初のパスを使う。symlink 経由で skill を利用している場合は、
-skill ディレクトリの実体パスを解決してから相対パスを計算する。
-
-- 読み取り対象は `project-template/template/` 相当のコピー成果物だけとする
-- `project-template/AGENTS.md`、`project-template/README.md`、`project-template/docs/` 等の
-  コンポーネント保守文書は候補に含めない
-- template が見つからない場合はオプション機能だけをスキップし、通常フローは継続する
-- 生成するプロジェクト文書から template の絶対パスや `~/.ai-instructions` を参照しない
-
-template ルートからの相対パスとして、規約候補の入口には次を使う:
-
-- `AGENTS.md`: `minimal` / `standard` / `strict` の導入プロファイル判断
-- `docs/conventions/README.md`: 規約一覧と削除可否
-- `docs/conventions/*.md`: 規約本文
-- `docs/conventions/supply-chain/*.md`: 調査で確認した言語・基盤に該当するものだけ
-
-`spec/`、`design/`、`operation/`、`adr/`、`scratch/` の雛形は規約候補ではない。
-通常の構成設計で必要と判断した場合だけ参照する。
+配布元と読み取り範囲は [template-workflow.md](template-workflow.md#配布元と利用方法) に従う。
+条項評価では `AGENTS.md` の導入プロファイルと `docs/conventions/README.md` を入口にし、
+該当する規約本文を参照する。`spec/`、`design/`、`operation/`、`adr/`、`scratch/` の雛形は
+配置例・配備物として扱う。
 
 ### Phase 1.5 Convention Assessment
 
-`./convention-evaluator-prompt.md` を使い、Phase 1 の調査結果と template の規約候補を比較する。
-主要 conventions の全見出しと、検出した技術に該当する supply-chain の全見出しを inventory 化し、
-評価済みまたは根拠付き除外のいずれかを記録する。
+[評価プロンプト](convention-evaluator-prompt.md) を使い、調査結果とテンプレートの規約候補を比較する。
+全体評価では主要規約と調査で確認した技術に該当する supply-chain の全見出しを、部分評価では
+依頼範囲内の見出しを一覧にし、評価済みまたは根拠付き除外のいずれかを記録する。
 候補はファイル単位ではなく **ファイルパス + 見出し**単位で識別し、次の状態に分類する。
 
 | 状態 | 意味 | 後続処理 |
 |---|---|---|
-| `already-covered` | 既存規約が同等の意味を持つ | 重複導入しない |
+| `already-covered` | 既存規約が同等の意味を持つ | 同等内容を維持し、必要なら配置だけを検討する |
 | `adopt` | そのまま意味を採用できる | プロジェクトの正本・用語・構成に合わせて導入候補にする |
 | `adapt` | 意味は有効だが固有化が必要 | 適応内容を示して導入候補にする |
 | `deferred-conflict` | 既存規約・コード・設定と矛盾する | 恒久ファイルを変更せず Scratch レポートへ送る |
@@ -102,15 +85,15 @@ template ルートからの相対パスとして、規約候補の入口には�
 
 ### Convention approval gate
 
-評価結果をユーザーへ提示し、`adopt` / `adapt` 候補ごとに採否を確認する。
-構造化選択肢機能が利用可能なら優先して使う。
+評価結果をユーザーへ提示し、`adopt` / `adapt` 候補のうち採否が未確定のものを確認する。
+既に選択された候補・許可された差分はその判断を引き継ぐ。
 
 ユーザー判断後、各候補を次のいずれかへ確定する:
 
 - **approved**: writer が導入してよい
 - **deferred**: 導入希望はあるが conflict 解消まで保留
 - **rejected**: 導入しない
-- **already-covered**: 変更不要
+- **already-covered**: 条項の追加は不要。配置移行の採否は別途扱う
 
 承認済み結果を `Approved Convention Decisions` として Phase 2 以降へ全文で渡す。
 `deferred` / `rejected` の条項は生成文書へ含めない。
@@ -134,7 +117,7 @@ Scratch に `template-convention-conflicts.md` を出力する。
 永続化ドキュメント、ADR、README、AGENTS.md からこの Scratch を参照してはならない。
 秘匿情報は記載せず、パスはプロジェクトルート相対で記載する。
 
-**破棄確認ゲート (generate モード + 既存 AGENTS.md がある場合のみ)**:
+## 破棄確認ゲート（generate モードで既存 AGENTS.md がある場合）
 
 モード確定で「破棄→再作成」が選択された場合、Phase 1 に進む前に以下を実行する。
 
@@ -194,6 +177,9 @@ ln -s AGENTS.md CLAUDE.md
 
 ## Phase Flow
 
+承認された単純移動はメインエージェントが元の本文を使って差分を用意し、
+内容を追加・変更する文書を writer に渡す。移動と参照更新は一緒にレビューする。
+
 ```dot
 digraph phases {
     rankdir=TB;
@@ -206,7 +192,7 @@ digraph phases {
 
     subgraph cluster_ph2 {
         label="Ph.1.5 Assessment + Ph.2 Structure Design";
-        "Template option enabled?" [shape=diamond];
+        "Convention assessment needed?" [shape=diamond];
         "Dispatch convention evaluator\n(./convention-evaluator-prompt.md)" [shape=box];
         "CONVENTION APPROVAL" [shape=diamond style=filled fillcolor=orange];
         "Write ignored conflict report\n(if needed)" [shape=box];
@@ -217,7 +203,7 @@ digraph phases {
 
     subgraph cluster_ph3 {
         label="Ph.3 Document Generation";
-        "For each doc in approved structure" [shape=box];
+        "For each doc needing writing" [shape=box];
         "Dispatch writer\n(./writer-prompt.md)" [shape=box];
         "Collect generated doc" [shape=box];
         "More docs?" [shape=diamond];
@@ -236,18 +222,19 @@ digraph phases {
     "Write files to disk" [shape=box style=filled fillcolor=lightgreen];
 
     "Dispatch investigator\n(./investigator-prompt.md)" -> "Business requirements check + Q&A\n(./business-requirements.md)";
-    "Business requirements check + Q&A\n(./business-requirements.md)" -> "Template option enabled?";
-    "Template option enabled?" -> "Dispatch convention evaluator\n(./convention-evaluator-prompt.md)" [label="yes"];
-    "Template option enabled?" -> "Dispatch designer\n(./designer-prompt.md)\nScope based on Brief status" [label="no"];
+    "Business requirements check + Q&A\n(./business-requirements.md)" -> "Convention assessment needed?";
+    "Convention assessment needed?" -> "Dispatch convention evaluator\n(./convention-evaluator-prompt.md)" [label="yes"];
+    "Convention assessment needed?" -> "Dispatch designer\n(./designer-prompt.md)\nScope based on Brief status" [label="no"];
     "Dispatch convention evaluator\n(./convention-evaluator-prompt.md)" -> "CONVENTION APPROVAL";
     "CONVENTION APPROVAL" -> "Write ignored conflict report\n(if needed)";
     "Write ignored conflict report\n(if needed)" -> "Dispatch designer\n(./designer-prompt.md)\nScope based on Brief status";
     "Dispatch designer\n(./designer-prompt.md)\nScope based on Brief status" -> "USER APPROVAL";
-    "USER APPROVAL" -> "For each doc in approved structure" [label="approved"];
+    "USER APPROVAL" -> "For each doc needing writing" [label="approved"];
     "USER APPROVAL" -> "User feedback" [label="rejected"];
     "User feedback" -> "Dispatch designer\n(./designer-prompt.md)\nScope based on Brief status";
 
-    "For each doc in approved structure" -> "Dispatch writer\n(./writer-prompt.md)";
+    "For each doc needing writing" -> "Dispatch writer\n(./writer-prompt.md)";
+    "For each doc needing writing" -> "Dispatch reviewer\n(./reviewer-prompt.md)" [label="no writing needed"];
     "Dispatch writer\n(./writer-prompt.md)" -> "Collect generated doc";
     "Collect generated doc" -> "More docs?";
     "More docs?" -> "Dispatch writer\n(./writer-prompt.md)" [label="yes"];
@@ -269,8 +256,9 @@ digraph phases {
 1. **read-only 調査担当**: investigator / convention evaluator / reviewer は対象プロジェクトを
    read-only で参照してよい。ファイル作成・編集、Git 書き込み、外部状態変更は禁止する
 2. **生成担当は貼り付け入力のみ**: designer / writer に必要な情報を全てプロンプトへ貼り付ける。
-   文書規約が対象なら designer へ推奨配置、writer / reviewer へ承認済みの条項と配置を渡す。
-   writer には対象ファイルの既存全文と、集約する場合は移動元の該当条項も渡し、ファイルを直接読ませない
+   designer へ用途別の推奨パス・現行との差分、writer / reviewer へ承認済みの条項・移行先・参照更新を渡す。
+   writer には対象ファイルの既存全文を渡す。移動と編集を行う場合は移動元のパス・全文・承認済みの変更も渡し、
+   条項を集約する場合は移動元の該当条項を渡す。writer はファイルを直接読まない
 3. **書き込みはメインエージェントのみ**: サブエージェントの出力を確認し、承認ゲート通過後に書き込む。
    conflict report は Convention approval gate 後に限り、検証済みのコミット不可 Scratch へ書ける
 4. **モデル選択**:
@@ -293,9 +281,7 @@ digraph phases {
   シンボリックリンク作成はメインエージェントが `ln -s AGENTS.md CLAUDE.md` で行い、writer はディスパッチしない
 - **README.md**: 人間向け入口。AGENTS.md と重複する場合は README.md を正とする
 - **docs/ 配下のファイル**: 1 ファイル 70-300 行目安。冒頭に目的を 1 文。相互リンクは相対パス。
-  ファイルが 3 ファイル以上になる場合はサブディレクトリで整理する。
-  推奨ディレクトリ名: `architecture/`, `operations/`, `configuration/`, `testing/`, `integration/`
-  (Docs Candidate Assessment の 5 分類に対応。designer がプロジェクト固有の名前に変更可能)
+  配置は [テンプレートの推奨パス](template-workflow.md#配置の差分と移行) を起点とし、案件の用途と既存構成に合わせる。
 - **不確実箇所**: `<!-- TODO: 要確認 -->` コメントを残す
 - **情報の単一性**: 同じ情報を複数ファイルに書かない。参照リンクで対応
 
@@ -313,7 +299,7 @@ digraph phases {
 
 - `./new-project-mode.md` -- `new-project` 専用フロー（通常モードのプロンプトは使わない）
 - `./investigator-prompt.md` -- Ph.1 調査サブエージェント
-- `./convention-evaluator-prompt.md` -- 任意の Ph.1.5 template 規約評価サブエージェント
+- `./convention-evaluator-prompt.md` -- Ph.1.5 テンプレート規約評価サブエージェント
 - `./designer-prompt.md` -- Ph.2 構造設計サブエージェント
 - [designer-output-format.md](designer-output-format.md) -- Ph.2 ディスパッチ前に designer-prompt.md へ全文を差し込む出力形式
 - `./writer-prompt.md` -- Ph.3 ドキュメント生成サブエージェント

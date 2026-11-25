@@ -17,14 +17,14 @@
 | スコープ | パス | 用途 |
 |---|---|---|
 | グローバル AI 規約 | `core.md` / `topics/` / `entrypoints/` | 各 AI ツールへの配布用グローバル設定 |
-| プロジェクトテンプレート | `project-template/` | 保守文書とコピー成果物 |
+| プロジェクトテンプレート | `skills/generating-project-docs/project-template/` | 保守文書とコピー成果物 |
 | リポジトリ固有運用 | `AGENTS.md` / `README.md` / `local/` / `docs/` / `scripts/` / `policy/` | このリポジトリだけに適用 |
 
 - グローバル規約の正本は `core.md` と `topics/**/*.md`。entrypoint は薄いアダプタに保つ。
 - リポジトリ固有事実は `local/*.md` に置き、グローバル配布物から参照・import しない。
-- `project-template/template/` はコピー先向け成果物であり、グローバル規約ではない。
-- `project-template/template/AGENTS.md` 以下を編集するときは `project-template/AGENTS.md` も適用する。
-- テンプレートとの重複は `project-template/docs/rule-overlap-map.md` で追跡し、登録規約の変更時は
+- `skills/generating-project-docs/project-template/template/` はコピー先向け成果物であり、グローバル規約ではない。
+- `skills/generating-project-docs/project-template/template/AGENTS.md` 以下を編集するときは `skills/generating-project-docs/project-template/AGENTS.md` も適用する。
+- テンプレートとの重複は `skills/generating-project-docs/project-template/docs/rule-overlap-map.md` で追跡し、登録規約の変更時は
   `local/repo-maintenance.md` §「グローバル規約と template 規約の cross-scope 確認」に従う。
 
 ## 新規条項追加時の分類指針

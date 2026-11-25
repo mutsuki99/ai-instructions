@@ -10,12 +10,9 @@ ai-instructions モノリポジトリ内で管理する、**AI / 人間向けの
 
 ## 使い方
 
-モノリポジトリのルートから `template/` の内容を新規プロジェクトのルートへコピーして開始する:
-
-```sh
-mkdir -p path/to/new-project
-cp -a project-template/template/. path/to/new-project/
-```
+[`generating-project-docs`](../SKILL.md) で推奨配置との差分、選択導入、一式の配備、導入後の再評価を扱う。
+手動で配備する場合も [そのまま配備](../template-workflow.md#そのまま配備) に従う。
+`template_root` をこのコンポーネントの `template/`、`project_root` を配備先として指定する。
 
 コピー後、プロジェクト固有の情報（プロジェクト名・技術スタック等）を埋めて使う。
 
