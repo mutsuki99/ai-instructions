@@ -94,8 +94,8 @@
       "token_count": 475
     },
     "topics/ops/pr-issue.md": {
-      "lines": 11,
-      "token_count": 506
+      "lines": 17,
+      "token_count": 719
     },
     "topics/ops/security-deps.md": {
       "lines": 20,
@@ -111,11 +111,11 @@
     },
     "entrypoints/codex-app-commit-instructions.md": {
       "lines": 10,
-      "token_count": 357
+      "token_count": 374
     },
     "entrypoints/codex-app-pr-instructions.md": {
-      "lines": 10,
-      "token_count": 325
+      "lines": 11,
+      "token_count": 403
     }
   },
   "groups": {
@@ -126,19 +126,19 @@
     },
     "topics": {
       "file_count": 24,
-      "lines": 409,
-      "token_count": 15768
+      "lines": 415,
+      "token_count": 15981
     },
     "entrypoints": {
       "file_count": 4,
-      "lines": 26,
-      "token_count": 735
+      "lines": 27,
+      "token_count": 830
     },
     "all": {
       "file_count": 29,
-      "lines": 471,
-      "token_count": 17738
+      "lines": 478,
+      "token_count": 18046
     }
   },
-  "generated_at": "2026-11-19T03:58:23.588418+00:00"
+  "generated_at": "2026-11-25T10:25:04.514539+00:00"
 }
