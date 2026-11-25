@@ -16,6 +16,8 @@ from urllib.parse import urlsplit
 
 ROOT = Path(os.environ.get("CHECK_ROOT", Path(__file__).resolve().parent.parent))
 CONFIG_PATH = Path(os.environ.get("CHECK_CONFIG_PATH", ROOT / "policy" / "checks.json"))
+TEMPLATE_COMPONENT = "skills/generating-project-docs/project-template"
+TEMPLATE_COPY_ROOT = f"{TEMPLATE_COMPONENT}/template"
 INLINE_LINK = re.compile(r"\]\(([^)]+)\)")
 INLINE_CODE = re.compile(r"(`+)(.+?)\1")
 OVERLAP_RULE_ID = re.compile(r"^\|\s*`([a-z0-9][a-z0-9-]*)`\s*\|", re.MULTILINE)
@@ -234,9 +236,7 @@ def expand_globs(
                 f"[{relationship_id}] global_globs の配布境界外です: {pattern}"
             )
             continue
-        if scope == "template" and not pattern.startswith(
-            "project-template/template/"
-        ):
+        if scope == "template" and not pattern.startswith(f"{TEMPLATE_COPY_ROOT}/"):
             errors.append(
                 f"[{relationship_id}] template_globs のコピー境界外です: {pattern}"
             )
@@ -758,10 +758,8 @@ def main() -> int:
     config = load_config()
     template_config = config["project_template_checks"]
     cross_scope_config = config["cross_scope_checks"]
-    component = ROOT / template_config.get("component_root", "project-template")
-    copy_root = ROOT / template_config.get(
-        "copy_root", "project-template/template"
-    )
+    component = ROOT / template_config.get("component_root", TEMPLATE_COMPONENT)
+    copy_root = ROOT / template_config.get("copy_root", TEMPLATE_COPY_ROOT)
     errors: list[str] = []
     review_pending: list[str] = []
     relationship_snapshots: list[dict] = []

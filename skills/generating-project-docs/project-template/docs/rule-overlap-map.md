@@ -2,10 +2,10 @@
 
 ## 目的
 
-`project-template/template/` の規約と、モノリポジトリで管理するグローバル AI 規約の重複・差分を追跡する。
+`skills/generating-project-docs/project-template/template/` の規約と、モノリポジトリで管理するグローバル AI 規約の重複・差分を追跡する。
 この表は正本を統合するものではなく、後続の重複整理で判断材料にする保守文書である。
 対応ファイルの機械可読な正本と最新の判断記録は
-`../../policy/checks.json` の `cross_scope_checks` に置く。
+`../../../../policy/checks.json` の `cross_scope_checks` に置く。
 各 relationship の `contract` が平常時の意味境界、`review` が変更単位の判断記録である。
 
 ## スコープ境界

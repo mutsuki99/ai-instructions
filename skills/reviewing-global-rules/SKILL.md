@@ -6,7 +6,7 @@ description: Use when periodically reviewing ai-instructions global rules for co
 # Reviewing Global Rules
 
 ai-instructions のグローバルルールを自然言語レベルで定期レビューし、
-`project-template/template/` との意味契約も確認するプロジェクト専用スキル。
+`skills/generating-project-docs/project-template/template/` との意味契約も確認するプロジェクト専用スキル。
 
 8 軸の評価を段階起動で実行し、機械チェック（`scripts/check-all.sh`）が
 カバーできないドリフトを検出する。
@@ -64,10 +64,10 @@ ai-instructions のグローバルルールを自然言語レベルで定期レ�
 
 **cross-scope 軸の評価対象（in scope）**:
 - 上記 global 配布物
-- `project-template/template/` 配下の Markdown
-  （`find project-template/template -name '*.md'` で一覧化）
+- `skills/generating-project-docs/project-template/template/` 配下の Markdown
+  （`find skills/generating-project-docs/project-template/template -name '*.md'` で一覧化）
 - relationship 登録・契約不備に限り `policy/checks.json` と
-  `project-template/docs/rule-overlap-map.md`
+  `skills/generating-project-docs/project-template/docs/rule-overlap-map.md`
 
 **参照入力（reference inputs。評価対象ではないが評価の根拠として参照）**:
 - `policy/checks.json` の `size_limits` / `aggregate_limits` / `must_include` / `forbidden_patterns`
@@ -75,7 +75,7 @@ ai-instructions のグローバルルールを自然言語レベルで定期レ�
 - `scripts/check_global_footprint.py` / `scripts/check-size.py` / `scripts/check-consistency.py` の Phase 0 出力
 - `local/scope-contamination-review.md`（discipline 軸）
 - `local/repo-maintenance.md` の cross-scope 確認
-- `project-template/AGENTS.md`
+- `skills/generating-project-docs/project-template/AGENTS.md`
 - `scripts/check-project-template.py --json --allow-review-pending` の snapshot
 
 **評価対象外（out of scope）**:
@@ -122,8 +122,10 @@ digraph phases {
    未レビュー digest は WARN として cross-scope 入力へ渡す。それ以外の ERROR は abort。
    cross-scope 非選択時は従来どおり `./scripts/check-all.sh` の ERROR で abort。
 4. `git log --since="6 months ago" --oneline -- core.md topics/ entrypoints/` を取得する。
-   cross-scope 選択時は `project-template/template/`, `policy/checks.json`,
-   `project-template/docs/rule-overlap-map.md` も履歴対象に加える。
+   cross-scope 選択時は `skills/generating-project-docs/project-template/template/`, `policy/checks.json`,
+   `skills/generating-project-docs/project-template/docs/rule-overlap-map.md` も履歴対象に加える。
+   移設前の履歴も拾うため、同じ `git log` に旧パスの `project-template/template/` と
+   `project-template/docs/rule-overlap-map.md` を併記する。
 5. `.gitignore` に `.superpowers/` および `.codex/` が含まれていることを確認（一時記録と Codex 配置の commit 防止のため）。`[verify-first]`
 6. **軸固有 metrics 取得**（efficiency / footprint 軸選択時のみ必須。**read-only**）:
    - **baseline metrics** (read-only、過去 snapshot): `policy/global-footprint-baseline.json` を Read。**書き換え禁止**（baseline は比較基準として固定する）
@@ -166,8 +168,8 @@ Claude Code は `Agent` ツールを `run_in_background: true` で並列ディ�
 - `footprint`: Phase 0 step 6 で取得した baseline metrics + current metrics + delta + `size_limits` / `aggregate_limits` 全値 + `check-all.sh` の関連 WARN 抜粋
 - `consistency` / `clarity`: 共通入力のみ
 - `cross-scope`: checker JSON snapshot + global/template の Markdown 一覧 +
-  `local/repo-maintenance.md` + `project-template/AGENTS.md` +
-  `project-template/docs/rule-overlap-map.md`
+  `local/repo-maintenance.md` + `skills/generating-project-docs/project-template/AGENTS.md` +
+  `skills/generating-project-docs/project-template/docs/rule-overlap-map.md`
 
 **サブエージェントの責務**:
 - 渡されたファイルパスリストを Read ツールで読む

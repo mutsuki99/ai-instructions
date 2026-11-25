@@ -62,8 +62,8 @@
     "LICENSE"
   ],
   "project_template_checks": {
-    "component_root": "project-template",
-    "copy_root": "project-template/template",
+    "component_root": "skills/generating-project-docs/project-template",
+    "copy_root": "skills/generating-project-docs/project-template/template",
     "required_files": [
       "AGENTS.md",
       "README.md",
@@ -141,7 +141,7 @@
       "semantic_parity",
       "scoped_adaptation"
     ],
-    "overlap_map": "project-template/docs/rule-overlap-map.md",
+    "overlap_map": "skills/generating-project-docs/project-template/docs/rule-overlap-map.md",
     "relationships": [
       {
         "id": "quality-priority",
@@ -149,8 +149,8 @@
           "core.md"
         ],
         "template_globs": [
-          "project-template/template/AGENTS.md",
-          "project-template/template/docs/conventions/development.md"
+          "skills/generating-project-docs/project-template/template/AGENTS.md",
+          "skills/generating-project-docs/project-template/template/docs/conventions/development.md"
         ],
         "contract": {
           "mode": "semantic_parity",
@@ -169,10 +169,10 @@
         },
         "review": {
           "decision": "no_change_needed",
-          "rationale": "9d34ccaを基準にcoreへerror-loggingの条件付き導線とtemplateのdevelopmentへ診断ログのガードレールを追加した。core・templateのAGENTS/development・対応表を照合し、セキュリティ＞正しさ＞保守性＞速度の順位は不変。追加した秘匿と診断の判断基準は順位変更を伴わず、本関係の登録対象・本文同期は不要。 診断情報とHTTPエラーBodyの原則保持への修正後も、秘密の項目単位保護と品質順位は維持する。",
+          "rationale": "46377f7 を基準に template の登録パスをスキル配下へ移した。両側の登録ファイルと対応表を確認し、コピー相対パス・本文・意味契約を維持した。global 側の編集は不要。",
           "digests": {
             "global": "b88d6a7456a8333b6f911327bb64ed3ad18bdc55bdd2a62383e8fc9c11596cd2",
-            "template": "bed09f10b3d5114397e140f1f6e13c78d5021cd7d383ccbb8284e82cd0ba0545"
+            "template": "3f12f7cb118aedbd27a90de709ed071c520481bfa16638219aebedf3a4033261"
           }
         }
       },
@@ -182,8 +182,8 @@
           "topics/lang/communication.md"
         ],
         "template_globs": [
-          "project-template/template/AGENTS.md",
-          "project-template/template/docs/conventions/communication.md"
+          "skills/generating-project-docs/project-template/template/AGENTS.md",
+          "skills/generating-project-docs/project-template/template/docs/conventions/communication.md"
         ],
         "contract": {
           "mode": "scoped_adaptation",
@@ -205,10 +205,10 @@
         },
         "review": {
           "decision": "no_change_needed",
-          "rationale": "22a68efを基準とするフェーズ3で、重要点を先に示す構成、内容に応じた表・図・強調等の選択、承認対象の具体案と判断材料の要約、親による可読性確認をglobalへ追加した。templateのAGENTS、communicationと隣接するdocumentation/reviewを確認し、自然な技術用語と既存の人向け報告は整合する。AIの提出・承認依頼時の動作はglobal_onlyでありtemplateへ固定の出力形式を追加しない。template本文は変更せず、対応表の領域説明を更新した。",
+          "rationale": "46377f7 を基準に template の登録パスをスキル配下へ移した。両側の登録ファイルと対応表を確認し、コピー相対パス・本文・意味契約を維持した。global 側の編集は不要。",
           "digests": {
             "global": "92cb949a5dcf80f2ac0d2da7527762ad4cd2e005eb31cda15f30892a9afdd840",
-            "template": "f779810dc8555c2cebd8313521f9f3a16daef2f95e179be82158ac15ac44578f"
+            "template": "65654959376518987b16172f6876ba4bc28a0c0c034beccf1757cbe47fc59214"
           }
         }
       },
@@ -218,8 +218,8 @@
           "topics/git/*.md"
         ],
         "template_globs": [
-          "project-template/template/AGENTS.md",
-          "project-template/template/docs/conventions/git.md"
+          "skills/generating-project-docs/project-template/template/AGENTS.md",
+          "skills/generating-project-docs/project-template/template/docs/conventions/git.md"
         ],
         "contract": {
           "mode": "scoped_adaptation",
@@ -240,10 +240,10 @@
         },
         "review": {
           "decision": "no_change_needed",
-          "rationale": "git.md §6はレビューサマリを記入例にし、確認を実影響・完了条件に沿わせた。最新globalのcommit既定・説明要件、templateの該当時footer/Tests方針欄、branch/worktreeと許可・安全の保護は維持する。",
+          "rationale": "46377f7 を基準に template の登録パスをスキル配下へ移した。両側の登録ファイルと対応表を確認し、コピー相対パス・本文・意味契約を維持した。global 側の編集は不要。",
           "digests": {
             "global": "b32df9a1e08e3fb2e8766b886e6821234368a0f6963f9cefca1b68eab1857d75",
-            "template": "986b6a4ee661aab8f5777d8c13ba1ebebc6612f35015e52bfb993ab23c8db63a"
+            "template": "a19893a1739384d7d8fad36f6ef2d5c61639ce793ef7b83c09afadcfd159c52b"
           }
         }
       },
@@ -254,11 +254,11 @@
           "topics/agent/local-project-instructions.md"
         ],
         "template_globs": [
-          "project-template/template/.gitignore",
-          "project-template/template/.worktreeinclude",
-          "project-template/template/AGENTS.md",
-          "project-template/template/README.md",
-          "project-template/template/docs/conventions/git.md"
+          "skills/generating-project-docs/project-template/template/.gitignore",
+          "skills/generating-project-docs/project-template/template/.worktreeinclude",
+          "skills/generating-project-docs/project-template/template/AGENTS.md",
+          "skills/generating-project-docs/project-template/template/README.md",
+          "skills/generating-project-docs/project-template/template/docs/conventions/git.md"
         ],
         "contract": {
           "mode": "scoped_adaptation",
@@ -280,10 +280,10 @@
         },
         "review": {
           "decision": "no_change_needed",
-          "rationale": "9d34ccaを基準とするcoreの変更はerror-loggingへの導線追加のみ。探索topic、templateのAGENTS・README・git・ignore/includeと対応表を照合し、ローカル指示の探索・read-only・秘匿・引継ぎの意味は不変。エラー処理の実装規約をローカル指示の配置規約へ転記せず、反対側と登録対象の変更は不要。",
+          "rationale": "46377f7 を基準に template の登録パスをスキル配下へ移した。両側の登録ファイルと対応表を確認し、コピー相対パス・本文・意味契約を維持した。global 側の編集は不要。",
           "digests": {
             "global": "ea9ab1db344125dec39e8fa249bf10e59eb8be90a165c7c33ab9594ef41e80c6",
-            "template": "5bdff8789f85c81ad6092617ff674df4ca59b5c7cd70c3b02b35239a82d899e9"
+            "template": "70d02744f15717bda5eb16d81759c26bee5b5ba05be3ca00b85da2fd044e75c5"
           }
         }
       },
@@ -293,7 +293,7 @@
           "topics/ops/pr-issue.md"
         ],
         "template_globs": [
-          "project-template/template/docs/conventions/git.md"
+          "skills/generating-project-docs/project-template/template/docs/conventions/git.md"
         ],
         "contract": {
           "mode": "scoped_adaptation",
@@ -311,11 +311,11 @@
           ]
         },
         "review": {
-          "decision": "intentional_difference",
-          "rationale": "git.md §6はreview.mdのサマリを任意の記入例として参照する。PRの目的・範囲・影響・根拠・検証・未確認の説明とbranch削除の保護条件は維持し、templateの欄は該当時の初期チェック例とするscope差を保つ。",
+          "decision": "no_change_needed",
+          "rationale": "46377f7 を基準に template の登録パスをスキル配下へ移した。両側の登録ファイルと対応表を確認し、コピー相対パス・本文・意味契約を維持した。global 側の編集は不要。",
           "digests": {
             "global": "4e8948e093a3577a4281903159530d123e7ac6724dc604511d98e787f67bf2c2",
-            "template": "bfa53ee5e45b34596961b3dd13f149ad7652594cc95f135366fb5ac092347cf0"
+            "template": "02307fa83863c0f583c6ce39a457d3014da519baefabd1a47771992ae13ec8fc"
           }
         }
       },
@@ -326,9 +326,9 @@
           "topics/dev/tdd.md"
         ],
         "template_globs": [
-          "project-template/template/AGENTS.md",
-          "project-template/template/docs/conventions/development.md",
-          "project-template/template/docs/spec/README.md"
+          "skills/generating-project-docs/project-template/template/AGENTS.md",
+          "skills/generating-project-docs/project-template/template/docs/conventions/development.md",
+          "skills/generating-project-docs/project-template/template/docs/spec/README.md"
         ],
         "contract": {
           "mode": "scoped_adaptation",
@@ -348,11 +348,11 @@
           ]
         },
         "review": {
-          "decision": "synchronized",
-          "rationale": "9d34ccaを基準にsddのエラー処理・ログ計画の導線とtemplateのdevelopment §2を同期した。両global正本とtemplateのAGENTS・development・spec案内、対応表を照合し、回復・伝播・記録の境界、必要な診断情報とマスク根拠・確認方法を該当計画で選ぶ意味を共有する。記録と検証の比例性は維持し、AGENTSとspec案内は変更不要。実装時の詳細は新規error-logging関係に登録し、この関係の対象追加は不要。 実装側の標準診断情報・HTTPエラーBody保持を具体化したが、計画でマスク対象と根拠を選ぶ境界、比例した検証の原則は不変。",
+          "decision": "no_change_needed",
+          "rationale": "46377f7 を基準に template の登録パスをスキル配下へ移した。両側の登録ファイルと対応表を確認し、コピー相対パス・本文・意味契約を維持した。global 側の編集は不要。",
           "digests": {
             "global": "214535a9db28dbde2e89238fe12db5742c22b1ca6973f5383e20c3d47155e350",
-            "template": "f3cb0c988471c63cdccb93b8ba766dc23dcb6338d45186c43ef19b7a04d48067"
+            "template": "8e7c6da9e50d1748cddf7e3af6754e673a6f9ded32dc407ade30664a817145b2"
           }
         }
       },
@@ -362,7 +362,7 @@
           "topics/dev/error-logging.md"
         ],
         "template_globs": [
-          "project-template/template/docs/conventions/development.md"
+          "skills/generating-project-docs/project-template/template/docs/conventions/development.md"
         ],
         "contract": {
           "mode": "scoped_adaptation",
@@ -383,11 +383,11 @@
           ]
         },
         "review": {
-          "decision": "synchronized",
-          "rationale": "9d34ccaを基準に、globalの新規error-loggingとtemplateのdevelopment §2/§4へ、診断情報保持・握り潰し防止・出力先に応じた項目単位の秘匿を反映した。隣接するsafety、templateのAGENTS・documentation・securityの文書秘匿境界と照合し、内部ログへの記録許可を文書への転載許可に広げない。実値や組織固有の許可は追加せず、独立topicとコピー先ガードレールの配置差を維持する。新規relationshipを対応表とcoverage・脱落回帰へ登録した。 ユーザーの差分指摘を受け、エラー等の丸ごと出力を避ける広い文言を除き、ドライバーの標準診断情報・HTTP status/Bodyの原則保持と認証ヘッダー等の項目単位マスクを両本文へ反映した。接続設定の追加ダンプとは区別し、対応表と共有契約も同期した。",
+          "decision": "no_change_needed",
+          "rationale": "46377f7 を基準に template の登録パスをスキル配下へ移した。両側の登録ファイルと対応表を確認し、コピー相対パス・本文・意味契約を維持した。global 側の編集は不要。",
           "digests": {
             "global": "b8681e4854fa7f282729c014c63892d22407914a52b9e2adc83c1f12c2727573",
-            "template": "7edabb6ae5d8fe42e034e9cc523cce0a19393d301b86c55438bb154f84a35097"
+            "template": "386771013b9c13e810382a7968879059f55f66bc1c3940d453d3b9603d2ebc07"
           }
         }
       },
@@ -397,13 +397,13 @@
           "topics/dev/doc-lifecycle.md"
         ],
         "template_globs": [
-          "project-template/template/AGENTS.md",
-          "project-template/template/docs/conventions/documentation.md",
-          "project-template/template/docs/design/README.md",
-          "project-template/template/docs/operation/README.md",
-          "project-template/template/docs/spec/README.md",
-          "project-template/template/docs/README.md",
-          "project-template/template/docs/scratch/README.md"
+          "skills/generating-project-docs/project-template/template/AGENTS.md",
+          "skills/generating-project-docs/project-template/template/docs/conventions/documentation.md",
+          "skills/generating-project-docs/project-template/template/docs/design/README.md",
+          "skills/generating-project-docs/project-template/template/docs/operation/README.md",
+          "skills/generating-project-docs/project-template/template/docs/spec/README.md",
+          "skills/generating-project-docs/project-template/template/docs/README.md",
+          "skills/generating-project-docs/project-template/template/docs/scratch/README.md"
         ],
         "contract": {
           "mode": "scoped_adaptation",
@@ -423,10 +423,10 @@
         },
         "review": {
           "decision": "no_change_needed",
-          "rationale": "c83eca8を基準に、一時作業領域をプロジェクト直下のtmp優先、プロジェクト不在時はツール別のホーム配下tmpとし、OS一時領域の非推奨・例外許容を使用禁止へ変更した。登録されたtemplateのAGENTS、documentation、docs索引とspec/design/operation/scratchを確認した。共有する正本反映・保存選別は不変で、templateの3層分類・共有記録・個人記録の配置は本変更の一時作業領域選定とは責務が異なる。ツール横断の配置方針はglobal_onlyに保ち、templateへの転記や変更は行わない。",
+          "rationale": "46377f7 を基準に template の登録パスをスキル配下へ移した。両側の登録ファイルと対応表を確認し、コピー相対パス・本文・意味契約を維持した。global 側の編集は不要。",
           "digests": {
             "global": "1da34c09a29cd550d97b8c9c90c05246b654752e22df7100913383bcde20f3ef",
-            "template": "de69488a59407ae148f6de9ac3b84c07f3bccd4f36f3f102dcf8d8d8012f730d"
+            "template": "0e0de2f2015ed89845c7e865ca10551e1e1f6eb0b233d51a9a0a06defaf44130"
           }
         }
       },
@@ -437,9 +437,9 @@
           "topics/agent/role-review.md"
         ],
         "template_globs": [
-          "project-template/template/AGENTS.md",
-          "project-template/template/docs/conventions/git.md",
-          "project-template/template/docs/conventions/review.md"
+          "skills/generating-project-docs/project-template/template/AGENTS.md",
+          "skills/generating-project-docs/project-template/template/docs/conventions/git.md",
+          "skills/generating-project-docs/project-template/template/docs/conventions/review.md"
         ],
         "contract": {
           "mode": "scoped_adaptation",
@@ -459,11 +459,11 @@
           ]
         },
         "review": {
-          "decision": "intentional_difference",
-          "rationale": "3270c78を基準に、globalのreviewへロール・専門家への委譲とコントローラーの集約・GREEN判定を追加し、role-reviewを同じrelationshipへ登録した。templateのAGENTS、git、reviewを確認し、目的・実影響・完了条件に応じた確認、証拠に見合う結論、未確認の明示と比例性は維持する。固定人数や全ロール通過は要求せず、内部委譲はforbidden_transferに従いtemplateへ転記しない。templateの独立レビュー等の観点例・重大度・summary初期例を変更せず、意図したscope差を維持する。対応表と両global正本・既存template対象のcoverageを更新し、脱落防止の回帰確認を追加した。",
+          "decision": "no_change_needed",
+          "rationale": "46377f7 を基準に template の登録パスをスキル配下へ移した。両側の登録ファイルと対応表を確認し、コピー相対パス・本文・意味契約を維持した。global 側の編集は不要。",
           "digests": {
             "global": "04e0c5d1c246655e5d6a63513f923989c2b505ea3cc04e4441f83fdaebab52dc",
-            "template": "650762c03a4f9f79e53b8da91a8947a8e795253fe63e0842fbdcd29751389f23"
+            "template": "e7ed92c876df3640f6f85d3f2f5d9bd553cbdc7d01a4766f4edd746f914e8d4c"
           }
         }
       },
@@ -473,7 +473,7 @@
           "topics/agent/safety.md"
         ],
         "template_globs": [
-          "project-template/template/docs/conventions/development.md"
+          "skills/generating-project-docs/project-template/template/docs/conventions/development.md"
         ],
         "contract": {
           "mode": "semantic_parity",
@@ -492,10 +492,10 @@
         },
         "review": {
           "decision": "no_change_needed",
-          "rationale": "9d34ccaを基準にtemplateのdevelopmentへ診断ログ規約を追加した。globalのsafety、templateのdevelopment、対応表を照合し、想定外の状態で状態変更を止めread-onlyで原因を調べる境界は不変。回復は仕様に沿う場合に限り、未知の状態の継続を許可しない。エラー処理の対応は新規error-logging関係に登録したため、本関係のglobal本文・対象変更は不要。 標準診断情報・HTTPエラーBodyの原則保持は状態変更の継続許可を変更せず、安全上の中断境界は維持する。",
+          "rationale": "46377f7 を基準に template の登録パスをスキル配下へ移した。両側の登録ファイルと対応表を確認し、コピー相対パス・本文・意味契約を維持した。global 側の編集は不要。",
           "digests": {
             "global": "4c8c203b5b4287eac29c1b4dcf785f35f9888956511b66212cd0898c78da8fe1",
-            "template": "7edabb6ae5d8fe42e034e9cc523cce0a19393d301b86c55438bb154f84a35097"
+            "template": "386771013b9c13e810382a7968879059f55f66bc1c3940d453d3b9603d2ebc07"
           }
         }
       },
@@ -505,10 +505,10 @@
           "topics/agent/safety.md"
         ],
         "template_globs": [
-          "project-template/template/AGENTS.md",
-          "project-template/template/docs/conventions/documentation.md",
-          "project-template/template/docs/conventions/security.md",
-          "project-template/template/docs/conventions/git.md"
+          "skills/generating-project-docs/project-template/template/AGENTS.md",
+          "skills/generating-project-docs/project-template/template/docs/conventions/documentation.md",
+          "skills/generating-project-docs/project-template/template/docs/conventions/security.md",
+          "skills/generating-project-docs/project-template/template/docs/conventions/git.md"
         ],
         "contract": {
           "mode": "semantic_parity",
@@ -528,10 +528,10 @@
         },
         "review": {
           "decision": "no_change_needed",
-          "rationale": "AGENTSのレビュー要約とgit.md §6の案内のみが変わり、認証情報・秘密鍵・個人情報の混入禁止、例の抽象化、scratchの秘匿境界は維持する。",
+          "rationale": "46377f7 を基準に template の登録パスをスキル配下へ移した。両側の登録ファイルと対応表を確認し、コピー相対パス・本文・意味契約を維持した。global 側の編集は不要。",
           "digests": {
             "global": "4c8c203b5b4287eac29c1b4dcf785f35f9888956511b66212cd0898c78da8fe1",
-            "template": "2b5397c8242dd10684621f6f8323039b06964a1b8b60f513c7196ccc35bbe267"
+            "template": "1f14cba8961030fe7eb5ea0384eedd05e0dc5bbe81322a378fd67a2623b4c211"
           }
         }
       },
@@ -541,7 +541,7 @@
           "topics/ops/deploy.md"
         ],
         "template_globs": [
-          "project-template/template/docs/operation/runbook-template.md"
+          "skills/generating-project-docs/project-template/template/docs/operation/runbook-template.md"
         ],
         "contract": {
           "mode": "semantic_parity",
@@ -559,11 +559,11 @@
           ]
         },
         "review": {
-          "decision": "synchronized",
-          "rationale": "共通対象確認の文言がglobal本文とRunbookの双方に具体的にあり、契約・対応表とも整合する。追加のglobal実行ゲートとtemplate記入欄は適切なscope固有責務。",
+          "decision": "no_change_needed",
+          "rationale": "46377f7 を基準に template の登録パスをスキル配下へ移した。両側の登録ファイルと対応表を確認し、コピー相対パス・本文・意味契約を維持した。global 側の編集は不要。",
           "digests": {
             "global": "8b4860b833cab7e7e02ff208f7b707a5eb0036726c3da5070181437b4e3538ed",
-            "template": "6a79c1ce986fa998c723599cc1ecaaafbe757b28e73e27056337b401d7b78011"
+            "template": "5725c5931830a1c63da9d4777032731369a5ab7063b0d5b49124e6933b3d5b2c"
           }
         }
       },
@@ -573,8 +573,8 @@
           "topics/ops/security-deps.md"
         ],
         "template_globs": [
-          "project-template/template/docs/conventions/security.md",
-          "project-template/template/docs/conventions/supply-chain/*.md"
+          "skills/generating-project-docs/project-template/template/docs/conventions/security.md",
+          "skills/generating-project-docs/project-template/template/docs/conventions/supply-chain/*.md"
         ],
         "contract": {
           "mode": "scoped_adaptation",
@@ -592,11 +592,11 @@
           ]
         },
         "review": {
-          "decision": "intentional_difference",
-          "rationale": "脅威緩和の考え方は共有するが、再利用templateは期間を構成可能にする。公開時刻の確認・出所・例外承認をsharedに置き、72時間UTCはglobal_onlyへ分けた契約が両本文と安定invariantに合う。ecosystem固有コマンドはtemplate側に残す。",
+          "decision": "no_change_needed",
+          "rationale": "46377f7 を基準に template の登録パスをスキル配下へ移した。両側の登録ファイルと対応表を確認し、コピー相対パス・本文・意味契約を維持した。global 側の編集は不要。",
           "digests": {
             "global": "fb05eb3a1d674f497080c233d34c882be39cb0f08ddbc4792d2124595960d350",
-            "template": "ce226f0b390b68f5019f8195687f56664549b5e675ac6b65436cdb0c9e929238"
+            "template": "5546d74077d300b365ed817ab750fbc5c3249c4b199f34f578a563e6e75e6198"
           }
         }
       }
@@ -613,10 +613,10 @@
             "3. **保守性**",
             "4. **速度**"
           ],
-          "project-template/template/AGENTS.md": [
+          "skills/generating-project-docs/project-template/template/AGENTS.md": [
             "セキュリティ ＞ 正しさ ＞ 保守性 ＞ 速度"
           ],
-          "project-template/template/docs/conventions/development.md": [
+          "skills/generating-project-docs/project-template/template/docs/conventions/development.md": [
             "1. **セキュリティ**",
             "2. **正しさ**",
             "3. **保守性**",
@@ -634,11 +634,11 @@
             "topics/agent/local-project-instructions.md"
           ],
           "template": [
-            "project-template/template/.gitignore",
-            "project-template/template/.worktreeinclude",
-            "project-template/template/AGENTS.md",
-            "project-template/template/README.md",
-            "project-template/template/docs/conventions/git.md"
+            "skills/generating-project-docs/project-template/template/.gitignore",
+            "skills/generating-project-docs/project-template/template/.worktreeinclude",
+            "skills/generating-project-docs/project-template/template/AGENTS.md",
+            "skills/generating-project-docs/project-template/template/README.md",
+            "skills/generating-project-docs/project-template/template/docs/conventions/git.md"
           ]
         }
       },
@@ -651,13 +651,13 @@
             "topics/dev/doc-lifecycle.md"
           ],
           "template": [
-            "project-template/template/AGENTS.md",
-            "project-template/template/docs/conventions/documentation.md",
-            "project-template/template/docs/design/README.md",
-            "project-template/template/docs/operation/README.md",
-            "project-template/template/docs/spec/README.md",
-            "project-template/template/docs/README.md",
-            "project-template/template/docs/scratch/README.md"
+            "skills/generating-project-docs/project-template/template/AGENTS.md",
+            "skills/generating-project-docs/project-template/template/docs/conventions/documentation.md",
+            "skills/generating-project-docs/project-template/template/docs/design/README.md",
+            "skills/generating-project-docs/project-template/template/docs/operation/README.md",
+            "skills/generating-project-docs/project-template/template/docs/spec/README.md",
+            "skills/generating-project-docs/project-template/template/docs/README.md",
+            "skills/generating-project-docs/project-template/template/docs/scratch/README.md"
           ]
         }
       },
@@ -671,9 +671,9 @@
             "topics/agent/role-review.md"
           ],
           "template": [
-            "project-template/template/AGENTS.md",
-            "project-template/template/docs/conventions/git.md",
-            "project-template/template/docs/conventions/review.md"
+            "skills/generating-project-docs/project-template/template/AGENTS.md",
+            "skills/generating-project-docs/project-template/template/docs/conventions/git.md",
+            "skills/generating-project-docs/project-template/template/docs/conventions/review.md"
           ]
         }
       },
@@ -694,7 +694,7 @@
             "自動 discovery",
             "永続化制約"
           ],
-          "project-template/template/AGENTS.md": [
+          "skills/generating-project-docs/project-template/template/AGENTS.md": [
             "**ローカル指示**",
             "最初の実質的アクション前",
             "CLAUDE.local.md",
@@ -703,10 +703,10 @@
             "推測せず",
             "転記しない"
           ],
-          "project-template/template/.gitignore": [
+          "skills/generating-project-docs/project-template/template/.gitignore": [
             "CLAUDE.local.md"
           ],
-          "project-template/template/.worktreeinclude": [
+          "skills/generating-project-docs/project-template/template/.worktreeinclude": [
             "CLAUDE.local.md"
           ]
         }
@@ -716,7 +716,7 @@
         "relationship_id": "review",
         "type": "ordered_markers",
         "files": {
-          "project-template/template/docs/conventions/review.md": [
+          "skills/generating-project-docs/project-template/template/docs/conventions/review.md": [
             "| Critical / 重大 | 緊急 |",
             "| High / 高 | 要対応 |",
             "| Medium / 中 | 要検討 |",
@@ -738,7 +738,7 @@
             "公開から72時間以上（UTC）",
             "lockfileの更新差分"
           ],
-          "project-template/template/docs/conventions/security.md": [
+          "skills/generating-project-docs/project-template/template/docs/conventions/security.md": [
             "例: 72h / 3 日"
           ]
         }
@@ -753,9 +753,9 @@
             "topics/dev/tdd.md"
           ],
           "template": [
-            "project-template/template/AGENTS.md",
-            "project-template/template/docs/conventions/development.md",
-            "project-template/template/docs/spec/README.md"
+            "skills/generating-project-docs/project-template/template/AGENTS.md",
+            "skills/generating-project-docs/project-template/template/docs/conventions/development.md",
+            "skills/generating-project-docs/project-template/template/docs/spec/README.md"
           ]
         }
       },
@@ -768,7 +768,7 @@
             "topics/dev/error-logging.md"
           ],
           "template": [
-            "project-template/template/docs/conventions/development.md"
+            "skills/generating-project-docs/project-template/template/docs/conventions/development.md"
           ]
         }
       }

@@ -394,7 +394,7 @@ def test_case_9_project_template_is_excluded() -> None:
     with tempfile.TemporaryDirectory() as tmp:
         root = Path(tmp)
         write_minimal_tree(root)
-        template_docs = root / "project-template" / "template" / "docs"
+        template_docs = root / "skills/generating-project-docs/project-template" / "template" / "docs"
         template_docs.mkdir(parents=True)
         (template_docs / "rules.md").write_text("# template rules\n", encoding="utf-8")
 
@@ -416,7 +416,7 @@ def test_case_9_project_template_is_excluded() -> None:
         assert result.returncode == 0, result.stderr
         metrics = json.loads(result.stdout)
         assert not any(
-            path.startswith("project-template/") for path in metrics["files"]
+            path.startswith("skills/generating-project-docs/project-template/") for path in metrics["files"]
         ), metrics["files"]
         assert metrics["groups"]["all"]["file_count"] == 3, metrics["groups"]
         print("[PASS] case 9: project-template は global footprint 対象外")

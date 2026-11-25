@@ -86,7 +86,7 @@ ln -sf ../../skills/reviewing-global-rules .codex/skills/
 
 | スキル名 | 呼び出し名 | 配置 | 説明 |
 |---------|-----------|------|------|
-| generating-project-docs | `generating-project-docs` | グローバル可 | 新規プロジェクトの言語・環境に依存しない規約整備、全モードでの Business要件確認・質問・文書化、既存文書の生成・拡充、任意の template 規約評価・適応導入 |
+| generating-project-docs | `generating-project-docs` | グローバル可 | 同梱テンプレートによる文書の推奨配置、差分評価・移行・選択導入・一式配備・再評価。文書・規約の生成と Business 要件の整理にも対応 |
 | reconstructing-commits | `reconstructing-commits` | グローバル可 | AI ツール起因の細切れコミットを目的単位へ再構成（前後の最終差分一致をハードガード） |
 | pr-review-loop | `pr-review-loop` | グローバル可 | 2 つの AI エージェントが PR 上でレビューと対応を往復し、reviewer 役が Green と判定するまで自走。役割はツール非固定 |
 | reviewing-changes | `reviewing-changes` | グローバル可 | commit・PR 作成・merge 前のコード/文書を専任担当で最終評価。承認後の自動再起動を抑止し、GREEN / RED / UNKNOWN を会話報告 |

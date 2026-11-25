@@ -17,7 +17,7 @@ Task tool (general-purpose):
     ## 評価対象
 
     - global: `core.md`, `topics/**/*.md`, `entrypoints/*.md`
-    - template: `find project-template/template -name '*.md'` で得る全 Markdown
+    - template: `find skills/generating-project-docs/project-template/template -name '*.md'` で得る全 Markdown
 
     ## 契約入力
 
@@ -25,8 +25,8 @@ Task tool (general-purpose):
 
     - `local/repo-maintenance.md`
       §「グローバル規約と template 規約の cross-scope 確認」
-    - `project-template/AGENTS.md`
-    - `project-template/docs/rule-overlap-map.md`
+    - `skills/generating-project-docs/project-template/AGENTS.md`
+    - `skills/generating-project-docs/project-template/docs/rule-overlap-map.md`
     - `policy/checks.json` の `cross_scope_checks`
     - Phase 0 で取得した `scripts/check-project-template.py --json` 出力
 
@@ -114,6 +114,6 @@ Task tool (general-purpose):
 1. `uv run python scripts/check-project-template.py --json --allow-review-pending`
    で snapshot を取得する。
 2. `./scripts/check-all.sh --allow-cross-scope-review-pending` を実行する。
-3. global と `project-template/template/` の Markdown 一覧を構築する。
+3. global と `skills/generating-project-docs/project-template/template/` の Markdown 一覧を構築する。
 4. snapshot、関連 WARN、ファイル一覧を渡してディスパッチする。
 5. YAML を `.superpowers/reviews/<YYYY-MM-DD-HHMMSS>-cross-scope.md` へ書き出す。

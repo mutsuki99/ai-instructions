@@ -1,7 +1,7 @@
 # Convention Evaluator Sub-agent Prompt Template
 
-template 規約評価オプションが有効な場合だけ使用する。
-`[...]` を埋め、Phase 1 の後、Phase 2 の前にディスパッチする。
+テンプレート条項の選択導入・評価・再評価に使う。通常モードでは Phase 1 の調査結果を、
+単独評価では依頼範囲に絞った調査結果を渡す。
 
 ```
 Task tool (general-purpose):
@@ -14,14 +14,15 @@ Task tool (general-purpose):
     ## 対象プロジェクト
 
     パス: [プロジェクトルートの絶対パス]
-    モード: [generate / extend / refresh]
+    モード: [generate / extend / refresh / 単独評価]
+    評価範囲: [全体 / 指定された領域。再評価なら前回の判断・根拠と確認できた変更も添付]
 
     対象プロジェクトは read-only で参照してよい。
     ファイル作成・編集、Git 書き込み、外部状態変更は行わないこと。
 
     ## Investigation Report
 
-    [investigator-prompt.md の出力をここに全文貼り付け]
+    [investigator-prompt.md の出力、または単独評価で収集した現行の根拠]
 
     ## Template profile guidance
 
@@ -30,12 +31,12 @@ Task tool (general-purpose):
 
     ## Candidate convention excerpts
 
-    [主要 conventions の全条項を、出典パスと見出し付きで貼り付け]
+    [評価範囲内の条項を、出典パスと見出し付きで貼り付け]
 
-    - `docs/conventions/*.md` は全見出しを inventory 化する
-    - `supply-chain/` は調査で確認した言語・基盤に該当するファイルの全見出しを含める
+    - 全体評価では `docs/conventions/*.md` の全見出しを一覧にする
+    - `supply-chain/` は範囲内かつ確認した言語・基盤に該当するファイルの全見出しを含める
     - `spec/`、`design/`、`operation/`、`adr/`、`scratch/` の雛形は含めない
-    - コンポーネント保守文書 (`project-template/AGENTS.md` 等) は含めない
+    - コンポーネント保守文書は対象外とする
     - 対象プロジェクトが template の提供元でもある場合、選択した template ルート自体を
       対象プロジェクト側の既存規約エビデンスから除外し、自己比較で already-covered にしない
 
@@ -46,7 +47,7 @@ Task tool (general-purpose):
     3. プロジェクト規模・期間・リスクから推奨プロファイルを 1 つ選ぶ
     4. 候補条項を「ファイルパス + 見出し」単位に分ける
     5. 各条項の適用可能性と現在状態を判定する
-    6. 導入先は既存の正本・文書構造を優先して決める
+    6. 導入先は既存の正本とテンプレート内の対応パスを比較して決める。条項の採否と配置は別々に判断する
     7. 矛盾がある条項は導入案から外し、対応提案へ送る
 
     ## 状態定義
@@ -66,7 +67,7 @@ Task tool (general-purpose):
     ## 適応ルール
 
     - template ファイルのコピー先を機械的に決めない
-    - 既存の規約正本があれば、同じ正本へ最小差分で統合する
+    - 既存の規約正本は推奨パスとの差分を示し、維持・移行・統合・保留の判断と根拠を添える
     - 既存の用語、既定ブランチ、文書構造、コマンド名を尊重する
     - template のプレースホルダや初期セットアップ説明を提案本文へ残さない
     - target project から template の絶対パスや `~/.ai-instructions` への実行時参照を作らない
@@ -111,6 +112,7 @@ Task tool (general-purpose):
     - Evidence:
       - (対象プロジェクト相対パス): (確認した事実)
     - Existing canonical target: (既存の正本。なければ「なし」)
+    - Recommended path: (テンプレート内の対応パス。配置差分と判断理由があれば併記)
     - Proposed target: (統合先。導入しない場合は「なし」)
     - Adaptation: (用語・パス・運用をどう合わせるか。不要なら「なし」)
     - Duplication check: (既存内容と重複しない理由、または already-covered の根拠)
@@ -145,7 +147,7 @@ Task tool (general-purpose):
 
     - [ ] `adopt` / `adapt` 候補ごとの採否を確認する
     - [ ] `deferred-conflict` は導入せず、対応提案だけを残す
-    - [ ] `already-covered` は変更しない
+    - [ ] `already-covered` は条項を重複させず、配置だけの提案を区別する
     - [ ] security / supply-chain の依存関係を崩していない
     ```
 

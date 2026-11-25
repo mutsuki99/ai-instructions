@@ -45,8 +45,8 @@ Codex App には次の短縮指示を手動で設定します。
 | `core.md` | 常駐ルールとtopicへの入口 |
 | `topics/` | オンデマンドで読む詳細規約の正本 |
 | `entrypoints/` | ツール別の薄いアダプタ |
-| `project-template/` | プロジェクトテンプレート保守コンポーネント |
-| `project-template/template/` | 新規プロジェクトへコピーする成果物 |
+| `skills/generating-project-docs/project-template/` | プロジェクトテンプレート保守コンポーネント |
+| `skills/generating-project-docs/project-template/template/` | 新規プロジェクトへコピーする成果物 |
 | `skills/` | 汎用・リポジトリ専用skills |
 | `local/` | このリポジトリ固有の運用 |
 | `docs/` | ADRなど（索引: `docs/adr/README.md`） |
@@ -65,8 +65,10 @@ Codex App には次の短縮指示を手動で設定します。
 
 ## Project template
 
-新規プロジェクトには `project-template/template/` の内容だけをコピーします。利用方法と
-グローバル規約との境界は `project-template/README.md` を参照してください。
+[`generating-project-docs`](skills/generating-project-docs/SKILL.md) は、テンプレートの推奨配置との比較、
+選択導入、移行、一式の配備、再評価に使えます。手動で配備する場合は
+[`template/` のコピー手順](skills/generating-project-docs/project-template/README.md) を参照してください。
+リポジトリ直下の `project-template` は、従来の手動コピーパスを維持するための symlink です。
 
 ## リポジトリ運用
 
