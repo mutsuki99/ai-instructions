@@ -169,7 +169,7 @@
         },
         "review": {
           "decision": "no_change_needed",
-          "rationale": "46377f7 を基準に template の登録パスをスキル配下へ移した。両側の登録ファイルと対応表を確認し、コピー相対パス・本文・意味契約を維持した。global 側の編集は不要。",
+          "rationale": "90af211 を基準に template の登録パスをスキル配下へ移した。両側の登録ファイルと対応表を確認し、コピー相対パス・本文・意味契約を維持した。global 側の編集は不要。",
           "digests": {
             "global": "b88d6a7456a8333b6f911327bb64ed3ad18bdc55bdd2a62383e8fc9c11596cd2",
             "template": "3f12f7cb118aedbd27a90de709ed071c520481bfa16638219aebedf3a4033261"
@@ -205,7 +205,7 @@
         },
         "review": {
           "decision": "no_change_needed",
-          "rationale": "46377f7 を基準に template の登録パスをスキル配下へ移した。両側の登録ファイルと対応表を確認し、コピー相対パス・本文・意味契約を維持した。global 側の編集は不要。",
+          "rationale": "90af211 を基準に template の登録パスをスキル配下へ移した。両側の登録ファイルと対応表を確認し、コピー相対パス・本文・意味契約を維持した。global 側の編集は不要。",
           "digests": {
             "global": "92cb949a5dcf80f2ac0d2da7527762ad4cd2e005eb31cda15f30892a9afdd840",
             "template": "65654959376518987b16172f6876ba4bc28a0c0c034beccf1757cbe47fc59214"
@@ -240,7 +240,7 @@
         },
         "review": {
           "decision": "no_change_needed",
-          "rationale": "46377f7 を基準に template の登録パスをスキル配下へ移した。両側の登録ファイルと対応表を確認し、コピー相対パス・本文・意味契約を維持した。global 側の編集は不要。",
+          "rationale": "90af211 を基準に template の登録パスをスキル配下へ移した。両側の登録ファイルと対応表を確認し、コピー相対パス・本文・意味契約を維持した。global 側の編集は不要。",
           "digests": {
             "global": "b32df9a1e08e3fb2e8766b886e6821234368a0f6963f9cefca1b68eab1857d75",
             "template": "a19893a1739384d7d8fad36f6ef2d5c61639ce793ef7b83c09afadcfd159c52b"
@@ -280,7 +280,7 @@
         },
         "review": {
           "decision": "no_change_needed",
-          "rationale": "46377f7 を基準に template の登録パスをスキル配下へ移した。両側の登録ファイルと対応表を確認し、コピー相対パス・本文・意味契約を維持した。global 側の編集は不要。",
+          "rationale": "90af211 を基準に template の登録パスをスキル配下へ移した。両側の登録ファイルと対応表を確認し、コピー相対パス・本文・意味契約を維持した。global 側の編集は不要。",
           "digests": {
             "global": "ea9ab1db344125dec39e8fa249bf10e59eb8be90a165c7c33ab9594ef41e80c6",
             "template": "70d02744f15717bda5eb16d81759c26bee5b5ba05be3ca00b85da2fd044e75c5"
@@ -312,7 +312,7 @@
         },
         "review": {
           "decision": "no_change_needed",
-          "rationale": "46377f7 を基準に template の登録パスをスキル配下へ移した。両側の登録ファイルと対応表を確認し、コピー相対パス・本文・意味契約を維持した。global 側の編集は不要。",
+          "rationale": "90af211 を基準に template の登録パスをスキル配下へ移した。両側の登録ファイルと対応表を確認し、コピー相対パス・本文・意味契約を維持した。global 側の編集は不要。",
           "digests": {
             "global": "4e8948e093a3577a4281903159530d123e7ac6724dc604511d98e787f67bf2c2",
             "template": "02307fa83863c0f583c6ce39a457d3014da519baefabd1a47771992ae13ec8fc"
@@ -349,7 +349,7 @@
         },
         "review": {
           "decision": "no_change_needed",
-          "rationale": "46377f7 を基準に template の登録パスをスキル配下へ移した。両側の登録ファイルと対応表を確認し、コピー相対パス・本文・意味契約を維持した。global 側の編集は不要。",
+          "rationale": "90af211 を基準に template の登録パスをスキル配下へ移した。両側の登録ファイルと対応表を確認し、コピー相対パス・本文・意味契約を維持した。global 側の編集は不要。",
           "digests": {
             "global": "214535a9db28dbde2e89238fe12db5742c22b1ca6973f5383e20c3d47155e350",
             "template": "8e7c6da9e50d1748cddf7e3af6754e673a6f9ded32dc407ade30664a817145b2"
@@ -384,7 +384,7 @@
         },
         "review": {
           "decision": "no_change_needed",
-          "rationale": "46377f7 を基準に template の登録パスをスキル配下へ移した。両側の登録ファイルと対応表を確認し、コピー相対パス・本文・意味契約を維持した。global 側の編集は不要。",
+          "rationale": "90af211 を基準に template の登録パスをスキル配下へ移した。両側の登録ファイルと対応表を確認し、コピー相対パス・本文・意味契約を維持した。global 側の編集は不要。",
           "digests": {
             "global": "b8681e4854fa7f282729c014c63892d22407914a52b9e2adc83c1f12c2727573",
             "template": "386771013b9c13e810382a7968879059f55f66bc1c3940d453d3b9603d2ebc07"
@@ -423,7 +423,7 @@
         },
         "review": {
           "decision": "no_change_needed",
-          "rationale": "46377f7 を基準に template の登録パスをスキル配下へ移した。両側の登録ファイルと対応表を確認し、コピー相対パス・本文・意味契約を維持した。global 側の編集は不要。",
+          "rationale": "90af211 を基準に template の登録パスをスキル配下へ移した。両側の登録ファイルと対応表を確認し、コピー相対パス・本文・意味契約を維持した。global 側の編集は不要。",
           "digests": {
             "global": "1da34c09a29cd550d97b8c9c90c05246b654752e22df7100913383bcde20f3ef",
             "template": "0e0de2f2015ed89845c7e865ca10551e1e1f6eb0b233d51a9a0a06defaf44130"
@@ -460,7 +460,7 @@
         },
         "review": {
           "decision": "no_change_needed",
-          "rationale": "46377f7 を基準に template の登録パスをスキル配下へ移した。両側の登録ファイルと対応表を確認し、コピー相対パス・本文・意味契約を維持した。global 側の編集は不要。",
+          "rationale": "90af211 を基準に template の登録パスをスキル配下へ移した。両側の登録ファイルと対応表を確認し、コピー相対パス・本文・意味契約を維持した。global 側の編集は不要。",
           "digests": {
             "global": "04e0c5d1c246655e5d6a63513f923989c2b505ea3cc04e4441f83fdaebab52dc",
             "template": "e7ed92c876df3640f6f85d3f2f5d9bd553cbdc7d01a4766f4edd746f914e8d4c"
@@ -492,7 +492,7 @@
         },
         "review": {
           "decision": "no_change_needed",
-          "rationale": "46377f7 を基準に template の登録パスをスキル配下へ移した。両側の登録ファイルと対応表を確認し、コピー相対パス・本文・意味契約を維持した。global 側の編集は不要。",
+          "rationale": "90af211 を基準に template の登録パスをスキル配下へ移した。両側の登録ファイルと対応表を確認し、コピー相対パス・本文・意味契約を維持した。global 側の編集は不要。",
           "digests": {
             "global": "4c8c203b5b4287eac29c1b4dcf785f35f9888956511b66212cd0898c78da8fe1",
             "template": "386771013b9c13e810382a7968879059f55f66bc1c3940d453d3b9603d2ebc07"
@@ -528,7 +528,7 @@
         },
         "review": {
           "decision": "no_change_needed",
-          "rationale": "46377f7 を基準に template の登録パスをスキル配下へ移した。両側の登録ファイルと対応表を確認し、コピー相対パス・本文・意味契約を維持した。global 側の編集は不要。",
+          "rationale": "90af211 を基準に template の登録パスをスキル配下へ移した。両側の登録ファイルと対応表を確認し、コピー相対パス・本文・意味契約を維持した。global 側の編集は不要。",
           "digests": {
             "global": "4c8c203b5b4287eac29c1b4dcf785f35f9888956511b66212cd0898c78da8fe1",
             "template": "1f14cba8961030fe7eb5ea0384eedd05e0dc5bbe81322a378fd67a2623b4c211"
@@ -560,7 +560,7 @@
         },
         "review": {
           "decision": "no_change_needed",
-          "rationale": "46377f7 を基準に template の登録パスをスキル配下へ移した。両側の登録ファイルと対応表を確認し、コピー相対パス・本文・意味契約を維持した。global 側の編集は不要。",
+          "rationale": "90af211 を基準に template の登録パスをスキル配下へ移した。両側の登録ファイルと対応表を確認し、コピー相対パス・本文・意味契約を維持した。global 側の編集は不要。",
           "digests": {
             "global": "8b4860b833cab7e7e02ff208f7b707a5eb0036726c3da5070181437b4e3538ed",
             "template": "5725c5931830a1c63da9d4777032731369a5ab7063b0d5b49124e6933b3d5b2c"
@@ -593,7 +593,7 @@
         },
         "review": {
           "decision": "no_change_needed",
-          "rationale": "46377f7 を基準に template の登録パスをスキル配下へ移した。両側の登録ファイルと対応表を確認し、コピー相対パス・本文・意味契約を維持した。global 側の編集は不要。",
+          "rationale": "90af211 を基準に template の登録パスをスキル配下へ移した。両側の登録ファイルと対応表を確認し、コピー相対パス・本文・意味契約を維持した。global 側の編集は不要。",
           "digests": {
             "global": "fb05eb3a1d674f497080c233d34c882be39cb0f08ddbc4792d2124595960d350",
             "template": "5546d74077d300b365ed817ab750fbc5c3249c4b199f34f578a563e6e75e6198"

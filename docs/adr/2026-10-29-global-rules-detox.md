@@ -38,9 +38,9 @@
 
 | 対象 | 比較版 | 本文量 | 計数範囲 |
 |---|---|---:|---|
-| グローバル配布物 | main `577f63db577e2a19528090a65d01898dd3e6f8e1` → beta `2956ad1b93fc17d14645297f5c2574f08125db19` | 25,306 → 11,666 tokens（−53.9%） | `core.md`, `topics/**/*.md`, `entrypoints/*.md`。各集合の相対pathを一度ずつ加算 |
-| core（Phase 1→5） | `0c15aa80fcaaf988d3a70bec386b0da5457e2d2d` → `ec0e19ca861e9153365358fc4c52561d8ba1c095` | 1,170 → 1,040 tokens | `core.md` |
-| template全体 | `0f40942138ba47bb18f42df902d0bc091ee64e59` → `a3f6afbc9639c469cff7fb8cdbfc3bca1d4eb7c2` | 20,636 → 21,500 tokens（+4.2%） | 通常Markdown 24ファイル、symlink除外 |
+| グローバル配布物 | main `577f63db577e2a19528090a65d01898dd3e6f8e1` → beta `0b1f1424ed194c4d051ab4d00cca961ca89f95e1` | 25,306 → 11,666 tokens（−53.9%） | `core.md`, `topics/**/*.md`, `entrypoints/*.md`。各集合の相対pathを一度ずつ加算 |
+| core（Phase 1→5） | `0c15aa80fcaaf988d3a70bec386b0da5457e2d2d` → `4ccc55a5ce36d84caaa9345caf05036d4cdd97bf` | 1,170 → 1,040 tokens | `core.md` |
+| template全体 | `0f0cf4562e5b64244d56d4dcde5d8e6435d14450` → `201ec26b367b203f79a93af3ac73dc0aef821459` | 20,636 → 21,500 tokens（+4.2%） | 通常Markdown 24ファイル、symlink除外 |
 
 旧Phase 1基準commit `0c15aa80fcaaf988d3a70bec386b0da5457e2d2d` のglobal値は初期計測の根拠であり、最終比較元main版の代わりにはしない。これらは実セッションの読込量・作業時間・遵守率を測った値ではない。template側の採択理由は前記の2026-10-28 ADRを参照する。
 
@@ -52,7 +52,7 @@
 
 ## 適用範囲
 
-確認時点では変更はbeta `2956ad1b93fc17d14645297f5c2574f08125db19` へ適用済み、mainは `577f63db577e2a19528090a65d01898dd3e6f8e1` のままで未リリースである。検証・結果の承認はmainへのmerge、pushまたは公開を意味しない。
+確認時点では変更はbeta `0b1f1424ed194c4d051ab4d00cca961ca89f95e1` へ適用済み、mainは `577f63db577e2a19528090a65d01898dd3e6f8e1` のままで未リリースである。検証・結果の承認はmainへのmerge、pushまたは公開を意味しない。
 
 ## Consequences
 
@@ -67,12 +67,12 @@
 
 ## 根拠資料
 
-歴史的な比較・判断の根拠は、承認済み記録を含む固定commit `3f8b8313614d0760d51a5c7601889166032cad22` の当時のpathで特定する。これらは履歴資料であり、現行仕様への必須参照ではない。
+歴史的な比較・判断の根拠は、承認済み記録を含む固定commit `1683762e4a7e3d4283c927c4fafaf7d6b7a32171` の当時のpathで特定する。これらは履歴資料であり、現行仕様への必須参照ではない。
 
 - `docs/scratchpad/global-rules-detox-phase-1-baseline.json` — 比較基準・計数方式
 - `docs/scratchpad/global-rules-detox-phase-3-comparison.json` — 初期の全体比較
 - `docs/scratchpad/global-rules-detox-phase-4-findings.md`, `docs/scratchpad/global-rules-detox-phase-5-findings.md`, `docs/scratchpad/global-rules-detox-phase-6-findings.md` — 動的評価の失敗・限界
 - `docs/scratchpad/template-beta-merge-status.md` — beta適用範囲とbaseline更新値
-- `policy/global-footprint-baseline.json` — beta `2956ad1b93fc17d14645297f5c2574f08125db19` の最終比較値
+- `policy/global-footprint-baseline.json` — beta `0b1f1424ed194c4d051ab4d00cca961ca89f95e1` の最終比較値
 - `docs/scratchpad/template-beta-final-assessment.md` — template本文量の評価
 - `docs/scratchpad/colima-guidance-findings.md` — Colimaの共有Topic判断
