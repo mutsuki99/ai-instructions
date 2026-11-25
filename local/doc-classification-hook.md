@@ -28,6 +28,9 @@ Codex CLI / Cursor / Cline 等 hook 非対応のエージェントは `core.md` 
   - `git commit` 含む → `git diff --cached --name-only` ∪ `git diff --name-only`
   - `git add` 含む → 上記に加えて `git status --porcelain --untracked-files=all`
 - 検知時は `hookSpecificOutput.permissionDecision: "deny"` + `permissionDecisionReason` を出力（exit 0）
+- 案内先はグローバル正本の `~/.ai-instructions/topics/dev/doc-lifecycle.md`。
+  hook の提供元と作業先が同じ Git common directory を共有し、作業先に正本がある場合は
+  その worktree の `topics/dev/doc-lifecycle.md` を案内する。
 - スクリプト自体の失敗（git/jq 失敗等）は exit 0 で透過
 
 設計原則: **hook の失敗が AI の作業を止めない**。検知漏れより透過誤りの方が許容される。

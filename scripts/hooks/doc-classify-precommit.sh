@@ -33,6 +33,7 @@ case "$command" in
   *) exit 0 ;;
 esac
 
+hook_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd -P)" || hook_dir=""
 cwd="$(printf '%s' "$input" | jq -r '.cwd // empty' 2>/dev/null || true)"
 if [ -n "$cwd" ]; then
   [ -d "$cwd" ] || exit 0
@@ -59,7 +60,19 @@ if ! printf '%s\n' "$files" | grep -Eq '\.(md|rst)([[:space:]]|$)'; then
 fi
 
 # .md / .rst を含む。permissionDecision: deny で reason を返す
-reason='検知: このコマンドは .md / .rst ファイルを対象に含みます。現在checkoutの `topics/dev/doc-lifecycle.md` に従い、許可範囲・今回の対象・公開先への秘密混入を確認してください。
+lifecycle_reference='`~/.ai-instructions/topics/dev/doc-lifecycle.md`'
+if [ -n "$hook_dir" ]; then
+  hook_common_dir="$(git -C "$hook_dir" rev-parse --path-format=absolute --git-common-dir 2>/dev/null || true)"
+  current_common_dir="$(git rev-parse --path-format=absolute --git-common-dir 2>/dev/null || true)"
+  if [ -n "$hook_common_dir" ] && [ "$hook_common_dir" = "$current_common_dir" ]; then
+    worktree_root="$(git rev-parse --show-toplevel 2>/dev/null || true)"
+    if [ -n "$worktree_root" ] && [ -f "$worktree_root/topics/dev/doc-lifecycle.md" ]; then
+      lifecycle_reference='現在の worktree の `topics/dev/doc-lifecycle.md`'
+    fi
+  fi
+fi
+
+reason='検知: このコマンドは .md / .rst ファイルを対象に含みます。'"$lifecycle_reference"' に従い、許可範囲・今回の対象・公開先への秘密混入を確認してください。
 明示保存・commitが許可された記録や必要な再開記録を、一時記録という分類だけで除外しないでください。タスク外差分を無断でunstage・復元・削除しないでください。
 確認済みなら `DOC_CLASS_ACK=1` をコマンド先頭に前置して再実行できます。このmarkerは選別確認の記録であり、追加の人間承認を要求しません。'
 

@@ -81,6 +81,8 @@ echo "PASS: staged .json only transparent (regression)"
 # Case: git commit で staged に .md → deny + reason
 sandbox="$(setup_sandbox)"
 echo '# test' > "$sandbox/foo.md"
+mkdir -p "$sandbox/topics/dev"
+echo '# unrelated rule' > "$sandbox/topics/dev/doc-lifecycle.md"
 ( cd "$sandbox" && git add foo.md )
 output=$(run_hook_with_cwd "$sandbox" "git commit -m test")
 if [ -z "$output" ]; then
@@ -93,8 +95,8 @@ if [ "$decision" != "deny" ]; then
   exit 1
 fi
 reason=$(printf '%s' "$output" | jq -r '.hookSpecificOutput.permissionDecisionReason // empty')
-if ! printf '%s' "$reason" | grep -q "doc-lifecycle.md"; then
-  echo "FAIL: reason should mention doc-lifecycle.md, got: $reason"
+if ! printf '%s' "$reason" | grep -Fq '`~/.ai-instructions/topics/dev/doc-lifecycle.md`'; then
+  echo "FAIL: foreign repository should reference the global rule, got: $reason"
   exit 1
 fi
 if ! printf '%s' "$reason" | grep -q "DOC_CLASS_ACK"; then
@@ -107,6 +109,26 @@ if [ "$event" != "PreToolUse" ]; then
   exit 1
 fi
 echo "PASS: staged .md → deny + reason"
+
+# hook の提供元と同じリポジトリの linked worktree では、その worktree の正本を案内
+hook_repo="$(setup_sandbox)"
+mkdir -p "$hook_repo/scripts/hooks" "$hook_repo/topics/dev"
+cp "$HOOK" "$hook_repo/scripts/hooks/doc-classify-precommit.sh"
+echo '# checkout rule' > "$hook_repo/topics/dev/doc-lifecycle.md"
+git -C "$hook_repo" add scripts/hooks topics/dev
+git -C "$hook_repo" commit -qm initial
+hook_worktree="$TMPROOT/hook worktree"
+git -C "$hook_repo" worktree add --detach -q "$hook_worktree"
+mkdir "$hook_worktree/nested"
+echo '# test' > "$hook_worktree/nested/review.md"
+git -C "$hook_worktree" add nested/review.md
+output=$(HOOK="$hook_repo/scripts/hooks/doc-classify-precommit.sh" run_hook_with_cwd "$hook_worktree/nested" "git commit -m test")
+reason=$(printf '%s' "$output" | jq -r '.hookSpecificOutput.permissionDecisionReason // empty')
+if ! printf '%s' "$reason" | grep -Fq '現在の worktree の `topics/dev/doc-lifecycle.md`'; then
+  echo "FAIL: linked worktree should reference its own rule, got: $reason"
+  exit 1
+fi
+echo "PASS: linked worktree references its own rule"
 
 # Case: 先頭行が DOC_CLASS_ACK=1 git commit ... → 透過
 sandbox="$(setup_sandbox)"
