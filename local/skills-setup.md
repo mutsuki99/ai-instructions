@@ -90,7 +90,7 @@ ln -sf ../../skills/reviewing-global-rules .codex/skills/
 | reconstructing-commits | `reconstructing-commits` | グローバル可 | AI ツール起因の細切れコミットを目的単位へ再構成（前後の最終差分一致をハードガード） |
 | pr-review-loop | `pr-review-loop` | グローバル可 | 2 つの AI エージェントが PR 上でレビューと対応を往復し、reviewer 役が Green と判定するまで自走。役割はツール非固定 |
 | reviewing-changes | `reviewing-changes` | グローバル可 | commit・PR 作成・merge 前のコード/文書を専任担当で最終評価。承認後の自動再起動を抑止し、GREEN / RED / UNKNOWN を会話報告 |
-| orchestrate | `orchestrate` | グローバル可 | 親をオーケストレータ役にし、単位タスクを委譲。Codex は Luna 系 / Sol 系、Claude Code は Haiku 系を既定に Sonnet 系 / Opus 系まで（対応時 high）。版は固定せず、上限内の利用可能な後継へ代替 |
+| orchestrate | `orchestrate` | グローバル可 | 親をオーケストレータ役にし、単位タスクを委譲。起動環境の現行候補から難易度に見合う低消費のモデル・推論設定を選び、実行失敗が続いた場合の昇格にはユーザー承認を得る |
 | reviewing-global-rules | `reviewing-global-rules` | **本プロジェクト専用** | グローバルルール（`core.md` / `topics/**/*.md` / `entrypoints/*.md`）を 7 軸で段階レビュー。他プロジェクトでの起動禁止。 |
 
 ## スキルの呼び出し方
