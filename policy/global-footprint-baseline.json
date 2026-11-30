@@ -3,7 +3,7 @@
   "files": {
     "core.md": {
       "lines": 36,
-      "token_count": 1235
+      "token_count": 1252
     },
     "topics/agent/doc-lookup.md": {
       "lines": 7,
@@ -90,8 +90,8 @@
       "token_count": 297
     },
     "topics/ops/deploy.md": {
-      "lines": 9,
-      "token_count": 475
+      "lines": 20,
+      "token_count": 896
     },
     "topics/ops/pr-issue.md": {
       "lines": 17,
@@ -122,12 +122,12 @@
     "core": {
       "file_count": 1,
       "lines": 36,
-      "token_count": 1235
+      "token_count": 1252
     },
     "topics": {
       "file_count": 24,
-      "lines": 415,
-      "token_count": 15981
+      "lines": 426,
+      "token_count": 16402
     },
     "entrypoints": {
       "file_count": 4,
@@ -136,9 +136,9 @@
     },
     "all": {
       "file_count": 29,
-      "lines": 478,
-      "token_count": 18046
+      "lines": 489,
+      "token_count": 18484
     }
   },
-  "generated_at": "2026-11-25T10:25:04.514539+00:00"
+  "generated_at": "2026-11-30T02:08:54.168992+00:00"
 }

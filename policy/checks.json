@@ -169,9 +169,9 @@
         },
         "review": {
           "decision": "no_change_needed",
-          "rationale": "90af211 を基準に template の登録パスをスキル配下へ移した。両側の登録ファイルと対応表を確認し、コピー相対パス・本文・意味契約を維持した。global 側の編集は不要。",
+          "rationale": "351fe35 を基準に core.md のデプロイ中断時の報告・判断待ちを明記した。template の起点と開発規約を照合し、両側の品質順位と配置に影響がないことを確認したため、template の編集は不要。",
           "digests": {
-            "global": "b88d6a7456a8333b6f911327bb64ed3ad18bdc55bdd2a62383e8fc9c11596cd2",
+            "global": "7cfe5b752f78e88b09bc33234a3844b4dac9ed660431fe7ad391e11cb70758dd",
             "template": "3f12f7cb118aedbd27a90de709ed071c520481bfa16638219aebedf3a4033261"
           }
         }
@@ -280,9 +280,9 @@
         },
         "review": {
           "decision": "no_change_needed",
-          "rationale": "90af211 を基準に template の登録パスをスキル配下へ移した。両側の登録ファイルと対応表を確認し、コピー相対パス・本文・意味契約を維持した。global 側の編集は不要。",
+          "rationale": "351fe35 を基準に core.md のデプロイ条項を更新した。template のローカル指示の探索・引継ぎ・Git 管理外の扱いを照合し、両側でこれらの意味が維持されるため、template の編集は不要。",
           "digests": {
-            "global": "ea9ab1db344125dec39e8fa249bf10e59eb8be90a165c7c33ab9594ef41e80c6",
+            "global": "6e141daae9b8c17e6a42107e390582e0c658df15a26c1c1a39b6956114dfcd7c",
             "template": "70d02744f15717bda5eb16d81759c26bee5b5ba05be3ca00b85da2fd044e75c5"
           }
         }
@@ -561,9 +561,9 @@
         },
         "review": {
           "decision": "no_change_needed",
-          "rationale": "90af211 を基準に template の登録パスをスキル配下へ移した。両側の登録ファイルと対応表を確認し、コピー相対パス・本文・意味契約を維持した。global 側の編集は不要。",
+          "rationale": "351fe35 を基準に、global で想定外時の判断待ち、初回適用を含む再開時の再確認、変更要求前の手順ミスからの続行条件を明記した。template の Runbook も確認し、適用前の対象照合と不一致・取得不能時のエスカレーションを維持した。追加条件はエージェントの再開判断を扱うため、Runbook の編集は不要。",
           "digests": {
-            "global": "8b4860b833cab7e7e02ff208f7b707a5eb0036726c3da5070181437b4e3538ed",
+            "global": "f2cd53c87a217d203ff2cb884c110c33eefa8854c8db34db936f1a9248bb4552",
             "template": "5725c5931830a1c63da9d4777032731369a5ab7063b0d5b49124e6933b3d5b2c"
           }
         }
@@ -837,7 +837,7 @@
       "file": "core.md",
       "patterns": [
         "topics/ops/deploy.md",
-        "想定外差分があればデプロイせず報告"
+        "想定外があれば状態変更を止めて報告し、ユーザーの判断を待つ"
       ]
     },
     {
@@ -845,9 +845,11 @@
       "file": "topics/ops/deploy.md",
       "patterns": [
         "公式",
-        "取得不能",
+        "取得できない",
         "想定外",
-        "許可"
+        "許可",
+        "初回適用を含む状態変更へ進む前に",
+        "外部環境への変更要求を送信しておらず、適用も開始していない"
       ]
     },
     {
