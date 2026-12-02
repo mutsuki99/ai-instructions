@@ -110,12 +110,12 @@
       "token_count": 33
     },
     "entrypoints/codex-app-commit-instructions.md": {
-      "lines": 11,
-      "token_count": 408
+      "lines": 26,
+      "token_count": 848
     },
     "entrypoints/codex-app-pr-instructions.md": {
-      "lines": 12,
-      "token_count": 437
+      "lines": 28,
+      "token_count": 900
     }
   },
   "groups": {
@@ -131,14 +131,14 @@
     },
     "entrypoints": {
       "file_count": 4,
-      "lines": 29,
-      "token_count": 898
+      "lines": 60,
+      "token_count": 1801
     },
     "all": {
       "file_count": 29,
-      "lines": 512,
-      "token_count": 19394
+      "lines": 543,
+      "token_count": 20297
     }
   },
-  "generated_at": "2026-12-02T07:48:41.159591+00:00"
+  "generated_at": "2026-12-02T09:10:12.218051+00:00"
 }
