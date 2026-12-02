@@ -2,12 +2,12 @@
   "model": "gpt-5",
   "files": {
     "core.md": {
-      "lines": 36,
-      "token_count": 1252
+      "lines": 37,
+      "token_count": 1414
     },
     "topics/agent/doc-lookup.md": {
       "lines": 7,
-      "token_count": 274
+      "token_count": 307
     },
     "topics/agent/local-project-instructions.md": {
       "lines": 26,
@@ -30,8 +30,8 @@
       "token_count": 696
     },
     "topics/agent/task-routing.md": {
-      "lines": 52,
-      "token_count": 1996
+      "lines": 54,
+      "token_count": 1928
     },
     "topics/agent/tool-exec-report.md": {
       "lines": 9,
@@ -42,8 +42,8 @@
       "token_count": 414
     },
     "topics/dev/doc-lifecycle.md": {
-      "lines": 13,
-      "token_count": 758
+      "lines": 22,
+      "token_count": 1140
     },
     "topics/dev/error-logging.md": {
       "lines": 29,
@@ -74,8 +74,8 @@
       "token_count": 328
     },
     "topics/git/workflow.md": {
-      "lines": 9,
-      "token_count": 509
+      "lines": 18,
+      "token_count": 842
     },
     "topics/git/write-operations.md": {
       "lines": 13,
@@ -110,35 +110,35 @@
       "token_count": 33
     },
     "entrypoints/codex-app-commit-instructions.md": {
-      "lines": 10,
-      "token_count": 374
+      "lines": 11,
+      "token_count": 408
     },
     "entrypoints/codex-app-pr-instructions.md": {
-      "lines": 11,
-      "token_count": 403
+      "lines": 12,
+      "token_count": 437
     }
   },
   "groups": {
     "core": {
       "file_count": 1,
-      "lines": 36,
-      "token_count": 1252
+      "lines": 37,
+      "token_count": 1414
     },
     "topics": {
       "file_count": 24,
-      "lines": 426,
-      "token_count": 16402
+      "lines": 446,
+      "token_count": 17082
     },
     "entrypoints": {
       "file_count": 4,
-      "lines": 27,
-      "token_count": 830
+      "lines": 29,
+      "token_count": 898
     },
     "all": {
       "file_count": 29,
-      "lines": 489,
-      "token_count": 18484
+      "lines": 512,
+      "token_count": 19394
     }
   },
-  "generated_at": "2026-11-30T02:08:54.168992+00:00"
+  "generated_at": "2026-12-02T07:48:41.159591+00:00"
 }
