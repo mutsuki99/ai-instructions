@@ -33,12 +33,12 @@ digest は変更検知用であり、意味確認の代替ではない。新し�
 |---|---|---|---|
 | `quality-priority` | 品質優先度 | `semantic_parity` | 順位は同等。スコープごとに保持 |
 | `communication` | 言語・表記と読みやすさ | `scoped_adaptation` | 自然な技術用語を共有。globalは日本語標準、委譲成果物の確認、人向けの構成・承認依頼時の要約を扱い、templateは文書・コメント向け短縮版を維持する |
-| `git-workflow` | Git ブランチ・コミット・参照系コマンド | `scoped_adaptation` | 対象・許可・副作用の確認とConventional Commits・日本語本文を共有。globalは実際の変更・検証状態に応じる説明と上書き可能な書式既定を定義し、templateの該当時footer・Tests方針欄との差を維持する。固定prefix/複合分割はtemplateの任意例とし、branch削除は共有/依存状態と許可を確認する |
+| `git-workflow` | Git ブランチ・コミット・参照系コマンド・リリースタグ | `scoped_adaptation` | 対象・許可・副作用の確認とConventional Commits・日本語本文を共有。globalは実際の変更・検証状態に応じる説明と上書き可能な書式既定を定義し、templateの該当時footer・Tests方針欄との差を維持する。固定prefix/複合分割はtemplateの任意例とし、branch削除は共有/依存状態と許可を確認する。タグの新規採番では CalVer 推奨と区分が明確な場合の SemVer の採用判断を共有し、template では選んだ書式をコピー先の Git 規約に記載する |
 | `local-project-instructions` | 非公開ローカル指示の探索・worktree 可用性 | `scoped_adaptation` | 読込・秘匿の原則を共有。globalは探索/競合手順、templateはCLAUDE.local.mdを.gitignoreと.worktreeincludeで管理する初期値を保持 |
 | `pr-workflow` | PR 運用 | `scoped_adaptation` | PRで目的・範囲・影響・根拠・検証と未確認を伝える。templateは欄の初期チェック例を示す。branch削除の保護条件を共有し、globalは条件を満たすGitHub PRのマージ元ブランチ削除を既定とする |
 | `sdd-tdd` | SDD / TDD | `scoped_adaptation` | 期待結果に沿う検証、再現可能な不具合の回帰確認、未検証の明示、記録/検証の比例性を共有する。globalは作業範囲・許可・停止境界と固有プロトコルを扱い、templateはprofile別の初期慣例と安定ID・Red-Green-Refactor等の手法例を提供する |
 | `error-logging` | エラー処理と診断ログ | `scoped_adaptation` | ドライバーの標準診断情報・HTTPエラーBodyの原則保持、失敗の伝播・回復、認証ヘッダー等の項目単位の秘匿と記録可能な識別子の保持を共有。globalは計画・実装時のエージェント動作を定め、templateは開発ガードレールとして自己完結させる。文書への混入禁止と内部ログの記録可否は区別する |
-| `doc-lifecycle` | 文書記録と配置 | `scoped_adaptation` | 現在状態と判断/一時記録の役割分離、目的・許可・必要性に沿う記録選別を共有する。globalはプロジェクトのtmp優先・プロジェクト不在時のツール別tmp・OS一時領域の使用禁止を定め、templateは3層分類・配置・参照禁則を具体化する |
+| `doc-lifecycle` | 文書記録と配置 | `scoped_adaptation` | 現在状態と判断/一時記録の役割分離、目的・許可・必要性に沿う記録選別を共有する。リリースノートには利用者の判断に必要な変更・提供範囲・制約を載せる。後で必要な作業記録は既存の記録を活用し、追加時は内容と閲覧範囲を選ぶ。globalはプロジェクトのtmp優先・プロジェクト不在時のツール別tmp・OS一時領域の使用禁止を定め、templateは3層分類・配置・参照禁則と掲載判断の例を示す |
 | `review` | レビュー | `scoped_adaptation` | 実影響・完了条件に応じた確認と人向け報告を共有。globalはロール・専門家への委譲、コントローラーの集約・GREEN判定・再レビューを扱い、templateは独立レビュー等の観点例、重大度尺度・summary例を維持する。内部委譲手順は転記しない |
 | `safety` | 想定外時の安全行動 | `semantic_parity` | 状態変更停止と read-only 調査の境界を共有 |
 | `sensitive-information` | 秘匿情報 | `semantic_parity` | コミット可能な成果物への混入禁止と抽象化を共有 |
