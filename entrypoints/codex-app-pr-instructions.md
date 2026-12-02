@@ -1,8 +1,24 @@
 # Codex App: PR Creation Instructions
 
-正本は `~/.ai-instructions/topics/ops/pr-issue.md` と `~/.ai-instructions/topics/git/workflow.md`。
+共通規約の正本は `~/.ai-instructions/topics/ops/pr-issue.md` と `~/.ai-instructions/topics/git/workflow.md`。
 
-- `git branch --show-current` と対象checkout・remote・差分を確認し、許可範囲とプロジェクト方針に合う対象を使う。
+## 用意済みの worktree で着手するとき
+
+- 編集前に `git branch --show-current`、Git ルート、`HEAD`、既存差分を読み取りで確認し、許可範囲とプロジェクト方針に合う worktree を使う。detached HEAD のまま調査・編集・検証を進められる。ブランチ名が空という理由だけでブランチや checkout を追加しない。 [verify-first]
+- PR 作成も当初から含む場合は、編集前に送信先を確認し、PR の基点と `HEAD` を照合する。必要なら作業の起点を整える。 [verify-first]
+
+## 編集途中で PR 作成を依頼されたとき
+
+- `HEAD`、PR の送信先と基点、ステージ済み・未ステージ・未追跡の変更を確認する。起点変更の要否は PR 差分と競合で判断する。`HEAD` が適していれば、差分を保持して同じ worktree で PR 用ブランチを用意する。 [verify-first]
+- 起点を変える場合は差分を復元できる状態を確保し、移行手順を決める。準備中の `git restore` や強制切り替えで差分を消さない。移行後の差分を照合してから公開する。 [invariant]
+
+## Git 管理領域への書き込みを拒否されたとき
+
+- 許可済みの必要な操作に限り、同じ worktree で所定の承認経路を使う。上書き検査で止まったら差分を保持して移行手順を見直す。権限制約の回避目的で `./tmp/` などに clone を作成したり別 checkout に切り替えたりしない。続行できなければ差分を保持し、停止箇所と未完了の工程を報告する。 [invariant]
+
+## PR 作成と公開
+
+- 公開前に対象 checkout・ブランチ・remote・差分を照合する。
 - 初回renameは `branching.md` の全条件を確認できる場合だけ。PRや他者が参照するbranchを先取りして変更しない。
 - PR/Issueの作成・投稿、push、merge、ref削除はそれぞれ該当操作の許可で行う。commit許可から外部操作を推定せず、必要な追加操作だけ許可を求める。
 - 目的・変更の影響・検証結果と未検証を判断できる説明にする。破壊的変更なら必要な移行・復旧、依存作業なら順序を示す。
