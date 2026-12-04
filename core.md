@@ -35,4 +35,5 @@
 - `topics/dev/`
 - `topics/ops/`
 - `topics/agent/`
+  - ユーザーが完了として締めるよう明示したら `topics/agent/session-closeout.md` に従う。 [default]
 - `topics/env/`
