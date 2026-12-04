@@ -27,6 +27,7 @@
     "topics/agent/local-project-instructions.md",
     "topics/agent/doc-lookup.md",
     "topics/agent/monitoring-signal-precheck.md",
+    "topics/agent/session-closeout.md",
     "topics/env/macos-colima.md",
     "entrypoints/codex-AGENTS.md",
     "entrypoints/claude-CLAUDE.md",
@@ -169,9 +170,9 @@
         },
         "review": {
           "decision": "no_change_needed",
-          "rationale": "ea85c2b を基準に認証が必要な情報源の利用規約を safety.md へ移し、core.md に利用前の参照を残した。template の起点と開発規約で共有する品質順位は従来どおりで、template の編集は不要。",
+          "rationale": "92fd4e8 を基準に core.md の索引へ、完了として締める明示指示で共通手順を起動する導線を追加した。template の起点と開発規約で共有する品質順位に影響せず、template の編集は不要。",
           "digests": {
-            "global": "81d9bb52fc73c9f2f1938551d65c855f885524adb4dd4199b006c8f746184fab",
+            "global": "959c3c9833712c47966a7697277a2c30348272d295a271ed05cc8cd4c0d537f1",
             "template": "3f12f7cb118aedbd27a90de709ed071c520481bfa16638219aebedf3a4033261"
           }
         }
@@ -282,9 +283,9 @@
         },
         "review": {
           "decision": "no_change_needed",
-          "rationale": "ea85c2b を基準に core.md の認証情報源の利用規約を参照へ差し替えた。global の探索範囲と元 checkout の候補確認、template の起点と Git 規約によるローカル指示の確認・秘匿・引継ぎは従来どおりで、template の編集は不要。",
+          "rationale": "92fd4e8 を基準に core.md の索引へ、完了として締める明示指示で共通手順を起動する導線を追加した。ローカル指示の探索順序、秘匿、worktree への引継ぎ条件に影響せず、template の編集は不要。",
           "digests": {
-            "global": "cead39c2388c4e13b974c67feb34704aa98e5538542e2af89c263e2f81234fba",
+            "global": "77de0f8a308502dd320b68a36b674320e2f95e2b009a03d9ae3e14b74c668cbc",
             "template": "339369e6503a3e3be792ad379195c4e0e463f26181046d058629fd9cc62186e5"
           }
         }
