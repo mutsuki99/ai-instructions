@@ -64,6 +64,7 @@ Codex CLI は `~/.codex/skills/` 配下のスキルを自動認識する。
 以下の symlink を git で追跡している：
 
 - `.claude/skills/reviewing-global-rules → ../../skills/reviewing-global-rules`
+- `.claude/skills/check-public-push → ../../skills/check-public-push`
 - `.agents/skills → ../.claude/skills`
 
 そのため **clone / worktree 作成時にも自動展開される**。手動セットアップは不要。
@@ -80,6 +81,7 @@ Codex CLI は `~/.codex/skills/` 配下のスキルを自動認識する。
 # 本リポジトリのルートで実行
 mkdir -p .codex/skills
 ln -sf ../../skills/reviewing-global-rules .codex/skills/
+ln -sf ../../skills/check-public-push .codex/skills/
 ```
 
 ## スキル一覧
@@ -92,6 +94,7 @@ ln -sf ../../skills/reviewing-global-rules .codex/skills/
 | reviewing-changes | `reviewing-changes` | グローバル可 | commit・PR 作成・merge 前のコード/文書を専任担当で最終評価。承認後の自動再起動を抑止し、GREEN / RED / UNKNOWN を会話報告 |
 | orchestrate | `orchestrate` | グローバル可 | 明確な単体作業は低消費モデルの高推論設定、要件・設計は事実確認と高能力の判断に分割して委譲する |
 | reviewing-global-rules | `reviewing-global-rules` | **本プロジェクト専用** | グローバルルール（`core.md` / `topics/**/*.md` / `entrypoints/*.md`）を 7 軸で段階レビュー。他プロジェクトでの起動禁止。 |
+| check-public-push | `check-public-push` | **本プロジェクト専用** | 公開 GitHub へ `main` を push する前に、公開されるコミット履歴の漏洩を点検する |
 
 ## スキルの呼び出し方
 

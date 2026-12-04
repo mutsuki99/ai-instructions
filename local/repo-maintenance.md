@@ -20,6 +20,7 @@
 
 - AI が自動生成するドキュメント（spec/plan 等）は特にローカル情報が混入しやすい。
 - `scripts/check-all.sh` の forbidden_patterns チェックと `.githooks/pre-commit` が検出を支援する。
+- 公開 GitHub に `main` を push する直前に、[check-public-push スキル](../skills/check-public-push/SKILL.md) で公開されるコミット履歴の漏洩を点検する。Codex では `$check-public-push`、Claude Code では `/check-public-push` で呼び出す。
 
 ## マージポリシー（ローカル例外）
 - このリポジトリでは編集前にbranchを確認し、main/masterまたはタスク不一致なら作業branchへ切り替える。専用worktreeの対象を確認し、primaryへ差分を誤適用しない。
