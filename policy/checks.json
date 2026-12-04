@@ -169,9 +169,9 @@
         },
         "review": {
           "decision": "no_change_needed",
-          "rationale": "96f1a4f を基準に core.md で検索の開始範囲、元 checkout にある Git 管理外ファイルの確認、ホームと依頼範囲外に及ぶ親ディレクトリの再帰探索禁止、他の情報源へ広げる条件を明記した。template の起点と開発規約で共有する品質順位に変更がないため、template の編集は不要。",
+          "rationale": "ea85c2b を基準に認証が必要な情報源の利用規約を safety.md へ移し、core.md に利用前の参照を残した。template の起点と開発規約で共有する品質順位は従来どおりで、template の編集は不要。",
           "digests": {
-            "global": "3de291388bae2b7b67e36b8da996b01520835db7bf68003a39684103c97ec2bf",
+            "global": "81d9bb52fc73c9f2f1938551d65c855f885524adb4dd4199b006c8f746184fab",
             "template": "3f12f7cb118aedbd27a90de709ed071c520481bfa16638219aebedf3a4033261"
           }
         }
@@ -282,9 +282,9 @@
         },
         "review": {
           "decision": "no_change_needed",
-          "rationale": "96f1a4f を基準に global 側で検索範囲を制限し、現 worktree に無い必要な Git 管理外ファイルと、CLAUDE.local.md の候補パスを直接確認する手順を明記した。template の起点はローカル指示について現在と同一リポジトリの元 checkout を確認する手順を既に案内し、秘匿と引継ぎの要件も維持しているため、template の編集は不要。",
+          "rationale": "ea85c2b を基準に core.md の認証情報源の利用規約を参照へ差し替えた。global の探索範囲と元 checkout の候補確認、template の起点と Git 規約によるローカル指示の確認・秘匿・引継ぎは従来どおりで、template の編集は不要。",
           "digests": {
-            "global": "8ef086001d4aae3775d020f66539f86d4510af9a81805496fef2d3cd44b69bdd",
+            "global": "cead39c2388c4e13b974c67feb34704aa98e5538542e2af89c263e2f81234fba",
             "template": "339369e6503a3e3be792ad379195c4e0e463f26181046d058629fd9cc62186e5"
           }
         }
@@ -496,9 +496,9 @@
         },
         "review": {
           "decision": "no_change_needed",
-          "rationale": "90af211 を基準に template の登録パスをスキル配下へ移した。両側の登録ファイルと対応表を確認し、コピー相対パス・本文・意味契約を維持した。global 側の編集は不要。",
+          "rationale": "ea85c2b を基準に認証が必要な情報源の利用条件・例外を core.md から safety.md に移した。template の開発規約と共有する想定外時の中断と read-only 調査の境界は従来どおりで、template の編集は不要。",
           "digests": {
-            "global": "4c8c203b5b4287eac29c1b4dcf785f35f9888956511b66212cd0898c78da8fe1",
+            "global": "7e28311697573d5abb276006f878f328742f5f5ce2bb83e9459f9b6b6c8530ef",
             "template": "386771013b9c13e810382a7968879059f55f66bc1c3940d453d3b9603d2ebc07"
           }
         }
@@ -532,9 +532,9 @@
         },
         "review": {
           "decision": "no_change_needed",
-          "rationale": "8825126 を基準に template の Git 規約へ採番節を追加し、文書規約でリリースノートの掲載基準と、作業記録を機密性に合う閲覧範囲へ残す方針を明記した。global の安全規約は既に記録先の公開範囲と秘匿情報を扱うため、編集は不要。",
+          "rationale": "ea85c2b を基準に認証情報源の利用規約を safety.md に移した。成果物への秘匿情報の混入防止と環境固有値の扱いは、global と template の起点・文書・セキュリティ・Git 規約で従来どおりのため、template の編集は不要。",
           "digests": {
-            "global": "4c8c203b5b4287eac29c1b4dcf785f35f9888956511b66212cd0898c78da8fe1",
+            "global": "7e28311697573d5abb276006f878f328742f5f5ce2bb83e9459f9b6b6c8530ef",
             "template": "1a21832fdb4e4d6d03063629ec25d7ef2e1d57751218fbe4af6bf99c1c8cbb71"
           }
         }
