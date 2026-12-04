@@ -169,9 +169,9 @@
         },
         "review": {
           "decision": "no_change_needed",
-          "rationale": "a500b29 を基準に core.md で認証が必要な情報源の利用条件、インフラ・コードの読み取り調査の例外、作業続行を定めた。template の起点と開発規約にある品質順位と配置はこの調査手順に依存しないため、template の編集は不要。",
+          "rationale": "96f1a4f を基準に core.md で検索の開始範囲、元 checkout にある Git 管理外ファイルの確認、ホームと依頼範囲外に及ぶ親ディレクトリの再帰探索禁止、他の情報源へ広げる条件を明記した。template の起点と開発規約で共有する品質順位に変更がないため、template の編集は不要。",
           "digests": {
-            "global": "ca60f4b5cd2350d47aad7d736fe71ae9992f610657887ffa54942629604eb890",
+            "global": "3de291388bae2b7b67e36b8da996b01520835db7bf68003a39684103c97ec2bf",
             "template": "3f12f7cb118aedbd27a90de709ed071c520481bfa16638219aebedf3a4033261"
           }
         }
@@ -282,9 +282,9 @@
         },
         "review": {
           "decision": "no_change_needed",
-          "rationale": "8825126 を基準に template の Git 規約へタグの採番節を追加した。ローカル指示の探索・秘匿・worktree への引継ぎの意味は変わらないため、global 側の編集は不要。",
+          "rationale": "96f1a4f を基準に global 側で検索範囲を制限し、現 worktree に無い必要な Git 管理外ファイルと、CLAUDE.local.md の候補パスを直接確認する手順を明記した。template の起点はローカル指示について現在と同一リポジトリの元 checkout を確認する手順を既に案内し、秘匿と引継ぎの要件も維持しているため、template の編集は不要。",
           "digests": {
-            "global": "172bdc7811204ab8b6c30973dd24d878518517a90a5f86fec5453934a382b541",
+            "global": "8ef086001d4aae3775d020f66539f86d4510af9a81805496fef2d3cd44b69bdd",
             "template": "339369e6503a3e3be792ad379195c4e0e463f26181046d058629fd9cc62186e5"
           }
         }
