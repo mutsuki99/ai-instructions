@@ -3,7 +3,7 @@
   "files": {
     "core.md": {
       "lines": 38,
-      "token_count": 1575
+      "token_count": 1449
     },
     "topics/agent/doc-lookup.md": {
       "lines": 7,
@@ -26,8 +26,8 @@
       "token_count": 355
     },
     "topics/agent/safety.md": {
-      "lines": 19,
-      "token_count": 696
+      "lines": 21,
+      "token_count": 858
     },
     "topics/agent/task-routing.md": {
       "lines": 54,
@@ -122,12 +122,12 @@
     "core": {
       "file_count": 1,
       "lines": 38,
-      "token_count": 1575
+      "token_count": 1449
     },
     "topics": {
       "file_count": 24,
-      "lines": 446,
-      "token_count": 17090
+      "lines": 448,
+      "token_count": 17252
     },
     "entrypoints": {
       "file_count": 4,
@@ -136,9 +136,9 @@
     },
     "all": {
       "file_count": 29,
-      "lines": 544,
-      "token_count": 20466
+      "lines": 546,
+      "token_count": 20502
     }
   },
-  "generated_at": "2026-12-04T02:39:20.621049+00:00"
+  "generated_at": "2026-12-04T03:03:08.330552+00:00"
 }
