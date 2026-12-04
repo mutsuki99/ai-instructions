@@ -139,7 +139,7 @@ digraph phases {
    - **baseline 自動更新は禁止**: `scripts/update_global_footprint_baseline.py` を Phase 0 内で実行しない。差分があれば footprint 軸の所見として「baseline 更新候補」を `proposed_actions` で報告する（footprint drift の検出対象を Skill が自分で消さないため）
    - 上記コマンドが失敗する / 必要な metrics が取得できない場合は該当軸を abort（軸入力が空のまま実行すると false negative を生む）
    - **環境制約**: `uv` の cache 初期化に書き込みが必要なため、完全 read-only sandbox では失敗しうる。失敗時は該当軸（efficiency / footprint）をスキップして他軸の評価を継続する
-7. 実行計画（対象ファイル / 選択軸 / 出力先 / ADR 判定方針）を `AskUserQuestion` で承認取得。
+7. 実行計画（対象・選択軸・担当のモデルと推論設定・一時出力先・ADR 判定方針）を `AskUserQuestion` で承認取得。追加の統合担当を使う条件とモデルも含め、計画外なら起動前に再承認を得る。
 
 > **並列実行**: step 1〜6 は独立に並列実行可能（git branch / check-all.sh / git log / .gitignore verify / metrics 取得）。step 7 のみ前段完了後に発火する。
 
@@ -175,6 +175,7 @@ Claude Code は `Agent` ツールを `run_in_background: true` で並列ディ�
 - 渡されたファイルパスリストを Read ツールで読む
 - 軸の検出対象に該当する所見を列挙
 - 本Skill専用スキーマで構造化出力（`run_status` / `files_read` を含めて返却推奨）
+- 担当の難易度・指定モデル・推論設定と、実際に確認した範囲を返す
 - 確信度（high/medium/low）を所見ごとに付与
 - **評価対象ファイルへの**修正方針候補を 1〜3 個提案（書き換え自体は行わない）
 - cross-scope 所見では `relationship_id` / `subjects` / `transfer_action` を返す
@@ -188,7 +189,7 @@ Claude Code は `Agent` ツールを `run_in_background: true` で並列ディ�
 
 ### Phase 2: Merge & Deduplicate（メインエージェント）
 
-1. **マージ前の入力検証** — 各軸の YAML を以下の基準で検証する:
+1. **入力検証と保存** — 各軸の出力を受領したら以下で検証し、機密を除いた所見と担当・対象版・範囲・モデル・推論設定を軸別一時ファイルへ保存する。不正な原出力は保存せず、失敗理由のみを残す。後続にはその参照先を渡す。
    - **YAML として parse 可能か** → 不能なら `run_status: failed` 扱いとして再ディスパッチ（parse 不能の場合 YAML 内に `run_status` を書けないため、メイン側で外形的に判定する）
    - **必須フィールド (`axis` / `findings`) が存在するか** → 欠落なら `run_status: failed` 扱いとして再ディスパッチ
    - **`severity` / `confidence` が値域内** (`blocker|high|medium|low` / `high|medium|low`)、および `primary_axis` / `secondary_axes` が有効な軸 ID か → 値域外は `run_status: partial` として記録（再ディスパッチしない）
@@ -202,7 +203,7 @@ Claude Code は `Agent` ツールを `run_in_background: true` で並列ディ�
    - 統合後の代表所見は `related: [<axis>-<id>, ...]` で吸収された他軸の所見 ID をリンクとして保持
    - cross-scope 所見は同一 `relationship_id`（未登録候補を含む）かつ同一原因なら、
      `file` / `line_range` が異なっても統合する
-3. 軸別の一時記録ファイルを書き出す: `.superpowers/reviews/<YYYY-MM-DD-HHMMSS>-<axis>.md`（同日再実行による上書きを避けるためタイムスタンプ秒精度。個別の所見はマージ前のものを各軸ファイルに保持し、`related` フィールドは追記）。**この `.superpowers/reviews/` への書き出しは「評価対象ファイル書き換え禁止」の例外であり、メインの責務**。
+3. 各軸ファイルに統合後の `related` 情報を追記し、結果を保存した同じファイルを維持する。タイムスタンプは秒精度とし、同日再実行で上書きしない。
 4. 統合レポート（軸横断サマリ）を組み立てる（マージ後の代表所見一覧）。
 
 ### Phase 3: ADR Promotion Triage（メインエージェント）
@@ -236,7 +237,7 @@ Claude Code は `Agent` ツールを `run_in_background: true` で並列ディ�
 ## Sub-agent Dispatch Rules
 
 1. **コンテキストはファイルパスリスト + Read 権限**: サブエージェントには評価対象ファイルパスリストを渡し、Read ツールで本文を読ませる。テキスト貼り付けは廃止（全評価対象ファイル × 軸数のトークン重複爆発を回避）。
-2. **モデル選択**: 全軸 capable（自然言語レビューに判断力が必要）。
+2. **モデル選択**: `topics/agent/task-routing.md` に従う。明確な事実確認は低消費モデルの実効 `xhigh` 以上、規約の意味・矛盾・責務境界の判断は初回から必要能力のある許可済みモデルへ分ける。追加の統合担当は Phase 0 の承認計画に従う。
 3. **並列起動**: 複数軸選択時は `run_in_background: true` で並列ディスパッチし、完了通知を順次受信する。軸間に依存はない。
 4. **エスカレーション**: `escalate: true` フラグ付きの所見はユーザーに個別確認。発火条件は「確信度 low **かつ** 境界判断が明確に不能」に限定し、low 全件への自動付与は避ける。
 
@@ -246,7 +247,7 @@ Claude Code は `Agent` ツールを `run_in_background: true` で並列ディ�
 - **報告形式**: 本Skill専用スキーマ（`./report-schema.md` に準拠）。
 - **一時記録**: `.superpowers/reviews/<YYYY-MM-DD-HHMMSS>-<axis>.md`（`.gitignore` 配下、commit 対象外、タイムスタンプ秒精度で同日再実行を分離）。
 - **評価対象ファイルの書き換え**: 本 Skill では一切行わない（レビューに留める）。
-- **`.superpowers/reviews/` への書き出し**: メインエージェントが Phase 2 で実施（評価対象ファイル書き換え禁止の例外）。
+- **`.superpowers/reviews/` への書き出し**: メインエージェントが各軸出力の受領時に実施（評価対象ファイル書き換え禁止の例外）。
 - **ADR**: 本 Skill 内で生成しない。Phase 3 で候補抽出のみ。
 
 ## Prompt Templates

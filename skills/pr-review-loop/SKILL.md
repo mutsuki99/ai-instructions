@@ -37,6 +37,7 @@ description: Use when two AI agents take turns on a pull request - one reviewing
 | 監視 arming 前の検証・停止境界・未達通知 | `topics/agent/monitoring-signal-precheck.md` |
 | 想定外時の中断・報告 | `topics/agent/safety.md` |
 | 必要十分な実装の判断基準 | `topics/dev/sdd.md`（目的と必要な変更） |
+| 担当の難易度・モデル・一時ハンドオフ | `topics/agent/task-routing.md` / `topics/dev/doc-lifecycle.md` |
 
 ## 最小限の改修ゲート
 

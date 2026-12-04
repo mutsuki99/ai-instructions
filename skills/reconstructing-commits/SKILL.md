@@ -75,9 +75,9 @@ digraph phases {
     rankdir=TB;
     "Ph.0 State Detection" [shape=box];
     "MODE APPROVAL" [shape=diamond style=filled fillcolor=orange];
-    "Ph.1-2 Commit Analysis + Grouping\n(sub-agent: capable, read-only git)" [shape=box];
+    "Ph.1-2 Commit Analysis + Grouping\n(sub-agent: high-capability, xhigh/max, read-only git)" [shape=box];
     "GROUPING APPROVAL" [shape=diamond style=filled fillcolor=orange];
-    "Ph.3 Message Drafting\n(sub-agent: standard)" [shape=box];
+    "Ph.3 Message Drafting\n(sub-agent: low-cost, xhigh/max)" [shape=box];
     "MESSAGE APPROVAL" [shape=diamond style=filled fillcolor=orange];
     "Ph.4 Execution\n(main, Permission required)" [shape=box];
     "Ph.5 Verification & Metrics" [shape=box];
@@ -85,11 +85,11 @@ digraph phases {
     "Propose-Only Output\n(stop at Ph.3)" [shape=box];
 
     "Ph.0 State Detection" -> "MODE APPROVAL";
-    "MODE APPROVAL" -> "Ph.1-2 Commit Analysis + Grouping\n(sub-agent: capable, read-only git)";
-    "Ph.1-2 Commit Analysis + Grouping\n(sub-agent: capable, read-only git)" -> "GROUPING APPROVAL";
-    "GROUPING APPROVAL" -> "Ph.3 Message Drafting\n(sub-agent: standard)" [label="ok"];
-    "GROUPING APPROVAL" -> "Ph.1-2 Commit Analysis + Grouping\n(sub-agent: capable, read-only git)" [label="revise"];
-    "Ph.3 Message Drafting\n(sub-agent: standard)" -> "MESSAGE APPROVAL";
+    "MODE APPROVAL" -> "Ph.1-2 Commit Analysis + Grouping\n(sub-agent: high-capability, xhigh/max, read-only git)";
+    "Ph.1-2 Commit Analysis + Grouping\n(sub-agent: high-capability, xhigh/max, read-only git)" -> "GROUPING APPROVAL";
+    "GROUPING APPROVAL" -> "Ph.3 Message Drafting\n(sub-agent: low-cost, xhigh/max)" [label="ok"];
+    "GROUPING APPROVAL" -> "Ph.1-2 Commit Analysis + Grouping\n(sub-agent: high-capability, xhigh/max, read-only git)" [label="revise"];
+    "Ph.3 Message Drafting\n(sub-agent: low-cost, xhigh/max)" -> "MESSAGE APPROVAL";
     "MESSAGE APPROVAL" -> "Ph.4 Execution\n(main, Permission required)" [label="Plan-then-Execute"];
     "MESSAGE APPROVAL" -> "Propose-Only Output\n(stop at Ph.3)" [label="Propose-Only"];
     "Ph.4 Execution\n(main, Permission required)" -> "Ph.5 Verification & Metrics";
@@ -100,9 +100,10 @@ digraph phases {
 
 ## Sub-agent Dispatch Rules
 
-1. **Ph.1-2 Analyzer**: capable モデル。`./analyzer-prompt.md` を使用。サブエージェントに **read-only git 権限**を与える（`git log` / `git show` / `git diff` / `git rev-parse`）。書き込み系・ネットワーク・ファイル書き込みは禁止
-2. **Ph.3 Message Drafter**: standard モデル。`./message-drafter-prompt.md` を使用。入力はテキスト貼り付け（メインが grouping YAML と**対象リポの CC 規約抜粋**を整形して渡す。下記 §Phase 3 前処理を参照）
-3. **エスカレーション**: サブエージェントが `BLOCKED` / `NEEDS_CONTEXT` を返したら追加情報を渡して再ディスパッチ。解決不能ならユーザーへエスカレーション
+1. **Ph.1-2 Analyzer**: コミットの意図・依存・分割判断を担うため高い判断能力を持つモデルを `xhigh` / `max` で使う。`./analyzer-prompt.md` を使用。サブエージェントに **read-only git 権限**を与える（`git log` / `git show` / `git diff` / `git rev-parse`）。書き込み系・ネットワーク・ファイル書き込みは禁止
+2. **Ph.3 Message Drafter**: 明確な YAML と規約抜粋から文面を整える低消費モデルを `xhigh` / `max` で使う。`./message-drafter-prompt.md` を使用。入力はテキスト貼り付け（メインが grouping YAML と**対象リポの CC 規約抜粋**を整形して渡す。下記 §Phase 3 前処理を参照）
+3. **一時保存**: 受領した出力から検証済みの要点を選び、機密を除いて許可された作業別一時領域に保存する。文面担当へは手順 2 の承認済み抜粋を渡す
+4. **エスカレーション**: サブエージェントが `BLOCKED` / `NEEDS_CONTEXT` を返したら追加情報を渡して再ディスパッチ。解決不能ならユーザーへエスカレーション
 
 ## Phase 3 前処理: 対象リポ CC 規約の動的検出（メイン）
 
