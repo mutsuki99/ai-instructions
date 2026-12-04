@@ -14,6 +14,9 @@ review_report_version: v1
 skill: reviewing-global-rules
 axis: <consistency|currency|clarity|discipline|efficiency|compatibility|footprint|cross-scope>
 generated_at: <ISO 8601 with timezone>  # 例: "2026-05-19T10:00:00+09:00"
+task_difficulty: <low|medium|high>       # optional: 担当の難易度
+requested_model: <model ID or tier>      # optional: 起動時に指定したモデル
+requested_reasoning_effort: <setting>    # optional: 起動時に指定した推論設定
 run_status: <ok|partial|failed>          # optional: 軸サブエージェントの実行成否
 files_read: [<path>, ...]                # optional: サブエージェントが Read したファイル
 findings:
@@ -48,6 +51,8 @@ findings:
 - `review_report_version`: スキーマバージョン。本ドキュメントは `v1` を定義する。
 - `skill`: 出力元の Skill 名。本 Skill は固定値 `reviewing-global-rules`。
 - `generated_at`: 生成時刻。**timezone 必須の ISO 8601**（例: `"2026-05-19T10:00:00+09:00"`）。
+- `task_difficulty` (optional): 割り当てられた作業の難易度。
+- `requested_model` / `requested_reasoning_effort` (optional): 起動時の指定値。実行結果から取得できない場合に、実効値を推測して書かない。必要ならコントローラーが一時記録のヘッダーへ追記する。
 - `axis`: サブエージェントの担当軸（軸 ID）。
 - `run_status` (optional): 軸サブエージェントの実行成否。`ok` / `partial`（一部ファイル未読等） / `failed`。Phase 2 のマージで「軸が走ったが空 findings」「軸が失敗で空 findings」を区別するのに使う。
 - `files_read` (optional): サブエージェントが実際に Read したファイルパス一覧。検証目的（評価対象範囲の証跡）。

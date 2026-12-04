@@ -73,6 +73,6 @@ Agent tool:
 
 ## 使用時の注意
 
-- サブエージェントはファイル読み書きも git も不要。純粋にテキスト変換なので standard モデルで十分
+- サブエージェントはファイル読み書きも git も不要。純粋なテキスト変換なので低消費モデルを使い、推論設定は `xhigh` / `max` とする
 - `heredoc_safe: false` を受け取ったメインは `git commit -F -` + `cat <<'EOF'` 構文を必ず使用する
 - `Tests:` を仮定値で埋めるケースでは、メインが MESSAGE APPROVAL でユーザーに確認を促す
