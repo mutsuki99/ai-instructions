@@ -2,8 +2,8 @@
   "model": "gpt-5",
   "files": {
     "core.md": {
-      "lines": 38,
-      "token_count": 1449
+      "lines": 40,
+      "token_count": 1534
     },
     "topics/agent/doc-lookup.md": {
       "lines": 7,
@@ -29,6 +29,10 @@
       "lines": 21,
       "token_count": 858
     },
+    "topics/agent/session-closeout.md": {
+      "lines": 6,
+      "token_count": 402
+    },
     "topics/agent/task-routing.md": {
       "lines": 56,
       "token_count": 1849
@@ -50,12 +54,12 @@
       "token_count": 1278
     },
     "topics/dev/review.md": {
-      "lines": 15,
-      "token_count": 718
+      "lines": 17,
+      "token_count": 816
     },
     "topics/dev/sdd.md": {
-      "lines": 17,
-      "token_count": 945
+      "lines": 19,
+      "token_count": 1065
     },
     "topics/dev/tdd.md": {
       "lines": 13,
@@ -74,8 +78,8 @@
       "token_count": 328
     },
     "topics/git/workflow.md": {
-      "lines": 18,
-      "token_count": 842
+      "lines": 20,
+      "token_count": 911
     },
     "topics/git/write-operations.md": {
       "lines": 13,
@@ -90,12 +94,12 @@
       "token_count": 297
     },
     "topics/ops/deploy.md": {
-      "lines": 20,
-      "token_count": 896
+      "lines": 24,
+      "token_count": 988
     },
     "topics/ops/pr-issue.md": {
-      "lines": 17,
-      "token_count": 719
+      "lines": 21,
+      "token_count": 885
     },
     "topics/ops/security-deps.md": {
       "lines": 20,
@@ -111,34 +115,34 @@
     },
     "entrypoints/codex-app-commit-instructions.md": {
       "lines": 26,
-      "token_count": 848
+      "token_count": 859
     },
     "entrypoints/codex-app-pr-instructions.md": {
-      "lines": 28,
-      "token_count": 900
+      "lines": 29,
+      "token_count": 897
     }
   },
   "groups": {
     "core": {
       "file_count": 1,
-      "lines": 38,
-      "token_count": 1449
+      "lines": 40,
+      "token_count": 1534
     },
     "topics": {
-      "file_count": 24,
-      "lines": 450,
-      "token_count": 17173
+      "file_count": 25,
+      "lines": 470,
+      "token_count": 18120
     },
     "entrypoints": {
       "file_count": 4,
-      "lines": 60,
-      "token_count": 1801
+      "lines": 61,
+      "token_count": 1809
     },
     "all": {
-      "file_count": 29,
-      "lines": 548,
-      "token_count": 20423
+      "file_count": 30,
+      "lines": 571,
+      "token_count": 21463
     }
   },
-  "generated_at": "2026-12-04T03:14:25.820239+00:00"
+  "generated_at": "2026-12-10T06:38:16.407230+00:00"
 }
