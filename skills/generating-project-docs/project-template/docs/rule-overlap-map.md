@@ -33,16 +33,16 @@ digest は変更検知用であり、意味確認の代替ではない。新し�
 |---|---|---|---|
 | `quality-priority` | 品質優先度 | `semantic_parity` | 順位は同等。スコープごとに保持 |
 | `communication` | 言語・表記と読みやすさ | `scoped_adaptation` | 自然な技術用語を共有。globalは日本語標準、委譲成果物の確認、人向けの構成・承認依頼時の要約を扱い、templateは文書・コメント向け短縮版を維持する |
-| `git-workflow` | Git ブランチ・コミット・参照系コマンド・リリースタグ | `scoped_adaptation` | 対象・許可・副作用の確認とConventional Commits・日本語本文を共有。globalは実際の変更・検証状態に応じる説明と上書き可能な書式既定を定義し、templateの該当時footer・Tests方針欄との差を維持する。固定prefix/複合分割はtemplateの任意例とし、branch削除は共有/依存状態と許可を確認する。タグの新規採番では CalVer 推奨と区分が明確な場合の SemVer の採用判断を共有し、template では選んだ書式をコピー先の Git 規約に記載する |
+| `git-workflow` | Git ブランチ・コミット・参照系コマンド・リリースタグ | `scoped_adaptation` | 対象・許可・副作用の確認とConventional Commits・日本語本文を共有。globalは実際の変更・検証状態に応じる説明と上書き可能な書式既定を定義し、templateの該当時footer・Tests方針欄との差を維持する。固定prefix/複合分割はtemplateの任意例とし、branch削除は共有/依存状態と許可を確認する。タグの新規採番では CalVer 推奨と区分が明確な場合の SemVer の採用判断を共有し、template では選んだ書式をコピー先の Git 規約に記載する。global は、別指定がなく PR を利用できる場合に、既定ブランチへの統合で PR 経由を優先する。 |
 | `local-project-instructions` | 非公開ローカル指示の探索・worktree 可用性 | `scoped_adaptation` | 読込・秘匿の原則を共有。globalは探索/競合手順、templateはCLAUDE.local.mdを.gitignoreと.worktreeincludeで管理する初期値を保持 |
-| `pr-workflow` | PR 運用 | `scoped_adaptation` | PRで目的・範囲・影響・根拠・検証と未確認を伝える。templateは欄の初期チェック例を示す。branch削除の保護条件を共有し、globalは条件を満たすGitHub PRのマージ元ブランチ削除を既定とする |
-| `sdd-tdd` | SDD / TDD | `scoped_adaptation` | 期待結果に沿う検証、再現可能な不具合の回帰確認、未検証の明示、記録/検証の比例性を共有する。globalは作業範囲・許可・停止境界と固有プロトコルを扱い、templateはprofile別の初期慣例と安定ID・Red-Green-Refactor等の手法例を提供する |
+| `pr-workflow` | PR 運用 | `scoped_adaptation` | PRで目的・範囲・影響・根拠・検証と未確認を伝える。templateは欄の初期チェック例を示す。branch削除の保護条件を共有する。globalは、別指定がない場合の通常マージの優先と、条件を満たすGitHub PRのマージ元ブランチ削除をエージェントの既定とする。説明や判断根拠を主に AI が起草した投稿では、その旨を明記する。 |
+| `sdd-tdd` | SDD / TDD | `scoped_adaptation` | 期待結果に沿う検証、再現可能な不具合の回帰確認、未検証の明示、記録/検証の比例性を共有する。globalは作業範囲・許可・停止境界と固有プロトコルを扱い、templateはprofile別の初期慣例と安定ID・Red-Green-Refactor等の手法例を提供する。global は、互換性が未確認の場合に依存する設計の確定や適用・公開を保留する。 |
 | `error-logging` | エラー処理と診断ログ | `scoped_adaptation` | ドライバーの標準診断情報・HTTPエラーBodyの原則保持、失敗の伝播・回復、認証ヘッダー等の項目単位の秘匿と記録可能な識別子の保持を共有。globalは計画・実装時のエージェント動作を定め、templateは開発ガードレールとして自己完結させる。文書への混入禁止と内部ログの記録可否は区別する |
 | `doc-lifecycle` | 文書記録と配置 | `scoped_adaptation` | 現在状態と判断/一時記録の役割分離、目的・許可・必要性に沿う記録選別を共有する。リリースノートには利用者の判断に必要な変更・提供範囲・制約を載せる。後で必要な作業記録は既存の記録を活用し、追加時は内容と閲覧範囲を選ぶ。globalはプロジェクトのtmp優先・プロジェクト不在時のツール別tmp・OS一時領域の使用禁止を定め、templateは3層分類・配置・参照禁則と掲載判断の例を示す |
-| `review` | レビュー | `scoped_adaptation` | 実影響・完了条件に応じた確認と人向け報告を共有。globalはロール・専門家への委譲、コントローラーの集約・GREEN判定・再レビューを扱い、templateは独立レビュー等の観点例、重大度尺度・summary例を維持する。内部委譲手順は転記しない |
+| `review` | レビュー | `scoped_adaptation` | 実影響・完了条件に応じた確認と人向け報告を共有。globalはロール・専門家への委譲、コントローラーの集約・GREEN判定・再レビューを扱い、templateは独立レビュー等の観点例、重大度尺度・summary例を維持する。内部委譲手順は転記しない。段階作業の中間状態を完成として公開せず、完了時に再照合する原則を共有する。global は利用者向け公開の条件を定め、template は Live 文書の as-built 確認に適用する。 |
 | `safety` | 想定外時の安全行動 | `semantic_parity` | 状態変更停止と read-only 調査の境界を共有 |
 | `sensitive-information` | 秘匿情報 | `semantic_parity` | コミット可能な成果物への混入禁止と抽象化を共有 |
-| `deploy` | デプロイ対象確認 | `semantic_parity` | 期待環境と公式 read-only 実値の照合を共有 |
+| `deploy` | デプロイ対象確認 | `semantic_parity` | 期待環境と公式 read-only 実値の照合を共有。global は、影響が大きい配備や切り戻しが難しい変更での復旧条件の事前確認を定め、template は Runbook の記入枠を提供する。 |
 | `security-deps` | 依存検疫・サプライチェーン | `scoped_adaptation` | 公開時刻ベース検疫と緊急例外を共有。global既定は72時間、templateは期間と実務手順を設定する |
 
 ## 意図的に同期しない領域
