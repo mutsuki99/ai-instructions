@@ -170,9 +170,9 @@
         },
         "review": {
           "decision": "no_change_needed",
-          "rationale": "fc9faa4 を基準に core.md に投稿用原稿と段階公開の参照導線を追加した。template の起点と開発規約は既存の品質順位を満たすため、本文の変更は不要。",
+          "rationale": "62ce1fb を基準に core.md の文言と重複参照を整理した。品質順位は template の起点・開発規約と一致しているため、template 本文の変更は不要。",
           "digests": {
-            "global": "fd1da4ea16eb41422911dec29cd27a84b9b15184b07a23e7a42a862629a39a0d",
+            "global": "c81b714835ba16632b6be4276807e0d62df107b1bd347fe51845aecaddbb544a",
             "template": "3f12f7cb118aedbd27a90de709ed071c520481bfa16638219aebedf3a4033261"
           }
         }
@@ -284,9 +284,9 @@
         },
         "review": {
           "decision": "no_change_needed",
-          "rationale": "fc9faa4 を基準に core.md に投稿用原稿と段階公開の参照導線を追加した。template の探索、秘匿、worktree への引継ぎ条件は既存のローカル指示規約を満たすため、本文の変更は不要。",
+          "rationale": "62ce1fb を基準に core.md の文言と重複参照を整理した。ローカル指示の探索時点、秘匿、worktree の条件は既存の template 規約と整合するため、template 本文の変更は不要。",
           "digests": {
-            "global": "7c9ae5bab07ca94b516f7e3e2f9b85b9e2a5a6f9f89bf1e394e2e1e26b54fd9e",
+            "global": "2b50fb1860d5f0616daba3204e9cb741848b916cd98949340f58a29c5485014f",
             "template": "339369e6503a3e3be792ad379195c4e0e463f26181046d058629fd9cc62186e5"
           }
         }
