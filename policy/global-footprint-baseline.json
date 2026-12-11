@@ -3,7 +3,7 @@
   "files": {
     "core.md": {
       "lines": 40,
-      "token_count": 1534
+      "token_count": 1449
     },
     "topics/agent/doc-lookup.md": {
       "lines": 7,
@@ -86,8 +86,8 @@
       "token_count": 345
     },
     "topics/lang/communication.md": {
-      "lines": 26,
-      "token_count": 723
+      "lines": 29,
+      "token_count": 1022
     },
     "topics/lang/datetime.md": {
       "lines": 9,
@@ -98,8 +98,8 @@
       "token_count": 988
     },
     "topics/ops/pr-issue.md": {
-      "lines": 21,
-      "token_count": 885
+      "lines": 23,
+      "token_count": 932
     },
     "topics/ops/security-deps.md": {
       "lines": 20,
@@ -115,34 +115,34 @@
     },
     "entrypoints/codex-app-commit-instructions.md": {
       "lines": 26,
-      "token_count": 859
+      "token_count": 861
     },
     "entrypoints/codex-app-pr-instructions.md": {
       "lines": 29,
-      "token_count": 897
+      "token_count": 900
     }
   },
   "groups": {
     "core": {
       "file_count": 1,
       "lines": 40,
-      "token_count": 1534
+      "token_count": 1449
     },
     "topics": {
       "file_count": 25,
-      "lines": 470,
-      "token_count": 18120
+      "lines": 475,
+      "token_count": 18466
     },
     "entrypoints": {
       "file_count": 4,
       "lines": 61,
-      "token_count": 1809
+      "token_count": 1814
     },
     "all": {
       "file_count": 30,
-      "lines": 571,
-      "token_count": 21463
+      "lines": 576,
+      "token_count": 21729
     }
   },
-  "generated_at": "2026-12-10T06:38:16.407230+00:00"
+  "generated_at": "2026-12-11T03:05:13.987325+00:00"
 }
