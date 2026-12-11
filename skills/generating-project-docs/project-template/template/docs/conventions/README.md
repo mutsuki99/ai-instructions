@@ -5,7 +5,7 @@
 | 規約 | 内容 | 削除可否（導入プロファイル別） |
 | --- | --- | --- |
 | [documentation.md](documentation.md) | ドキュメント 3 層分類・参照禁則・置き場・命名・更新・リリースノート | `minimal` でも残す |
-| [communication.md](communication.md) | 技術用語の訳し方、Markdown の視認性（列名で必要な情報を見つけやすい場合は表を優先） | `standard` 以上で推奨。`minimal` では本ファイルを削除し、要点のみ AGENTS.md §4 に残してよい |
+| [communication.md](communication.md) | 言語・表記（技術用語の機械的直訳を避ける）と Markdown の視認性（列名で必要な情報を見つけやすい場合は表を優先） | `standard` 以上で推奨。`minimal` では本ファイルを削除し、要点のみ AGENTS.md §4 に残してよい |
 | [git.md](git.md) | ブランチ運用・コミットメッセージ・参照系コマンド・リリースタグの採番 | `minimal` でも残す |
 | [development.md](development.md) | 影響に応じた仕様記録・検証、期待結果に沿う確認とTDD等の手法例・品質優先度・コードコメント方針 | `minimal` でも残す。軽微な変更は軽量運用可 |
 | [review.md](review.md) | 必要なレビュー観点の選択例・重大度尺度・人向け報告例 | `standard` 以上で推奨。`minimal` では任意 |
