@@ -3,7 +3,7 @@
   "files": {
     "core.md": {
       "lines": 40,
-      "token_count": 1449
+      "token_count": 1450
     },
     "topics/agent/doc-lookup.md": {
       "lines": 7,
@@ -86,8 +86,8 @@
       "token_count": 345
     },
     "topics/lang/communication.md": {
-      "lines": 29,
-      "token_count": 1022
+      "lines": 30,
+      "token_count": 1167
     },
     "topics/lang/datetime.md": {
       "lines": 9,
@@ -126,12 +126,12 @@
     "core": {
       "file_count": 1,
       "lines": 40,
-      "token_count": 1449
+      "token_count": 1450
     },
     "topics": {
       "file_count": 25,
-      "lines": 475,
-      "token_count": 18466
+      "lines": 476,
+      "token_count": 18611
     },
     "entrypoints": {
       "file_count": 4,
@@ -140,9 +140,9 @@
     },
     "all": {
       "file_count": 30,
-      "lines": 576,
-      "token_count": 21729
+      "lines": 577,
+      "token_count": 21875
     }
   },
-  "generated_at": "2026-12-11T03:05:13.987325+00:00"
+  "generated_at": "2026-12-11T05:49:01.488974+00:00"
 }

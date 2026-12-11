@@ -170,9 +170,9 @@
         },
         "review": {
           "decision": "no_change_needed",
-          "rationale": "f7a42ac を基準に core.md の読みやすさの導線を明示した。品質順位は template の起点・開発規約と引き続き一致しており、template 本文の変更は不要。",
+          "rationale": "efbb16d を基準に core.md の委譲先への適用と読みやすさの規定を復元した。品質順位は template の起点・開発規約と引き続き一致しており、template 本文の変更は不要。",
           "digests": {
-            "global": "87b12497ce7ea7cf0fe3aada5e9f0d5753b3129b5ed1ae166a41fd98bc4af7b9",
+            "global": "27f0447927abf4376f79c10debcbb9b29d0c28f53264782aceb76f54c51d1ae5",
             "template": "3f12f7cb118aedbd27a90de709ed071c520481bfa16638219aebedf3a4033261"
           }
         }
@@ -196,20 +196,21 @@
             "日本語を標準とし、ユーザー指定・成果物要件に合う理解可能な応答をする。",
             "口調・訳注・語形検査の固定方式を全タスクに要求しない。",
             "サブエージェントへの出力言語の指定と、親による採用・提出前の言語確認を定める。",
-            "掲載先に応じた表現の選択と表示の確認を扱う。承認依頼では具体案と判断材料を要約し、固定書式や追加承認段階は一律に要求しない。"
+            "人間向け成果物の重要点を先に示し、表・図・強調等を内容に応じて選び、承認依頼では具体案と判断材料を要約する。固定書式や追加承認段階は一律に要求しない。",
+            "掲載先に応じた表現の選択と表示の確認を扱う。"
           ],
           "template_only": [
-            "コピー先向けの表記規約に技術用語の代表例と、文書・PR・Issue に使う Markdown の基本を示す。"
+            "コピー先の文書とコードコメント向けに短縮した表記規約と技術用語の代表例を持ち、文書・PR・Issue に使う Markdown の基本を示す。"
           ],
           "forbidden_transfer": [
             "エージェント人格やツール応答固有の詳細を template の必須規約へ転記しない。"
           ]
         },
         "review": {
-          "decision": "synchronized",
-          "rationale": "f7a42ac を基準に、結論を先に示し、判断に必要な比較や関係を表や図で伝える原則を両側に反映した。リストを選ぶ前に列名と区切りで情報を探しやすくできるか確認し、比較や一覧からの確認に適する場合は表を優先する。template の言語・表記規約はコピー先で自己完結し、導入は既存プロファイルに従う。",
+          "decision": "no_change_needed",
+          "rationale": "efbb16d を基準に、f7a42ac のグローバル規約にあった読み手に応じた情報の選別、文字での伝達、専門用語・未確認事項の扱い、提出前の確認を復元した。表を優先する共有原則は両側で維持し、template の本文はコードコメントを対象とする表記規約と Markdown の基本をすでに含むため変更は不要。",
           "digests": {
-            "global": "9f05df060ffd08dcf038a5dff3cda63b2309e0c03471bef258db2b738ffe725a",
+            "global": "3ba00a9d0921ba01a7683bec1cdf00db11c4e7d92add2e1ff4d2d9476d3f31aa",
             "template": "13ce321bbb8628cad244bd605c53f5b5b1f4b9b93501e5f88ee0f35d38e5699b"
           }
         }
@@ -285,9 +286,9 @@
         },
         "review": {
           "decision": "no_change_needed",
-          "rationale": "f7a42ac を基準に core.md の読みやすさの導線を明示した。ローカル指示の探索時点、秘匿、worktree の条件は既存の template 規約と引き続き整合するため、template 本文の変更は不要。",
+          "rationale": "efbb16d を基準に core.md の委譲先への適用と読みやすさの規定を復元した。ローカル指示の探索時点、秘匿、worktree の条件は既存の template 規約と引き続き整合するため、template 本文の変更は不要。",
           "digests": {
-            "global": "1557abcf5cfb7a5ec9e78ecc2ec8698f00208e3201c509239470d6797d602b97",
+            "global": "ad08eeaf822886c6975ce462606a71f740ac79ec592fbadf481deed1aecf9add",
             "template": "339369e6503a3e3be792ad379195c4e0e463f26181046d058629fd9cc62186e5"
           }
         }
