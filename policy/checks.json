@@ -170,9 +170,9 @@
         },
         "review": {
           "decision": "no_change_needed",
-          "rationale": "62ce1fb を基準に core.md の文言と重複参照を整理した。品質順位は template の起点・開発規約と一致しているため、template 本文の変更は不要。",
+          "rationale": "f7a42ac を基準に core.md の読みやすさの導線を明示した。品質順位は template の起点・開発規約と引き続き一致しており、template 本文の変更は不要。",
           "digests": {
-            "global": "c81b714835ba16632b6be4276807e0d62df107b1bd347fe51845aecaddbb544a",
+            "global": "87b12497ce7ea7cf0fe3aada5e9f0d5753b3129b5ed1ae166a41fd98bc4af7b9",
             "template": "3f12f7cb118aedbd27a90de709ed071c520481bfa16638219aebedf3a4033261"
           }
         }
@@ -189,27 +189,28 @@
         "contract": {
           "mode": "scoped_adaptation",
           "shared_invariants": [
-            "技術用語を機械的に直訳せず、文脈で意味が伝わる自然な表現を選ぶ。"
+            "技術用語を機械的に直訳せず、文脈で意味が伝わる自然な表現を選ぶ。",
+            "人間向けの Markdown では結論と判断材料を先に示し、判断に必要な比較や関係には表や図を使う。リストを選ぶ前に列名と列の区切りで情報が探しやすくなるか検討し、比較や一覧からの確認に適する場合は表を優先する。"
           ],
           "global_only": [
             "日本語を標準とし、ユーザー指定・成果物要件に合う理解可能な応答をする。",
             "口調・訳注・語形検査の固定方式を全タスクに要求しない。",
             "サブエージェントへの出力言語の指定と、親による採用・提出前の言語確認を定める。",
-            "人間向け成果物の重要点を先に示し、表・図・強調等を内容に応じて選び、承認依頼では具体案と判断材料を要約する。固定書式や追加承認段階は一律に要求しない。"
+            "掲載先に応じた表現の選択と表示の確認を扱う。承認依頼では具体案と判断材料を要約し、固定書式や追加承認段階は一律に要求しない。"
           ],
           "template_only": [
-            "コピー先の文書とコードコメント向けに短縮した表記規約と代表例を持つ。"
+            "コピー先向けの表記規約に技術用語の代表例と、文書・PR・Issue に使う Markdown の基本を示す。"
           ],
           "forbidden_transfer": [
             "エージェント人格やツール応答固有の詳細を template の必須規約へ転記しない。"
           ]
         },
         "review": {
-          "decision": "no_change_needed",
-          "rationale": "90af211 を基準に template の登録パスをスキル配下へ移した。両側の登録ファイルと対応表を確認し、コピー相対パス・本文・意味契約を維持した。global 側の編集は不要。",
+          "decision": "synchronized",
+          "rationale": "f7a42ac を基準に、結論を先に示し、判断に必要な比較や関係を表や図で伝える原則を両側に反映した。リストを選ぶ前に列名と区切りで情報を探しやすくできるか確認し、比較や一覧からの確認に適する場合は表を優先する。template の言語・表記規約はコピー先で自己完結し、導入は既存プロファイルに従う。",
           "digests": {
-            "global": "92cb949a5dcf80f2ac0d2da7527762ad4cd2e005eb31cda15f30892a9afdd840",
-            "template": "65654959376518987b16172f6876ba4bc28a0c0c034beccf1757cbe47fc59214"
+            "global": "9f05df060ffd08dcf038a5dff3cda63b2309e0c03471bef258db2b738ffe725a",
+            "template": "13ce321bbb8628cad244bd605c53f5b5b1f4b9b93501e5f88ee0f35d38e5699b"
           }
         }
       },
@@ -284,9 +285,9 @@
         },
         "review": {
           "decision": "no_change_needed",
-          "rationale": "62ce1fb を基準に core.md の文言と重複参照を整理した。ローカル指示の探索時点、秘匿、worktree の条件は既存の template 規約と整合するため、template 本文の変更は不要。",
+          "rationale": "f7a42ac を基準に core.md の読みやすさの導線を明示した。ローカル指示の探索時点、秘匿、worktree の条件は既存の template 規約と引き続き整合するため、template 本文の変更は不要。",
           "digests": {
-            "global": "2b50fb1860d5f0616daba3204e9cb741848b916cd98949340f58a29c5485014f",
+            "global": "1557abcf5cfb7a5ec9e78ecc2ec8698f00208e3201c509239470d6797d602b97",
             "template": "339369e6503a3e3be792ad379195c4e0e463f26181046d058629fd9cc62186e5"
           }
         }
@@ -317,10 +318,10 @@
           ]
         },
         "review": {
-          "decision": "intentional_difference",
-          "rationale": "fc9faa4 を基準に、通常マージの優先と統合経路への参照、エージェントの投稿・原稿の AI 起草表示を追加した。マージ元の削除前確認は GitHub PR の規約とする。template は PR の説明とブランチ保護を既に扱うため、本文の変更は不要。",
+          "decision": "no_change_needed",
+          "rationale": "f7a42ac を基準に、グローバルの PR・Issue 規約から Markdown の見せ方への導線を追加した。template の Git 規約は既存の本文項目を示し、見せ方は template 内の言語・表記規約で扱うため、Git 規約の変更は不要。",
           "digests": {
-            "global": "3e37ec2e8b7d8313ea1e4b559bf83d5abfcacb029a685fde26d522772c467756",
+            "global": "c3d9b8c16d91c34319c732a73c52a688861b5823e3d57d9ab4f5454f5aa71874",
             "template": "f0795aef1236d5e92beeb44f65871edcca3ef88f9bfe2addb166b6c5f4fec514"
           }
         }
